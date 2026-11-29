@@ -88,6 +88,9 @@ public class ReportAmzSalesAndTrafficBusinessServiceImpl extends ReportServiceIm
 					String parentAsin=itemjson.getString("parentAsin");
 					String childAsin=itemjson.getString("childAsin");
 					String sku=itemjson.getString("sku");
+					if(sku==null||sku.trim().length()==0) {
+						sku=childAsin!=null&&childAsin.trim().length()>0?childAsin:parentAsin;
+					}
 					JSONObject salesByAsin=itemjson.getJSONObject("salesByAsin");
 					JSONObject trafficByAsin=itemjson.getJSONObject("trafficByAsin");
 					Integer unitsOrdered = salesByAsin.getInteger("unitsOrdered");
