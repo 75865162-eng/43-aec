@@ -317,8 +317,11 @@ export function removeClass(ele, cls) {
 
 export function formatFloat(src,pos){  
 	//四舍五入,保留2位小数 
-   if(src===""||src===undefined){
+   if(src===""||src===undefined||src===null){
    	return "-";
+   }else if(typeof src==="number"&&!isFinite(src)){
+   	// 防止 0/0=NaN、x/0=Infinity 直接显示给前端
+   	return 0;
    }else if(src===0){
    	   return 0;
    }else {

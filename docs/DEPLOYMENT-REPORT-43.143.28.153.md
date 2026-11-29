@@ -810,3 +810,24 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 - 根因：`t_amazon_auth` 3 条授权全是占位（sellerid=none / AUTO_<groupid>_NA），**无一条真实卖家授权** → SP-API seller-scoped 403 → 订单/商品/广告/财务数据从未拉回。非本次部署引入、非前端 bug、非缓存问题。
 - 遗留问题：店铺授权页"区域/国家"字段乱码（åŒ—ç¾Ž=北美、ç¾Žå›½=美国），历史编码问题，本次未动。
 - 能落地的数据（配置类/系统类）在前台均正常显示；需真实授权才能拉取的业务数据需用户在亚马逊卖家后台完成 SP-API 授权后再跑同步。
+
+---
+
+### SP-API 状态再核对：纠正"无真实授权"的错误结论（2026-11-29 00:20-）
+
+用户质疑"之前不是确认过可以同步数据吗"，重新核对，纠正上一条"t_amazon_auth 全是占位、无真实授权"的错误说法。
+
+**真实状态（实测）**：
+- `t_amazon_auth` 授权表**有真实凭证**：`client_id` 以 `amzn1.ap...` 开头、`refresh_token` 以 `Atzr|IwE...` 开头（真实 LWA refresh token 标志），`refresh_token_time`=2026-11-28 22:51（最新）。sellerid 显示 `AUTO_...` 只是占位命名，**不代表凭证无效**。
+- Nacos 全局 clientId/Secret 是占位假串（`a123bcd...`），但运行时 `ApiBuildService` 优先用店铺级凭证，全局仅回退。
+- Nacos `sandbox=false`（生产模式，已确认）。
+
+**决定性实验**：
+1. 真实 refresh_token + client_id/secret → `POST https://api.amazon.com/auth/o2/token`（grant_type=refresh_token）→ **成功换到 access_token（`Atza|IwE...`, len=353）**，证明 LWA 授权链完全有效、token 是生产签发的。
+2. 用该 access_token 调 `sellingpartnerapi-na.amazon.com/orders/v0/orders` → **403 Unauthorized（details 为空）**。
+3. 用系统自身链路 `refreshMarketByAuth?authid=2126331287773880322`（带登录态）→ `{"code":400,"msg":"API调用错误：Unauthorized"}`。
+
+**分层结论（与历史一致）**：
+- **之前确认的"能同步"是指**：代码链路真实可用（官方 SDK、无 stub）、调度器 21 任务已修好（自动登录带 token、runApi 返回 result-code:200）、真实 refresh token 有效（本次实测换 token 成功）、页面 126/126 能显示从服务器拉回的数据。**这些都是真的。**
+- **现在实际卡的**：seller-scoped 业务 API（getOrders 等）返回 403 Unauthorized。LWA token 有效但换不到卖家上下文权限——属卖家后台 LWA 应用的角色/权限（RDT 或卖家授权关系）层，**非代码、非凭证、非前端、非调度器问题**。
+- 所以业务表（订单/商品/广告）全空 = 调度器能调、token 有效、但每次 seller-scoped 调用被亚马逊以 403 拒绝，数据从未落库。
