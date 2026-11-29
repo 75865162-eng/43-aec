@@ -138,6 +138,8 @@ fi
 stage_done start
 
 # 7) 轻量健康检查（有上限轮询）
+# 注意: nginx 200 只代表前端起来,admin 后端启动要 1-2 分钟,未就绪时 api_login 取不到
+# session 会误判 FAIL 触发回滚。额外等 admin 在 nacos 注册健康实例后再验收。
 log "[health] 健康验收"
 ok=0
 for i in $(seq 1 45); do
@@ -145,6 +147,16 @@ for i in $(seq 1 45); do
   if [ "$code" = "200" ]; then ok=1; break; fi
   sleep 2
 done
+if [ "$ok" -eq 1 ]; then
+  admin_ready=0
+  for i in $(seq 1 60); do
+    inst=$(curl -s --max-time 3 'http://127.0.0.1:8848/nacos/v1/ns/instance/list?serviceName=wimoor-admin' 2>/dev/null \
+      | python3.11 -c "import sys,json; d=json.load(sys.stdin); print(len([h for h in d.get('hosts',[]) if h.get('healthy')]))" 2>/dev/null || echo 0)
+    if [ "${inst:-0}" -gt 0 ] 2>/dev/null; then admin_ready=1; break; fi
+    sleep 3
+  done
+  [ "$admin_ready" -ne 1 ] && log "[health] 警告：admin 未在 180s 内注册 nacos，验收 api_login 可能失败" >&2
+fi
 stage_done health
 
 # 8) 自动验收（9 项）

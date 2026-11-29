@@ -25,11 +25,18 @@ code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$BASE/" 2>/dev/null 
 # 登录凭证用环境变量注入：ACCEPT_ACCOUNT / ACCEPT_PASSWORD；默认取生产实际账号 1/1。
 ACCEPT_ACCOUNT="${ACCEPT_ACCOUNT:-1}"
 ACCEPT_PASSWORD="${ACCEPT_PASSWORD:-1}"
-LOGIN_JSON=$(curl -s --max-time 8 -X POST "$BASE/admin/api/v1/auth/login" \
-  -H 'Content-Type: application/json' \
-  -d "{\"account\":\"$ACCEPT_ACCOUNT\",\"password\":\"$ACCEPT_PASSWORD\"}" 2>/dev/null)
-SESSION=$(echo "$LOGIN_JSON" | python3.11 -c "import sys,json; d=json.load(sys.stdin); print((d.get('data') or {}).get('session') or '')" 2>/dev/null)
-[ -n "$SESSION" ] && result "api_login" PASS "取得 session" || result "api_login" FAIL "未取得 session"
+# 服务重启后 admin 注册 nacos 早于 Shiro/登录链路就绪,首次登录可能取不到 session。
+# 最多重试 6 次(每次间隔 5s),避免误判 FAIL 触发回滚。
+SESSION=""
+for attempt in $(seq 1 6); do
+  LOGIN_JSON=$(curl -s --max-time 8 -X POST "$BASE/admin/api/v1/auth/login" \
+    -H 'Content-Type: application/json' \
+    -d "{\"account\":\"$ACCEPT_ACCOUNT\",\"password\":\"$ACCEPT_PASSWORD\"}" 2>/dev/null)
+  SESSION=$(echo "$LOGIN_JSON" | python3.11 -c "import sys,json; d=json.load(sys.stdin); print((d.get('data') or {}).get('session') or '')" 2>/dev/null)
+  [ -n "$SESSION" ] && break
+  [ "$attempt" -lt 6 ] && sleep 5
+done
+[ -n "$SESSION" ] && result "api_login" PASS "取得 session(重试${attempt}次)" || result "api_login" FAIL "未取得 session(重试${attempt}次)"
 if [ -n "$SESSION" ]; then
   mcode=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "$BASE/admin/api/v1/menus/route" -H "jsessionid: $SESSION" 2>/dev/null || echo 000)
   mcount=$(curl -s --max-time 8 "$BASE/admin/api/v1/menus/route" -H "jsessionid: $SESSION" 2>/dev/null \
