@@ -183,7 +183,8 @@ else
     log "[start] ui 档位且 systemd 不可用，跳过后端重启"
   else
     log "[start] systemd 不可用，回退 start-all.sh 全量启动"
-    bash "$NEW/deploy/wimoor-p0/start-all.sh" > "$LOG_DIR/start-$SHA.log" 2>&1 || true
+    # 9>&- 关闭部署锁 fd，避免 start-all.sh 内 nohup java 后代继承锁导致下次部署被互斥挡死
+    bash "$NEW/deploy/wimoor-p0/start-all.sh" 9>&- > "$LOG_DIR/start-$SHA.log" 2>&1 || true
   fi
 fi
 stage_done start
@@ -258,7 +259,7 @@ if [ "$ok" -ne 1 ] || [ "$AC_OK" -ne 1 ]; then
         systemctl start "wimoor-$svc" 2>/dev/null || true
       done
     elif [ -n "$RESTART_SVCS" ]; then
-      bash "$OLD_TARGET/deploy/wimoor-p0/start-all.sh" > "$LOG_DIR/rollback-$SHA.log" 2>&1 || true
+      bash "$OLD_TARGET/deploy/wimoor-p0/start-all.sh" 9>&- > "$LOG_DIR/rollback-$SHA.log" 2>&1 || true
     fi
     # 回滚后再次检查服务和业务
     rb=0

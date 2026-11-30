@@ -33,9 +33,10 @@ start_jar() {
   local name="$1" jar="$2"; shift 2
   [ ! -f "$jar" ] && { echo "SKIP $name (无jar)"; return; }
   if pgrep -f "jar $jar" >/dev/null 2>&1; then echo "RUN  $name"; return; fi
+  # 9>&- 关闭从 server-deploy.sh 继承的部署锁 fd，防止 java 长期持有导致下次部署互斥失败
   nohup "$JAVA_HOME/bin/java" -Xmx480m -XX:+UseSerialGC -XX:MaxMetaspaceSize=180m \
     -Dspring.profiles.active=dev -DNACOS_SERVER_ADDR=127.0.0.1:8848 \
-    -jar "$jar" "$@" > "/tmp/wimoor-p0-logs/$name.log" 2>&1 &
+    -jar "$jar" "$@" 9>&- > "/tmp/wimoor-p0-logs/$name.log" 2>&1 &
   echo "START $name pid=$!"
 }
 start_jar gateway  "$WM/wimoor-gateway/target/wimoor-gateway.jar"
