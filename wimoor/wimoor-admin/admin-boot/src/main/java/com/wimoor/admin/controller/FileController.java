@@ -43,7 +43,7 @@ public class FileController {
             String name = IdUtil.simpleUUID() + "." + suffix;
             String fullName = path.substring(lastIndex + 1)+"/"+name;
             storageService.putObject(bucketName, fullName, file.getInputStream());
-            String resultPath ="https://"+bucketName+".oss-cn-shenzhen.aliyuncs.com/"+fullName;
+            String resultPath = storageService.getBucketPath()+"/"+fullName;
             return Result.success(resultPath);
         } catch (Exception e) {
             throw new BizException(e.getMessage());

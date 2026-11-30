@@ -6,7 +6,7 @@ config.photo-server-url= https://mywebsit.com
 local.enabled=true
 local.base-dir=/data/wimoor-files
 local.bucket-name=localdisk
-local.url-prefix=https://esmorah.com/photo
+local.url-prefix=https://aecob.com/photo
 
 # 以下为 OSS 占位假凭证（当前被本地存储覆盖，不生效；转 OSS 时替换为真实值）
 aliyun.oss_endpoint= oss-cn-shenzhen.aliyuncs.com
