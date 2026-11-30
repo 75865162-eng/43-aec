@@ -24,7 +24,14 @@ public class ReportRequestTypeServiceImpl extends ServiceImpl<ReportRequestTypeM
 		// TODO Auto-generated method stub
 		QueryWrapper<ReportRequestType> query=new QueryWrapper<ReportRequestType>();
 		query.eq("code", requestType);
-		return this.getOne(query);
+		ReportRequestType type = this.getOne(query);
+		if (type != null) {
+			return type;
+		}
+		// 调度与手动触发传的是 ename 短名(如 FBAReturnsReport)，兼容按 ename 查询
+		QueryWrapper<ReportRequestType> enameQuery=new QueryWrapper<ReportRequestType>();
+		enameQuery.eq("ename", requestType);
+		return this.getOne(enameQuery);
 	}
 
 }
