@@ -266,13 +266,11 @@ export default defineComponent({
 		margin-right: 10px;
 	}
 	.menu-item{
-		display: -webkit-box;      /* OLD - iOS 6-, Safari 3.1-6, BB7 */
-		display: -ms-flexbox;     /* TWEENER - IE 10 */
-		display: -webkit-flex;    /* NEW - Safari 6.1+. iOS 7.1+, BB10 */
-		-webkit-flex-direction:row-reverse;
 		display: flex;
-		height:calc(100vh - 50px);
-		flex-wrap: wrap;
+		height: auto;
+		flex-wrap: nowrap;
+		overflow-y: auto;
+		max-height: calc(100vh - 60px);
 	}
 	.menu-item.felxcolumn{
 		flex-direction: column;
