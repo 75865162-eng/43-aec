@@ -214,6 +214,47 @@ public class ApiBuildService implements InitializingBean {
 	            .build();
 		return api;
     }
+
+	/**
+	 * 批量拉取当前在售 listing（GET /listings/2021-08-01/items/{sellerId}，不带 sku）。
+	 * 现有 SDK 的 ListingsApi 只有按 sku 查单个商品的 getListingsItem，历史 sku 大多已下架返回 404，
+	 * 无法发现当前在售商品。此接口一次返回全部在售 listing（含 summaries/attributes/offers/fulfillmentAvailability），
+	 * 是补齐图片与售价的正确数据源。
+	 *
+	 * 复用 SDK 的 ApiClient.buildCall/execute 完成 LWA token 与 SigV4 签名、限流，避免自行实现签名。
+	 *
+	 * @param auth          授权
+	 * @param marketplaceId 站点 ID
+	 * @param nextToken     翻页 token，首页传 null
+	 * @return 原始响应 JsonObject（items[]/pagination），失败返回 null
+	 */
+	public JsonObject fetchListingsBatch(AmazonAuthority auth, String marketplaceId, String nextToken) {
+		final String METHOD = "fetchListingsBatch";
+		try {
+			ListingsApi api = getProductApi(auth);
+			ApiClient client = api.getApiClient();
+			String path = "/listings/2021-08-01/items/{sellerId}";
+			List<com.amazon.spapi.client.Pair> queryParams = new java.util.ArrayList<com.amazon.spapi.client.Pair>();
+			queryParams.addAll(client.parameterToPairs("csv", "marketplaceIds", java.util.Arrays.asList(marketplaceId)));
+			queryParams.addAll(client.parameterToPairs("csv", "includedData",
+					java.util.Arrays.asList("summaries", "attributes", "offers", "fulfillmentAvailability")));
+			queryParams.addAll(client.parameterToPair("pageSize", 20));
+			if (nextToken != null && !nextToken.trim().isEmpty()) {
+				queryParams.addAll(client.parameterToPair("nextToken", nextToken.trim()));
+			}
+			List<com.amazon.spapi.client.Pair> headerParams = new java.util.ArrayList<com.amazon.spapi.client.Pair>();
+			java.util.Map<String, String> authNames = new java.util.HashMap<String, String>();
+			java.util.Map<String, Object> postBodyParams = new java.util.HashMap<String, Object>();
+			okhttp3.Call call = client.buildCall(path, "GET", queryParams, headerParams, null,
+					authNames, postBodyParams, new String[]{"application/json"}, null);
+			com.amazon.spapi.client.ApiResponse<JsonObject> resp = client.execute(call, JsonObject.class);
+			return resp == null ? null : resp.getData();
+		} catch (Exception e) {
+			System.out.println(METHOD + ": 异常 " + e.getClass().getSimpleName() + " " + e.getMessage());
+			e.printStackTrace();
+			return null;
+		}
+	}
 	
 	public OrdersV0Api  getOrdersV0Api(AmazonAuthority auth) {
 		OrdersV0Api api = new OrdersV0Api.Builder()
