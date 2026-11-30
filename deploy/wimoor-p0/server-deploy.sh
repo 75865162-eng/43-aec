@@ -17,6 +17,10 @@ LOG_DIR="$ROOT/logs"
 HTML_LINK="${HTML_LINK:-/home/ubuntu/tt/deploy/wimoor-p0/html}"
 NGINX_CONTAINER="${NGINX_CONTAINER:-wm-p0-nginx}"
 KEEP_RELEASES="${KEEP_RELEASES:-3}"
+# nginx 容器 bind-mount 的是「版本目录内」的 deploy/wimoor-p0/{html,certs}，
+# 而非 HTML_LINK。版本化后这两个源在新版本里可能为空/缺证书，restart 会导致
+# nginx 起不来(缺证书)或 403(空 html)。此处维护一个不受版本清理影响的证书稳定副本。
+CERTS_LIVE="$ROOT/certs-live"
 mkdir -p "$RELEASES" "$LOG_DIR"
 
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
@@ -110,6 +114,33 @@ stage_done migrate
 # 5) 原子切换（后端 current + 前端 html 软链同一版本）
 log "[switch] 原子切换到新版本"
 ln -sfn "$NEW" "$CURRENT.tmp" && mv -Tf "$CURRENT.tmp" "$CURRENT"
+# nginx 挂载源就绪（版本化遗留缺陷修复，幂等）：
+# 1) 证书：优先用稳定副本 CERTS_LIVE；首次从其历史路径迁移并缓存，避免每版本打包证书。
+if [ -d "$NEW/deploy/wimoor-p0" ]; then
+  mkdir -p "$CERTS_LIVE"
+  for f in fullchain.pem privkey.pem; do
+    if [ ! -f "$CERTS_LIVE/$f" ]; then
+      for src in "/home/ubuntu/tt/deploy/wimoor-p0/certs/$f" "$(dirname "$HTML_LINK")/certs/$f"; do
+        [ -f "$src" ] && cp -a "$src" "$CERTS_LIVE/$f" 2>/dev/null && break
+      done
+    fi
+  done
+  NGINX_CERTS="$NEW/deploy/wimoor-p0/certs"
+  if [ -f "$CERTS_LIVE/fullchain.pem" ] && [ -f "$CERTS_LIVE/privkey.pem" ]; then
+    mkdir -p "$NGINX_CERTS"
+    cp -a "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ 2>/dev/null \
+      || log "[switch] 警告：证书复制到版本目录失败（nginx 可能因缺证书启动失败）" >&2
+  else
+    log "[switch] 警告：未找到 SSL 证书，nginx 443 可能无法启动" >&2
+  fi
+  # 2) html：nginx 挂载的版本内 deploy/wimoor-p0/html 若为空目录，软链到该版本真实前端 $NEW/html。
+  NGINX_HTML="$NEW/deploy/wimoor-p0/html"
+  if [ -d "$NEW/html" ] && [ -d "$NGINX_HTML" ] && [ ! -L "$NGINX_HTML" ] \
+     && [ -z "$(ls -A "$NGINX_HTML" 2>/dev/null)" ]; then
+    rmdir "$NGINX_HTML" 2>/dev/null && ln -sfn "$NEW/html" "$NGINX_HTML" \
+      && log "[switch] nginx html 挂载源已软链到 $NEW/html"
+  fi
+fi
 # 前端：把 nginx 挂载源软链指向新版本的 html 目录。
 # 幂等：首次迁移时 HTML_LINK 可能是物理目录，需先移除（其内容已在版本目录/备份中）。
 if [ -d "$NEW/html" ]; then
