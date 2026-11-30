@@ -250,10 +250,22 @@ public class ApiBuildService implements InitializingBean {
 			// 否则会把 "application/json" 当作认证名查找而报 Authentication undefined。
 			okhttp3.Call call = client.buildCall(path, "GET", queryParams, headerParams, null,
 					authNamesMap, postBodyParams, new String[]{}, null);
-			com.amazon.spapi.client.ApiResponse<JsonObject> resp = client.execute(call, JsonObject.class);
-			return resp == null ? null : resp.getData();
+			// 自己执行 Call 并解析，绕过 ApiClient.execute/handleResponse 对异常响应体的处理差异。
+			okhttp3.Response httpResp = call.execute();
+			String body = httpResp.body() == null ? null : httpResp.body().string();
+			int code = httpResp.code();
+			httpResp.close();
+			if (code < 200 || code >= 300) {
+				System.out.println(METHOD + ": HTTP=" + code + " body=" + (body == null ? "" : body.substring(0, Math.min(500, body.length()))));
+				return null;
+			}
+			if (body == null || body.trim().isEmpty()) {
+				return null;
+			}
+			return new com.google.gson.Gson().fromJson(body, JsonObject.class);
 		} catch (Exception e) {
-			System.out.println(METHOD + ": 异常 " + e.getClass().getSimpleName() + " " + e.getMessage());
+			System.out.println(METHOD + ": 异常 " + e.getClass().getSimpleName() + " " + e.getMessage()
+					+ (e instanceof ApiException ? " body=" + ((ApiException) e).getResponseBody() : ""));
 			e.printStackTrace();
 			return null;
 		}
