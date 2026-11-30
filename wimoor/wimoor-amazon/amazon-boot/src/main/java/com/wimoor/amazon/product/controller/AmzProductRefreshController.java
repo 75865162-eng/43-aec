@@ -55,6 +55,15 @@ public class AmzProductRefreshController {
 	final IProductProductPriceService iProductProductPriceService;
 	final IProductInReviewService iProductInReviewService;
 	final IProductListingSmallAndLightService iProductListingSmallAndLightService;
+	final IProductBatchSyncService iProductBatchSyncService;
+
+    @ApiOperation(value = "批量同步当前在售listing(补图片/价格)")
+    @GetMapping("/syncListingsBatch")
+    public Result<?> syncListingsBatchAction(String authid, String marketplaceid, Integer maxPages) {
+    	log.info("syncListingsBatchAction-----authid={}, marketplaceid={}, maxPages={}", authid, marketplaceid, maxPages);
+    	return iProductBatchSyncService.syncByAuth(authid, marketplaceid, maxPages == null ? 0 : maxPages);
+    }
+
     @ApiOperation(value = "创建对象")
     @GetMapping("/insert")
     public Result<Boolean> insertAction() {

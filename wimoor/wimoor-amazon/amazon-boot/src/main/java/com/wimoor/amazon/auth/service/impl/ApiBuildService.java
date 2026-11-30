@@ -214,6 +214,79 @@ public class ApiBuildService implements InitializingBean {
 	            .build();
 		return api;
     }
+
+	/**
+	 * 批量拉取当前在售 listing（GET /listings/2021-08-01/items/{sellerId}，不带 sku）。
+	 * 现有 SDK 的 ListingsApi 只有按 sku 查单个商品的 getListingsItem，历史 sku 大多已下架返回 404，
+	 * 无法发现当前在售商品。此接口一次返回全部在售 listing（含 summaries/attributes/offers/fulfillmentAvailability），
+	 * 是补齐图片与售价的正确数据源。
+	 *
+	 * 复用 SDK 的 ApiClient.buildCall/execute 完成 LWA token 与 SigV4 签名、限流，避免自行实现签名。
+	 *
+	 * @param auth          授权
+	 * @param marketplaceId 站点 ID
+	 * @param nextToken     翻页 token，首页传 null
+	 * @return 原始响应 JsonObject（items[]/pagination），失败返回 null
+	 */
+	public JsonObject fetchListingsBatch(AmazonAuthority auth, String marketplaceId, String nextToken) {
+		final String METHOD = "fetchListingsBatch";
+		try {
+			// 不复用 getProductApi：其 rateLimitConfigurationOnRequests(auth) 会对业务 auth
+			// 附加限流/代理配置，导致批量接口 sellerId 被判无效。用与单 SKU 相同的 LWA 凭证
+			// + 简单限流配置独立构造，行为可预期。
+			com.amazon.spapi.SellingPartnerAPIAA.RateLimitConfiguration rlc =
+					new com.amazon.spapi.SellingPartnerAPIAA.RateLimitConfiguration() {
+						public Double getRateLimitPermit() { return 0.1; }
+						public Long getTimeOut() { return 10000L; }
+						public String proxyHost() { return null; }
+						public Integer proxyPort() { return null; }
+					};
+			ListingsApi api = new ListingsApi.Builder()
+					.lwaAuthorizationCredentials(getLWAAuthorizationCredentials(auth))
+					.endpoint(getEndPoint(auth.getAWSRegion()))
+					.rateLimitConfigurationOnRequests(rlc)
+					.build();
+			ApiClient client = api.getApiClient();
+			// buildCall 不会自动替换路径占位符，需先自行填入真实 sellerId。
+			// 与 SDK getListingsItemCall 一致，用 apiClient.escapeString 转义。
+			String path = "/listings/2021-08-01/items/" + client.escapeString(auth.getSellerid());
+			List<com.amazon.spapi.client.Pair> queryParams = new java.util.ArrayList<com.amazon.spapi.client.Pair>();
+			queryParams.addAll(client.parameterToPairs("csv", "marketplaceIds", java.util.Arrays.asList(marketplaceId)));
+			queryParams.addAll(client.parameterToPairs("csv", "includedData",
+					java.util.Arrays.asList("summaries", "attributes", "offers", "fulfillmentAvailability")));
+			queryParams.addAll(client.parameterToPair("pageSize", 20));
+			if (nextToken != null && !nextToken.trim().isEmpty()) {
+				queryParams.addAll(client.parameterToPair("nextToken", nextToken.trim()));
+			}
+			List<com.amazon.spapi.client.Pair> headerParams = new java.util.ArrayList<com.amazon.spapi.client.Pair>();
+			headerParams.add(new com.amazon.spapi.client.Pair("Accept", "application/json"));
+			java.util.Map<String, String> authNamesMap = new java.util.HashMap<String, String>();
+			java.util.Map<String, Object> postBodyParams = new java.util.HashMap<String, Object>();
+			// 第8个参数为 authNames 名称数组；ListingsApi 全局已配 LWA signer，传空数组即可，
+			// 否则会把 "application/json" 当作认证名查找而报 Authentication undefined。
+			okhttp3.Call call = client.buildCall(path, "GET", queryParams, headerParams, null,
+					authNamesMap, postBodyParams, new String[]{}, null);
+			System.out.println(METHOD + ": URL=" + call.request().url().toString());
+			// 自己执行 Call 并解析，绕过 ApiClient.execute/handleResponse 对异常响应体的处理差异。
+			okhttp3.Response httpResp = call.execute();
+			String body = httpResp.body() == null ? null : httpResp.body().string();
+			int code = httpResp.code();
+			httpResp.close();
+			if (code < 200 || code >= 300) {
+				System.out.println(METHOD + ": HTTP=" + code + " body=" + (body == null ? "" : body.substring(0, Math.min(500, body.length()))));
+				return null;
+			}
+			if (body == null || body.trim().isEmpty()) {
+				return null;
+			}
+			return new com.google.gson.Gson().fromJson(body, JsonObject.class);
+		} catch (Exception e) {
+			System.out.println(METHOD + ": 异常 " + e.getClass().getSimpleName() + " " + e.getMessage()
+					+ (e instanceof ApiException ? " body=" + ((ApiException) e).getResponseBody() : ""));
+			e.printStackTrace();
+			return null;
+		}
+	}
 	
 	public OrdersV0Api  getOrdersV0Api(AmazonAuthority auth) {
 		OrdersV0Api api = new OrdersV0Api.Builder()
