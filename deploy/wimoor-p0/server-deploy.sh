@@ -75,6 +75,17 @@ SHA=$(python3.11 -c "import json;print(json.load(open('$BUNDLE/release.json'))['
 CHANGE_TIER=$(python3.11 -c "import json;print(json.load(open('$BUNDLE/release.json')).get('change_tier','unknown'))" 2>/dev/null || echo unknown)
 CHANGE_TYPES=$(python3.11 -c "import json;print(json.load(open('$BUNDLE/release.json')).get('change_types','unknown'))" 2>/dev/null || echo unknown)
 SOURCE_BRANCH=$(python3.11 -c "import json;print(json.load(open('$BUNDLE/release.json')).get('branch','unknown'))" 2>/dev/null || echo unknown)
+# 增量重启范围：仅 svc 档且 services 非空时按列表重启；ui 档不动后端；其余(full/未知)全量。
+ALL_SVCS="gateway admin erp amazon amazon-adv finance data gen quote ai"
+CHANGE_SVCS=$(python3.11 -c "import json;print(','.join(json.load(open('$BUNDLE/release.json')).get('services',[]) or []))" 2>/dev/null || echo "")
+if [ "$CHANGE_TIER" = "svc" ] && [ -n "$CHANGE_SVCS" ]; then
+  RESTART_SVCS="$CHANGE_SVCS"
+elif [ "$CHANGE_TIER" = "ui" ]; then
+  RESTART_SVCS=""
+else
+  RESTART_SVCS="$ALL_SVCS"
+fi
+log "[scope] 档位=$CHANGE_TIER 受影响服务=${CHANGE_SVCS:-无} 本次重启=${RESTART_SVCS:-无(仅前端)}"
 NEW="$RELEASES/$SHA"
 log "[stage] 版本 $SHA 档位 $CHANGE_TIER 类型 $CHANGE_TYPES"
 stage_done verify
@@ -123,17 +134,26 @@ if command -v systemctl >/dev/null 2>&1 && [ -f "$NEW/deploy/wimoor-p0/setup-sys
   bash "$NEW/deploy/wimoor-p0/setup-systemd.sh" "$ROOT" > "$LOG_DIR/systemd-$SHA.log" 2>&1 && USE_SYSTEMD=1
 fi
 if [ "$USE_SYSTEMD" -eq 1 ]; then
-  # 先优雅停止旧服务（SIGTERM，等 30s），再启动新版本
-  for svc in gateway admin erp amazon amazon-adv finance data gen quote ai; do
-    systemctl stop "wimoor-$svc" 2>/dev/null || true
-  done
-  for svc in gateway admin erp amazon amazon-adv finance data gen quote ai; do
-    systemctl start "wimoor-$svc" 2>/dev/null || true
-  done
-  log "[start] systemd 优雅重启完成"
+  if [ -z "$RESTART_SVCS" ]; then
+    log "[start] ui 档位，后端无需重启"
+  else
+    # 只优雅重启受影响服务（SIGTERM），未变更服务保持运行。
+    for svc in $RESTART_SVCS; do
+      systemctl stop "wimoor-$svc" 2>/dev/null || true
+    done
+    for svc in $RESTART_SVCS; do
+      systemctl start "wimoor-$svc" 2>/dev/null || true
+    done
+    log "[start] systemd 重启完成: $RESTART_SVCS"
+  fi
 else
-  log "[start] systemd 不可用，回退 start-all.sh"
-  bash "$NEW/deploy/wimoor-p0/start-all.sh" > "$LOG_DIR/start-$SHA.log" 2>&1 || true
+  # start-all.sh 无法按服务裁剪；ui 档可跳过，其余全量回退。
+  if [ -z "$RESTART_SVCS" ]; then
+    log "[start] ui 档位且 systemd 不可用，跳过后端重启"
+  else
+    log "[start] systemd 不可用，回退 start-all.sh 全量启动"
+    bash "$NEW/deploy/wimoor-p0/start-all.sh" > "$LOG_DIR/start-$SHA.log" 2>&1 || true
+  fi
 fi
 stage_done start
 
@@ -201,11 +221,12 @@ if [ "$ok" -ne 1 ] || [ "$AC_OK" -ne 1 ]; then
       docker restart "$NGINX_CONTAINER" >/dev/null 2>&1 || true
     fi
     if [ "$USE_SYSTEMD" -eq 1 ]; then
-      for svc in gateway admin erp amazon amazon-adv finance data gen quote ai; do
+      # 回滚重启范围与部署一致；ui 档无后端变更则无需回滚后端。
+      for svc in $RESTART_SVCS; do
         systemctl stop "wimoor-$svc" 2>/dev/null || true
         systemctl start "wimoor-$svc" 2>/dev/null || true
       done
-    else
+    elif [ -n "$RESTART_SVCS" ]; then
       bash "$OLD_TARGET/deploy/wimoor-p0/start-all.sh" > "$LOG_DIR/rollback-$SHA.log" 2>&1 || true
     fi
     # 回滚后再次检查服务和业务

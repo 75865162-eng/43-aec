@@ -30,6 +30,7 @@ jobs:
     outputs:
       tier: ${{ steps.tier.outputs.tier }}
       types: ${{ steps.tier.outputs.types }}
+      services: ${{ steps.tier.outputs.services }}
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -48,7 +49,8 @@ jobs:
           }
 
   build-backend:
-    name: 编译 10 个 Java 后端 (JDK 11)
+    name: 编译 Java 后端 (JDK 11, 按变更增量)
+    needs: change-plan
     runs-on: ubuntu-latest
     steps:
       - name: 检出代码
@@ -73,35 +75,53 @@ jobs:
             -DgroupId=alibaba.message -DartifactId=alibaba.message -Dversion=0.9.0 -Dpackaging=jar
           echo "私有 jar 安装完成"
 
-      - name: 编译全部 10 个目标服务
-        working-directory: wimoor
-        run: |
-          # 单行 -pl：避免 YAML 反斜杠续行在 shell 里被解析错误导致模块遗漏。
-          mvn -B -pl wimoor-gateway,wimoor-admin/admin-boot,wimoor-erp/erp-boot,wimoor-amazon/amazon-boot,wimoor-amazon-adv/amazon-adv-boot,wimoor-finance,wimoor-data,wimoor-gen,wimoor-quote/quote-boot,wimoor-ai -am -DskipTests -Dmaven.test.skip=true -Djava.version=11 package
+      # 滚动缓存：每次构建把完整 10-jar 集合存为新 key，下次用前缀恢复最近一次产物。
+      # 未变更模块直接复用字节相同的 jar，是 rsync 只传变化字节的前提。
+      - name: 恢复上次 jar 产物缓存
+        id: jarcache
+        uses: actions/cache@v4
+        with:
+          path: artifacts/jars
+          key: wimoor-jars-${{ github.run_id }}
+          restore-keys: |
+            wimoor-jars-
 
-      - name: 汇总 jar 产物（显式路径，逐个校验存在）
+      - name: 判定编译范围
+        id: scope
+        env:
+          TIER: ${{ needs.change-plan.outputs.tier }}
+          SERVICES: ${{ needs.change-plan.outputs.services }}
         run: |
           set -euo pipefail
-          mkdir -p artifacts/jars
-          copy_jar() {
-            local src="$1" name="$2"
-            [ -f "$src" ] || { echo "缺少产物: $src" >&2; exit 1; }
-            cp "$src" "artifacts/jars/$name"
-          }
-          copy_jar wimoor/wimoor-gateway/target/wimoor-gateway.jar          wimoor-gateway.jar
-          copy_jar wimoor/wimoor-admin/admin-boot/target/admin-boot.jar      admin-boot.jar
-          copy_jar wimoor/wimoor-erp/erp-boot/target/erp-boot.jar            erp-boot.jar
-          copy_jar wimoor/wimoor-amazon/amazon-boot/target/amazon-boot.jar   amazon-boot.jar
-          copy_jar wimoor/wimoor-amazon-adv/amazon-adv-boot/target/amazon-adv-boot.jar amazon-adv-boot.jar
-          copy_jar wimoor/wimoor-finance/target/wimoor-finance.jar           wimoor-finance.jar
-          copy_jar wimoor/wimoor-data/target/wimoor-data.jar                 wimoor-data.jar
-          copy_jar wimoor/wimoor-gen/target/wimoor-gen.jar                   wimoor-gen.jar
-          copy_jar wimoor/wimoor-quote/quote-boot/target/quote-boot.jar      quote-boot.jar
-          copy_jar wimoor/wimoor-ai/target/wimoor-ai-2.0.0.jar               wimoor-ai.jar
-          echo "=== jar 清单（应为 10 个） ==="
-          ls -lh artifacts/jars/
-          COUNT=$(find artifacts/jars -name '*.jar' | wc -l)
-          [ "$COUNT" -eq 10 ] || { echo "jar 数量 $COUNT != 10" >&2; exit 1; }
+          CACHED=$(find artifacts/jars -name '*.jar' 2>/dev/null | wc -l)
+          echo "变更档位=$TIER 受影响服务=$SERVICES 缓存jar=$CACHED"
+          bash scripts/jar-scope.sh plan "$TIER" "$SERVICES" "$CACHED" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+      - name: 编译（按范围，full/partial；reuse 跳过）
+        if: steps.scope.outputs.mode != 'reuse'
+        working-directory: wimoor
+        env:
+          MODE: ${{ steps.scope.outputs.mode }}
+          PL: ${{ steps.scope.outputs.pl }}
+        run: |
+          set -euo pipefail
+          FULL="wimoor-gateway,wimoor-admin/admin-boot,wimoor-erp/erp-boot,wimoor-amazon/amazon-boot,wimoor-amazon-adv/amazon-adv-boot,wimoor-finance,wimoor-data,wimoor-gen,wimoor-quote/quote-boot,wimoor-ai"
+          if [ "$MODE" = "partial" ] && [ -n "$PL" ]; then
+            echo "增量编译受影响模块: $PL"
+            mvn -B -pl "$PL" -am -DskipTests -Dmaven.test.skip=true -Djava.version=11 package
+          else
+            echo "全量编译 10 个目标服务"
+            mvn -B -pl "$FULL" -am -DskipTests -Dmaven.test.skip=true -Djava.version=11 package
+          fi
+
+      - name: 汇总 jar 产物（缓存复用 + 增量覆盖 + 逐个校验）
+        env:
+          MODE: ${{ steps.scope.outputs.mode }}
+          SERVICES: ${{ needs.change-plan.outputs.services }}
+        run: |
+          set -euo pipefail
+          bash scripts/jar-scope.sh copy "$MODE" "$SERVICES"
 
       - name: 上传 jar 产物
         uses: actions/upload-artifact@v4
@@ -200,11 +220,17 @@ jobs:
           SOURCE_BRANCH: ${{ github.ref_name }}
           CHANGE_TIER: ${{ needs.change-plan.outputs.tier }}
           CHANGE_TYPES: ${{ needs.change-plan.outputs.types }}
+          CHANGE_SERVICES: ${{ needs.change-plan.outputs.services }}
         run: |
           set -euo pipefail
           cd bundle
           # 对部署包内所有文件生成校验清单（排除清单自身），生产端 sha256sum -c 校验。
           find . -type f ! -name 'SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          # services 数组：仅 svc 档且非空时填入，部署端据此增量重启；否则空数组=全量。
+          SVCS_JSON="[]"
+          if [ "$CHANGE_TIER" = "svc" ] && [ -n "$CHANGE_SERVICES" ]; then
+            SVCS_JSON=$(printf '%s' "$CHANGE_SERVICES" | python3 -c "import sys,json; print(json.dumps([s for s in sys.stdin.read().split(',') if s]))")
+          fi
           cat > release.json <<EOF
           {
             "commit": "$SOURCE_COMMIT",
@@ -212,6 +238,7 @@ jobs:
             "built_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
             "change_tier": "$CHANGE_TIER",
             "change_types": "$CHANGE_TYPES",
+            "services": $SVCS_JSON,
             "jar_count": $(find jars -name '*.jar' | wc -l),
             "files": $(find . -type f ! -name 'SHA256SUMS' | wc -l)
           }
@@ -269,6 +296,13 @@ jobs:
             -o ConnectionAttempts=2 -o StrictHostKeyChecking=yes \
             -i ~/.ssh/id_ed25519 root@"$HOST" 'echo "[ssh] 连接成功"' \
             || { echo "[ssh] 连接失败（30秒内）" >&2; exit 1; }
+          # 增量传输依赖 rsync；缺失则回退 scp（在上传步骤判定）
+          if timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=8 -i ~/.ssh/id_ed25519 root@"$HOST" \
+              'command -v rsync >/dev/null 2>&1 && echo yes || echo no' | grep -qx yes; then
+            echo "HAS_RSYNC=yes" >> "$GITHUB_ENV"
+          else
+            echo "HAS_RSYNC=no" >> "$GITHUB_ENV"
+          fi
 
       - name: 部署（互斥 + 校验 + 原子切换 + 验收）
         env:
@@ -276,13 +310,28 @@ jobs:
           REMOTE_DIR: ${{ secrets.PRODUCTION_SERVER_DIR }}
         run: |
           set -euo pipefail
-          echo "[upload] 上传部署包"
-          timeout 60 scp -o ConnectTimeout=8 -o BatchMode=yes \
-            -i ~/.ssh/id_ed25519 -r bundle root@"$HOST":"/tmp/wimoor-release-${{ github.sha }}"
+          ROOT_DIR="${REMOTE_DIR:-/opt/wimoor}"
+          # 稳定暂存目录：路径不含 sha，跨版本保留，作为 rsync 增量比对基线。
+          # server-deploy.sh 从此处 cp 到 releases/<sha> 版本目录；暂存目录本身不随版本清理删除。
+          STAGE="$ROOT_DIR/.incoming"
+          SSHOPT="-o ConnectTimeout=8 -o BatchMode=yes -i ~/.ssh/id_ed25519"
+          timeout 20 ssh $SSHOPT root@"$HOST" "mkdir -p $STAGE"
+          if [ "${HAS_RSYNC:-no}" = "yes" ]; then
+            # 增量传输：--checksum 按内容比对（fat jar 每次重编时间戳都变，不能靠 mtime），
+            # 未变化的 jar 字节相同直接跳过；--delete 清掉不再需要的文件。
+            echo "[upload] rsync 增量同步（--checksum，只传变化字节）"
+            timeout 300 rsync -a --checksum --delete -e "ssh $SSHOPT" \
+              bundle/ root@"$HOST":"$STAGE/" \
+              || { echo "[upload] rsync 失败，回退 scp 全量" >&2; timeout 300 scp $SSHOPT -r bundle/. root@"$HOST":"$STAGE/"; }
+          else
+            echo "[upload] 服务器无 rsync，回退 scp 全量"
+            timeout 300 scp $SSHOPT -r bundle/. root@"$HOST":"$STAGE/"
+          fi
+          echo "[upload] 上传完成，暂存目录大小："
+          timeout 20 ssh $SSHOPT root@"$HOST" "du -sh $STAGE 2>/dev/null || echo n/a"
           echo "[deploy] 远程部署"
-          timeout 180 ssh -o ConnectTimeout=8 -o BatchMode=yes \
-            -i ~/.ssh/id_ed25519 root@"$HOST" \
-            "bash /tmp/wimoor-release-${{ github.sha }}/deploy/wimoor-p0/server-deploy.sh /tmp/wimoor-release-${{ github.sha }} ${REMOTE_DIR:-/opt/wimoor}"
+          timeout 180 ssh $SSHOPT root@"$HOST" \
+            "bash $STAGE/deploy/wimoor-p0/server-deploy.sh $STAGE $ROOT_DIR"
 
       - name: 拉取部署报告并写入 Summary
         if: always()
