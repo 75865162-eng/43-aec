@@ -13,6 +13,7 @@ import com.wimoor.common.service.ObjectHandler;
 import org.springframework.stereotype.Component;
 
 import com.wimoor.common.service.util.FTPServerUtil;
+import com.wimoor.common.service.util.LocalDiskApiUtil;
 import com.wimoor.common.service.util.MinIOApiUtil;
 import com.wimoor.common.service.util.OSSApiUtil;
 
@@ -28,6 +29,8 @@ public class StorageService {
     FTPServerUtil ftpServerUtil;
     @Resource
     MinIOApiUtil minIOApiUtil;
+    @Resource
+    LocalDiskApiUtil localDiskApiUtil;
 
 
 	/**
@@ -41,6 +44,10 @@ public class StorageService {
 	 * 
 	 */
 	 public  Boolean putObject(String bucketName,String objectName,InputStream stream)  {
+		 // 本地磁盘存储优先（配置 local.enabled=true 时），绕过 OSS/MinIO/FTP
+		 if(localDiskApiUtil.isRun()) {
+			 return localDiskApiUtil.putObject(bucketName, objectName, stream);
+		 }
         // 填写Object完整路径，例如exampledir/exampleobject.txt。Object完整路径中不能包含Bucket名称。
 		 // 将InputStream转为byte[]以便重试
 		 byte[] data;
@@ -82,6 +89,10 @@ public class StorageService {
 
 	public void removeObject(String bucketName, String objectName)  {
 		// TODO Auto-generated method stub
+		 if(localDiskApiUtil.isRun()) {
+			 localDiskApiUtil.removeObject(bucketName, objectName);
+			 return;
+		 }
 		 if(oSSApiUtil.isRun()) {
 			 oSSApiUtil.removeObject(bucketName, objectName);
 		 }else  if(minIOApiUtil.isRun()){
@@ -98,6 +109,10 @@ public class StorageService {
 
 	public void getObject(String bucketName, String objectName, ObjectHandler handler, Map<String,Object> param)  {
 		// TODO Auto-generated method stub
+		if(localDiskApiUtil.isRun()) {
+			localDiskApiUtil.getObject(bucketName, objectName, handler, param);
+			return;
+		}
 		if(oSSApiUtil.isRun()) {
 			oSSApiUtil.getObject(bucketName, objectName,handler,param);
 		}else  if(minIOApiUtil.isRun()){
@@ -109,6 +124,9 @@ public class StorageService {
 
 
 	public String getBucketName() {
+		 if(localDiskApiUtil.isRun()) {
+			 return localDiskApiUtil.getBucketName();
+		 }
 		 if(oSSApiUtil.isRun()) {
 			return oSSApiUtil.getBucketName();
 		 }else  if(minIOApiUtil.isRun()){
@@ -122,6 +140,9 @@ public class StorageService {
 
 
 	public String getBucketPath() {
+		if(localDiskApiUtil.isRun()) {
+			return localDiskApiUtil.getBucketPath();
+		}
 		if(oSSApiUtil.isRun()) {
 			return oSSApiUtil.getBucketPath();
 		 }else  if(minIOApiUtil.isRun()){
