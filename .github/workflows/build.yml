@@ -93,6 +93,7 @@ jobs:
           SERVICES: ${{ needs.change-plan.outputs.services }}
         run: |
           set -euo pipefail
+          mkdir -p artifacts/jars
           CACHED=$(find artifacts/jars -name '*.jar' 2>/dev/null | wc -l)
           echo "变更档位=$TIER 受影响服务=$SERVICES 缓存jar=$CACHED"
           bash scripts/jar-scope.sh plan "$TIER" "$SERVICES" "$CACHED" >> "$GITHUB_OUTPUT"
