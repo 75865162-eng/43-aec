@@ -4,7 +4,7 @@ config.photo-server-url= https://mywebsit.com
 # 本地磁盘存储（当前启用）。图片写到服务器本地目录，由 nginx 以 /photo/ 静态暴露。
 # 以后要转 OSS：把 local.enabled 改为 false，并填入真实 aliyun.* 即可（StorageService 会自动切换）。
 local.enabled=true
-local.base-dir=/home/ubuntu/wimoor-files
+local.base-dir=/data/wimoor-files
 local.bucket-name=localdisk
 local.url-prefix=https://esmorah.com/photo
 
