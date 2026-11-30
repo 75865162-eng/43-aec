@@ -266,6 +266,7 @@ public class ApiBuildService implements InitializingBean {
 			// 否则会把 "application/json" 当作认证名查找而报 Authentication undefined。
 			okhttp3.Call call = client.buildCall(path, "GET", queryParams, headerParams, null,
 					authNamesMap, postBodyParams, new String[]{}, null);
+			System.out.println(METHOD + ": URL=" + call.request().url().toString());
 			// 自己执行 Call 并解析，绕过 ApiClient.execute/handleResponse 对异常响应体的处理差异。
 			okhttp3.Response httpResp = call.execute();
 			String body = httpResp.body() == null ? null : httpResp.body().string();
