@@ -12,7 +12,11 @@ import java.util.TimeZone;
 
 import javax.annotation.Resource;
 
+import com.wimoor.amazon.adv.api.AdminClientOneFeignManager;
 import com.wimoor.amazon.adv.common.pojo.CampaignType;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
 
 import com.github.miemiedev.mybatis.paginator.domain.PageBounds;
@@ -23,7 +27,9 @@ import com.wimoor.amazon.adv.common.dao.MarketplaceMapper;
 import com.wimoor.amazon.adv.common.pojo.AmzAdvProfile;
 import com.wimoor.amazon.adv.common.pojo.AmzAdvRemind;
 import com.wimoor.amazon.adv.common.pojo.Marketplace;
+import com.wimoor.amazon.adv.common.pojo.AmzAdvAuth;
 import com.wimoor.amazon.adv.common.service.IAmazonReportAdvSummaryService;
+import com.wimoor.amazon.adv.common.service.IAmzAdvAuthService;
 import com.wimoor.amazon.adv.common.service.IAmzAdvRemindService;
 import com.wimoor.amazon.adv.report.dao.AmzAdvRequestMapper;
 import com.wimoor.amazon.adv.report.pojo.AmzAdvRequest;
@@ -38,10 +44,10 @@ import com.wimoor.amazon.adv.sp.dao.AmzAdvCampaignsMapper;
 import com.wimoor.amazon.adv.sp.dao.AmzAdvKeywordsMapper;
 import com.wimoor.amazon.adv.sp.dao.AmzAdvProductTargeMapper;
 import com.wimoor.amazon.adv.sp.dao.AmzAdvProductadsMapper;
-import com.wimoor.amazon.adv.task.service.IAdvSchedulePlanService;
 import com.wimoor.amazon.base.BaseService;
 import com.wimoor.common.user.UserInfo;
- 
+
+import com.wimoor.admin.pojo.dto.SysEmailDTO;
 import com.wimoor.common.GeneralUtil;
 import com.wimoor.common.mvc.BizException;
 
@@ -76,14 +82,20 @@ public class AmzAdvRemindServiceImpl extends BaseService<AmzAdvRemind> implement
 	//@Resource
 	//private ProductInOptMapper productInOptMapper;
 	@Resource
-	IAdvSchedulePlanService advSchedulePlanService;
-	@Resource
 	IAmzAdvReportService amzAdvReportService;
     @Resource
     AmzAdvRequestMapper amzAdvRequestMapper;
     @Resource
     IAmazonReportAdvSummaryService amazonReportAdvSummaryService;
- 
+	@Resource
+	AdminClientOneFeignManager adminClientOneFeignManager;
+	@Autowired
+	@Lazy
+	ThreadPoolTaskExecutor threadPoolTaskExecutor;
+	@Resource
+	@Lazy
+	IAmzAdvAuthService amzAdvAuthService;
+
 	@Override
 	public int save(AmzAdvRemind entity) throws BizException {
 		// TODO Auto-generated method stub
@@ -297,6 +309,57 @@ public class AmzAdvRemindServiceImpl extends BaseService<AmzAdvRemind> implement
 	    map.put("lastSeverDayEnd", lastSeverDayEnd);
 	}
 	
+	/**
+	 * 告警命中后主动通知公司管理员（P0-3 延伸）。
+	 * 仅当本次是"新命中"（命中前 iswarn 非 1）时发，避免每次刷新轰炸；
+	 * 查 profile→auth→shopid 与发邮件都放异步线程，异常全吞，不影响提醒打标主链路。
+	 */
+	private void notifyRemindIfNew(Map<String, Object> param) {
+		Object oldWarn = param.get("iswarn");
+		if (oldWarn != null && "1".equals(String.valueOf(oldWarn))) {
+			return; // 之前已告警，状态未翻转，不重复发
+		}
+		if (threadPoolTaskExecutor == null) {
+			return;
+		}
+		final Map<String, Object> snapshot = new HashMap<String, Object>(param);
+		try {
+			threadPoolTaskExecutor.execute(() -> {
+				try {
+					Object pidObj = snapshot.get("profileid");
+					if (pidObj == null) {
+						return;
+					}
+					AmzAdvProfile profile = amzAdvProfileMapper.selectByPrimaryKey(new BigInteger(pidObj.toString()));
+					if (profile == null) {
+						return;
+					}
+					AmzAdvAuth auth = amzAdvAuthService.getAuth(profile);
+					if (auth == null || auth.getShopid() == null) {
+						return;
+					}
+					String quota = String.valueOf(snapshot.get("quota"));
+					String subject = "【广告监控告警】" + quota + " 指标触发阈值";
+					StringBuilder content = new StringBuilder();
+					content.append("广告监控规则已触发：<br/>");
+					content.append("监控指标：").append(quota).append("<br/>");
+					content.append("阈值：").append(snapshot.get("amount")).append("<br/>");
+					content.append("活动ID：").append(snapshot.get("campaignid")).append("<br/>");
+					content.append("请登录 ERP 广告监控页查看并处理。");
+					SysEmailDTO dto = new SysEmailDTO();
+					dto.setToCompany(auth.getShopid());
+					dto.setSubject(subject);
+					dto.setContent(content.toString());
+					adminClientOneFeignManager.sendBoss(dto);
+				} catch (Exception ex) {
+					System.err.println("[ADV-REMIND-MAIL-FAIL] " + ex.getMessage());
+				}
+			});
+		} catch (Exception ex) {
+			System.err.println("[ADV-REMIND-MAIL-FAIL] " + ex.getMessage());
+		}
+	}
+
 	public void refreshRemaind(Map<String, Object> map) {
 		String recordType = map.get("recordType") == null ? null : map.get("recordType").toString();
 		String campaignType = map.get("campaignType") == null ? null : map.get("campaignType").toString();
@@ -326,6 +389,7 @@ public class AmzAdvRemindServiceImpl extends BaseService<AmzAdvRemind> implement
 						int temp = DBamount.compareTo(amount);
 						if ((fcondition == 1 && temp == 1) || (fcondition == 2 && temp == -1)) {
 							amzAdvRemindMapper.updateRemindIswarn(param);
+						notifyRemindIfNew(param);
 						}else {
 							amzAdvRemindMapper.updateRemindIsnotwarn(param);
 						}
@@ -343,6 +407,7 @@ public class AmzAdvRemindServiceImpl extends BaseService<AmzAdvRemind> implement
 						int temp = DBamount.compareTo(sum);
 						if ((fcondition == 1 && temp == 1) || (fcondition == 2 && temp == -1)) {
 							amzAdvRemindMapper.updateRemindIswarn(param);
+						notifyRemindIfNew(param);
 						}else {
 							amzAdvRemindMapper.updateRemindIsnotwarn(param);
 						}
@@ -361,6 +426,7 @@ public class AmzAdvRemindServiceImpl extends BaseService<AmzAdvRemind> implement
 						int temp = DBamount.compareTo(sum);
 						if ((fcondition == 1 && temp == 1) || (fcondition == 2 && temp == -1)) {
 							amzAdvRemindMapper.updateRemindIswarn(param);
+						notifyRemindIfNew(param);
 						}else {
 							amzAdvRemindMapper.updateRemindIsnotwarn(param);
 						}
@@ -374,6 +440,7 @@ public class AmzAdvRemindServiceImpl extends BaseService<AmzAdvRemind> implement
 					int temp = DBamount.compareTo(amount);
 					if ((fcondition == 1 && temp == 1) || (fcondition == 2 && temp == -1)) {
 						amzAdvRemindMapper.updateRemindIswarn(param);
+						notifyRemindIfNew(param);
 					}else {
 						amzAdvRemindMapper.updateRemindIsnotwarn(param);
 					}
@@ -384,7 +451,6 @@ public class AmzAdvRemindServiceImpl extends BaseService<AmzAdvRemind> implement
 
 	public void refreshRemaind() {
 		deleteRemaindForInvalid();
-		//advSchedulePlanService.deletePlanDateForInvalid();
 		for(int i = 0; i < AmzAdvRemindServiceImpl.listType.size(); i++) {
 			String[] array = AmzAdvRemindServiceImpl.listType.get(i).split("-");
 			String recordType = array[0];

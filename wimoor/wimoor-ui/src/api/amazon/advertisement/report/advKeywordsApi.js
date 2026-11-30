@@ -66,6 +66,10 @@ function getSuggestedkeywords(profileid,CampaignType,data){
 function getAmzKeywordBid(profileid,CampaignType,data){
 	return request.post('/amazonadv/api/v1/advKeywordManager/getAmzKeywordBid/'+profileid+'/'+CampaignType,data);
 }
+// Excel 批量导入关键词（FormData）
+function importKeywords(profileid,CampaignType,formData){
+	return request.post('/amazonadv/api/v1/advKeywordManager/importKeywords/'+profileid+'/'+CampaignType,formData,{headers:{'Content-Type':'multipart/form-data'}});
+}
  
  
  
@@ -74,5 +78,5 @@ export default{
 	getKeywordList,getSumAdvKeywords,getKeywordChart,getKeywordSuggestBid,getKeywordQueryList,getKeywordQueryChart,
 	getNegativaKeywordsList,createKeywordList,updateKeywordList,getKeywords,getkeywordsExt,getKeywordforQuery,
 	amzCreateKeywordNegativa,amzCreateCampKeywordNegativa,campKeywordNegativaExt,updateCampNegativaKeywordList,
-	campKeywordNegativa,updateNegativaKeywordList,keywordNegativaExt,keywordNegativa,getSuggestedkeywords,getAmzKeywordBid,
+	campKeywordNegativa,updateNegativaKeywordList,keywordNegativaExt,keywordNegativa,getSuggestedkeywords,getAmzKeywordBid,importKeywords,
 }

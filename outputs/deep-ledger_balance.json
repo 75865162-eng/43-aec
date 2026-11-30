@@ -1,0 +1,37 @@
+{
+  "total": 1,
+  "summary": {
+    "API_ERROR": 1
+  },
+  "results": [
+    {
+      "url": "/fin/ledger/balance",
+      "expectedTitle": "科目余额表",
+      "status": 200,
+      "finalUrl": "/fin/ledger/balance",
+      "class": "API_ERROR",
+      "titleHit": false,
+      "dom": {
+        "textLen": 140,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 会计期间范围 至 科目编码 科目名称 查询 重置 导出 科目编码 展开/折叠 科目名称 不显示为0的科目 科目级别 科目类别 期初余额 本期发生额 本年累计发生额 期末余额 借方 贷方 借方 贷方 借方 贷方 借方 贷方 暂无数据 安全提示 您还没有创建店铺账套，请先创建店铺账套！ 取消 确定",
+        "tableRows": 6,
+        "hasEmptyState": true,
+        "interactives": 24,
+        "bodyChildren": 5
+      },
+      "api": {
+        "total": 16,
+        "ok": 15,
+        "fail": 1
+      },
+      "apiErrors": [
+        "HTTP_400 /finance/api/report/subject-balance/summary?period=202611 :: {\"code\":400,\"msg\":\"请求必填参数为空\"}"
+      ],
+      "jsErrors": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "查询科目余额失败: AxiosError: Request failed with status code 400\n    at tB (http://43.143.28.153:8080/static/js/vendor-CDQ6uO2g.js:8:11419)\n    at XMLHttpRequest.x (http://43.143.28.153:8080/static/js/vendor-CDQ6uO2g.js:8:21195"
+      ],
+      "toastErrors": []
+    }
+  ]
+}

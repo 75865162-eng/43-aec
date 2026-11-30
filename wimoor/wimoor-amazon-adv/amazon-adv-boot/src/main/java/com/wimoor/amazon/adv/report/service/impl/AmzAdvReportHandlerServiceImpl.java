@@ -332,14 +332,6 @@ public class AmzAdvReportHandlerServiceImpl implements IAmzAdvReportHandlerServi
  
  
 	 
-	public Runnable requestReportThread(final Map<String, Object> map) {
-		return new Runnable() {
-			public void run() {
-					
-			}
-		};
-	}
-
  
 	public Map<String,Object> getNeedRequestReport(String profileid,String non_segment,String isnow){
 		return   this.amzAdvRequestMapper.getNeedRequestReport(profileid,non_segment,isnow);

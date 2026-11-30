@@ -1,0 +1,48 @@
+{
+  "复核时间": "2026-11-29 13:16 CST",
+  "生产": "43.143.28.153",
+  "版本": "releases/7e3682ead0d9",
+  "结论": "部分成立：SP-API权限已全开且直连类持续入库，但并非所有有落地页信息都已入库",
+  "落地页入库": {
+    "已入库持续增长": {
+      "t_amz_order_main": 169,
+      "t_amz_order_item": 83,
+      "t_amz_orders_address": 78,
+      "t_amz_fin_account": 73,
+      "t_amz_settlement_open": 729,
+      "t_product_info": 200,
+      "t_inventory_report": 200,
+      "t_product_price": 10
+    },
+    "部分入库": {
+      "t_report_requestrecord": "13条, 03:53-06:55, 均为success, 之后无新增",
+      "t_orders_report_download": "867行, 数据时间停在11-28 19:52"
+    },
+    "未入库": {
+      "t_amz_fulfillment_order": 0,
+      "db_amazon_adv.t_amz_adv_auth": 0,
+      "报表类8表": [
+        "t_amz_epr_monthly_report",
+        "t_amz_fbm_returns_report",
+        "t_amz_returns_report",
+        "t_amz_returns_report_summary",
+        "t_amazon_auth_market_performance",
+        "t_amz_follow_offerchange",
+        "t_amz_submitfeed",
+        "t_amz_api_timelimit_seller_request"
+      ]
+    }
+  },
+  "调度": {
+    "Quartz启动": "12:35",
+    "最新触发": "13:18",
+    "结果": "全部code=200, amazon.log任务正常完成, 无Data too long新报错"
+  },
+  "未入库根因": {
+    "广告": "缺独立ADS-API refresh token, t_amz_adv_auth=0, 与SP-API凭证不同",
+    "履约": "refreshOrder 200但表0, 需查返回空数据原因",
+    "报表": "schema已修复, 结算类能落库, 其余报表类型未被申请到或无新报告",
+    "失效授权": "2126378851336384513 disable=1 已禁用"
+  },
+  "本次动作": "仅确认复核, 未改代码/未推CI/未变更生产配置, 前端保持MOOCY官网"
+}

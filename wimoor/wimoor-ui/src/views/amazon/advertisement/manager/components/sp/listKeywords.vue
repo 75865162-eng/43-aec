@@ -29,6 +29,10 @@
 		  <plus theme="outline" size="18" fill="#fff" :strokeWidth="4"/>
 		  <span>添加关键词</span>
 		</el-button>
+		<el-button title="Excel 批量导入关键词（关键词|匹配类型|竞价|活动ID|广告组ID）" @click="triggerImportKeyword">
+		  <span>导入关键词</span>
+		</el-button>
+		<input ref="keywordImportRef" type="file" accept=".xls,.xlsx" style="display:none" @change="onImportKeywordFile" />
 		<el-dropdown trigger="click">
 		  <el-button :disabled="disabled">
 		             批量操作<el-icon class="el-icon--right"><arrow-down /></el-icon>
@@ -302,7 +306,7 @@
 	import Category from '@/components/header/category.vue';
 	import AdChart from '@/views/amazon/advertisement/manager/components/common/ad_chart.vue';
 	import DataFilter from '@/views/amazon/advertisement/manager/components/common/data_filter.vue';
-	import {handleSubmitUpdate,loadList,handleUpdate,handleExpandChange,loadSuggestedkeywords} from '../javascript/keyword.js';
+	import {handleSubmitUpdate,loadList,handleUpdate,handleExpandChange,loadSuggestedkeywords,importKeywordsExcel} from '../javascript/keyword.js';
 	import {showAdChart,handleAdvDaysData,changeTimes,showColumnSet} from '../javascript/common.js';
 	import {adgroupsuggestFormatter,} from '../javascript/formatter.js';
 	import {dateFormat,formatFloat,getValue,formatPercent} from '@/utils/index.js';
@@ -418,6 +422,16 @@
 		//加载汇总数值
 	
 	});
+	const keywordImportRef = ref();
+	function triggerImportKeyword(){
+		if(keywordImportRef.value) keywordImportRef.value.click();
+	}
+	function onImportKeywordFile(e){
+		const file = e.target.files && e.target.files[0];
+		if(!file) return;
+		importKeywordsExcel(state, state.activeName || 'sp', file, ()=>{ handleQuery(); });
+		e.target.value = '';
+	}
 	function handleAdd(){
 		router.push({
 			path:"/a/a/sp",

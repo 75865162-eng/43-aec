@@ -312,4 +312,30 @@ export function handleExpandChange(state,row,treeNode,resolve){
 	 
  }
 
+// Excel 批量导入关键词（P1-2）：组装 FormData 调后端，成功后刷新列表
+export function importKeywordsExcel(state, campaignType, file, callback){
+	const profileid = state.queryParams && state.queryParams.profileid;
+	if(!profileid){
+		ElMessage.error('请先选择店铺/广告档案');
+		return;
+	}
+	const fd = new FormData();
+	fd.append('file', file);
+	const campaignid = state.queryParams.campaignid || state.queryParams.campaignId;
+	const adgroupid = state.queryParams.adGroupid || state.queryParams.adgroupid;
+	if(campaignid) fd.append('campaignId', campaignid);
+	if(adgroupid) fd.append('adGroupId', adgroupid);
+	advKeywordsApi.importKeywords(profileid, campaignType || 'sp', fd).then((res)=>{
+		if(res && res.code==200){
+			const d = res.data || {};
+			ElMessage.success('导入完成：成功 '+(d.success||0)+' 条，跳过 '+(d.skipped||0)+' 条');
+			if(callback) callback();
+		}else{
+			ElMessage.error((res && res.message) || '导入失败');
+		}
+	}).catch((e)=>{
+		ElMessage.error('导入失败：'+(e && e.message ? e.message : '未知错误'));
+	});
+}
+
  

@@ -1,0 +1,70 @@
+{
+  "time": "2026-11-29T10:47:02.970Z",
+  "results": [
+    {
+      "name": "今日订单",
+      "url": "/amazon/sale/order/today",
+      "canvasCount": 0,
+      "canvas": [],
+      "echartsInstances": 0,
+      "series": 0,
+      "bodyLen": 236,
+      "nan": true,
+      "sample": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 全部状态 客户类型 发货方式 SKU 导出 美国时间：:2026-11-29 02:46:33 0 订单数量 销量 $- 订单金额 NaN 每单平均销量 $NaN 平均单品净销售额 美国时间：:2026-11-28 23:59:59 20 订单数量 24 销量 $358.76 订单金额 1.2 每单平均销量 $14.95 平均单品净销售额 图片 商品信息 今日 昨日 上周同日 库存 销量 净销售额 单价 销量 净销售额 单价 销量 ",
+      "errs": []
+    },
+    {
+      "name": "退款订单概览",
+      "url": "/amazon/sale/order/refund",
+      "canvasCount": 2,
+      "canvas": [
+        {
+          "w": 1472,
+          "h": 250,
+          "vis": true
+        },
+        {
+          "w": 1030,
+          "h": 360,
+          "vis": true
+        }
+      ],
+      "echartsInstances": 0,
+      "series": 0,
+      "bodyLen": 70,
+      "nan": false,
+      "sample": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob NA 至 SKU 高级搜索 导出 概览图表 SKU汇总 订单列表 退货数量 0 退款金额 0 退货率 0% 销量 0",
+      "errs": []
+    },
+    {
+      "name": "商品分析",
+      "url": "/amazon/listing/analysis",
+      "canvasCount": 1,
+      "canvas": [
+        {
+          "w": 1234,
+          "h": 300,
+          "vis": true
+        }
+      ],
+      "echartsInstances": 0,
+      "series": 0,
+      "bodyLen": 498,
+      "nan": false,
+      "sample": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 平台SKU SKU列表 0AZ-9WZ-RCS ASIN：B0745CH7JF 0O-RXJX-VK4G ASIN：B07B69ZNQK 1A6-7W5-3CG ASIN：B073TJ6BQ7 1MB-5S5-PN9 ASIN：B01EWUIJZQ 2V-4UF3-L6LY ASIN：B085DNFVKV 39-P5UB-Q2L9 ASIN：B08PZG1MPK 3I-RXLU-GDU2 ASIN：B07CQ7S23S 552708",
+      "errs": []
+    },
+    {
+      "name": "流量报表",
+      "url": "/amazon/report/pageview",
+      "canvasCount": 0,
+      "canvas": [],
+      "echartsInstances": 0,
+      "series": 0,
+      "bodyLen": 89,
+      "nan": false,
+      "sample": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 至 图片 SKU 日期 访问次数 访问转化率 浏览次数 浏览转化率 购物车比例 销量 商品转化率 销售额 订单 暂无数据！ 共 0 条 10条/页 1 前往 页",
+      "errs": []
+    }
+  ]
+}

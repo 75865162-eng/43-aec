@@ -1,0 +1,34 @@
+{
+  "厘清时间": "2026-11-29 16:40-17:00 CST",
+  "性质": "全程只读调查，未改生产数据、未推CI",
+  "断裂事实": {
+    "断点": "MarketplaceMapper.findbyauth 的 JOIN a.sellerid=s.sellerid 返回0行",
+    "授权表sellerid": "A15ERE5CU8QFV0 (真实值, 14字符, opttime 11-28 22:51)",
+    "市场表sellerid": "AUTO_102184196314759643_NA (旧占位值, 26字符, 8站点, opttime 11-29 03:45)",
+    "后果": "findbyauth空→createReport循环不执行→报表申请静默失败(code=200假象)"
+  },
+  "来龙去脉": [
+    "A15ERE5CU8QFV0 是用户补填的真实SellerID, 设计预期正确值",
+    "市场表停在旧占位值AUTO_..., 03:45刷新时用的auth对象sellerid仍是占位值",
+    "历史报表记录13条的sellerid=AUTO_来自申请时闭包auth对象(ApiCallbackReportCreate.createRecordRequest)",
+    "代码内置修复: saveAuth/updateCredentials→safeRefreshMarketAndReport→refreshMarketByAuth(newauth), handler按真实sellerid查不到就insert新行"
+  ],
+  "推荐修法": {
+    "方式": "调用 GET /amazon/api/v1/amazonSellerMarket/refreshMarketByAuth?authid=2126376047930757122",
+    "优点": [
+      "只刷新市场表不动授权核心字段",
+      "系统原生前端刷新站点按钮同款",
+      "幂等(按sellerid+marketplaceId查重)",
+      "代码确认会insert真实sellerid新行使JOIN恢复"
+    ],
+    "不推荐": "手工SQL改市场表8行sellerid(改主键,风险高)",
+    "注意": "旧AUTO_占位行不会自动删除(删除逻辑被注释),但无害"
+  },
+  "修复后验证": [
+    "findbyauth JOIN返回8行",
+    "手动申请报表3-10分钟内新增记录(sellerid=A15ERE5CU8QFV0)",
+    "报表回调落库落地表增长",
+    "确认无误后才补调度任务"
+  ],
+  "待授权": "是否执行refreshMarketByAuth修复sellerid断裂"
+}

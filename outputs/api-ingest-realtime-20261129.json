@@ -1,0 +1,12 @@
+{
+  "check_time": "2026-11-29 13:16 CST",
+  "host": "43.143.28.153",
+  "results": {
+    "部署版本与服务": "[version]\n/opt/wimoor/releases/7e3682ead0d9\n[services]\nwimoor-admin.service active running\nwimoor-amazon-adv.service active running\nwimoor-amazon.service active running\nwimoor-erp.service active running\nwimoor-gateway.service active running\n[nginx]\ngateway_login=200\n[time]\n2026-11-29 13:16:23 CST",
+    "授权表有效配置": "[adv_auth]\n0",
+    "核心表行数": "t_amazon_auth\t2\nt_amz_order_main\t167\nt_amz_order_item\t83\nt_amz_orders_address\t78\nt_amz_fin_account\t73\nt_amz_settlement_open\t729\nt_product_info\t200\nt_inventory_report\t200\nt_product_price\t10\nt_amz_fulfillment_order\t0\nt_report_requestrecord\t13\nt_orders_report_download\t867\nt_amz_epr_monthly_report\t0\nt_amz_fbm_returns_report\t0\nt_amz_returns_report\t0\nt_amz_returns_report_summary\t0\nt_amazon_auth_market_performance\t0\nt_amz_follow_offerchange\t0\nt_amz_submitfeed\t0\nt_amz_api_timelimit_seller_request\t0",
+    "报表落库明细": "[orders_report_time]\n867\t2026-11-28 19:52:40\t2026-11-28 19:53:43",
+    "调度任务": "[qrtz_count]",
+    "近期错误日志": "[amazon err tail]"
+  }
+}

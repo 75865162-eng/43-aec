@@ -109,16 +109,32 @@ public class HttpClientUtil {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		if (success_code.contains(resp.getStatusLine().getStatusCode())) {
+		int status = resp.getStatusLine().getStatusCode();
+		if (success_code.contains(status)) {
+			// 207 Multi-Status 属部分成功，正文需在业务层按 success/error[] 逐条对账
 			return respContent;
 		} else {
 			String errorcode = "";
 			String errormsg = "";
+			// 429：优先遵循 Retry-After；构造带状态码与重试秒数的 BaseException
+			if (status == 429) {
+				Integer retryAfter = parseRetryAfter(resp);
+				BaseException be = new BaseException(
+						StrUtil.isEmpty(respContent) ? "Too Many Requests" : respContent,
+						BaseException.AmazonBusy);
+				be.setHttpStatus(status);
+				be.setRetryAfterSeconds(retryAfter);
+				throw be;
+			}
 			if(header!=null) {
 				if(StrUtil.isEmpty(respContent)) {
-					throw new BizException(header.getValue());
+					BaseException be = new BaseException(header.getValue());
+					be.setHttpStatus(status);
+					throw be;
 				}else {
-					throw new BizException(respContent);
+					BaseException be = new BaseException(respContent);
+					be.setHttpStatus(status);
+					throw be;
 				}
 			}
 			if (StringUtil.isNotEmpty(respContent)) {
@@ -153,10 +169,28 @@ public class HttpClientUtil {
 						errormsg = messagelist != null && messagelist.getLength() > 0 ? messagelist.item(0).getNodeValue() : "";
 					}
 				}
-				throw new BaseException(errormsg,errorcode);
+				BaseException be = new BaseException(errormsg, errorcode);
+				be.setHttpStatus(status);
+				throw be;
 			} else {
-				throw new BizException("访问异常错误编码：" + resp.getStatusLine().getStatusCode());
+				BaseException be = new BaseException("访问异常错误编码：" + status);
+				be.setHttpStatus(status);
+				throw be;
 			}
+		}
+	}
+
+	/** 读取 429 响应的 Retry-After 头（秒）；支持整数秒，解析失败返回 null */
+	private static Integer parseRetryAfter(HttpResponse resp) {
+		try {
+			Header h = resp.getFirstHeader("Retry-After");
+			if (h == null || StrUtil.isEmpty(h.getValue())) {
+				return null;
+			}
+			String v = h.getValue().trim();
+			return Integer.valueOf(v);
+		} catch (Exception e) {
+			return null;
 		}
 	}
 

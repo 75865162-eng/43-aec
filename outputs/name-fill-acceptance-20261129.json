@@ -1,0 +1,47 @@
+{
+  "task": "商品 name 批量补全 + 数据落库盘点 + 部署验证",
+  "date": "2026-11-29",
+  "commit": "618b60db",
+  "code_changes": {
+    "handler_result_bugfix": "ProductCatalogItemServiceImpl.handlerResult 中 relationships 为空时提前 return，导致 summaries 段的 name/brand/image 补全被跳过；改为用空集合继续走后续补全",
+    "batch_endpoint": "新增 fillMissingNames(auth, marketplaceid, limit)：扫描 name 为空且有 asin 的商品，逐个同步调 Catalog(summaries) 回填 name，单条容错+600ms限速，不下载图片",
+    "controller_endpoint": "GET /amazon/api/v1/report/product/amzProductRefresh/refreshNamesBatch?authid=&marketplaceid=&limit="
+  },
+  "compile": "BUILD SUCCESS (mvn -pl wimoor-amazon/amazon-boot -am package)",
+  "deploy": {
+    "pushed_to": "origin/main 0df7f2ef..618b60db",
+    "jar_md5": "bdaf1e626272828b0efc87543fec8840",
+    "backup": "/opt/wimoor/releases/initial/.../amazon-boot.jar.bak.20261129-031143",
+    "service": "wimoor-amazon active, pid 2604394, Tomcat started 03:12:53"
+  },
+  "name_fill_result": {
+    "before": {"total": 200, "null_name": 199, "has_name": 1},
+    "after": {"total": 200, "null_name": 24, "has_name": 176},
+    "filled_total": 175,
+    "fill_rate": "88%",
+    "remaining_24_reason": "多轮重试仍失败，Catalog API 对这些 ASIN 返回接口错误（下架/无 Catalog 数据），属数据边界非代码缺陷；单条容错已生效未影响其它商品"
+  },
+  "data_inventory": {
+    "t_amz_order_main": 48,
+    "t_amz_order_item": 18,
+    "t_amz_orders_address": 17,
+    "t_amz_fin_account": 73,
+    "t_amz_settlement_open": 349,
+    "t_product_info": 200,
+    "t_inventory_report": 200,
+    "t_product_price": 10,
+    "t_amz_fulfillment_order": 0,
+    "t_amazon_auth": 3
+  },
+  "blocker": {
+    "issue": "线上前端 /opt/wimoor/current/html 被 MOOCY 官网前端覆盖（title=MOOCY | Outdoor Water Gear, index-BoC6FPUE.js, 02:59 部署），ERP 登录页消失",
+    "evidence": {
+      "线上": "title=MOOCY | Outdoor Water Gear",
+      "本地 wimoor-ui/dist": "title=AEC 跨境电商ERP",
+      "服务器备份 /home/ubuntu/dist.new": "title=AEC 跨境电商ERP",
+      "浏览器诊断": "/login /ssologin / 全部跳到 /login 显示营销页，0 个 input 登录框"
+    },
+    "impact": "逐页验收无法进行（浏览器无法登录 ERP）；后端 curl 登录正常（拿到 session），数据链路不受影响",
+    "fix_proposal": "把正确的 AEC ERP 前端恢复到 /opt/wimoor/current/html（用本地 wimoor-ui/dist 11-28 23:00，或服务器 dist.new 备份），需用户授权（生产前端变更）"
+  }
+}

@@ -2,6 +2,7 @@ package com.wimoor.amazon.adv.common.service.impl;
 
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
+import com.wimoor.amazon.adv.api.AdminClientOneFeignManager;
 import com.wimoor.amazon.adv.common.dao.AmazonGroupMapper;
 import com.wimoor.amazon.adv.common.dao.AmzAdvAuthMapper;
 import com.wimoor.amazon.adv.common.dao.AmzAdvProfileMapper;
@@ -11,10 +12,9 @@ import com.wimoor.amazon.adv.common.service.IAmzAdvAuthService;
 import com.wimoor.amazon.adv.common.service.IAmzAdvRemindService;
 import com.wimoor.amazon.adv.exports.service.IAmzAdvSnapshotHandlerService;
 import com.wimoor.amazon.adv.report.service.IAmzAdvReportHandlerService;
-import com.wimoor.amazon.adv.task.service.IAdvSchedulePlanItemService;
-import com.wimoor.amazon.adv.task.service.IAdvSchedulePlanService;
 import com.wimoor.amazon.adv.utils.HttpClientUtil;
 import com.wimoor.amazon.base.BaseService;
+import com.wimoor.admin.pojo.dto.SysEmailDTO;
 import com.wimoor.common.GeneralUtil;
 import com.wimoor.common.mvc.BizException;
 import lombok.Setter;
@@ -56,17 +56,15 @@ public class AmzAdvAuthServiceImpl extends BaseService<AmzAdvAuth> implements IA
 	@Resource
 	@Lazy
 	IAmzAdvReportHandlerService amzAdvReportHandlerService;
-	@Resource
-	IAdvSchedulePlanItemService advSchedulePlanItemService;
-	@Resource
-	@Lazy
-	IAdvSchedulePlanService advSchedulePlanService;
 	@Autowired
 	@Lazy
 	private ThreadPoolTaskExecutor threadPoolTaskExecutor;
 	@Autowired
 	@Lazy
 	IAmzAdvSnapshotHandlerService iAmzAdvSnapshotHandlerService;
+	@Resource
+	@Lazy
+	AdminClientOneFeignManager adminClientOneFeignManager;
 	@Setter
 	private String redirecturl;
     @Value("${spring.profiles.active}")
@@ -175,9 +173,26 @@ public class AmzAdvAuthServiceImpl extends BaseService<AmzAdvAuth> implements IA
 		return null;
 	}
 
+	/**
+	 * 按区域选择 LWA 换 token 端点（官方文档 1.3）：
+	 * NA=api.amazon.com，EU=api.amazon.co.uk，FE=api.amazon.co.jp。
+	 * 未知区域回退 NA，保持向后兼容。
+	 */
+	private String getTokenUrl(String region) {
+		if ("EU".equalsIgnoreCase(region)) {
+			return "https://api.amazon.co.uk/auth/o2/token";
+		} else if ("FE".equalsIgnoreCase(region)) {
+			return "https://api.amazon.co.jp/auth/o2/token";
+		}
+		return "https://api.amazon.com/auth/o2/token";
+	}
+
 	public AmzAdvAuth refreshToken(AmzAdvAuth advauth) {
+		// 365 天到期守卫（文档 3.5）：2026-07-30 后签发的广告 scope refresh token 365 天到期。
+		// createtime 近似签发时间；接近到期时打告警日志，提示重新走授权（token rotation）。
+		warnIfRefreshTokenNearExpiry(advauth);
 		AmzRegion regionObject = this.getRegion(advauth.getRegion());
-		String url = "https://api.amazon.com/auth/o2/token";
+		String url = getTokenUrl(advauth.getRegion());
 		Map<String, String> header = new HashMap<String, String>();
 		header.put("X-Requested-With", "XMLHttpRequest");
 		header.put("Content-Type", URLEncodedUtils.CONTENT_TYPE);
@@ -206,6 +221,12 @@ public class AmzAdvAuthServiceImpl extends BaseService<AmzAdvAuth> implements IA
 				if (access_token != null){
 					advauth.setAccessToken(access_token.toString());
 				}
+				// refresh token rotation：亚马逊可能返回新的 refresh_token，写回以续期
+				Object newRefresh = a.get("refresh_token");
+				if (newRefresh != null && StringUtil.isNotEmpty(newRefresh.toString())
+						&& !newRefresh.toString().equals(advauth.getRefreshToken())) {
+					advauth.setRefreshToken(newRefresh.toString());
+				}
 				advauth.setDisableTime(null);
 				this.updateAll(advauth);
 				return advauth;
@@ -213,10 +234,70 @@ public class AmzAdvAuthServiceImpl extends BaseService<AmzAdvAuth> implements IA
 		}
 		return null;
 	}
- 
+
+	/**
+	 * refresh token 到期诊断（文档 3.5）：返回授权年龄天数与是否临近 365 天到期。
+	 * createtime 近似签发时间；2026-07-30 之后签发的广告 scope token 365 天到期。
+	 * 供前端/运维提示广告主重新授权（token rotation）。
+	 */
+	public Map<String, Object> getRefreshTokenExpiry(AmzAdvAuth advauth) {
+		Map<String, Object> info = new HashMap<String, Object>();
+		if (advauth == null || advauth.getCreatetime() == null) {
+			info.put("ageDays", null);
+			info.put("nearExpiry", false);
+			return info;
+		}
+		long ageMs = new Date().getTime() - advauth.getCreatetime().getTime();
+		long ageDays = ageMs / (1000L * 60 * 60 * 24);
+		info.put("ageDays", ageDays);
+		info.put("nearExpiry", ageDays >= 330); // 提前 35 天提醒
+		return info;
+	}
+
+	/** 授权到期邮件节流：同一授权 30 天内只提醒一次，避免每次刷新都发邮件 */
+	private static final Map<String, Long> TOKEN_EXPIRY_NOTIFIED = new ConcurrentHashMap<String, Long>();
+	private static final long TOKEN_NOTIFY_INTERVAL_MS = 30L * 24 * 60 * 60 * 1000;
+
+	private void warnIfRefreshTokenNearExpiry(AmzAdvAuth advauth) {
+		Map<String, Object> info = getRefreshTokenExpiry(advauth);
+		if (Boolean.TRUE.equals(info.get("nearExpiry")) && advauth != null) {
+			String authId = String.valueOf(advauth.getId());
+			long now = System.currentTimeMillis();
+			Long last = TOKEN_EXPIRY_NOTIFIED.get(authId);
+			if (last != null && now - last < TOKEN_NOTIFY_INTERVAL_MS) {
+				return;
+			}
+			System.err.println("[ADV-TOKEN-EXPIRY-WARN] 广告授权 refresh token 临近 365 天到期，请重新授权。authId="
+					+ authId + ", ageDays=" + info.get("ageDays"));
+			TOKEN_EXPIRY_NOTIFIED.put(authId, now);
+			// 异步发给公司管理员邮箱，失败不影响换 token 主链路
+			try {
+				final String companyId = advauth.getShopid();
+				final String subject = "【广告授权到期提醒】refresh token 即将到期";
+				final String content = "广告授权（authId=" + authId + "，站点=" + advauth.getRegion()
+						+ "）的 refresh token 已使用 " + info.get("ageDays") + " 天，临近 365 天到期，请尽快重新授权以避免广告数据中断。";
+				if (threadPoolTaskExecutor != null && companyId != null) {
+					threadPoolTaskExecutor.execute(() -> {
+						try {
+							SysEmailDTO dto = new SysEmailDTO();
+							dto.setToCompany(companyId);
+							dto.setSubject(subject);
+							dto.setContent(content);
+							adminClientOneFeignManager.sendBoss(dto);
+						} catch (Exception ex) {
+							System.err.println("[ADV-TOKEN-EXPIRY-MAIL-FAIL] " + ex.getMessage());
+						}
+					});
+				}
+			} catch (Exception ex) {
+				System.err.println("[ADV-TOKEN-EXPIRY-MAIL-FAIL] " + ex.getMessage());
+			}
+		}
+	}
+
 	@CacheEvict(value = { "amzAdvProfileCache"  ,"AmzAdvAuthorityCache"}, allEntries = true)
 	public String captureAmzAdvAuthByCode(String code, String region, String groupid) {
-		String url = "https://api.amazon.com/auth/o2/token";
+		String url = getTokenUrl(region);
 		String redirect_uri = this.getRedirecturl();
 		AmzRegion regionObject = amzRegionMapper.selectByPrimaryKey(region);
 		Map<String, String> map = new HashMap<String, String>();
@@ -267,19 +348,31 @@ public class AmzAdvAuthServiceImpl extends BaseService<AmzAdvAuth> implements IA
 	}
 
 	/**
-	 * 不走 OAuth 交互，直接用 refresh token 绑定广告授权：
-	 * 落库 -> 调用 refreshToken 换取 access_token -> 抓取 profile。
-	 * 要求 t_amz_region 已配置对应区域的 client_id/client_secret/advpoint。
+	 * 不走 OAuth 交互，直接用 LWA 三件套绑定广告授权（适配直销广告主自己授权自己）：
+	 * 凭证落库 -> 调用 refreshToken 换取 access_token -> 抓取 profile。
+	 * clientId/clientSecret 由用户提供，按区域写入 t_amz_region 并刷新 regionMap 缓存，
+	 * 保证同一 LWA 应用签发的 refresh token 用同源凭证换 token。
 	 */
 	@Override
 	@CacheEvict(value = { "amzAdvProfileCache", "AmzAdvAuthorityCache" }, allEntries = true)
-	public synchronized String saveByRefreshToken(String groupid, String region, String refreshToken) {
+	public synchronized String saveByRefreshToken(String groupid, String region, String refreshToken,
+			String clientId, String clientSecret) {
 		if (StringUtil.isEmpty(groupid) || StringUtil.isEmpty(region) || StringUtil.isEmpty(refreshToken)) {
 			throw new BizException("店铺、区域、refresh token 均不能为空");
 		}
+		if (StringUtil.isEmpty(clientId) || StringUtil.isEmpty(clientSecret)) {
+			throw new BizException("LWA Client Id 与 Client Secret 均不能为空");
+		}
 		AmzRegion regionObject = amzRegionMapper.selectByPrimaryKey(region);
 		if (regionObject == null) {
-			throw new BizException("区域 " + region + " 未在 t_amz_region 配置 client_id/client_secret，请先补充区域配置");
+			throw new BizException("区域 " + region + " 未在 t_amz_region 配置，请先补充区域端点配置");
+		}
+		// 直销广告主凭证按区域落库，并同步刷新缓存（refreshToken/getRegion 走 regionMap）
+		regionObject.setClientId(clientId.trim());
+		regionObject.setClientSecret(clientSecret.trim());
+		amzRegionMapper.updateByPrimaryKeySelective(regionObject);
+		if (regionMap != null && regionMap.containsKey(region)) {
+			regionMap.put(region, regionObject);
 		}
 		AmazonGroup group = amazonGroupMapper.selectByPrimaryKey(groupid);
 		if (group == null) {
@@ -591,13 +684,6 @@ public class AmzAdvAuthServiceImpl extends BaseService<AmzAdvAuth> implements IA
 			if (list != null && list.size() > 0) {
 				for (AmzAdvProfile amzAdvProfile : list) {
 					amzAdvRemindService.deleteReminForProfileId(amzAdvProfile.getId());
-					List<Map<String, Object>> planIdList = advSchedulePlanItemService.findPlanIdForProfile(amzAdvProfile.getId());
-					if (planIdList != null && planIdList.size() > 0) {
-						for (Map<String, Object> planIdMap : planIdList) {
-							String planid = planIdMap.get("planid").toString();
-							advSchedulePlanService.deletePlan(planid);
-						}
-					}
 				}
 			}
 			map.put("msg", "广告店铺授权已经停用！");

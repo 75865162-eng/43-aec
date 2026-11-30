@@ -1,0 +1,29 @@
+{
+  "验收时间": "2026-11-29 17:20-18:10 CST",
+  "方法": "API登录注入localStorage+cookie+完整静态缓存, 浏览器goto各落地页抓DOM与API",
+  "前端现状": "index.html被MOOCY官网覆盖, /login无UI登录表单, 历史page-acceptance.mjs失效",
+  "渲染结论": "15页前端渲染全部正常(表头/筛选/店铺均在), 无白屏/乱码/JS致命错误",
+  "实测页面": {
+    "有数据": ["商品分析(真实SKU/ASIN)"],
+    "部分数据": ["FBA库存(SKU有,数值列0)"],
+    "无数据_暂无0条": ["订单列表","今日订单","履约订单","退款订单","商品目录","在售商品","FBA费用报表","仓储费报表","流量报表","赔偿报表","海关申报"],
+    "路由缺失回首页": ["财务账户/amazon/finance/account"]
+  },
+  "决定性根因": {
+    "订单页": "前端读t_orders_report(0行), API数据落t_amz_order_main(176)+t_amz_order_item(87), 两表脱节",
+    "排除项": ["非筛选条件(放宽日期/状态仍0)", "非权限(groupid/auth匹配)", "非前端渲染bug"],
+    "证据": "POST /amazon/api/v0/orders/manager/list 恒返回 records=0 total=0"
+  },
+  "读表落表对照": {
+    "订单": {"前端读":"t_orders_report","读行数":0,"落表":"t_amz_order_main/item","落行数":"176/87","可见":false},
+    "商品": {"前端读":"t_product_info","读行数":200,"落表":"t_product_info","落行数":200,"可见":true},
+    "库存": {"前端读":"t_inventory_report","读行数":200,"落表":"t_inventory_report","落行数":200,"可见":"部分"},
+    "定价": {"前端读":"t_product_price","读行数":10,"可见":true},
+    "财务": {"前端读":"t_amz_fin_account","读行数":73,"可见":true,"页面路由缺失":true},
+    "结算": {"前端读":"t_amz_settlement_open","读行数":729,"可见":true},
+    "报表类": {"退货/EPR/FBA健康/仓储/流量/赔偿": "底层表0行, 与报表链路未落库一致"}
+  },
+  "结论": "前端渲染正常, 数据展示取决于读表是否有数据; 订单页因读表脱节恒0, 报表类因未落库恒0; 属数据同步层架构缺口, 非前端bug",
+  "纪律": "未改代码/未改生产数据/未推CI, 前端保持MOOCY官网",
+  "待授权": "是否打通t_amz_order_*→t_orders_report同步 + 补报表落库 + 修财务账户路由"
+}

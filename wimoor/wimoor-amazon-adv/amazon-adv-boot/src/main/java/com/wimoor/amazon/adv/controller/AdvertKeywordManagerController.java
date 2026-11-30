@@ -1,5 +1,7 @@
 
 package com.wimoor.amazon.adv.controller;
+import java.io.InputStream;
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,12 +11,20 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
@@ -91,7 +101,114 @@ public class AdvertKeywordManagerController {
    	}
    	
 	
-	@PostMapping("/updateKeywordList/{profileid}/{campaignType}")
+	/**
+	 * Excel 批量导入关键词（P1-2 运营效率）。
+	 * 模板列：关键词 | 匹配类型(广泛/broad、词组/phrase、精准/exact) | 竞价 | 活动ID | 广告组ID。
+	 * 活动ID/广告组ID 可留空，留空时用入参 campaignId/adGroupId 兜底。
+	 * 解析后复用现有 amzCreateKeywords 批量创建，不改数据契约。
+	 */
+	@PostMapping(value = "/importKeywords/{profileid}/{campaignType}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public Result<Map<String, Object>> importKeywordsAction(@RequestParam("file") MultipartFile file,
+			@PathVariable String profileid, @PathVariable String campaignType,
+			@RequestParam(value = "campaignId", required = false) String campaignId,
+			@RequestParam(value = "adGroupId", required = false) String adGroupId) {
+		UserInfo user = UserInfoContext.get();
+		if (file == null || file.isEmpty()) {
+			throw new BaseException("上传文件为空");
+		}
+		JSONArray keywords = new JSONArray();
+		int skip = 0;
+		try (InputStream in = file.getInputStream()) {
+			Workbook workbook = WorkbookFactory.create(in);
+			Sheet sheet = workbook.getSheetAt(0);
+			for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+				Row row = sheet.getRow(i);
+				if (row == null || row.getCell(0) == null) {
+					continue;
+				}
+				String text = cellText(row.getCell(0));
+				if (StrUtil.isBlank(text)) {
+					continue;
+				}
+				JSONObject kw = new JSONObject();
+				kw.put("keywordtext", text.trim());
+				kw.put("matchtype", normalizeMatchType(cellText(row.getCell(1))));
+				String bidStr = cellText(row.getCell(2));
+				if (StrUtil.isNotBlank(bidStr)) {
+					try {
+						kw.put("bid", new BigDecimal(bidStr.trim()));
+					} catch (NumberFormatException ignored) {
+						// 竞价非法则不带 bid，交由亚马逊/系统默认值处理
+					}
+				}
+				String cid = cellText(row.getCell(3));
+				String agid = cellText(row.getCell(4));
+				if (StrUtil.isBlank(cid)) cid = campaignId;
+				if (StrUtil.isBlank(agid)) agid = adGroupId;
+				if (StrUtil.isBlank(cid) || StrUtil.isBlank(agid)) {
+					skip++;
+					continue; // 缺活动/广告组，无法创建，跳过
+				}
+				kw.put("campaignid", new BigInteger(cid.trim()));
+				kw.put("adgroupid", new BigInteger(agid.trim()));
+				kw.put("state", "ENABLED");
+				keywords.add(kw);
+			}
+		} catch (BaseException e) {
+			throw e;
+		} catch (Exception e) {
+			throw new BaseException("Excel 解析失败：" + e.getMessage());
+		}
+		if (keywords.size() == 0) {
+			throw new BaseException("未解析到有效关键词行（请检查模板列与活动/广告组ID）");
+		}
+		if (campaignType != null && "sb".equalsIgnoreCase(campaignType)) {
+			amzAdvKeywordsHsaService.amzCreateKeywords(user, profileid, keywords);
+		} else {
+			amzAdvKeywordsService.amzCreateKeywords(user, profileid, keywords);
+		}
+		Map<String, Object> result = new HashMap<String, Object>();
+		result.put("total", keywords.size() + skip);
+		result.put("success", keywords.size());
+		result.put("skipped", skip);
+		return Result.success(result);
+	}
+
+	/** Excel 单元格文本读取，兼容字符串/数字/公式 */
+	private String cellText(Cell cell) {
+		if (cell == null) {
+			return null;
+		}
+		int type = cell.getCellType();
+		if (Cell.CELL_TYPE_NUMERIC == type) {
+			BigDecimal v = BigDecimal.valueOf(cell.getNumericCellValue());
+			return v.stripTrailingZeros().toPlainString();
+		}
+		if (Cell.CELL_TYPE_BOOLEAN == type) {
+			return String.valueOf(cell.getBooleanCellValue());
+		}
+		if (Cell.CELL_TYPE_FORMULA == type) {
+			try {
+				return cell.getStringCellValue();
+			} catch (Exception ignored) {
+				return String.valueOf(cell.getNumericCellValue());
+			}
+		}
+		return cell.getStringCellValue();
+	}
+
+	/** 匹配类型归一化为亚马逊枚举 */
+	private String normalizeMatchType(String raw) {
+		if (StrUtil.isBlank(raw)) {
+			return "BROAD";
+		}
+		String v = raw.trim().toUpperCase();
+		if (v.contains("精准") || "EXACT".equals(v)) return "EXACT";
+		if (v.contains("词组") || v.contains("短语") || "PHRASE".equals(v)) return "PHRASE";
+		return "BROAD";
+	}
+
+   	@PostMapping("/updateKeywordList/{profileid}/{campaignType}")
 	public Result<String> updateKeywordListAction(@PathVariable String profileid,@PathVariable String campaignType,@RequestBody Map<String,Object> param) {
 		UserInfo user = UserInfoContext.get();
 		String json = param.get("jsonstr").toString();

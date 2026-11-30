@@ -1,0 +1,27 @@
+{
+  "诊断时间": "2026-11-29 14:47-15:10 CST",
+  "承接": "广告跳过，其他的继续",
+  "履约订单": {
+    "结论": "数据边界，非故障，无需修复",
+    "证据": "直连SP-API listAllFulfillmentOrders 返回 HTTP200 + fulfillmentOrders:[] 空数组，该FBA卖家近60天无MFN自配送订单",
+    "可观测性": "系统吞异常返回code=200假象(低优先级)"
+  },
+  "报表类": {
+    "结论": "两层根因，均为生产数据/配置变更，需授权",
+    "配置层": "调度表只有3个requestReport任务(订单/库存/结算)，其余30+报表类型无申请任务",
+    "数据层_决定性": {
+      "现象": "手动申请FbaFee/FBAReturns/Traffic返回code=200但无记录无异常",
+      "根因": "t_amazon_auth.sellerid=A15ERE5CU8QFV0 与 t_amazonseller_market.sellerid=AUTO_102184196314759643_NA 不匹配",
+      "机制": "MarketplaceMapper.findbyauth 的 JOIN(a.sellerid=s.sellerid)返回0行→marketlist为空→createReport for循环不执行→静默失败",
+      "正确值判断": "代码saveAuth逻辑确认A15ERE5CU8QFV0是补填的真实sellerid(设计预期正确)，市场表停留旧占位值才是问题",
+      "修复方向": "重新保存授权，代码会用真实sellerid同步市场表8行(sellerid是主键需谨慎)"
+    }
+  },
+  "已备脚本": "deploy/wimoor-p0/mysql-init/10-add-report-request-tasks.sql (11个幂等调度任务, ename已核对)",
+  "待授权事项": [
+    "修复市场表sellerid断裂(改主键/重新保存授权)",
+    "补报表调度任务",
+    "履约错误可观测性(可选)"
+  ],
+  "纪律": "未擅自执行任何生产数据变更，未推CI"
+}

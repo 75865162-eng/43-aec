@@ -33,8 +33,8 @@ public interface IAmzAdvAuthService extends IService<AmzAdvAuth>{
     
 	public String captureAmzAdvAuthByCode(String code,String region,String groupid);
 
-	/** 不走 OAuth，直接用 refresh token 落库并换取 access token（refresh token 直配模式） */
-	public String saveByRefreshToken(String groupid, String region, String refreshToken);
+	/** 不走 OAuth，直接用 LWA 三件套落库并换取 access token（refresh token 直配模式，适配直销广告主） */
+	public String saveByRefreshToken(String groupid, String region, String refreshToken, String clientId, String clientSecret);
 	
 	public List<Map<String, Object>> getProfileByGroup(String groupid);
 	
@@ -73,6 +73,10 @@ public interface IAmzAdvAuthService extends IService<AmzAdvAuth>{
 	public String getRedirecturl() ;
 
 	public AmzAdvAuth refreshToken(AmzAdvAuth advauth) ;
+
+	/** refresh token 到期诊断：返回 ageDays 与 nearExpiry（临近 365 天） */
+	public Map<String, Object> getRefreshTokenExpiry(AmzAdvAuth advauth);
+
 	public void checkProfileMessage(AmzAdvProfile profile,String msg);
 	public List<AmzAdvAuth> list();
 

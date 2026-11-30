@@ -83,12 +83,6 @@ public class AmzAdvAdgroupsSDServiceImpl  extends BaseService<AmzAdvAdgroupsSD> 
 		return null;
 	}
 
-	public List<AmzAdvAdgroupsSD> amzGetSDAdGroupList(UserInfo user, BigInteger profileId,
-			Map<String, Object> campaignsParam) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
 	public List<AmzAdvAdgroupsSD> amzCreateAdGroups(UserInfo user,BigInteger profileId, List<AmzAdvAdgroupsSD> adgroups) {
 		if (adgroups == null || adgroups.size() <= 0)
 			return null;

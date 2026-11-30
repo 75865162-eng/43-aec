@@ -1,0 +1,236 @@
+{
+  "time": "2026-11-29T10:14:02.302Z",
+  "summary": {
+    "DATA_VISIBLE": 14,
+    "FELL_BACK_HOME": 1
+  },
+  "results": [
+    {
+      "url": "/amazon/sale/order/list",
+      "name": "订单列表",
+      "title": "undefined",
+      "finalUrl": "/amazon/sale/order/list",
+      "textLen": 111,
+      "rows": 14,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 全部 已发货 未发货 进行中 已取消 Aecob 美国 客户类型 至 SKU 重置 邀请评论 导出 上传报告 图片 商品信息 订单号 订单总金额 数量/单价 订购时间 邀评状态 备注 操作 暂无数据！ 共 0 条 10条/页 1 前往 页"
+    },
+    {
+      "url": "/amazon/sale/order/today",
+      "name": "今日订单",
+      "title": "undefined",
+      "finalUrl": "/amazon/sale/order/today",
+      "textLen": 232,
+      "rows": 0,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4,
+        "/amazon/api/v0/orders/today/getParamOfTodayOrder": 2
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 全部状态 客户类型 发货方式 SKU 导出 美国时间：:2026-11-29 02:12:32 0 订单数量 销量 $- 订单金额 NaN 每单平均销量 $NaN 平均单品净销售额 美国时间：:2026-11-28 23:59:59 0 订单数量 销量 $- 订单金额 NaN 每单平均销量 $NaN 平均单品净销售"
+    },
+    {
+      "url": "/amazon/sale/order/fulfillment",
+      "name": "履约订单",
+      "title": "undefined",
+      "finalUrl": "/amazon/sale/order/fulfillment",
+      "textLen": 84,
+      "rows": 14,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 至 订单状态 亚马逊订单号 其它平台订单号 购买时间 订单评论 订单状态 订单联系信息 操作 暂无数据！ 共 0 条 10条/页 1 前往 页"
+    },
+    {
+      "url": "/amazon/sale/order/refund",
+      "name": "退款订单",
+      "title": "undefined",
+      "finalUrl": "/amazon/sale/order/refund",
+      "textLen": 70,
+      "rows": 14,
+      "empty": false,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v0/orders/return/selectReturnsSummaryByDay": 9
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob NA 至 SKU 高级搜索 导出 概览图表 SKU汇总 订单列表 退货数量 0 退款金额 0 退货率 0% 销量 0"
+    },
+    {
+      "url": "/amazon/listing/catalog",
+      "name": "商品目录",
+      "title": "undefined",
+      "finalUrl": "/amazon/listing/catalog",
+      "textLen": 61,
+      "rows": 0,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 站点语言 搜索 导出 总计：0 条记录 暂无数据 总计：0 条记录 上一页 下一页"
+    },
+    {
+      "url": "/amazon/listing/analysis",
+      "name": "商品分析",
+      "title": "undefined",
+      "finalUrl": "/amazon/listing/analysis",
+      "textLen": 498,
+      "rows": 14,
+      "empty": false,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4,
+        "/amazon/api/v1/report/product/analysis/productAsinList": 10,
+        "/amazon/api/v1/report/product/analysis/productdetail": 17
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 平台SKU SKU列表 0AZ-9WZ-RCS ASIN：B0745CH7JF 0O-RXJX-VK4G ASIN：B07B69ZNQK 1A6-7W5-3CG ASIN：B073TJ6BQ7 1MB-5S5-PN9 ASIN：B01EWUIJZQ 2V-4UF3-L6LY ASIN：B085DNFVKV 39-P"
+    },
+    {
+      "url": "/amazon/inventory/fba",
+      "name": "FBA库存",
+      "title": "undefined",
+      "finalUrl": "/amazon/inventory/fba",
+      "textLen": 408,
+      "rows": 10,
+      "empty": false,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4,
+        "/amazon/api/v1/inventoryRpt/getWarehouse": 10
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 导出 头程费用导入 上传报告 产品信息 仓库 库存 可售库存 预留库存 正在发货 待接收 正在接收 不可用 异常 安全库存周期 最小发货周期 头程运输成本 J89-RB7-5AH FBA-美国 0 0 0 0 0 0 0 0 0 0 0 IS-N8KC-P4KU FBA-美国 0 0 0 0 0 0 0 0 0 0"
+    },
+    {
+      "url": "/amazon/inventory/fba_today",
+      "name": "今日FBA库存",
+      "title": "undefined",
+      "finalUrl": "/amazon/inventory/fba_today",
+      "textLen": 355,
+      "rows": 14,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4,
+        "/amazon/api/v1/inventoryRpt/getFBAInvDayDetailField": 30
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 至 导出 产品信息 仓库 2026-11-29 2026-11-28 2026-11-27 2026-11-26 2026-11-25 2026-11-24 2026-11-23 2026-11-22 2026-11-21 2026-11-20 2026-11-19 2026-11-18 2026-11-17 20"
+    },
+    {
+      "url": "/amazon/sale/listing",
+      "name": "在售商品",
+      "title": "undefined",
+      "finalUrl": "/amazon/sale/listing",
+      "textLen": 191,
+      "rows": 0,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 店铺 不限 Aecob 站点 不限 美国 加拿大 墨西哥 巴西 欧洲(不含UK) 产品销售状态 产品负责人 未隐藏 ASIN 父ASIN SKU 指数过滤 重置 同步商品 批量同步FBA库存 批量修改负责人 批量修改商品价格 批量修改销售状态 批量同步商品 批量下载本地SKU信息 图片 产品信息 售价 销售数据 近七天广告数据 近七"
+    },
+    {
+      "url": "/amazon/report/fbafee",
+      "name": "FBA费用报表",
+      "title": "undefined",
+      "finalUrl": "/amazon/report/fbafee",
+      "textLen": 197,
+      "rows": 0,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 自测尺寸对比FBA尺寸 SKU 超收费用的SKU 重要提示：当本地录入的产品类型与亚马逊分类不一致时，可能造成FBA费用不一样。如：Apparel/Clothing类型的产品，在美国站点每笔加收$0.4. 图片 商品信息 参数类型 尺寸(长*宽*高cm) 重量（kg） 价格 尺寸分段 FBA收费(每月预计超收费用)"
+    },
+    {
+      "url": "/amazon/report/storage",
+      "name": "仓储费报表",
+      "title": "undefined",
+      "finalUrl": "/amazon/report/storage",
+      "textLen": 90,
+      "rows": 3,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 仓储费 超龄库存附加费 Aecob 美国 导出 导入 平台商品信息 尺寸 日均 仓储利用率 仓储费 仓储费奖励 体积 附加费金额 暂无数据！ 共 0 条 10条/页 1 前往 页"
+    },
+    {
+      "url": "/amazon/report/pageview",
+      "name": "流量报表",
+      "title": "undefined",
+      "finalUrl": "/amazon/report/pageview",
+      "textLen": 89,
+      "rows": 14,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 至 图片 SKU 日期 访问次数 访问转化率 浏览次数 浏览转化率 购物车比例 销量 商品转化率 销售额 订单 暂无数据！ 共 0 条 10条/页 1 前往 页"
+    },
+    {
+      "url": "/amazon/report/reimbursements",
+      "name": "赔偿报表",
+      "title": "undefined",
+      "finalUrl": "/amazon/report/reimbursements",
+      "textLen": 88,
+      "rows": 14,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/amazon/api/v1/amzauthority/getMarketByGroup": 4
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 美国 至 导出 平台商品信息 费用时间 报销原因 每个金额 总金额 币种 已偿还数量 已报销数量 已报数量总计 暂无数据！ 共 0 条 10条/页 1 前往 页"
+    },
+    {
+      "url": "/amazon/finance/account",
+      "name": "财务账户",
+      "title": "首页",
+      "finalUrl": "/home",
+      "textLen": 158,
+      "rows": 0,
+      "empty": false,
+      "cls": "FELL_BACK_HOME",
+      "dataApis": {},
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 欢迎使用 Wimoor 系统管理员控制台 系统管理 管理系统配置、菜单权限和定时任务 菜单管理 字典管理 系统任务 公告发布 字段管理 用户管理 管理用户账号、角色权限和客户信息 用户管理 角色管理 客户管理 客户订单 套餐管理 在线客户 开发管理 管理代码生成、API文档和数据迁移 代码生成 文档API 数据迁移"
+    },
+    {
+      "url": "/amazon/product/customs",
+      "name": "海关申报",
+      "title": "undefined",
+      "finalUrl": "/amazon/product/customs",
+      "textLen": 110,
+      "rows": 0,
+      "empty": true,
+      "cls": "DATA_VISIBLE",
+      "dataApis": {
+        "/amazon/api/v1/amzauthority/getAmazonGroup": 1,
+        "/erp/api/v1/material/getCategory": 1
+      },
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 店铺 不限 Aecob 产品销售状态 产品负责人 未隐藏 ASIN 父ASIN SKU 指数过滤 重置 修改申报比例 导出 此功能只支持英国 图片 产品信息 售价 申报金额 备注 暂无数据！ 共 0 条 20条/页 1 前往 页"
+    }
+  ]
+}

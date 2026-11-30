@@ -16,8 +16,6 @@ public interface IAmzAdvAdgroupsSDService extends IService<AmzAdvAdgroupsSD>{
 	
 	AmzAdvAdgroupsSD amzGetSDAdGroupExt(UserInfo user,BigInteger profileId, String adgroupid);
 	
-	List<AmzAdvAdgroupsSD> amzGetSDAdGroupList(UserInfo user,BigInteger profileId, Map<String, Object> campaignsParam);
-
 	PageList<Map<String, Object>> getAdgroupList(Map<String, Object> map, PageBounds pageBounds);
 
 	Map<String, Object> getSumAdGroup(Map<String, Object> map);

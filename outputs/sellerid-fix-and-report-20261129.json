@@ -1,0 +1,19 @@
+{
+  "执行时间": "2026-11-29 16:45-17:08 CST",
+  "授权": "用户'好'授权执行sellerid修复",
+  "sellerid修复": {
+    "首选方案": "refreshMarketByAuth端点返回200但静默无效(端点缺陷)",
+    "实际方案": "SQL直接改市场表8行 sellerid AUTO_→A15ERE5CU8QFV0",
+    "备份": "t_amazonseller_market_bak_pre_fix_20261129 (8行)",
+    "验证": "findbyauth JOIN 0→4行; 另4站点因accessKey=NULL被过滤"
+  },
+  "报表复核": {
+    "直连SP-API": "订单/Listing/FBA库存返回202+reportId(权限正常); 结算400(频次限制)",
+    "系统链路": "三种接口申请均code=200但report记录仍13条、限流表仍0行",
+    "根因": "系统代码缺陷: createReportAsync未执行(executThread tryNumber跳过逻辑AmazonAuthorityServiceImpl:228-233 + 异步回调静默失败)",
+    "性质": "非配置/非权限/非schema, 需改代码重新构建部署"
+  },
+  "履约订单": "数据边界(直连200空数组)无需修",
+  "纪律": "未推CI未改代码, 前端保持MOOCY官网",
+  "待决策": "是否授权改代码修复报表链路(executThread逻辑+回调可观测性)并重构建部署"
+}

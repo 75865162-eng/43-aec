@@ -31,8 +31,8 @@
 			 			</div>
 			 </el-form-item>    
 		   </el-form>
-		   <el-divider content-position="left">或：使用 Refresh Token 直接配置（无需登录亚马逊）</el-divider>
-		   <el-form :model="manualForm" label-width="90px" class="form-width-fill">
+		   <el-divider content-position="left">或：直销广告主使用 LWA 凭证直接配置（无需登录亚马逊）</el-divider>
+		   <el-form :model="manualForm" label-width="110px" class="form-width-fill">
 		     <el-form-item label="店铺名称">
 		       <el-select v-model="manualForm.groupid" placeholder="请选择店铺" style="width:100%">
 		         <el-option v-for="(item,index) in storelist.list" :label="item.name" :value="item.id" />
@@ -45,8 +45,14 @@
 		         <el-option label="远东 (FE)" value="FE"></el-option>
 		       </el-select>
 		     </el-form-item>
+		     <el-form-item label="LWA Client Id">
+		       <el-input v-model="manualForm.clientId" placeholder="amzn1.application-oa2-client.xxxx" />
+		     </el-form-item>
+		     <el-form-item label="LWA Client Secret">
+		       <el-input v-model="manualForm.clientSecret" show-password placeholder="LWA 应用的 Client Secret" />
+		     </el-form-item>
 		     <el-form-item label="Refresh Token">
-		       <el-input v-model="manualForm.refreshToken" type="textarea" :rows="3" placeholder="粘贴广告授权 refresh token（Atzr|...）" />
+		       <el-input v-model="manualForm.refreshToken" type="textarea" :rows="3" placeholder="粘贴同应用签发的 refresh token（Atzr|...）" />
 		     </el-form-item>
 		   </el-form>
 		   <el-alert v-if="manualResult" :title="manualResult" :type="manualOk ? 'success' : 'error'" show-icon />
@@ -84,8 +90,8 @@
 		 showurl:false,
 		 region:"NA",
 	})
-	// refresh token 直配模式
-	let manualForm = reactive({ groupid: '', region: 'NA', refreshToken: '' })
+	// 直销广告主 LWA 三件套直配模式
+	let manualForm = reactive({ groupid: '', region: 'NA', clientId: '', clientSecret: '', refreshToken: '' })
 	let manualLoading = ref(false)
 	let manualResult = ref('')
 	let manualOk = ref(false)
@@ -133,15 +139,17 @@
 	}
 	function saveRefreshToken(){
 		manualResult.value=''
-		if(!manualForm.groupid||!manualForm.region||!manualForm.refreshToken){
+		if(!manualForm.groupid||!manualForm.region||!manualForm.clientId||!manualForm.clientSecret||!manualForm.refreshToken){
 			manualOk.value=false
-			manualResult.value='请选择店铺、站点并填写 Refresh Token'
+			manualResult.value='请选择店铺、站点并填写 LWA Client Id、Client Secret 与 Refresh Token'
 			return
 		}
 		manualLoading.value=true
 		authApi.saveByRefreshToken({
 			groupid: manualForm.groupid,
 			region: manualForm.region,
+			clientId: manualForm.clientId.trim(),
+			clientSecret: manualForm.clientSecret.trim(),
 			refreshToken: manualForm.refreshToken.trim()
 		}).then((res)=>{
 			manualLoading.value=false

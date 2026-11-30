@@ -392,14 +392,16 @@ public class AdvertController extends ERPBaseController<AmzAdvAuth> {
 			}
 		} 
 	}	 
-	/** refresh token 直配：不走 OAuth，直接保存 refresh token 并换取 access token、抓取 profile */
+	/** LWA 三件套直配：不走 OAuth，按区域保存 clientId/clientSecret/refreshToken 并换取 access token、抓取 profile */
 	@PostMapping(value = "/saveByRefreshToken")
 	public Result<String> saveByRefreshTokenAction(@RequestBody Map<String, String> dto) {
 		String groupid = dto.get("groupid");
 		String region = dto.get("region");
 		String refreshToken = dto.get("refreshToken");
+		String clientId = dto.get("clientId");
+		String clientSecret = dto.get("clientSecret");
 		try {
-			String result = amzAdvAuthService.saveByRefreshToken(groupid, region, refreshToken);
+			String result = amzAdvAuthService.saveByRefreshToken(groupid, region, refreshToken, clientId, clientSecret);
 			return Result.success("绑定请求---------" + result);
 		} catch (Exception e) {
 			return Result.failed("绑定失败：" + e.getMessage());
