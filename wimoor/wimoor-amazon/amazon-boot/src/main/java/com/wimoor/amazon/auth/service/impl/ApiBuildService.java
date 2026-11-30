@@ -231,7 +231,21 @@ public class ApiBuildService implements InitializingBean {
 	public JsonObject fetchListingsBatch(AmazonAuthority auth, String marketplaceId, String nextToken) {
 		final String METHOD = "fetchListingsBatch";
 		try {
-			ListingsApi api = getProductApi(auth);
+			// 不复用 getProductApi：其 rateLimitConfigurationOnRequests(auth) 会对业务 auth
+			// 附加限流/代理配置，导致批量接口 sellerId 被判无效。用与单 SKU 相同的 LWA 凭证
+			// + 简单限流配置独立构造，行为可预期。
+			com.amazon.spapi.SellingPartnerAPIAA.RateLimitConfiguration rlc =
+					new com.amazon.spapi.SellingPartnerAPIAA.RateLimitConfiguration() {
+						public Double getRateLimitPermit() { return 0.1; }
+						public Long getTimeOut() { return 10000L; }
+						public String proxyHost() { return null; }
+						public Integer proxyPort() { return null; }
+					};
+			ListingsApi api = new ListingsApi.Builder()
+					.lwaAuthorizationCredentials(getLWAAuthorizationCredentials(auth))
+					.endpoint(getEndPoint(auth.getAWSRegion()))
+					.rateLimitConfigurationOnRequests(rlc)
+					.build();
 			ApiClient client = api.getApiClient();
 			// buildCall 不会自动替换路径占位符，需先自行填入真实 sellerId。
 			// 与 SDK getListingsItemCall 一致，用 apiClient.escapeString 转义。
