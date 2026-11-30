@@ -73,7 +73,36 @@
 
 **结论：利润口径无需你拍板——现成公式已在用；要做的只是"真实花费替换预估值"这一步，数据链齐备，可在下一轮按上面 3 步落地。**
 
-## 四、编译与部署
-- 后端 Maven 全量编译 EXIT=0（死代码删除后）
-- 本轮改动文件与远端 10 个提交**零交集**，合并无冲突
-- 部署顺序按你指示：合并远端 → 推 GitHub → 部署服务器（部署时前端全量上传 static，保留 MOOCY 官网登录页）
+## 四、Git 流程（按你指定顺序）
+1. 本地改动提交 `904aeac2` → 合并远端 10 个提交（**零文件交集，无冲突**）→ merge `063f15ed`
+2. 推 GitHub 成功
+3. 部署中发现启动故障，修复后补提交 `d5cae0c3` + 版本号 `f514f4f9`，均已推送
+4. 最终本地与 `origin/main` 完全同步（ahead=0, behind=0）
+
+> 注：GitHub 提示仓库已迁移至 `75865162-eng/TT.git`（大写），旧地址 `tt.git` 仍可正常推送。
+
+## 五、部署与验收（43.143.28.153，已完成）
+
+### 5.1 部署内容
+- **后端 adv jar**：替换 `jars/amazon-adv-boot.jar`，重启 `wimoor-amazon-adv.service`
+- **前端**：全量上传 dist 到 `current/html/`，index.html 已是 MOOCY 版（`<title>MOOCY | Outdoor Water Gear</title>`），MOOCY logo/隐私政策/7 张 canopy 图完整保留
+- 部署前均做了备份（`.bak_pre_deadcode_*`、`html_bak_*`）
+
+### 5.2 部署中遇到的启动故障与修复（真实过程，未掩盖）
+- **故障 1**：首次部署后服务起不来——`ClassNotFoundException: AmzAdvSchedulePlanData`。
+  原因：删除了源码 XML/POJO，但 `target/classes` 里残留孤儿 `mapper/task/*.xml` 被一起打进 jar，MyBatis 加载时找不到类。
+  修复：`mvn clean package` 彻底清理残留。
+- **故障 2**：clean 后仍起不来——`NoSuchBeanDefinitionException: LocalDiskApiUtil`。
+  原因：合并远端后 `common-storage.StorageService` 依赖 `LocalDiskApiUtil`，但 adv 启动类限扫 `com.wimoor.amazon.adv.*`，扫不到 `com.wimoor.common.service.util` 包的 Bean。
+  修复：`AmazonAdvApplication` 的 `@ComponentScan` 增加 `com.wimoor.common.service.util`（与 amazon-boot 一致），已提交 `d5cae0c3`。
+- 两次故障期间均已立即回滚到备份 jar 恢复服务，最终版本启动成功。
+
+### 5.3 端到端验收结果
+| 项 | 结果 |
+|---|---|
+| adv 服务 | `active (running)`，22:42:06 `Started AmazonAdvApplication`，无异常 |
+| Nacos 注册 | `DEFAULT_GROUP@@wimoor-amazon-adv` healthy=true |
+| 广告接口（jsessionid 鉴权） | `getRegionByAdvGroup`/`getProfileIdByGroup`/`getAdvSummary` 均 HTTP 200 |
+| Excel 导入新端点 | `/advKeywordManager/importKeywords/{profileid}/{campaignType}` 已注册（HTTP 400 参数校验响应，非 404） |
+| 前端首页 | `aecob.com` HTTP 200，入口引用新 chunk `authadv-DkTvdBVD.js` HTTP 200 |
+| MOOCY 品牌 | 首页/登录页保持 MOOCY，未被 ERP 登录页覆盖 |
