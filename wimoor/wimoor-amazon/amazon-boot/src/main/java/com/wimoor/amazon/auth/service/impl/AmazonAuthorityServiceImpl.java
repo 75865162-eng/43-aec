@@ -327,6 +327,14 @@ public class AmazonAuthorityServiceImpl extends ServiceImpl<AmazonAuthorityMappe
 			auth.setSaveWarnMsg("Seller Id 未填，已用占位值「" + placeholder
 					+ "」保存。此授权可用于拉取站点信息；订单/库存/广告等拉数需补填真实 Seller Id 后重新保存。");
 		}
+		// 占位 Seller Id 时用当前凭证自动反查真实值（Finances listTransactions），拿到后按真实值定位/落库，
+		// 避免占位记录残留导致后续拉数失败。反查失败不影响保存（仍用占位值并保留警告）。
+		if (isPlaceholderSellerId(auth.getSellerid())) {
+			String resolved = ensureRealSellerId(auth);
+			if (!isPlaceholderSellerId(resolved)) {
+				auth.setSaveWarnMsg("已通过 Finances API 自动获取并回填真实 Seller Id：" + resolved);
+			}
+		}
 		AmazonAuthority oldAuth=null;
 		oldAuth=this.selectBySellerId(auth.getSellerid());
 		if(StrUtil.isBlank(auth.getClientId())) {
@@ -410,6 +418,13 @@ public class AmazonAuthorityServiceImpl extends ServiceImpl<AmazonAuthorityMappe
 		auth.setRefreshTokenTime(new Date());
 		auth.setOpttime(new Date());
 		this.updateById(auth);
+		// 换新凭证后，若 sellerId 仍是占位符则自动反查回填，避免"只换 token 不换 sellerId"导致拉数失败
+		if (isPlaceholderSellerId(auth.getSellerid())) {
+			String resolved = ensureRealSellerId(auth);
+			if (!isPlaceholderSellerId(resolved)) {
+				appendWarn(auth, "已通过 Finances API 自动获取并回填真实 Seller Id：" + resolved);
+			}
+		}
 		AmazonAuthority newauth = this.getById(id);
 		safeRefreshMarketAndReport(auth, newauth, false);
 		return auth;
@@ -465,12 +480,67 @@ public class AmazonAuthorityServiceImpl extends ServiceImpl<AmazonAuthorityMappe
 			exist.setRefreshTokenTime(new Date());
 			exist.setOpttime(new Date());
 			this.updateById(exist);
+			// 已有授权若 sellerId 仍是占位符，换新凭证后自动反查回填
+			if (isPlaceholderSellerId(exist.getSellerid())) {
+				String resolved = ensureRealSellerId(exist);
+				if (!isPlaceholderSellerId(resolved)) {
+					appendWarn(exist, "已通过 Finances API 自动获取并回填真实 Seller Id：" + resolved);
+				}
+			}
 			AmazonAuthority fresh = this.getById(exist.getId());
 			safeRefreshMarketAndReport(exist, fresh, false);
 			return exist;
 		}
 		// 无授权：新建（沿用 saveAuth 的占位 SellerId + 拉站点 + 初始报告逻辑）
 		return this.saveAuth(auth);
+	}
+
+	/**
+	 * 若 sellerid 为空/none/AUTO_ 占位符，用当前凭证调 Finances API listTransactions
+	 * 反查真实 Seller ID（A1/AE 开头 14 位）并回填落库。
+	 * 只在占位时调用、拿到真实值才写库；失败不抛异常，避免中断授权保存。
+	 */
+	@Override
+	public String ensureRealSellerId(AmazonAuthority auth) {
+		if (auth == null) {
+			return null;
+		}
+		String current = auth.getSellerid();
+		if (!isPlaceholderSellerId(current)) {
+			return current;
+		}
+		// 用一个已绑定站点作为 marketplaceId；无站点时用区域默认（sellerId 是账户级字段，与站点无关）
+		String marketplaceId = null;
+		try {
+			List<AmazonSellerMarket> markets = iAmazonSellerMarketService.selectAllBySellerId(current);
+			if (markets != null && !markets.isEmpty()) {
+				marketplaceId = markets.get(0).getMarketplaceId();
+			}
+		} catch (Exception ignore) {
+			// 查不到站点就用区域默认，不影响反查
+		}
+		String real = apiBuildService.resolveSellerIdByFinances(auth, marketplaceId);
+		if (StrUtil.isBlank(real)) {
+			return current;
+		}
+		auth.setSellerid(real);
+		try {
+			// 避免真实 sellerId 已属于另一条授权时撞唯一键
+			AmazonAuthority dup = this.selectBySellerId(real);
+			if (dup == null || (auth.getId() != null && auth.getId().equals(dup.getId()))) {
+				if (auth.getId() != null) {
+					this.updateById(auth);
+				}
+			}
+		} catch (Exception e) {
+			appendWarn(auth, "反查到真实 Seller ID（" + real + "）但写回失败：" + shortMsg(e.getMessage()));
+		}
+		return real;
+	}
+
+	private boolean isPlaceholderSellerId(String sellerid) {
+		return StrUtil.isBlank(sellerid) || "none".equalsIgnoreCase(sellerid)
+				|| sellerid.toUpperCase().startsWith("AUTO_");
 	}
 
 	/**

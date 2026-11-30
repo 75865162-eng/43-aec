@@ -101,6 +101,21 @@ public class ProductListingsItemServiceImpl implements IProductListingsItemServi
 	  
 	@Override
 	public void runApi(AmazonAuthority amazonAuthority) {
+		// 兜底：历史占位符 sellerId 会自动拉图失败，先尝试用当前凭证反查真实值并回填，再继续同步。
+		// 反查失败（如 LWA 未批 Finances 角色）不抛异常，按原值继续，由上层日志体现。
+		String sellerid = amazonAuthority.getSellerid();
+		if (sellerid == null || sellerid.trim().isEmpty() || "none".equalsIgnoreCase(sellerid)
+				|| sellerid.toUpperCase().startsWith("AUTO_")) {
+			try {
+				String resolved = amazonAuthorityService.ensureRealSellerId(amazonAuthority);
+				if (resolved != null && !resolved.trim().isEmpty()
+						&& !resolved.toUpperCase().startsWith("AUTO_")) {
+					amazonAuthority.setSellerid(resolved);
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
 		AmzProductRefreshType skuRefresh = iAmzProductRefreshTypeService.findForDetailRefresh(amazonAuthority.getId());
 		if (skuRefresh != null) {
 			// 通过pid查询产品信息，补充sku、asin、marketplaceid

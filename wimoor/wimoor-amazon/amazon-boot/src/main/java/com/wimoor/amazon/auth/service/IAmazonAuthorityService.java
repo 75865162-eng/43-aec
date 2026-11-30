@@ -53,6 +53,15 @@ public interface IAmazonAuthorityService  extends IService<AmazonAuthority> {
 	/** 在编辑店铺中保存凭证：按店铺+区域判断，有授权则更新凭证、无则新建授权并拉站点验证 */
 	AmazonAuthority saveGroupCredentials(AmazonAuthority auth);
 
+	/**
+	 * 若授权 sellerid 为空/none/AUTO_ 占位符，通过 Finances API listTransactions 反查
+	 * payload.transactions[].sellingPartnerMetadata.sellingPartnerId 并回填真实 Seller ID。
+	 * 依赖 LWA 应用已批准 Finances 角色且账户有交易；失败返回原值，不抛异常。
+	 * @param auth 授权记录（需含 clientId/clientSecret/refreshToken/awsRegion）
+	 * @return 回填后的 sellerId（成功为真实值，失败为原占位值或 null）
+	 */
+	String ensureRealSellerId(AmazonAuthority auth);
+
 	List<Map<String, Object>> selectAuthMaketplace(String shopid);
 
 	List<String> getAllBossEmalShop();

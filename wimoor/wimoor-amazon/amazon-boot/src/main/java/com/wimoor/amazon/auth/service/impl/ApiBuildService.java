@@ -10,10 +10,13 @@ import com.amazon.spapi.client.ApiException;
 import com.amazon.spapi.model.tokens.CreateRestrictedDataTokenRequest;
 import com.amazon.spapi.model.tokens.CreateRestrictedDataTokenResponse;
 import com.amazon.spapi.model.tokens.RestrictedResource;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.wimoor.amazon.auth.pojo.entity.AmazonAuthority;
 import lombok.Setter;
+import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
@@ -26,6 +29,10 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.net.SocketAddress;
+import java.net.URLEncoder;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -351,6 +358,119 @@ public class ApiBuildService implements InitializingBean {
 			    initClient(api.getApiClient());
 		  return api;
 	 }
+
+	/**
+	 * 通过 Finances API listTransactions 反查真实 Seller ID。
+	 *
+	 * 背景：Amazon 只在 Finances listTransactions 响应的
+	 * payload.transactions[].sellingPartnerMetadata.sellingPartnerId 中回传真实卖家 ID（A1/AE 开头 14 位）。
+	 * 现有 SDK 的 FinancesApi 只含旧版 listFinancialEvents，不含 2024-06-19 的 listTransactions，
+	 * 故此处用 OkHttp 直连：先用 LWA refresh_token 换 access_token，再带 x-amz-access-token 调接口。
+	 *
+	 * 依赖前提：LWA 应用必须在 SPP 后台批准 Finances 角色，且账户在查询窗口内有交易流水，
+	 * 否则接口返回 403 或空交易，本方法返回 null（不抛异常，交由调用方决定是否告警）。
+	 *
+	 * @param auth         授权记录（提供 clientId/clientSecret/refreshToken/awsRegion）
+	 * @param marketplaceId 站点 ID，为空时按区域取默认站点
+	 * @return 真实 sellerId；失败或无交易返回 null
+	 */
+	public String resolveSellerIdByFinances(AmazonAuthority auth, String marketplaceId) {
+		final String METHOD = "resolveSellerIdByFinances";
+		try {
+			// 1) LWA refresh_token -> access_token
+			String clientId = auth.getClientId() != null ? auth.getClientId().trim() : this.clientId;
+			String clientSecret = auth.getClientSecret() != null ? auth.getClientSecret().trim() : this.clientSecret;
+			String refreshToken = auth.getRefreshToken();
+			if (clientId == null || clientSecret == null || refreshToken == null) {
+				System.out.println(METHOD + ": 凭证不全(clientId/clientSecret/refreshToken)");
+				return null;
+			}
+			String tokenBody = "grant_type=refresh_token"
+					+ "&refresh_token=" + URLEncoder.encode(refreshToken, "UTF-8")
+					+ "&client_id=" + URLEncoder.encode(clientId, "UTF-8")
+					+ "&client_secret=" + URLEncoder.encode(clientSecret, "UTF-8");
+			RequestBody tokenReqBody = RequestBody.create(MediaType.parse("application/x-www-form-urlencoded"), tokenBody);
+			Request tokenReq = new Request.Builder().url(endpoint).post(tokenReqBody).build();
+			OkHttpClient http = new OkHttpClient.Builder()
+					.connectTimeout(60, TimeUnit.SECONDS)
+					.readTimeout(60, TimeUnit.SECONDS)
+					.writeTimeout(60, TimeUnit.SECONDS)
+					.build();
+			String accessToken;
+			try (Response tokenResp = http.newCall(tokenReq).execute()) {
+				if (!tokenResp.isSuccessful() || tokenResp.body() == null) {
+					System.out.println(METHOD + ": 换token失败 HTTP=" + tokenResp.code());
+					return null;
+				}
+				JsonObject tokenJson = new JsonParser().parse(tokenResp.body().string()).getAsJsonObject();
+				JsonElement tokEl = tokenJson.get("access_token");
+				if (tokEl == null || tokEl.isJsonNull()) {
+					System.out.println(METHOD + ": 换token响应无access_token");
+					return null;
+				}
+				accessToken = tokEl.getAsString();
+			}
+
+			// 2) GET /finances/2024-06-19/transactions
+			String mid = (marketplaceId == null || marketplaceId.trim().isEmpty())
+					? defaultMarketplaceId(auth.getAWSRegion()) : marketplaceId.trim();
+			Instant now = Instant.now();
+			String postedBefore = DateTimeFormatter.ISO_INSTANT.format(now.minusSeconds(300));
+			String postedAfter = DateTimeFormatter.ISO_INSTANT.format(now.minusSeconds(170L * 24 * 3600));
+			String url = getEndPoint(auth.getAWSRegion())
+					+ "/finances/2024-06-19/transactions?marketplaceIds=" + URLEncoder.encode(mid, "UTF-8")
+					+ "&postedAfter=" + URLEncoder.encode(postedAfter, "UTF-8")
+					+ "&postedBefore=" + URLEncoder.encode(postedBefore, "UTF-8")
+					+ "&maxResultsPerPage=10";
+			Request req = new Request.Builder().url(url)
+					.addHeader("x-amz-access-token", accessToken)
+					.addHeader("Accept", "application/json")
+					.addHeader("User-Agent", "wimoor-sellerid-resolver/1.0")
+					.get().build();
+			try (Response resp = http.newCall(req).execute()) {
+				if (!resp.isSuccessful() || resp.body() == null) {
+					System.out.println(METHOD + ": Finances调用失败 HTTP=" + resp.code()
+							+ "（多为LWA应用未批准Finances角色）");
+					return null;
+				}
+				JsonObject root = new JsonParser().parse(resp.body().string()).getAsJsonObject();
+				JsonElement payloadEl = root.get("payload");
+				if (payloadEl == null || payloadEl.isJsonNull()) {
+					return null;
+				}
+				JsonArray txs = payloadEl.getAsJsonObject().getAsJsonArray("transactions");
+				if (txs == null) {
+					return null;
+				}
+				for (JsonElement txEl : txs) {
+					JsonElement mdEl = txEl.getAsJsonObject().get("sellingPartnerMetadata");
+					if (mdEl == null || mdEl.isJsonNull()) {
+						continue;
+					}
+					JsonElement spidEl = mdEl.getAsJsonObject().get("sellingPartnerId");
+					if (spidEl != null && !spidEl.isJsonNull()
+							&& spidEl.getAsString() != null && !spidEl.getAsString().trim().isEmpty()) {
+						return spidEl.getAsString().trim();
+					}
+				}
+			}
+			System.out.println(METHOD + ": 交易中无sellingPartnerId（账户该窗口可能无交易）");
+		} catch (Exception e) {
+			System.out.println(METHOD + ": 异常 " + e.getClass().getSimpleName() + " " + e.getMessage());
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/** 按区域取默认站点（仅用于 Finances 反查 sellerId，账户级字段与站点无关） */
+	private String defaultMarketplaceId(String awsRegion) {
+		if ("eu-west-1".equals(awsRegion)) {
+			return "A1F83G8C2ARO7P"; // amazon.co.uk
+		} else if ("us-west-2".equals(awsRegion)) {
+			return "A1VC38T7YXB528"; // amazon.co.jp
+		}
+		return "ATVPDKIKX0DER"; // amazon.com (NA)
+	}
 	
 	public SmallAndLightApi getSmallAndLightApi(AmazonAuthority auth) {
 		SmallAndLightApi api=new SmallAndLightApi.Builder()
