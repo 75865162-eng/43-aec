@@ -243,10 +243,13 @@ public class ApiBuildService implements InitializingBean {
 				queryParams.addAll(client.parameterToPair("nextToken", nextToken.trim()));
 			}
 			List<com.amazon.spapi.client.Pair> headerParams = new java.util.ArrayList<com.amazon.spapi.client.Pair>();
-			java.util.Map<String, String> authNames = new java.util.HashMap<String, String>();
+			headerParams.add(new com.amazon.spapi.client.Pair("Accept", "application/json"));
+			java.util.Map<String, String> authNamesMap = new java.util.HashMap<String, String>();
 			java.util.Map<String, Object> postBodyParams = new java.util.HashMap<String, Object>();
+			// 第8个参数为 authNames 名称数组；ListingsApi 全局已配 LWA signer，传空数组即可，
+			// 否则会把 "application/json" 当作认证名查找而报 Authentication undefined。
 			okhttp3.Call call = client.buildCall(path, "GET", queryParams, headerParams, null,
-					authNames, postBodyParams, new String[]{"application/json"}, null);
+					authNamesMap, postBodyParams, new String[]{}, null);
 			com.amazon.spapi.client.ApiResponse<JsonObject> resp = client.execute(call, JsonObject.class);
 			return resp == null ? null : resp.getData();
 		} catch (Exception e) {
