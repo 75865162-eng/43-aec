@@ -20,7 +20,7 @@ import org.mybatis.spring.annotation.MapperScan;
 @EnableDiscoveryClient
 @EnableScheduling
 @MapperScan({"com.wimoor.amazon.adv.*.dao"})
-@ComponentScan(value = {"com.wimoor.amazon.adv.*"})
+@ComponentScan(value = {"com.wimoor.amazon.adv.*", "com.wimoor.common.service.util"})
 public class AmazonAdvApplication {
 
     public static void main(String[] args) {
