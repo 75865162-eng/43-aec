@@ -233,7 +233,9 @@ public class ApiBuildService implements InitializingBean {
 		try {
 			ListingsApi api = getProductApi(auth);
 			ApiClient client = api.getApiClient();
-			String path = "/listings/2021-08-01/items/{sellerId}";
+			// buildCall 不会自动替换路径占位符，需先自行填入真实 sellerId。
+			// 与 SDK getListingsItemCall 一致，用 apiClient.escapeString 转义。
+			String path = "/listings/2021-08-01/items/" + client.escapeString(auth.getSellerid());
 			List<com.amazon.spapi.client.Pair> queryParams = new java.util.ArrayList<com.amazon.spapi.client.Pair>();
 			queryParams.addAll(client.parameterToPairs("csv", "marketplaceIds", java.util.Arrays.asList(marketplaceId)));
 			queryParams.addAll(client.parameterToPairs("csv", "includedData",
