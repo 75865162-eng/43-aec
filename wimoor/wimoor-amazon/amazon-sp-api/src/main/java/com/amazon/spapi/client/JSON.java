@@ -21,8 +21,11 @@ import io.gsonfire.PostProcessor;
 import io.gsonfire.TypeSelector;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapter;
+import com.google.gson.TypeAdapterFactory;
+import com.google.gson.reflect.TypeToken;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
 import org.threeten.bp.LocalDate;
 import org.threeten.bp.OffsetDateTime;
@@ -53,6 +56,68 @@ public class JSON {
         return fireBuilder.createGsonBuilder();
     }
 
+    /**
+     * 数值字段容错工厂。
+     * 亚马逊 Customer Feedback API 对部分 browse node 会在本应是数字的字段上返回
+     * 未替换的模板占位符字符串（如 "$starRatingImpact.topTwentyFivePercentProducts"），
+     * Gson 默认用 parseDouble 解析该字符串会抛 NumberFormatException，导致整个响应
+     * 反序列化失败（点"分类"报红）。
+     * 本工厂只接管 Number 类型：当 JSON 里该位置是字符串时尝试手工解析，解析失败则
+     * 降级为 null；正常数字仍交给 Gson 默认 adapter，行为不变。
+     */
+    public static class LenientNumberTypeAdapterFactory implements TypeAdapterFactory {
+        @Override
+        public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
+            Class<?> raw = type.getRawType();
+            if (!isNumberType(raw)) {
+                return null;
+            }
+            final TypeAdapter<T> delegate = gson.getDelegateAdapter(this, type);
+            return new TypeAdapter<T>() {
+                @Override
+                public void write(JsonWriter out, T value) throws IOException {
+                    delegate.write(out, value);
+                }
+
+                @Override
+                @SuppressWarnings("unchecked")
+                public T read(JsonReader in) throws IOException {
+                    if (in.peek() == JsonToken.STRING) {
+                        String s = in.nextString();
+                        if (s == null || s.trim().isEmpty()) {
+                            return null;
+                        }
+                        try {
+                            return (T) parseNumber(s.trim(), raw);
+                        } catch (NumberFormatException e) {
+                            return null;
+                        }
+                    }
+                    return delegate.read(in);
+                }
+            };
+        }
+
+        private static boolean isNumberType(Class<?> raw) {
+            return Number.class.isAssignableFrom(raw)
+                || raw == float.class || raw == double.class
+                || raw == int.class || raw == long.class
+                || raw == short.class || raw == byte.class;
+        }
+
+        private static Number parseNumber(String v, Class<?> raw) {
+            if (raw == Float.class || raw == float.class) return Float.valueOf(v);
+            if (raw == Double.class || raw == double.class) return Double.valueOf(v);
+            if (raw == Integer.class || raw == int.class) return Integer.valueOf(v);
+            if (raw == Long.class || raw == long.class) return Long.valueOf(v);
+            if (raw == Short.class || raw == short.class) return Short.valueOf(v);
+            if (raw == Byte.class || raw == byte.class) return Byte.valueOf(v);
+            if (raw == java.math.BigDecimal.class) return new java.math.BigDecimal(v);
+            if (raw == java.math.BigInteger.class) return new java.math.BigInteger(v);
+            return Double.valueOf(v);
+        }
+    }
+
     private static String getDiscriminatorValue(JsonElement readElement, String discriminatorField) {
         JsonElement element = readElement.getAsJsonObject().get(discriminatorField);
         if(null == element) {
@@ -71,6 +136,7 @@ public class JSON {
 
     public JSON() {
         gson = createGson()
+            .registerTypeAdapterFactory(new LenientNumberTypeAdapterFactory())
             .registerTypeAdapter(Date.class, dateTypeAdapter)
             .registerTypeAdapter(java.sql.Date.class, sqlDateTypeAdapter)
             .registerTypeAdapter(OffsetDateTime.class, offsetDateTimeTypeAdapter)
