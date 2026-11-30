@@ -211,6 +211,13 @@ if [ "$ok" -eq 1 ]; then
 fi
 stage_done health
 
+# 7.5) 一次性补同步（CA/MX 商品）：仅首次部署触发，marker 幂等，失败不影响部署。
+# 9>&- 关闭部署锁 fd，避免后台/重试子进程继承锁导致下次部署被挡死。
+if [ -f "$NEW/deploy/wimoor-p0/backfill-listings-once.sh" ]; then
+  bash "$NEW/deploy/wimoor-p0/backfill-listings-once.sh" "$ROOT" 9>&- \
+    >> "$LOG_DIR/backfill-$SHA.log" 2>&1 || true
+fi
+
 # 8) 自动验收（9 项）
 log "[accept] 自动验收"
 AC_OK=0
