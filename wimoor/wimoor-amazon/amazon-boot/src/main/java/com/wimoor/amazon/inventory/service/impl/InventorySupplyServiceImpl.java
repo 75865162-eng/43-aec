@@ -442,74 +442,66 @@ public class InventorySupplyServiceImpl implements IInventorySupplyService{
 				log.info("库存同步全部完成, authId={}, totalPages={}", amazonAuthority.getId(), limit.getPages());
 				return;
 			}
-			Marketplace market = marketlist.get(marketIndex);
-			amazonAuthority.setMarketPlace(market);
-			
-			// 提前保存当前marketIndex，防止API异常导致进度丢失
-			limit.setProgress("marketIndex:" + marketIndex);
-			limit.setLastuptime(new Date());
-			amzAuthApiTimelimitService.update(limit);
-			
-			String nextToken = StrUtil.isNotBlank(limit.getNexttoken()) ? limit.getNexttoken() : null;
-			// nextToken有效期仅30秒，超过则失效
-			if (nextToken != null && limit.getLastuptime() != null) {
-				if (GeneralUtil.distanceOfHour(limit.getLastuptime(),new Date()) > 5) {
-					nextToken = null;
-				}
-			}
-			// 获取一页数据
+			// 单次调度内翻完所有站点的所有页：nextToken 仅当次链式使用，不跨轮依赖。
+			// 原实现每轮只拉一页并把 nextToken 存库等下一轮调度续页，但 nextToken 有效期仅约30秒，
+			// 调度间隔远大于此，翻页必然失效并重头开始，导致始终只入库第一页（约200条），
+			// 商品表里其余 SKU（如 V3-PLG8-83A2）永远拿不到库存数据、详情页显示全0。
 			FbaInventoryApi api = apiBuildService.getFbaInventoryApi(amazonAuthority);
-			GetInventorySummariesResponse response;
-			if (nextToken == null) {
-				// 首页：全量获取，details=true
-				response = api.getInventorySummaries("Marketplace", market.getMarketplaceid(),
-						Arrays.asList(market.getMarketplaceid()), true, null, null, null, null);
-			} else {
-				try {
-					// 翻页：用保存的nextToken继续，details=true确保返回完整库存数据
-				response = api.getInventorySummaries("Marketplace", market.getMarketplaceid(),
-						Arrays.asList(market.getMarketplaceid()), true, null, null, null, nextToken);
-				} catch (ApiException e) {
-					// nextToken已过期，重新从首页开始
-					log.warn("nextToken失效，重新全量同步, authId={}, marketplaceId={}",
-							amazonAuthority.getId(), market.getMarketplaceid());
-					response = api.getInventorySummaries("Marketplace", market.getMarketplaceid(),
-							Arrays.asList(market.getMarketplaceid()), true, null, null, null, null);
-				}
-			}
-			if (response == null || response.getPayload() == null) {
-				amazonAuthority.setApiRateLimit(null, (String) null);
-				return;
-			}
-			// 处理当前页数据
-			Map<String, InventorySummary> pageResult = new HashMap<>();
-			if (response.getPayload().getInventorySummaries() != null) {
-				pageResult = handlerFbaInventory(amazonAuthority, market, response.getPayload().getInventorySummaries());
-			}
-			if (pageResult.size() > 0) {
-				saveInventoryData(amazonAuthority, pageResult);
-			}
-			// 获取下一页token
-			String newNextToken = null;
-			if (response.getPagination() != null && response.getPagination().getNextToken() != null) {
-				newNextToken = response.getPagination().getNextToken();
-			}
-			// 保存状态：用progress字段记录当前站点索引
-			if (newNextToken != null) {
-				// 当前站点还有下一页
-				limit.setNexttoken(newNextToken);
+			for (; marketIndex < marketlist.size(); marketIndex++) {
+				Marketplace market = marketlist.get(marketIndex);
+				amazonAuthority.setMarketPlace(market);
+				// 提前保存当前站点进度，防止API异常导致进度丢失
 				limit.setProgress("marketIndex:" + marketIndex);
-			} else {
-				// 当前站点完成，移到下一个站点
+				limit.setLastuptime(new Date());
+				amzAuthApiTimelimitService.update(limit);
+
+				String nextToken = null;
+				int pageGuard = 0;
+				final int maxPages = 500; // 安全上限，防止异常死循环
+				while (pageGuard++ < maxPages) {
+					// nextToken为null即首页全量；否则用当次响应返回的token续页（当次有效，不会过期）
+					GetInventorySummariesResponse response = api.getInventorySummaries("Marketplace",
+							market.getMarketplaceid(), Arrays.asList(market.getMarketplaceid()),
+							true, null, null, null, nextToken);
+					if (response == null || response.getPayload() == null) {
+						amazonAuthority.setApiRateLimit(null, (String) null);
+						return;
+					}
+					Map<String, InventorySummary> pageResult = new HashMap<>();
+					if (response.getPayload().getInventorySummaries() != null) {
+						pageResult = handlerFbaInventory(amazonAuthority, market, response.getPayload().getInventorySummaries());
+					}
+					if (pageResult.size() > 0) {
+						saveInventoryData(amazonAuthority, pageResult);
+					}
+					limit.setPages(limit.getPages() != null ? limit.getPages() + 1 : 1);
+					limit.setLastuptime(new Date());
+					log.info("库存同步一页完成, authId={}, marketplaceId={}, siteProgress={}/{}, page={}, skuCount={}",
+							amazonAuthority.getId(), market.getMarketplaceid(), marketIndex + 1,
+							marketlist.size(), pageGuard, pageResult.size());
+
+					String newNextToken = (response.getPagination() != null)
+							? response.getPagination().getNextToken() : null;
+					if (StrUtil.isBlank(newNextToken)) {
+						break; // 当前站点已翻完
+					}
+					nextToken = newNextToken;
+					// 仅记录断点供观察，下一轮仍从当前站点首页重试，不依赖此token
+					limit.setNexttoken(nextToken);
+					limit.setProgress("marketIndex:" + marketIndex);
+					amzAuthApiTimelimitService.update(limit);
+				}
+				// 当前站点完成，清除token断点，进入下一站点
 				limit.setNexttoken(null);
 				limit.setProgress("marketIndex:" + (marketIndex + 1));
+				amzAuthApiTimelimitService.update(limit);
 			}
+			// 所有站点同步完成
+			limit.setNexttoken(null);
+			limit.setProgress("done");
 			limit.setLastuptime(new Date());
-			limit.setPages(limit.getPages() != null ? limit.getPages() + 1 : 1);
 			amzAuthApiTimelimitService.update(limit);
-			log.info("库存同步一页完成, authId={}, marketplaceId={}, siteProgress={}/{}, skuCount={}, hasMore={}",
-					amazonAuthority.getId(), market.getMarketplaceid(),
-					marketIndex + 1, marketlist.size(), pageResult.size(), newNextToken != null);
+			log.info("库存同步全部完成, authId={}, totalPages={}", amazonAuthority.getId(), limit.getPages());
 		} catch (ApiException e) {
 			log.error("同步库存API异常, authId={}, marketplaceId={}", amazonAuthority.getId(),
 					amazonAuthority.getMarketPlace() != null ? amazonAuthority.getMarketPlace().getMarketplaceid() : "unknown", e);

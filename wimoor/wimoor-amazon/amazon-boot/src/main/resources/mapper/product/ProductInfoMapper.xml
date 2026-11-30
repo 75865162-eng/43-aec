@@ -430,6 +430,9 @@
 			<if test="param.searchtype =='msku'">
 				and (ifnull(op.msku,t.sku) like #{param.search,jdbcType=CHAR})
 			</if>
+			<if test="param.searchtype =='title'">
+				and (t.name like #{param.search,jdbcType=CHAR})
+			</if>
 		</if>
 		<if test="param.isfba != null">
 			and (t.fulfillchannel like #{param.isfba,jdbcType=CHAR})
@@ -645,6 +648,9 @@
 			<if test="param.searchtype =='msku'">
 				and (ifnull(op.msku,t.sku) like #{param.search,jdbcType=CHAR})
 			</if>
+			<if test="param.searchtype =='title'">
+				and (t.name like #{param.search,jdbcType=CHAR})
+			</if>
 		</if>
 		<if test="param.isfba != null">
 			and (t.fulfillchannel like #{param.isfba,jdbcType=CHAR})
@@ -826,6 +832,9 @@
 			</if>
 			<if test="param.searchtype =='msku'">
 				and (ifnull(op.msku,t.sku) like #{param.search,jdbcType=CHAR})
+			</if>
+			<if test="param.searchtype =='title'">
+				and (t.name like #{param.search,jdbcType=CHAR})
 			</if>
 			 <if test="param.searchtype =='name'">
 				and (t.name like #{param.search,jdbcType=CHAR})

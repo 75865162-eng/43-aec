@@ -23,12 +23,13 @@
 						<template #prepend>
 							<el-select v-model="searchtype" @change='searchTypeChange' placeholder="SKU"
 								style="width: 110px">
-								<el-option label="SKU" value="sku">SKU</el-option>
-								<el-option label="同级SKU" value="childsku">同级SKU</el-option>
-								<el-option label="本地SKU" value="msku">本地SKU</el-option>
-								<el-option label="ASIN" value="asin">ASIN</el-option>
-								<el-option label="同级ASIN" value="childasin">同级ASIN</el-option>
-								<el-option label="父ASIN" value="parentasin">父ASIN</el-option>
+							<el-option label="SKU" value="sku">SKU</el-option>
+							<el-option label="同级SKU" value="childsku">同级SKU</el-option>
+							<el-option label="本地SKU" value="msku">本地SKU</el-option>
+							<el-option label="ASIN" value="asin">ASIN</el-option>
+							<el-option label="同级ASIN" value="childasin">同级ASIN</el-option>
+							<el-option label="父ASIN" value="parentasin">父ASIN</el-option>
+							<el-option label="标题" value="title">标题</el-option>
 							</el-select>
 						</template>
 						<template #append>

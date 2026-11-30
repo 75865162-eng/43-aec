@@ -38,8 +38,8 @@
     left join  t_amazon_auth a on p.amazonAuthid =a.id
     where   
         a.shop_id= #{shopid,jdbcType=CHAR}
-       <if test="amazonauthid != null" >
-          and  amazonAuthid = #{amazonauthid,jdbcType=CHAR}
+       <if test="amazonAuthId != null" >
+          and  amazonAuthid = #{amazonAuthId,jdbcType=CHAR}
        </if>
        <if test="startDate != null" >
           and  byday &gt;= #{startDate,jdbcType=DATE}
