@@ -321,17 +321,17 @@ jobs:
             # 增量传输：--checksum 按内容比对（fat jar 每次重编时间戳都变，不能靠 mtime），
             # 未变化的 jar 字节相同直接跳过；--delete 清掉不再需要的文件。
             echo "[upload] rsync 增量同步（--checksum，只传变化字节）"
-            timeout 300 rsync -a --checksum --delete -e "ssh $SSHOPT" \
+            timeout 900 rsync -a --checksum --delete -e "ssh $SSHOPT" \
               bundle/ ubuntu@"$HOST":"$STAGE/" \
-              || { echo "[upload] rsync 失败，回退 scp 全量" >&2; timeout 300 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"; }
+              || { echo "[upload] rsync 失败，回退 scp 全量" >&2; timeout 900 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"; }
           else
             echo "[upload] 服务器无 rsync，回退 scp 全量"
-            timeout 300 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"
+            timeout 900 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"
           fi
           echo "[upload] 上传完成，暂存目录大小："
           timeout 20 ssh $SSHOPT ubuntu@"$HOST" "du -sh $STAGE 2>/dev/null || echo n/a"
           echo "[deploy] 远程部署"
-          timeout 180 ssh $SSHOPT ubuntu@"$HOST" \
+          timeout 600 ssh $SSHOPT ubuntu@"$HOST" \
             "bash $STAGE/deploy/wimoor-p0/server-deploy.sh $STAGE $ROOT_DIR"
 
       - name: 拉取部署报告并写入 Summary
