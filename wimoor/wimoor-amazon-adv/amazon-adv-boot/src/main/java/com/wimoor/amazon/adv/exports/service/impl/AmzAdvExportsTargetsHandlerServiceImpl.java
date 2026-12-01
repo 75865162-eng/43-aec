@@ -57,10 +57,11 @@ public class AmzAdvExportsTargetsHandlerServiceImpl implements IAmzAdvExportsHan
         List<AmzAdvKeywords> listAmzAdvKeywords=new ArrayList<AmzAdvKeywords>();
         List<AmzAdvProductTarge> listAmzAdvProductTarge=new ArrayList<AmzAdvProductTarge>();
 
-        // 分批落库：US targets 快照实测 41MB/9.6万条，原实现把全部对象载入 12 个 List、读完才一次性 insert，
-        // 在 adv 服务 -Xmx480m 堆下触发 OutOfMemoryError。改为每 1000 条 insert 并清空 List，峰值内存可控。
+        // 分批落库：targets 快照（US 4.2MB/9.6万条、CA 10.5MB/二十余万条）原实现把全部对象载入 12 个 List、
+        // 读完才一次性 insert，在 adv 服务 -Xmx480m 堆下触发 OutOfMemoryError。
+        // 每 200 条 insert 并清空 List：BATCH_SIZE=1000 时 CA 10.5MB 大文件即使串行解析仍 OOM，进一步降低峰值驻留对象。
         // 各 insertBatch 均带 ON DUPLICATE KEY UPDATE（幂等 upsert），分批或重试都不会产生重复数据。
-        final int BATCH_SIZE = 1000;
+        final int BATCH_SIZE = 200;
         int processed = 0;
         Runnable flushBatch = new Runnable() {
             public void run() {
