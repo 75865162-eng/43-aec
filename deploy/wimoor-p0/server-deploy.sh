@@ -118,9 +118,16 @@ ln -sfn "$NEW" "$CURRENT.tmp" && mv -Tf "$CURRENT.tmp" "$CURRENT"
 # 1) 证书：优先用稳定副本 CERTS_LIVE；首次从其历史路径迁移并缓存，避免每版本打包证书。
 if [ -d "$NEW/deploy/wimoor-p0" ]; then
   mkdir -p "$CERTS_LIVE"
+  # 证书源候选：setup-https.sh 的落地目录 $ROOT/certs 是权威来源；
+  # 再兼容历史路径、HTML_LINK 同级 certs，以及当前运行版本目录内的 certs（回滚场景）。
+  OLD_TARGET_CERTS=""
+  if [ -e "$CURRENT" ]; then
+    OLD_TARGET_CERTS="$(readlink -f "$CURRENT" 2>/dev/null)/deploy/wimoor-p0/certs"
+  fi
   for f in fullchain.pem privkey.pem; do
     if [ ! -f "$CERTS_LIVE/$f" ]; then
-      for src in "/home/ubuntu/tt/deploy/wimoor-p0/certs/$f" "$(dirname "$HTML_LINK")/certs/$f"; do
+      for src in "$ROOT/certs/$f" "/home/ubuntu/tt/deploy/wimoor-p0/certs/$f" \
+                 "$(dirname "$HTML_LINK")/certs/$f" "$OLD_TARGET_CERTS/$f"; do
         [ -f "$src" ] && cp -a "$src" "$CERTS_LIVE/$f" 2>/dev/null && break
       done
     fi
