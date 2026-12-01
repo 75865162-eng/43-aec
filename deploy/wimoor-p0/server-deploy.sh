@@ -120,16 +120,21 @@ if [ -d "$NEW/deploy/wimoor-p0" ]; then
   mkdir -p "$CERTS_LIVE"
   # 证书源候选：setup-https.sh 的落地目录 $ROOT/certs 是权威来源；
   # 再兼容历史路径、HTML_LINK 同级 certs，以及当前运行版本目录内的 certs（回滚场景）。
-  OLD_TARGET_CERTS=""
-  if [ -e "$CURRENT" ]; then
-    OLD_TARGET_CERTS="$(readlink -f "$CURRENT" 2>/dev/null)/deploy/wimoor-p0/certs"
-  fi
+  # 注意：$CURRENT 此刻已切换到 $NEW，取旧版本证书必须用切换前保存的 $OLD_TARGET（第100行）。
+  OLD_TARGET_CERTS="$OLD_TARGET/deploy/wimoor-p0/certs"
   for f in fullchain.pem privkey.pem; do
     if [ ! -f "$CERTS_LIVE/$f" ]; then
-      for src in "$ROOT/certs/$f" "/home/ubuntu/tt/deploy/wimoor-p0/certs/$f" \
-                 "$(dirname "$HTML_LINK")/certs/$f" "$OLD_TARGET_CERTS/$f"; do
+      for src in "$OLD_TARGET_CERTS/$f" "$ROOT/certs/$f" \
+                 "/home/ubuntu/tt/deploy/wimoor-p0/certs/$f" "$(dirname "$HTML_LINK")/certs/$f"; do
         [ -f "$src" ] && cp -a "$src" "$CERTS_LIVE/$f" 2>/dev/null && break
       done
+    fi
+    # 终极兜底：从正在运行的 nginx 容器导出（容器当前挂载的证书一定是生效中的）。
+    # 版本化后宿主机证书路径几经变迁，容器内的副本是唯一可靠来源。
+    if [ ! -f "$CERTS_LIVE/$f" ] && command -v docker >/dev/null 2>&1 \
+       && docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$NGINX_CONTAINER"; then
+      docker cp "$NGINX_CONTAINER:/etc/letsencrypt/certs/$f" "$CERTS_LIVE/$f" >/dev/null 2>&1 || true
+      [ -f "$CERTS_LIVE/$f" ] && log "[switch] 证书从运行中的 nginx 容器导出：$f" >&2
     fi
   done
   NGINX_CERTS="$NEW/deploy/wimoor-p0/certs"
