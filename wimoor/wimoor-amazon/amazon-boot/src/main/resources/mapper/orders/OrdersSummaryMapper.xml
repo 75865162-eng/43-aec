@@ -465,7 +465,7 @@
 	</select>
 
 	<select id="refreshShopSummary" parameterType="java.util.Map">
-		delete from t_summaryAll where
+		delete from t_summaryall where
 		<if test="begin!=null">
 			purchase_date &gt;=#{begin,jdbcType=CHAR}
 		</if>
@@ -476,7 +476,7 @@
 			and amazonauthid=#{amazonauthid,jdbcType=CHAR}
 		</if>
 		;
-		insert into t_summaryAll
+		insert into t_summaryall
 		select uuid_short(),r.amazonauthid,date_format(r.purchase_date,'%Y-%m-%d'),r.sales_channel,
 			r.order_status,r.fulfillment_channel, IF(r.item_promotion_discount,'0','1'),r.is_business_order
 			,sum(r.quantity) ,count(r.amazon_order_id),
