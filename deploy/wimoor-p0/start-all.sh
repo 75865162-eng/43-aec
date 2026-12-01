@@ -30,29 +30,57 @@ done
 echo "Nacos 配置已导入"
 
 start_jar() {
-  local name="$1" jar="$2"; shift 2
+  local name="$1" jar="$2" match_key="$3"; shift 3
   [ ! -f "$jar" ] && { echo "SKIP $name (无jar)"; return; }
   if pgrep -f "jar $jar" >/dev/null 2>&1; then echo "RUN  $name"; return; fi
+  # 关键：切换新版本后 jar 路径变化，上面 pgrep 匹配不到旧路径进程；
+  # 若不先停旧进程，新进程会因端口占用启动失败，服务继续跑旧版本（新 API 404）。
+  # 优先用本脚本注入的 -Dwimoor.instance 精确匹配；首次切换时旧进程无此标记，
+  # 回退按 jar 文件名(match_key)匹配任意路径的 java 进程并停止。
+  local olds
+  olds=$(pgrep -f -- "-Dwimoor.instance=$name" 2>/dev/null || true)
+  # 匹配真正的 java 进程（java ... -jar <path>/<match_key>），避免误伤脚本自身
+  [ -z "$olds" ] && [ -n "$match_key" ] && olds=$(pgrep -f -- "^/.*/java .*-jar .*${match_key}" 2>/dev/null || true)
+  [ -z "$olds" ] && [ -n "$match_key" ] && olds=$(pgrep -f -- "^java .*-jar .*${match_key}" 2>/dev/null || true)
+  if [ -n "$olds" ]; then
+    echo "STOP $name 旧进程: $olds"
+    kill $olds 2>/dev/null || true
+    for _ in $(seq 1 15); do
+      if pgrep -f -- "-Dwimoor.instance=$name" >/dev/null 2>&1; then sleep 1; else break; fi
+    done
+  fi
   # 9>&- 关闭从 server-deploy.sh 继承的部署锁 fd，防止 java 长期持有导致下次部署互斥失败
   nohup "$JAVA_HOME/bin/java" -Xmx480m -XX:+UseSerialGC -XX:MaxMetaspaceSize=180m \
-    -Dspring.profiles.active=dev -DNACOS_SERVER_ADDR=127.0.0.1:8848 \
+    -Dspring.profiles.active=dev -DNACOS_SERVER_ADDR=127.0.0.1:8848 "-Dwimoor.instance=$name" \
     -jar "$jar" "$@" 9>&- > "/tmp/wimoor-p0-logs/$name.log" 2>&1 &
   echo "START $name pid=$!"
 }
-start_jar gateway  "$WM/wimoor-gateway/target/wimoor-gateway.jar"
-start_jar admin    "$WM/wimoor-admin/admin-boot/target/admin-boot.jar"
-start_jar erp      "$WM/wimoor-erp/erp-boot/target/erp-boot.jar"
-start_jar amazon   "$WM/wimoor-amazon/amazon-boot/target/amazon-boot.jar"
-start_jar finance  "$WM/wimoor-finance/target/wimoor-finance.jar"
-start_jar data     "$WM/wimoor-data/target/wimoor-data.jar"
-ADV=$(find "$WM/wimoor-amazon-adv/amazon-adv-boot/target" -maxdepth 1 -name '*.jar' ! -name original* ! -name '*sources*' 2>/dev/null | head -1)
-[ -n "$ADV" ] && start_jar amazon-adv "$ADV"
-QUOTE=$(find "$WM/wimoor-quote/quote-boot/target" -maxdepth 1 -name '*.jar' ! -name original* 2>/dev/null | head -1)
-[ -n "$QUOTE" ] && start_jar quote "$QUOTE"
-GEN=$(find "$WM/wimoor-gen/target" -maxdepth 1 -name '*.jar' ! -name original* 2>/dev/null | head -1)
-[ -n "$GEN" ] && start_jar gen "$GEN"
-AIJAR=$(find "$WM/wimoor-ai/target" -maxdepth 1 -name 'wimoor-ai-*.jar' ! -name original* 2>/dev/null | head -1)
-[ -n "$AIJAR" ] && start_jar ai "$AIJAR" --ai.persistence=jdbc \
+# CI 产物 jar 位于 $NEW/jars/（jar-scope.sh 产出：wimoor-gateway.jar / admin-boot.jar / wimoor-ai.jar ...）。
+# 历史 bug：本脚本一直从 $WM/*/target 找 jar，而 CI 部署包并不含 target 目录，
+# 导致 start_jar 找不到新 jar 直接 SKIP，服务继续跑旧版本（新 API 永久 404）。
+# 修复：优先用 CI 产物 jars/，找不到再回退旧 target 路径（兼容手工部署）。
+JARDIR="$ROOT/jars"
+jar_for() {
+  local name="$1" fallback="$2"
+  if [ -f "$JARDIR/$name.jar" ]; then echo "$JARDIR/$name.jar"
+  elif [ -f "$fallback" ]; then echo "$fallback"
+  else echo ""; fi
+}
+
+start_jar gateway  "$(jar_for wimoor-gateway "$WM/wimoor-gateway/target/wimoor-gateway.jar")" wimoor-gateway
+start_jar admin    "$(jar_for admin-boot "$WM/wimoor-admin/admin-boot/target/admin-boot.jar")" admin-boot
+start_jar erp      "$(jar_for erp-boot "$WM/wimoor-erp/erp-boot/target/erp-boot.jar")" erp-boot
+start_jar amazon   "$(jar_for amazon-boot "$WM/wimoor-amazon/amazon-boot/target/amazon-boot.jar")" amazon-boot
+start_jar finance  "$(jar_for wimoor-finance "$WM/wimoor-finance/target/wimoor-finance.jar")" wimoor-finance
+start_jar data     "$(jar_for wimoor-data "$WM/wimoor-data/target/wimoor-data.jar")" wimoor-data
+ADV=$(jar_for amazon-adv "$(find "$WM/wimoor-amazon-adv/amazon-adv-boot/target" -maxdepth 1 -name '*.jar' ! -name original* ! -name '*sources*' 2>/dev/null | head -1)")
+[ -n "$ADV" ] && start_jar amazon-adv "$ADV" amazon-adv
+QUOTE=$(jar_for quote-boot "$(find "$WM/wimoor-quote/quote-boot/target" -maxdepth 1 -name '*.jar' ! -name original* 2>/dev/null | head -1)")
+[ -n "$QUOTE" ] && start_jar quote "$QUOTE" quote-boot
+GEN=$(jar_for wimoor-gen "$(find "$WM/wimoor-gen/target" -maxdepth 1 -name '*.jar' ! -name original* 2>/dev/null | head -1)")
+[ -n "$GEN" ] && start_jar gen "$GEN" wimoor-gen
+AIJAR=$(jar_for wimoor-ai "$(find "$WM/wimoor-ai/target" -maxdepth 1 -name 'wimoor-ai-*.jar' ! -name original* 2>/dev/null | head -1)")
+[ -n "$AIJAR" ] && start_jar ai "$AIJAR" wimoor-ai --ai.persistence=jdbc \
   "--ai.datasource.url=jdbc:mysql://127.0.0.1:13306/db_ai?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai" \
   --ai.datasource.username=root --ai.datasource.password=123456
 # 有上限轮询探活：每 2 秒探一次，就绪即返回，不做固定盲等。

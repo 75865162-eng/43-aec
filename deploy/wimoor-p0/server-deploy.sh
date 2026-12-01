@@ -138,16 +138,20 @@ if [ -d "$NEW/deploy/wimoor-p0" ]; then
     cp -a "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ 2>/dev/null \
       || log "[switch] 警告：证书复制到版本目录失败（nginx 可能因缺证书启动失败）" >&2
   else
-    # 生产走 Cloudflare Tunnel 暴露 8080，源站 443 从不对外使用。
-    # 缺证书时 nginx 会因 ssl_certificate 文件不存在而整体启动失败（连 80 也起不来，
-    # 导致验收 web=0 回滚）。此处降级：从版本内 nginx.conf 移除 443 server 块，
-    # 只保留 80 server，保证 nginx 一定能启动、80/8080 健康检查通过。
-    NGINX_CONF_LOCAL="$NEW/deploy/wimoor-p0/nginx.conf"
-    if [ -f "$NGINX_CONF_LOCAL" ] && grep -q "listen 443 ssl" "$NGINX_CONF_LOCAL" 2>/dev/null; then
-      sed -i '/^# HTTPS (443)/,$d' "$NGINX_CONF_LOCAL" \
-        && log "[switch] 未找到证书，已从 nginx.conf 移除 443 块（生产走 CF Tunnel，仅保留 80）" >&2
+    # 生产 HTTPS 由源站 nginx 443 提供（Cloudflare DNS Only 灰云），443 块必须保留。
+    # 证书缺失会导致 nginx 因 ssl_certificate 文件不存在整体启动失败（连 80 也起不来 → web=0）。
+    # 上面的候选已覆盖 $ROOT/certs、历史路径、当前运行版本目录 certs；这里若仍缺，
+    # 尽力从当前运行版本目录再取一次（回滚链路上 OLD_TARGET 一定有可用证书）。
+    for f in fullchain.pem privkey.pem; do
+      if [ ! -f "$CERTS_LIVE/$f" ] && [ -n "$OLD_TARGET_CERTS" ] && [ -f "$OLD_TARGET_CERTS/$f" ]; then
+        cp -a "$OLD_TARGET_CERTS/$f" "$CERTS_LIVE/$f" 2>/dev/null || true
+      fi
+    done
+    if [ -f "$CERTS_LIVE/fullchain.pem" ] && [ -f "$CERTS_LIVE/privkey.pem" ]; then
+      mkdir -p "$NGINX_CERTS" && cp -a "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ 2>/dev/null || true
+      log "[switch] 证书已从当前运行版本目录补齐到新版本" >&2
     else
-      log "[switch] 警告：未找到 SSL 证书，nginx 443 可能无法启动" >&2
+      log "[switch] 警告：仍未找到 SSL 证书，nginx 443 可能无法启动（需人工放置证书）" >&2
     fi
   fi
   # 2) html：start-all.sh 用 $NEW/deploy/wimoor-p0 作为 compose 目录，nginx 挂载 ./html
