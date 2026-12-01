@@ -57,18 +57,21 @@ public final class ErpReadOnlyTransport implements McpTransport {
     @Override
     public List<Map<String, Object>> listTools() {
         List<Map<String, Object>> tools = new ArrayList<>();
+        tools.add(tool("ads_profiles",
+            "列出店铺的广告授权站点（profile）。返回每个 profile 的 id/countrycode/marketplaceid/currencycode；id 即其他广告工具所需的 profileid。需要 groupid。只读。",
+            new String[]{"groupid"}));
         tools.add(tool("ads_campaign_summary",
-            "读取亚马逊广告活动汇总指标（曝光/点击/花费/订单/销售额/ACOS）。需要 groupid；marketplaceid 与 campaignType(sp/sb/sd) 可选。只读，不改动广告。",
-            new String[]{"groupid"}, "marketplaceid", "campaignType", "fromDate", "endDate"));
+            "读取亚马逊广告活动汇总指标（曝光/点击/花费/订单/销售额/ACOS）。必填 groupid、profileid(由 ads_profiles 的 id 获得)、fromDate、endDate(YYYY-MM-DD)；campaignType(sp/sb/sd) 可选。只读，不改动广告。",
+            new String[]{"groupid", "profileid", "fromDate", "endDate"}, "campaignType"));
         tools.add(tool("ads_campaign_list",
-            "读取广告活动列表。需要 groupid；marketplaceid、campaignType、name 可选。只读。",
-            new String[]{"groupid"}, "marketplaceid", "campaignType", "name", "current", "size"));
+            "读取广告活动列表。必填 groupid、profileid、fromDate、endDate；campaignType、name、current、size 可选。只读。",
+            new String[]{"groupid", "profileid", "fromDate", "endDate"}, "campaignType", "name", "current", "size"));
         tools.add(tool("ads_adgroup_summary",
-            "读取广告组汇总指标。需要 groupid；marketplaceid、campaignType 可选。只读。",
-            new String[]{"groupid"}, "marketplaceid", "campaignType", "fromDate", "endDate"));
+            "读取广告组汇总指标。必填 groupid、profileid、fromDate、endDate；campaignType 可选。只读。",
+            new String[]{"groupid", "profileid", "fromDate", "endDate"}, "campaignType"));
         tools.add(tool("ads_keyword_list",
-            "读取关键词列表与表现。需要 groupid；marketplaceid、campaignType、name 可选。只读。",
-            new String[]{"groupid"}, "marketplaceid", "campaignType", "name", "current", "size"));
+            "读取关键词列表与表现。必填 groupid、profileid、fromDate、endDate；campaignType、name、current、size 可选。只读。",
+            new String[]{"groupid", "profileid", "fromDate", "endDate"}, "campaignType", "name", "current", "size"));
         tools.add(tool("product_list",
             "读取 ERP 商品资料清单（SKU/ASIN/标题/站点）。需要 groupid；marketplaceid、search、current、size 可选。只读。",
             new String[]{"groupid"}, "marketplaceid", "search", "current", "size"));
@@ -107,6 +110,9 @@ public final class ErpReadOnlyTransport implements McpTransport {
         try {
             String sid = ensureToken();
             switch (name) {
+                case "ads_profiles":
+                    return get(sid, "/amazonadv/api/v1/advReport/getProfileIdByGroup",
+                        "advgroupid=" + enc(args.get("groupid")));
                 case "ads_campaign_summary":
                     return post(sid, "/amazonadv/api/v1/advCampaignManager/getSumCampaign", adsQuery(args));
                 case "ads_campaign_list":
@@ -152,7 +158,7 @@ public final class ErpReadOnlyTransport implements McpTransport {
     private ObjectNode adsQuery(Map<String, Object> args) {
         ObjectNode body = mapper.createObjectNode();
         put(body, "groupid", args.get("groupid"));
-        put(body, "marketplaceid", args.get("marketplaceid"));
+        put(body, "profileid", args.get("profileid"));
         put(body, "campaignType", args.getOrDefault("campaignType", "sp"));
         put(body, "fromDate", args.get("fromDate"));
         put(body, "endDate", args.get("endDate"));
@@ -183,8 +189,20 @@ public final class ErpReadOnlyTransport implements McpTransport {
 
     private Map<String, Object> unwrap(String raw) throws Exception {
         JsonNode root = mapper.readTree(raw == null || raw.isEmpty() ? "{}" : raw);
-        int code = root.path("code").asInt(-1);
         Map<String, Object> out = new LinkedHashMap<>();
+        // 裸数组返回（如 getProfileIdByGroup 直接返回 List）：无 Result 包装
+        if (root.isArray()) {
+            out.put("ok", true);
+            out.put("data", mapper.convertValue(root, Object.class));
+            return out;
+        }
+        int code = root.path("code").asInt(-1);
+        // 无 code 但非数组（部分端点直接返回对象）：视为成功
+        if (!root.has("code") && !root.has("msg")) {
+            out.put("ok", true);
+            out.put("data", mapper.convertValue(root, Object.class));
+            return out;
+        }
         if (code != 200 && code != 0) {
             out.put("ok", false);
             out.put("error", "ERP_API_" + code);
