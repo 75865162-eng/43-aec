@@ -1,0 +1,54 @@
+package com.wimoor.ai.lili;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+
+/** ERP 只读 transport 的确定性测试：工具注册的只读契约，不触发真实网络。 */
+class ErpReadOnlyTransportTest {
+
+    @Test
+    void allToolsAreDeclaredReadOnlyWithTypedSchemas() {
+        ErpReadOnlyTransport t = new ErpReadOnlyTransport("http://127.0.0.1:8080", "1", "1");
+        List<Map<String, Object>> tools = t.listTools();
+        assertFalse(tools.isEmpty());
+        java.util.Set<String> names = new java.util.HashSet<>();
+        for (Map<String, Object> tool : tools) {
+            String name = (String) tool.get("name");
+            assertNotNull(name);
+            assertTrue(names.add(name), "工具名唯一: " + name);
+            Map<String, Object> ann = JsonSupport.obj(tool.get("annotations"));
+            assertEquals(Boolean.TRUE, ann.get("readOnlyHint"), name + " 必须只读");
+            assertEquals(Boolean.FALSE, ann.get("destructiveHint"), name + " 不得破坏性");
+            Map<String, Object> schema = JsonSupport.obj(tool.get("inputSchema"));
+            assertEquals("object", schema.get("type"));
+        }
+        assertTrue(names.contains("ads_campaign_summary"));
+        assertTrue(names.contains("ads_campaign_list"));
+        assertTrue(names.contains("product_list"));
+        assertTrue(names.contains("product_pageviews"));
+        assertTrue(names.contains("product_inventory"));
+    }
+
+    @Test
+    void runtimeToolsDiscoverExposesErpToolsAsAvailableReadOnly() {
+        ErpReadOnlyTransport t = new ErpReadOnlyTransport("http://127.0.0.1:8080", "1", "1");
+        RuntimeTools.RuntimeProvider erp = new RuntimeTools.RuntimeProvider(
+            RuntimeTools.ProviderId.ERP, t, null,
+            tool -> Boolean.TRUE.equals(JsonSupport.obj(tool.get("annotations")).get("readOnlyHint")));
+        RuntimeTools tools = RuntimeTools.createRuntimeTools(java.util.List.of(erp));
+        RuntimeTools.DiscoveryResult result = tools.discover("erp");
+        assertFalse(result.tools.isEmpty());
+        int erpCount = 0;
+        for (RuntimeTools.RuntimeTool rt : result.tools) {
+            if (!rt.name.startsWith("erp__")) continue; // skills 工具始终在列，不受 selected 过滤
+            erpCount++;
+            assertEquals(RuntimeTools.Permission.READ, rt.permission);
+            assertEquals(RuntimeTools.Availability.AVAILABLE, rt.availability);
+        }
+        assertTrue(erpCount >= 5, "应至少发现 5 个 ERP 只读工具，实际=" + erpCount);
+    }
+}

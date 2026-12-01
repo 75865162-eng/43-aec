@@ -158,3 +158,15 @@ CREATE TABLE IF NOT EXISTS ai_report_task (
   PRIMARY KEY (id),
   KEY idx_scope (org_id, status, next_retry_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- AI 模型配置：前台配置窗口保存的 apiKey/endpoint/model（全局单条，服务端持有密钥）
+CREATE TABLE IF NOT EXISTS ai_model_settings (
+  scope       VARCHAR(32)   NOT NULL COMMENT '配置域，固定 default',
+  api_key     VARCHAR(2048) NOT NULL DEFAULT '' COMMENT '模型 API Key（服务端持有，前端脱敏）',
+  model       VARCHAR(128)  NOT NULL DEFAULT '' COMMENT '模型名，如 gpt-4o-mini',
+  provider    VARCHAR(64)   NOT NULL DEFAULT '' COMMENT '供应商标识',
+  wire_api    VARCHAR(32)   NOT NULL DEFAULT 'chat_completions' COMMENT 'chat_completions 或 responses',
+  endpoint    VARCHAR(1024) NOT NULL DEFAULT '' COMMENT '模型 API 完整 URL',
+  updated_at  BIGINT        NOT NULL COMMENT '更新时间 epoch ms',
+  PRIMARY KEY (scope)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='AI 模型配置（条条ERP迁移补齐）';

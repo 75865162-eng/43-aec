@@ -8,6 +8,7 @@ import com.wimoor.ai.chat.ChatTypes.ChatAnswer;
 import com.wimoor.ai.chat.ChatTypes.ChatScope;
 import com.wimoor.ai.chat.ConversationRepository;
 import com.wimoor.ai.persistence.HttpLlmClient;
+import com.wimoor.ai.persistence.JdbcModelSettingsStore;
 import com.wimoor.ai.research.ResearchStore;
 import com.wimoor.ai.research.ResearchTypes.ResearchRun;
 import com.wimoor.ai.skill.AiModelSettings;
@@ -43,6 +44,9 @@ public class AiWriteController {
 
     @Autowired(required = false)
     private LlmClient llmClient;
+
+    @Autowired(required = false)
+    private JdbcModelSettingsStore modelSettingsStore;
 
     private void requirePersistence() {
         if (conversationRepository == null) {
@@ -138,12 +142,39 @@ public class AiWriteController {
         return out;
     }
 
-    /** 真实模型直调（诊断用）：需服务端已配置 endpoint/apiKey；不落库、不编排，仅验证 transport 连通。 */
-    @PostMapping("/llm/probe")
-    public Object llmProbe(@RequestBody Map<String, String> body) {
-        if (llmClient == null) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "LLM_TRANSPORT_DISABLED");
+    /** 读取已保存的模型配置（脱敏视图：apiKey 不回传明文）。 */
+    @GetMapping("/llm/settings")
+    public Object getLlmSettings() {
+        if (modelSettingsStore == null)
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "AI_PERSISTENCE_DISABLED");
+        return modelSettingsStore.view();
+    }
+
+    /** 保存模型配置（apiKey/endpoint/model/provider/wireApi）；前端配置窗口调用。 */
+    @PutMapping("/llm/settings")
+    public Object putLlmSettings(@RequestBody Map<String, String> body) {
+        if (modelSettingsStore == null)
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "AI_PERSISTENCE_DISABLED");
         AiModelSettings s = new AiModelSettings(body.get("apiKey"), body.get("model"), body.get("provider"),
                 body.getOrDefault("wireApi", "chat_completions"), body.get("endpoint"));
+        modelSettingsStore.save(s);
+        return modelSettingsStore.view();
+    }
+
+    /** 真实模型直调（诊断用）：未传 apiKey/endpoint 时回退到已保存的配置；不落库、不编排，仅验证 transport 连通。 */
+    @PostMapping("/llm/probe")
+    public Object llmProbe(@RequestBody(required = false) Map<String, String> body) {
+        if (llmClient == null) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "LLM_TRANSPORT_DISABLED");
+        if (body == null) body = new LinkedHashMap<>();
+        AiModelSettings s;
+        if ((body.get("apiKey") == null || body.get("apiKey").isEmpty())
+                && modelSettingsStore != null) {
+            AiModelSettings saved = modelSettingsStore.load();
+            s = saved != null ? saved : new AiModelSettings();
+        } else {
+            s = new AiModelSettings(body.get("apiKey"), body.get("model"), body.get("provider"),
+                    body.getOrDefault("wireApi", "chat_completions"), body.get("endpoint"));
+        }
         try {
             String text = llmClient.call(s, body.getOrDefault("system", "你是一个助手。"), body.getOrDefault("user", "ping"));
             Map<String, Object> out = new LinkedHashMap<>();

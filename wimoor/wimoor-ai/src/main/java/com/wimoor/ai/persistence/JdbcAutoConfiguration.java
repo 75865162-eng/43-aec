@@ -62,6 +62,12 @@ public class JdbcAutoConfiguration {
         return new HttpLlmClient(Duration.ofMillis(timeoutMs));
     }
 
+    /** AI 模型配置持久化存储（apiKey/endpoint/model），供前端配置窗口与 probe/chat 读取。 */
+    @Bean
+    public JdbcModelSettingsStore jdbcModelSettingsStore(JdbcTemplate aiJdbcTemplate) {
+        return new JdbcModelSettingsStore(aiJdbcTemplate);
+    }
+
     @Bean
     public HttpFetcher jdkHttpFetcher(Environment env) {
         String hosts = env.getProperty("ai.http.allowedHosts", "");

@@ -27,6 +27,11 @@ export const aiApi = {
   runStatus: (scope, id) => request.get(`/ai/api/v1/runs/${id}`, { params: scope }),
   cancelRun: (scope, id) => request.post(`/ai/api/v1/runs/${id}/cancel`, {}, { params: scope }),
 
+  // 模型配置（前台配置窗口）：读取为脱敏视图，apiKey 不回传明文
+  getLlmSettings: () => request.get('/ai/api/v1/llm/settings'),
+  saveLlmSettings: (payload) => request.put('/ai/api/v1/llm/settings', payload),
+  llmProbe: (payload) => request.post('/ai/api/v1/llm/probe', payload || {}),
+
   // 积分
   points: (org, user) => request.get('/ai/api/v1/points', { params: { org, user } }),
 
