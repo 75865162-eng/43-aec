@@ -46,7 +46,11 @@ backup_db() {
 for f in "$DIR"/*.sql; do
   [ -f "$f" ] || continue
   name="$(basename "$f")"
-  case "$name" in 00-schema-migrations.sql) continue;; esac
+  # 00 = 迁移表自身初始化；01 = 全量空库建库脚本（含 CREATE DATABASE 与所有表结构）。
+  # 两者都只在首次建库时手动执行，不进入增量迁移的 checksum 校验：
+  # 01-init.sql 会随 schema 演进被修正（如字段扩容），但生产库早已初始化，
+  # 重放无意义且 checksum 漂移会误伤增量部署；对应变更均有 03-15 增量脚本覆盖。
+  case "$name" in 00-schema-migrations.sql|01-init.sql) continue;; esac
   sum="$(sha256sum "$f" | awk '{print $1}')"
   existing="$(docker exec "$MYSQL_C" mysql -uroot "$MYSQL_PWD_ARG" -N \
     -e "SELECT checksum FROM $DB.schema_migrations WHERE version='$name'" 2>/dev/null || true)"
