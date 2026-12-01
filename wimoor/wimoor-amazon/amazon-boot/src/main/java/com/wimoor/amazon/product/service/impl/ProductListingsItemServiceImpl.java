@@ -279,7 +279,7 @@ public class ProductListingsItemServiceImpl implements IProductListingsItemServi
 					}
 		            if( (product.getAsin()==null&&summary.getAsin()!=null)
 		            		||(product.getName()==null&&summary.getItemName()!=null)
-		            		||(!product.getSku().equals(result.getSku()))
+		            		||(!Objects.equals(product.getSku(),result.getSku()))
 		            		||(product.getFnsku()==null&&summary.getFnSku()!=null)
 		            		||(product.getImage()==null&&picture!=null)
 		            		||(product.getPcondition()==null&&summary.getConditionType()!=null&&summary.getConditionType().getValue()!=null)
@@ -287,15 +287,15 @@ public class ProductListingsItemServiceImpl implements IProductListingsItemServi
 		              		||(product.getCreatedate()==null&&summary.getCreatedDate()!=null)
 		              		||(product.getFnsku()==null&&summary.getFnSku()!=null)
 		            		||(product.getStatus()==null&&mystatus!=null)
-		            		||!product.getAsin().equals(summary.getAsin())
+		            		||!Objects.equals(product.getAsin(),summary.getAsin())
 		            		||!(product.getName()!=null&&product.getName().equals(EmojiFilterUtils.filterEmoji(summary.getItemName())))
 		            		||!(product.getFnsku()!=null&&product.getFnsku().equals(summary.getFnSku()))
 		            		||!(product.getPcondition()!=null&&summary.getConditionType()!=null&&product.getPcondition().equals(summary.getConditionType().getValue()))
 		            		||!(product.getTypename()!=null&&product.getTypename().equals(summary.getProductType()))
-		             		||!product.getLastupdate().equals(AmzDateUtils.getDate(summary.getLastUpdatedDate()))
-		             		||!product.getCreatedate().equals(AmzDateUtils.getDate(summary.getCreatedDate()))
-		            		||!product.getStatus().equals(mystatus)
-		            		||(product.getImage()!=null&&product.getImage().toString().equals(picture.getId()))
+		             		||!Objects.equals(product.getLastupdate(),AmzDateUtils.getDate(summary.getLastUpdatedDate()))
+		             		||!Objects.equals(product.getCreatedate(),AmzDateUtils.getDate(summary.getCreatedDate()))
+		            		||!Objects.equals(product.getStatus(),mystatus)
+		            		||(product.getImage()!=null&&picture!=null&&product.getImage().toString().equals(picture.getId()))
 		            		) {
 		            	product.setAsin(summary.getAsin());
 		      			product.setName(EmojiFilterUtils.filterEmoji(summary.getItemName()));
@@ -310,7 +310,7 @@ public class ProductListingsItemServiceImpl implements IProductListingsItemServi
 			      		    product.setImage(new BigInteger(picture.getId()));
 			  		    }
 			      		product.setInvalid(false);
-			      		if(!product.getSku().equals(result.getSku())) {
+			      		if(!Objects.equals(product.getSku(),result.getSku())) {
 			      			product.setSku(result.getSku());
 			      		}
 		      		    product.setStatus(mystatus);
