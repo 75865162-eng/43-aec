@@ -68,6 +68,18 @@ public class JdbcAutoConfiguration {
         return new JdbcModelSettingsStore(aiJdbcTemplate);
     }
 
+    /** 市场数据源 MCP 配置存储（卖家精灵 / 西柚）。 */
+    @Bean
+    public MarketMcpSettingsStore marketMcpSettingsStore(JdbcTemplate aiJdbcTemplate) {
+        return new MarketMcpSettingsStore(aiJdbcTemplate);
+    }
+
+    /** 市场数据源 MCP 真实调用服务（test / tools / call）。 */
+    @Bean
+    public MarketMcpService marketMcpService(MarketMcpSettingsStore marketMcpSettingsStore) {
+        return new MarketMcpService(marketMcpSettingsStore);
+    }
+
     @Bean
     public HttpFetcher jdkHttpFetcher(Environment env) {
         String hosts = env.getProperty("ai.http.allowedHosts", "");

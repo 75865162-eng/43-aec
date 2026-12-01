@@ -9,6 +9,8 @@ import com.wimoor.ai.chat.ChatTypes.ChatScope;
 import com.wimoor.ai.chat.ConversationRepository;
 import com.wimoor.ai.persistence.HttpLlmClient;
 import com.wimoor.ai.persistence.JdbcModelSettingsStore;
+import com.wimoor.ai.persistence.MarketMcpService;
+import com.wimoor.ai.persistence.MarketMcpSettingsStore;
 import com.wimoor.ai.research.ResearchStore;
 import com.wimoor.ai.research.ResearchTypes.ResearchRun;
 import com.wimoor.ai.skill.AiModelSettings;
@@ -47,6 +49,12 @@ public class AiWriteController {
 
     @Autowired(required = false)
     private JdbcModelSettingsStore modelSettingsStore;
+
+    @Autowired(required = false)
+    private MarketMcpSettingsStore marketMcpSettingsStore;
+
+    @Autowired(required = false)
+    private MarketMcpService marketMcpService;
 
     private void requirePersistence() {
         if (conversationRepository == null) {
@@ -187,6 +195,58 @@ public class AiWriteController {
             out.put("error", e.getMessage());
             return out;
         }
+    }
+
+    // ---------- 市场数据源 MCP（卖家精灵 / 西柚，条条 ERP 迁移补齐） ----------
+
+    private String validProvider(String provider) {
+        String p = provider == null ? "" : provider.trim().toLowerCase();
+        if (!MarketMcpSettingsStore.SELLERSPRITE.equals(p) && !MarketMcpSettingsStore.XIYOU.equals(p))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "UNKNOWN_PROVIDER: 仅支持 sellersprite / xiyou");
+        return p;
+    }
+
+    /** 读取市场数据源配置（脱敏视图：密钥不回传明文）。 */
+    @GetMapping("/market-mcp/{provider}/settings")
+    public Object getMarketMcpSettings(@PathVariable String provider) {
+        if (marketMcpSettingsStore == null)
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "AI_PERSISTENCE_DISABLED");
+        return marketMcpSettingsStore.view(validProvider(provider));
+    }
+
+    /** 保存市场数据源配置（密钥留空表示沿用已保存值）。 */
+    @PutMapping("/market-mcp/{provider}/settings")
+    public Object putMarketMcpSettings(@PathVariable String provider, @RequestBody Map<String, Object> body) {
+        if (marketMcpSettingsStore == null)
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "AI_PERSISTENCE_DISABLED");
+        String p = validProvider(provider);
+        Map<String, Object> incoming = body == null ? new LinkedHashMap<>() : body;
+        // 密钥留空时保留原值（与条条 ERP 面板一致）
+        Object key = incoming.get("apiKey");
+        if (key == null || String.valueOf(key).isEmpty()) {
+            Map<String, Object> saved = marketMcpSettingsStore.load(p);
+            if (saved != null) incoming.put("apiKey", saved.get("apiKey"));
+        }
+        if (!incoming.containsKey("serverUrl") || String.valueOf(incoming.get("serverUrl")).isEmpty())
+            incoming.put("serverUrl", MarketMcpSettingsStore.defaultUrl(p));
+        marketMcpSettingsStore.save(p, incoming);
+        return marketMcpSettingsStore.view(p);
+    }
+
+    /** 测试连接：仅 initialize + tools/list，不执行业务工具。 */
+    @PostMapping("/market-mcp/{provider}/test")
+    public Object testMarketMcp(@PathVariable String provider) {
+        if (marketMcpService == null)
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "MARKET_MCP_DISABLED");
+        return marketMcpService.test(validProvider(provider));
+    }
+
+    /** 列出远程只读工具目录（供前端展示 / 研究工作流选择）。 */
+    @GetMapping("/market-mcp/{provider}/tools")
+    public Object listMarketMcpTools(@PathVariable String provider) {
+        if (marketMcpService == null)
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "MARKET_MCP_DISABLED");
+        return marketMcpService.tools(validProvider(provider));
     }
 
     // ---------- 积分 ----------

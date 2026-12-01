@@ -27,6 +27,17 @@ export const aiApi = {
   runStatus: (scope, id) => request.get(`/ai/api/v1/runs/${id}`, { params: scope }),
   cancelRun: (scope, id) => request.post(`/ai/api/v1/runs/${id}/cancel`, {}, { params: scope }),
 
+  // MCP 服务端点（Lili MCP，只读）：注册信息 / JSON-RPC / 工具可用性映射
+  mcpInfo: () => request.get('/ai/api/v1/mcp'),
+  mcpRpc: (payload) => request.post('/ai/api/v1/mcp', payload),
+  mcpMappings: () => request.get('/ai/api/v1/tool-config/mappings'),
+
+  // 市场数据源 MCP（卖家精灵 / 西柚）：配置读写 / 连接测试 / 工具目录
+  marketMcpSettings: (provider) => request.get(`/ai/api/v1/market-mcp/${provider}/settings`),
+  saveMarketMcpSettings: (provider, payload) => request.put(`/ai/api/v1/market-mcp/${provider}/settings`, payload),
+  testMarketMcp: (provider) => request.post(`/ai/api/v1/market-mcp/${provider}/test`),
+  marketMcpTools: (provider) => request.get(`/ai/api/v1/market-mcp/${provider}/tools`),
+
   // 模型配置（前台配置窗口）：读取为脱敏视图，apiKey 不回传明文
   getLlmSettings: () => request.get('/ai/api/v1/llm/settings'),
   saveLlmSettings: (payload) => request.put('/ai/api/v1/llm/settings', payload),

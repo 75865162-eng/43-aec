@@ -41,16 +41,32 @@ public final class LiliTransport implements ResearchTransport {
     private final String authorization;
     private final HttpFetcher fetcher;
     private final long timeoutMs;
+    private final Map<String, String> extraHeaders;
+    private final String secret;
     private String session;
     private String protocol;
     private boolean initialized;
 
     public LiliTransport(String endpoint, String authorization, HttpFetcher fetcher, long timeoutMs) {
+        this(endpoint, authorization, fetcher, timeoutMs, null, null);
+    }
+
+    /**
+     * 通用 MCP transport 构造（条条 ERP 市场数据源迁移补齐）。
+     *
+     * @param extraHeaders 附加请求头，如卖家精灵的 secret-key / X-API-Key；可为 null。
+     * @param secret       需要在响应中检测回显的明文凭证；为 null 时从 authorization 推导。
+     */
+    public LiliTransport(String endpoint, String authorization, HttpFetcher fetcher, long timeoutMs,
+                         Map<String, String> extraHeaders, String secret) {
         validateEndpoint(endpoint);
         this.endpoint = endpoint;
         this.authorization = authorization;
         this.fetcher = fetcher;
         this.timeoutMs = timeoutMs > 0 ? timeoutMs : 30_000L;
+        this.extraHeaders = extraHeaders == null ? Map.of() : new LinkedHashMap<>(extraHeaders);
+        String derived = authorization == null ? null : authorization.replaceFirst("(?i)^Bearer\\s+", "");
+        this.secret = secret != null ? secret : derived;
     }
 
     private static void validateEndpoint(String endpoint) {
@@ -101,6 +117,7 @@ public final class LiliTransport implements ResearchTransport {
         req.headers.put("content-type", "application/json");
         req.headers.put("accept", "application/json, text/event-stream");
         if (authorization != null) req.headers.put("authorization", authorization);
+        req.headers.putAll(extraHeaders);
         if (session != null) req.headers.put("mcp-session-id", session);
         if (protocol != null) req.headers.put("mcp-protocol-version", protocol);
         Map<String, Object> body = new LinkedHashMap<>();
@@ -125,7 +142,6 @@ public final class LiliTransport implements ResearchTransport {
         String text = response.body == null ? "" : response.body;
         if (text.getBytes(StandardCharsets.UTF_8).length > MAX_RESPONSE_BYTES)
             throw new ResearchError("LILI_RESPONSE_TOO_LARGE");
-        String secret = authorization == null ? null : authorization.replaceFirst("(?i)^Bearer\\s+", "");
         if (secret != null && !secret.isEmpty() && text.contains(secret)) throw new ResearchError("LILI_SECRET_ECHO_REJECTED");
         return parseRpc(text, id);
     }
