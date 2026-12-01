@@ -138,7 +138,17 @@ if [ -d "$NEW/deploy/wimoor-p0" ]; then
     cp -a "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ 2>/dev/null \
       || log "[switch] 警告：证书复制到版本目录失败（nginx 可能因缺证书启动失败）" >&2
   else
-    log "[switch] 警告：未找到 SSL 证书，nginx 443 可能无法启动" >&2
+    # 生产走 Cloudflare Tunnel 暴露 8080，源站 443 从不对外使用。
+    # 缺证书时 nginx 会因 ssl_certificate 文件不存在而整体启动失败（连 80 也起不来，
+    # 导致验收 web=0 回滚）。此处降级：从版本内 nginx.conf 移除 443 server 块，
+    # 只保留 80 server，保证 nginx 一定能启动、80/8080 健康检查通过。
+    NGINX_CONF_LOCAL="$NEW/deploy/wimoor-p0/nginx.conf"
+    if [ -f "$NGINX_CONF_LOCAL" ] && grep -q "listen 443 ssl" "$NGINX_CONF_LOCAL" 2>/dev/null; then
+      sed -i '/^# HTTPS (443)/,$d' "$NGINX_CONF_LOCAL" \
+        && log "[switch] 未找到证书，已从 nginx.conf 移除 443 块（生产走 CF Tunnel，仅保留 80）" >&2
+    else
+      log "[switch] 警告：未找到 SSL 证书，nginx 443 可能无法启动" >&2
+    fi
   fi
   # 2) html：nginx 挂载的版本内 deploy/wimoor-p0/html 若为空目录，软链到该版本真实前端 $NEW/html。
   NGINX_HTML="$NEW/deploy/wimoor-p0/html"
