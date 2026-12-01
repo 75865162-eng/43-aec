@@ -379,6 +379,9 @@ public class AmzAdvAuthServiceImpl extends BaseService<AmzAdvAuth> implements IA
 			throw new BizException("店铺组不存在: " + groupid);
 		}
 		AmzAdvAuth advauth = getAdvAuthDisable(groupid, region);
+		// 必须在调用任何 getId() 之前记录是否新记录：BaseObject.getId() 在 id 为空时会自动生成 id，
+		// 若用 advauth.getId()==null 判断，判断动作本身已生成 id，导致新记录永远走 updateAll（影响0行）而无法 insert。
+		boolean isNewAuth = (advauth == null);
 		if (advauth == null) {
 			advauth = new AmzAdvAuth();
 			advauth.setCreatetime(new Date());
@@ -392,7 +395,7 @@ public class AmzAdvAuthServiceImpl extends BaseService<AmzAdvAuth> implements IA
 		advauth.setOpttime(new Date());
 		advauth.setDisable(false);
 		advauth.setDisableTime(null);
-		if (advauth.getId() == null) {
+		if (isNewAuth) {
 			this.save(advauth);
 		} else {
 			this.updateAll(advauth);

@@ -104,7 +104,7 @@
 							<template #default="scope">
 								<div style="padding-left:20px">
 								<div style="padding-bottom:20px">
-									<el-button v-if="scope.row.authid" link type="primary" @click="editCredential(scope.row,item.gname)">编辑凭证</el-button>
+									<el-button v-if="scope.row.authid||scope.row.advid" link type="primary" @click="editCredential(scope.row,item.gname,item.groupid)">编辑凭证</el-button>
 								</div>
 								<div style="padding-bottom:20px">
 									<el-button v-if="scope.row.sellerauth!='2'" @click="deleteByLogic(scope.row.sellerid)" type="danger">停用店铺授权</el-button>
@@ -191,8 +191,8 @@ import Helper from '@/components/header/helper.vue'
 			function advAuth(){
 				authAdvRef.value.show();
 			}
-			function editCredential(row,groupName){
-				editCredentialRef.value.show(row,groupName);
+			function editCredential(row,groupName,groupid){
+				editCredentialRef.value.show(row,groupName,groupid);
 			}
 function getExpireTime(date) {
   const inputDate = new Date(date);

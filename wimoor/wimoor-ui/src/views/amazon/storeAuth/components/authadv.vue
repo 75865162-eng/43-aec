@@ -153,8 +153,10 @@
 			refreshToken: manualForm.refreshToken.trim()
 		}).then((res)=>{
 			manualLoading.value=false
-			manualOk.value = res && (res.code === 200 || res.code === 0)
-			manualResult.value = '配置已保存：'+(res&&res.msg?res.msg:(res&&res.data||''))
+			// 后端真正的结果在 data（如"绑定请求---------绑定成功"），msg 恒为模板默认值"一切ok"，不能据此判断成功
+			const bizMsg = res && res.data ? String(res.data) : ''
+			manualOk.value = res && (res.code === 200 || res.code === 0) && bizMsg.indexOf('绑定成功') >= 0
+			manualResult.value = (manualOk.value ? '配置已保存：' : '保存未生效：') + (bizMsg || (res&&res.msg?res.msg:''))
 			if(manualOk.value) emit('comfirm')
 		}).catch((err)=>{
 			manualLoading.value=false

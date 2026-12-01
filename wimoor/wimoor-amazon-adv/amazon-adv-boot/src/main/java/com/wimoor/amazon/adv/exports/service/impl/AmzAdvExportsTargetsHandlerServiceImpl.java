@@ -57,7 +57,31 @@ public class AmzAdvExportsTargetsHandlerServiceImpl implements IAmzAdvExportsHan
         List<AmzAdvKeywords> listAmzAdvKeywords=new ArrayList<AmzAdvKeywords>();
         List<AmzAdvProductTarge> listAmzAdvProductTarge=new ArrayList<AmzAdvProductTarge>();
 
+        // 分批落库：targets 快照（US 4.2MB/9.6万条、CA 10.5MB/二十余万条）原实现把全部对象载入 12 个 List、
+        // 读完才一次性 insert，在 adv 服务 -Xmx480m 堆下触发 OutOfMemoryError。
+        // 每 200 条 insert 并清空 List：BATCH_SIZE=1000 时 CA 10.5MB 大文件即使串行解析仍 OOM，进一步降低峰值驻留对象。
+        // 各 insertBatch 均带 ON DUPLICATE KEY UPDATE（幂等 upsert），分批或重试都不会产生重复数据。
+        final int BATCH_SIZE = 200;
+        int processed = 0;
+        Runnable flushBatch = new Runnable() {
+            public void run() {
+                if (!listAmzAdvProductTargeNegativaSD.isEmpty()) { amzAdvProductTargeNegativaSDMapper.insertBatch(listAmzAdvProductTargeNegativaSD); listAmzAdvProductTargeNegativaSD.clear(); }
+                if (!listAmzAdvProductTargeSD.isEmpty()) { amzAdvProductTargeSDMapper.insertBatch(listAmzAdvProductTargeSD); listAmzAdvProductTargeSD.clear(); }
+                if (!listAmzAdvKeywordsNegativaHsa.isEmpty()) { amzAdvKeywordsNegativaHsaMapper.insertBatch(listAmzAdvKeywordsNegativaHsa); listAmzAdvKeywordsNegativaHsa.clear(); }
+                if (!listAmzAdvProductTargeNegativaHsa.isEmpty()) { amzAdvProductTargeNegativaHsaMapper.insertBatch(listAmzAdvProductTargeNegativaHsa); listAmzAdvProductTargeNegativaHsa.clear(); }
+                if (!listAmzAdvKeywordsHsa.isEmpty()) { amzAdvKeywordsHsaMapper.insertBatch(listAmzAdvKeywordsHsa); listAmzAdvKeywordsHsa.clear(); }
+                if (!listAmzAdvProductTargeHsa.isEmpty()) { amzAdvProductTargeHsaMapper.insertBatch(listAmzAdvProductTargeHsa); listAmzAdvProductTargeHsa.clear(); }
+                if (!listAmzAdvKeywordsNegativa.isEmpty()) { amzAdvKeywordsNegativaMapper.insertBatch(listAmzAdvKeywordsNegativa); listAmzAdvKeywordsNegativa.clear(); }
+                if (!listAmzAdvCampKeywordsNegativa.isEmpty()) { amzAdvCampKeywordsNegativaMapper.insertBatch(listAmzAdvCampKeywordsNegativa); listAmzAdvCampKeywordsNegativa.clear(); }
+                if (!listAmzAdvProductTargeNegativa.isEmpty()) { amzAdvProductTargeNegativaMapper.insertBatch(listAmzAdvProductTargeNegativa); listAmzAdvProductTargeNegativa.clear(); }
+                if (!listAmzAdvCampProductTargeNegativa.isEmpty()) { amzAdvCampProductTargeNegativaMapper.insertBatch(listAmzAdvCampProductTargeNegativa); listAmzAdvCampProductTargeNegativa.clear(); }
+                if (!listAmzAdvKeywords.isEmpty()) { amzAdvKeywordsMapper.insertBatch(listAmzAdvKeywords); listAmzAdvKeywords.clear(); }
+                if (!listAmzAdvProductTarge.isEmpty()) { amzAdvProductTargeMapper.insertBatch(listAmzAdvProductTarge); listAmzAdvProductTarge.clear(); }
+            }
+        };
+
         while(jsonReader.hasNext()){
+            if (++processed % BATCH_SIZE == 0) { flushBatch.run(); }
             String elem = jsonReader.readString();
             JSONObject item = GeneralUtil.getJsonObject(elem);
             String state=item.getString("state");
@@ -142,42 +166,8 @@ public class AmzAdvExportsTargetsHandlerServiceImpl implements IAmzAdvExportsHan
 //        amzAdvCampProductTargeNegativaMapper.insertBatch(listAmzAdvCampProductTargeNegativa);
 //        amzAdvKeywordsMapper.insertBatch(listAmzAdvKeywords);
 //        amzAdvProductTargeMapper.insertBatch(listAmzAdvProductTarge);
-        if (listAmzAdvProductTargeNegativaSD != null && listAmzAdvProductTargeNegativaSD.size() > 0) {
-            amzAdvProductTargeNegativaSDMapper.insertBatch(listAmzAdvProductTargeNegativaSD);
-        }
-        if (listAmzAdvProductTargeSD != null && listAmzAdvProductTargeSD.size() > 0) {
-            amzAdvProductTargeSDMapper.insertBatch(listAmzAdvProductTargeSD);
-        }
-        if (listAmzAdvKeywordsNegativaHsa != null && listAmzAdvKeywordsNegativaHsa.size() > 0) {
-            amzAdvKeywordsNegativaHsaMapper.insertBatch(listAmzAdvKeywordsNegativaHsa);
-        }
-        if (listAmzAdvProductTargeNegativaHsa != null && listAmzAdvProductTargeNegativaHsa.size() > 0) {
-            amzAdvProductTargeNegativaHsaMapper.insertBatch(listAmzAdvProductTargeNegativaHsa);
-        }
-        if (listAmzAdvKeywordsHsa != null && listAmzAdvKeywordsHsa.size() > 0) {
-            amzAdvKeywordsHsaMapper.insertBatch(listAmzAdvKeywordsHsa);
-        }
-        if (listAmzAdvProductTargeHsa != null && listAmzAdvProductTargeHsa.size() > 0) {
-            amzAdvProductTargeHsaMapper.insertBatch(listAmzAdvProductTargeHsa);
-        }
-        if (listAmzAdvKeywordsNegativa != null && listAmzAdvKeywordsNegativa.size() > 0) {
-            amzAdvKeywordsNegativaMapper.insertBatch(listAmzAdvKeywordsNegativa);
-        }
-        if (listAmzAdvCampKeywordsNegativa != null && listAmzAdvCampKeywordsNegativa.size() > 0) {
-            amzAdvCampKeywordsNegativaMapper.insertBatch(listAmzAdvCampKeywordsNegativa);
-        }
-        if (listAmzAdvProductTargeNegativa != null && listAmzAdvProductTargeNegativa.size() > 0) {
-            amzAdvProductTargeNegativaMapper.insertBatch(listAmzAdvProductTargeNegativa);
-        }
-        if (listAmzAdvCampProductTargeNegativa != null && listAmzAdvCampProductTargeNegativa.size() > 0) {
-            amzAdvCampProductTargeNegativaMapper.insertBatch(listAmzAdvCampProductTargeNegativa);
-        }
-        if (listAmzAdvKeywords != null && listAmzAdvKeywords.size() > 0) {
-            amzAdvKeywordsMapper.insertBatch(listAmzAdvKeywords);
-        }
-        if (listAmzAdvProductTarge != null && listAmzAdvProductTarge.size() > 0) {
-            amzAdvProductTargeMapper.insertBatch(listAmzAdvProductTarge);
-        }
+        // 尾部不足 BATCH_SIZE 的剩余记录，最后一次 flush
+        flushBatch.run();
         return num;
     }
 

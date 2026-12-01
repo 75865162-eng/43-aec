@@ -616,11 +616,12 @@ public class HttpClientUtil {
 		// 设置连接超时时间为10秒
 		builder.connectTimeout(10, TimeUnit.SECONDS);
 
-		// 设置读取超时时间为30秒
-		builder.readTimeout(30, TimeUnit.SECONDS);
+		// 设置读取超时时间为300秒：targets 等大文件（实测 41MB/9.6万条）在 30 秒内读不完，
+		// 触发 InterruptedIOException + JSONException 导致快照解析永久 error
+		builder.readTimeout(300, TimeUnit.SECONDS);
 
-		// 设置写入超时时间为30秒（如果你需要进行POST或PUT请求，并且需要设置写入超时）
-		builder.writeTimeout(30, TimeUnit.SECONDS);
+		// 设置写入超时时间为300秒
+		builder.writeTimeout(300, TimeUnit.SECONDS);
 		OkHttpClient okHttpClient = builder.build();
 		Response response = okHttpClient.newCall(signedRequest).execute();
 

@@ -36,8 +36,8 @@
             and recordType= #{recordType,jdbcType=CHAR}
         </if>
         and (expires &gt; now() or expires is null)
-		and treat_number&lt;3
-        and requesttime&gt;=DATE_ADD(now(),INTERVAL -48 HOUR)
+		and treat_number&lt;10
+        and requesttime&gt;=DATE_ADD(now(),INTERVAL -72 HOUR)
 		and (status='IN_PROGRESS' or status='SUCCESS' or status='PROCESSING'  or status='COMPLETED')
  		and (treat_status is null or treat_status='error' or treat_status='')
         order by requesttime asc
@@ -52,8 +52,8 @@
             and recordType= #{recordType,jdbcType=CHAR}
         </if>
         and (expires &gt; now() or expires is null)
-        and treat_number&lt;3
-        and requesttime&gt;=DATE_ADD(now(),INTERVAL -48 HOUR)
+        and treat_number&lt;10
+        and requesttime&gt;=DATE_ADD(now(),INTERVAL -72 HOUR)
         and region='NA'
         and (status='IN_PROGRESS' or status='SUCCESS' or status='PROCESSING'  or status='COMPLETED')
         and (treat_status is null or treat_status='error' or treat_status='')

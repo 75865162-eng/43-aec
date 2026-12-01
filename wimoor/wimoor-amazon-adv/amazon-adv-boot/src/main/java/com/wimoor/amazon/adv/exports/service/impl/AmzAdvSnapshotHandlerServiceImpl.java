@@ -238,8 +238,9 @@ public class AmzAdvSnapshotHandlerServiceImpl implements IAmzAdvSnapshotHandlerS
 			try {
 				List<AmzAdvSnapshot> list1 = amzAdvSnapshotMapper.selectAvailableByAdTypeNA( null,
 						CampaignType.all);
+				// 串行解析后单个任务需顺序处理多个文件，waitSecond 400→1800 避免大文件未处理完就被超时取消
 				AdvUtils.executThreadForAdv( getReadSnapShotRunnable(list1),
-						"readSnapshotNA" + AdvResponseRecordType.campaign + CampaignType.all,2,30);
+						"readSnapshotNA" + AdvResponseRecordType.campaign + CampaignType.all,2,1800);
 			}catch(Exception e) {
 				e.printStackTrace();
 			}
@@ -250,8 +251,9 @@ public class AmzAdvSnapshotHandlerServiceImpl implements IAmzAdvSnapshotHandlerS
 		try {
 			List<AmzAdvSnapshot> list1 = amzAdvSnapshotMapper.selectAvailableByAdType( null,
 					CampaignType.all);
+			// 串行解析后单个任务需顺序处理多个文件，waitSecond 400→1800 避免大文件未处理完就被超时取消
 			AdvUtils.executThreadForAdv( getReadSnapShotRunnable(list1),
-					"readSnapshot" + AdvResponseRecordType.campaign + CampaignType.all,5,30);
+					"readSnapshot" + AdvResponseRecordType.campaign + CampaignType.all,5,1800);
 		}catch(Exception e) {
 			e.printStackTrace();
 		}
@@ -318,17 +320,23 @@ public class AmzAdvSnapshotHandlerServiceImpl implements IAmzAdvSnapshotHandlerS
 	 */
 	public 	List<Runnable> readSnapShotThread(final List<Map<String, Object>> list) {
 		List<Runnable> runs=new ArrayList<Runnable>();
-		for(Map<String, Object> map : list) {
-			runs.add(new Runnable() {
-			           public void run() {
+		if(list==null||list.isEmpty()){
+			return runs;
+		}
+		// 串行落库：原实现为每个快照生成一个 Runnable，executThreadForAdv 把它们全部并发提交到近无限线程池
+		// （corePoolSize=1000/maxPoolSize=20000）。US 4.2MB 与 CA 10.5MB 大文件同时下载解析，内存叠加撑爆
+		// -Xmx480m 堆触发 OOM。改为只提交一个 Runnable、内部顺序处理所有快照，保证同一时刻仅解析一个文件。
+		runs.add(new Runnable() {
+		           public void run() {
+					   for(Map<String, Object> map : list) {
 						   try{
 							   readSnapshot(map);
 						   }catch(Exception e){
 							   e.printStackTrace();
 						   }
-				        }
-			   });  
-		}
+					   }
+			        }
+		   });
 		return runs;
 	}
 
