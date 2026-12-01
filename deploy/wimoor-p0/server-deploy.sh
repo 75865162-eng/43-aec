@@ -150,12 +150,24 @@ if [ -d "$NEW/deploy/wimoor-p0" ]; then
       log "[switch] 警告：未找到 SSL 证书，nginx 443 可能无法启动" >&2
     fi
   fi
-  # 2) html：nginx 挂载的版本内 deploy/wimoor-p0/html 若为空目录，软链到该版本真实前端 $NEW/html。
+  # 2) html：start-all.sh 用 $NEW/deploy/wimoor-p0 作为 compose 目录，nginx 挂载 ./html
+  # 即 $NGINX_HTML；而前端产物实际在 $NEW/html。必须让 $NGINX_HTML 指向 $NEW/html，
+  # 否则 nginx 挂载空目录 → web=0 验收失败回滚。原逻辑只在"空目录"时软链，若该路径
+  # 是占位目录/非空/不存在则遗漏，导致新版本前端挂载源错误。这里统一处理。
   NGINX_HTML="$NEW/deploy/wimoor-p0/html"
-  if [ -d "$NEW/html" ] && [ -d "$NGINX_HTML" ] && [ ! -L "$NGINX_HTML" ] \
-     && [ -z "$(ls -A "$NGINX_HTML" 2>/dev/null)" ]; then
-    rmdir "$NGINX_HTML" 2>/dev/null && ln -sfn "$NEW/html" "$NGINX_HTML" \
-      && log "[switch] nginx html 挂载源已软链到 $NEW/html"
+  if [ -d "$NEW/html" ] && [ ! -L "$NGINX_HTML" ]; then
+    if [ -d "$NGINX_HTML" ]; then
+      # 非空占位目录先备份再移除，避免误删；空目录直接移除。
+      if [ -n "$(ls -A "$NGINX_HTML" 2>/dev/null)" ]; then
+        mv -Tf "$NGINX_HTML" "${NGINX_HTML}.pre-ci" 2>/dev/null || true
+      else
+        rmdir "$NGINX_HTML" 2>/dev/null || true
+      fi
+    fi
+    if [ ! -e "$NGINX_HTML" ]; then
+      ln -sfn "$NEW/html" "$NGINX_HTML" \
+        && log "[switch] nginx html 挂载源已软链到 $NEW/html"
+    fi
   fi
 fi
 # 前端：把 nginx 挂载源软链指向新版本的 html 目录。
