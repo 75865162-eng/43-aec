@@ -90,6 +90,13 @@ public class ReportAmzSalesAndTrafficBusinessServiceImpl extends ReportServiceIm
 					if(sku==null||sku.trim().length()==0) {
 						sku=childAsin!=null&&childAsin.trim().length()>0?childAsin:parentAsin;
 					}
+					// sku/childAsin/parentAsin 均为空时无法标识ASIN,写入NOT NULL的SKU列必然失败,跳过该行避免整批回滚
+					if(sku==null||sku.trim().length()==0) {
+						continue;
+					}
+					if(childAsin==null) {
+						childAsin="";
+					}
 					JSONObject salesByAsin=itemjson.getJSONObject("salesByAsin");
 					JSONObject trafficByAsin=itemjson.getJSONObject("trafficByAsin");
 					Integer unitsOrdered = salesByAsin.getInteger("unitsOrdered");
