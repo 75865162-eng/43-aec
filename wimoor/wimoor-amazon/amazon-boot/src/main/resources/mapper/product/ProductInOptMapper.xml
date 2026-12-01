@@ -43,7 +43,7 @@
 					and amazonAuthid=#{amazonauthid,jdbcType=CHAR}
 					and marketplaceid=#{marketplaceid,jdbcType=CHAR}
 			group by amazonAuthid,marketplaceid,sku
-		) v on v.amazonAuthid=i.amazonauthid and v.marketplaceid=i.marketplaceid and v.sku=i.sku
+		) v on v.amazonAuthid=i.amazonauthid and v.marketplaceid=i.marketplaceid and v.sku=i.asin
 		set  
 		o.session_day7=v.Sessions,
 		o.session_rate7=v.unitsOrdered/case when ifnull(v.Sessions,1)=0 then 1 else ifnull(v.Sessions,1) end ,
@@ -68,7 +68,7 @@
 					   and amazonAuthid=#{amazonauthid,jdbcType=CHAR}
 					   and marketplaceid=#{marketplaceid,jdbcType=CHAR}
 				  group by amazonAuthid,marketplaceid,sku
-		) v on v.amazonAuthid=i.amazonAuthid and v.marketplaceid=i.marketplaceid and v.sku=i.sku
+		) v on v.amazonAuthid=i.amazonAuthid and v.marketplaceid=i.marketplaceid and v.sku=i.asin
 	 left join t_product_in_ses o on o.pid=i.id
 	 where o.pid is null  
 	 and i.amazonAuthid=#{amazonauthid,jdbcType=CHAR}

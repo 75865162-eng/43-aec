@@ -44,7 +44,6 @@ public class ReportAmzSalesAndTrafficBusinessServiceImpl extends ReportServiceIm
 			  body.setReportType(myReportType());
 			  body.setDataStartTime(AmzDateUtils.getOffsetDateTimeUTC(myStart));
 			  body.setDataEndTime(AmzDateUtils.getOffsetDateTimeUTC(myEnd));
-			  body.setDataStartTime(body.getDataEndTime());
 			  ReportOptions reportOptions=getMyOptions();
 			  if(reportOptions!=null) {
 				body.setReportOptions(reportOptions);  
