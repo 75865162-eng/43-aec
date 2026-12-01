@@ -295,10 +295,10 @@ jobs:
           # 30 秒内必须明确连接结果，失败快速退出
           timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=8 \
             -o ConnectionAttempts=2 -o StrictHostKeyChecking=yes \
-            -i ~/.ssh/id_ed25519 root@"$HOST" 'echo "[ssh] 连接成功"' \
+            -i ~/.ssh/id_ed25519 ubuntu@"$HOST" 'echo "[ssh] 连接成功"' \
             || { echo "[ssh] 连接失败（30秒内）" >&2; exit 1; }
           # 增量传输依赖 rsync；缺失则回退 scp（在上传步骤判定）
-          if timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=8 -i ~/.ssh/id_ed25519 root@"$HOST" \
+          if timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=8 -i ~/.ssh/id_ed25519 ubuntu@"$HOST" \
               'command -v rsync >/dev/null 2>&1 && echo yes || echo no' | grep -qx yes; then
             echo "HAS_RSYNC=yes" >> "$GITHUB_ENV"
           else
@@ -316,22 +316,22 @@ jobs:
           # server-deploy.sh 从此处 cp 到 releases/<sha> 版本目录；暂存目录本身不随版本清理删除。
           STAGE="$ROOT_DIR/.incoming"
           SSHOPT="-o ConnectTimeout=8 -o BatchMode=yes -i ~/.ssh/id_ed25519"
-          timeout 20 ssh $SSHOPT root@"$HOST" "mkdir -p $STAGE"
+          timeout 20 ssh $SSHOPT ubuntu@"$HOST" "mkdir -p $STAGE"
           if [ "${HAS_RSYNC:-no}" = "yes" ]; then
             # 增量传输：--checksum 按内容比对（fat jar 每次重编时间戳都变，不能靠 mtime），
             # 未变化的 jar 字节相同直接跳过；--delete 清掉不再需要的文件。
             echo "[upload] rsync 增量同步（--checksum，只传变化字节）"
             timeout 300 rsync -a --checksum --delete -e "ssh $SSHOPT" \
-              bundle/ root@"$HOST":"$STAGE/" \
-              || { echo "[upload] rsync 失败，回退 scp 全量" >&2; timeout 300 scp $SSHOPT -r bundle/. root@"$HOST":"$STAGE/"; }
+              bundle/ ubuntu@"$HOST":"$STAGE/" \
+              || { echo "[upload] rsync 失败，回退 scp 全量" >&2; timeout 300 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"; }
           else
             echo "[upload] 服务器无 rsync，回退 scp 全量"
-            timeout 300 scp $SSHOPT -r bundle/. root@"$HOST":"$STAGE/"
+            timeout 300 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"
           fi
           echo "[upload] 上传完成，暂存目录大小："
-          timeout 20 ssh $SSHOPT root@"$HOST" "du -sh $STAGE 2>/dev/null || echo n/a"
+          timeout 20 ssh $SSHOPT ubuntu@"$HOST" "du -sh $STAGE 2>/dev/null || echo n/a"
           echo "[deploy] 远程部署"
-          timeout 180 ssh $SSHOPT root@"$HOST" \
+          timeout 180 ssh $SSHOPT ubuntu@"$HOST" \
             "bash $STAGE/deploy/wimoor-p0/server-deploy.sh $STAGE $ROOT_DIR"
 
       - name: 拉取部署报告并写入 Summary
@@ -343,7 +343,7 @@ jobs:
           set -uo pipefail
           R="${REMOTE_DIR:-/opt/wimoor}/logs/report-last.json"
           timeout 20 scp -o ConnectTimeout=8 -o BatchMode=yes \
-            -i ~/.ssh/id_ed25519 root@"$HOST":"$R" deployment-report.json 2>/dev/null || true
+            -i ~/.ssh/id_ed25519 ubuntu@"$HOST":"$R" deployment-report.json 2>/dev/null || true
           if [ -f deployment-report.json ]; then
             {
               echo "## 部署报告"
