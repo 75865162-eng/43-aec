@@ -86,11 +86,15 @@ public class ReportAmzSalesAndTrafficBusinessServiceImpl extends ReportServiceIm
 					JSONObject itemjson = salesAndTrafficByAsin.getJSONObject(i);
 					String parentAsin=itemjson.getString("parentAsin");
 					String childAsin=itemjson.getString("childAsin");
-					String sku=itemjson.getString("sku");
+					String reportSku=itemjson.getString("sku");
+					// 汇总SQL约定 pageviews.SKU 列存ASIN(v.sku=i.asin)。报表新增sku字段后若直接写SKU值,
+					// 会导致ASIN落到childAsin列、SKU列变成 SellerSKU,与约定不一致致汇总匹配0条。
+					// 统一优先取ASIN写SKU列(childAsin>parentAsin),报表sku仅作最后兜底。
+					String sku=childAsin!=null&&childAsin.trim().length()>0?childAsin:parentAsin;
 					if(sku==null||sku.trim().length()==0) {
-						sku=childAsin!=null&&childAsin.trim().length()>0?childAsin:parentAsin;
+						sku=reportSku;
 					}
-					// sku/childAsin/parentAsin 均为空时无法标识ASIN,写入NOT NULL的SKU列必然失败,跳过该行避免整批回滚
+					// 三者均为空时无法标识ASIN,写入NOT NULL的SKU列必然失败,跳过该行避免整批回滚
 					if(sku==null||sku.trim().length()==0) {
 						continue;
 					}
