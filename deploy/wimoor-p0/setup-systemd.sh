@@ -18,25 +18,28 @@ mkdir -p "$LOGS"
 # 服务清单：名称 | jar 相对路径 | 额外 JVM/应用参数
 # 端口由各服务自身配置决定；actuator 非全量可用，健康检查用网关 8080 入口。
 # 注意：必须用数组逐行声明；`read -r -a SERVICES <<EOF` 只读第一行，曾导致只生成 gateway 一个 unit。
+# jar 路径统一指向 CI 产物稳定目录 $CURRENT/jars/（产物名与 jar-scope.sh 第三列、
+# server-deploy.sh 的版本目录布局一致）。旧的 wimoor/.../target/xxx.jar 在部署包里
+# 根本不存在，是历史上必须手工添加 override.conf 硬编码 release hash 的根因，已废弃。
 SERVICES=(
-"gateway|wimoor-gateway/target/wimoor-gateway.jar|"
-"admin|wimoor-admin/admin-boot/target/admin-boot.jar|"
-"erp|wimoor-erp/erp-boot/target/erp-boot.jar|"
-"amazon|wimoor-amazon/amazon-boot/target/amazon-boot.jar|"
-"amazon-adv|wimoor-amazon-adv/amazon-adv-boot/target/amazon-adv-boot.jar|"
-"finance|wimoor-finance/target/wimoor-finance.jar|"
-"data|wimoor-data/target/wimoor-data.jar|"
-"gen|wimoor-gen/target/wimoor-gen.jar|"
-"quote|wimoor-quote/quote-boot/target/quote-boot.jar|"
-# AI 服务：jar 版本名为 wimoor-ai-2.0.0.jar；端口 8110 需显式指定；
+"gateway|jars/wimoor-gateway.jar|"
+"admin|jars/admin-boot.jar|"
+"erp|jars/erp-boot.jar|"
+"amazon|jars/amazon-boot.jar|"
+"amazon-adv|jars/amazon-adv-boot.jar|"
+"finance|jars/wimoor-finance.jar|"
+"data|jars/wimoor-data.jar|"
+"gen|jars/wimoor-gen.jar|"
+"quote|jars/quote-boot.jar|"
+# AI 服务：CI 产物重命名为 wimoor-ai.jar；端口 8110 需显式指定；
 # jdbc url 含 & 必须用单引号包裹整个参数，不能用反斜杠转义（systemd 会把 \ 当字面量传入导致 utf8\ 编码错误）。
-"ai|wimoor-ai/target/wimoor-ai-2.0.0.jar|--server.port=8110 --ai.persistence=jdbc '--ai.datasource.url=jdbc:mysql://127.0.0.1:13306/db_ai?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai' --ai.datasource.username=root --ai.datasource.password=123456"
+"ai|jars/wimoor-ai.jar|--server.port=8110 --ai.persistence=jdbc '--ai.datasource.url=jdbc:mysql://127.0.0.1:13306/db_ai?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai' --ai.datasource.username=root --ai.datasource.password=123456"
 )
 
 JAVA_HOME_BIN=/usr/lib/jvm/java-11-openjdk-amd64/bin/java
 [ -x "$JAVA_HOME_BIN" ] || JAVA_HOME_BIN="$(command -v java)"
 
-echo "[systemd] 生成 unit，jar 根目录: $CURRENT/wimoor"
+echo "[systemd] 生成 unit，jar 根目录: $CURRENT/jars"
 
 for entry in "${SERVICES[@]}"; do
   IFS='|' read -r name jar extra <<< "$entry"
@@ -52,7 +55,7 @@ Type=simple
 User=root
 WorkingDirectory=$CURRENT/wimoor
 Environment=JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
-ExecStart=$JAVA_HOME_BIN -Xmx480m -XX:+UseSerialGC -XX:MaxMetaspaceSize=180m -Dspring.profiles.active=dev -DNACOS_SERVER_ADDR=127.0.0.1:8848 -jar $CURRENT/wimoor/$jar $extra
+ExecStart=$JAVA_HOME_BIN -Xmx480m -XX:+UseSerialGC -XX:MaxMetaspaceSize=180m -Dspring.profiles.active=dev -DNACOS_SERVER_ADDR=127.0.0.1:8848 -jar $CURRENT/$jar $extra
 ExecStop=/bin/kill -TERM \$MAINPID
 KillMode=mixed
 TimeoutStopSec=30
@@ -65,6 +68,21 @@ StandardError=append:$LOGS/$name.err.log
 WantedBy=multi-user.target
 EOF
   echo "  生成 $unit"
+done
+
+# 规范化历史手工 override.conf 里硬编码的 release hash jar 路径。
+# 背景：早期 unit 的 jar 路径错误，运维把 jar 放进 releases/<hash>/jars/ 并加
+# override.conf 覆盖 ExecStart；这会让每次新版本部署后服务仍加载旧 hash 的 jar，
+# 造成"升级不生效/图片修复回退"。统一替换为 current 稳定路径，保留文件里原有
+# JVM 参数（如 amazon-adv 的 G1GC 调优）不变，幂等。
+for odir in /etc/systemd/system/wimoor-*.service.d; do
+  [ -d "$odir" ] || continue
+  ov="$odir/override.conf"
+  [ -f "$ov" ] || continue
+  if grep -qE "$ROOT/releases/[0-9a-f]+/jars" "$ov"; then
+    sed -i -E "s#$ROOT/releases/[0-9a-f]+/jars#$CURRENT/jars#g" "$ov"
+    echo "[systemd] 已规范化 override: $ov"
+  fi
 done
 
 systemctl daemon-reload
