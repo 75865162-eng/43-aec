@@ -226,7 +226,9 @@ jobs:
           set -euo pipefail
           cd bundle
           # 对部署包内所有文件生成校验清单（排除清单自身），生产端 sha256sum -c 校验。
-          find . -type f ! -name 'SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          # 注意：actions/upload-artifact@v4 默认忽略 dot 文件（如 .gitignore），
+          # 因此这里也必须排除隐藏文件，否则清单包含上传后并不存在的 .gitignore，导致生产端校验失败。
+          find . -type f ! -name 'SHA256SUMS' ! -name '.*' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           # services 数组：仅 svc 档且非空时填入，部署端据此增量重启；否则空数组=全量。
           SVCS_JSON="[]"
           if [ "$CHANGE_TIER" = "svc" ] && [ -n "$CHANGE_SERVICES" ]; then
@@ -241,7 +243,7 @@ jobs:
             "change_types": "$CHANGE_TYPES",
             "services": $SVCS_JSON,
             "jar_count": $(find jars -name '*.jar' | wc -l),
-            "files": $(find . -type f ! -name 'SHA256SUMS' | wc -l)
+            "files": $(find . -type f ! -name 'SHA256SUMS' ! -name '.*' | wc -l)
           }
           EOF
           echo "=== 部署包结构 ==="
