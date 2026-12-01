@@ -239,7 +239,7 @@ public class AmzAdvSnapshotHandlerServiceImpl implements IAmzAdvSnapshotHandlerS
 				List<AmzAdvSnapshot> list1 = amzAdvSnapshotMapper.selectAvailableByAdTypeNA( null,
 						CampaignType.all);
 				AdvUtils.executThreadForAdv( getReadSnapShotRunnable(list1),
-						"readSnapshotNA" + AdvResponseRecordType.campaign + CampaignType.all,2,30);
+						"readSnapshotNA" + AdvResponseRecordType.campaign + CampaignType.all,2,400);
 			}catch(Exception e) {
 				e.printStackTrace();
 			}
@@ -251,7 +251,7 @@ public class AmzAdvSnapshotHandlerServiceImpl implements IAmzAdvSnapshotHandlerS
 			List<AmzAdvSnapshot> list1 = amzAdvSnapshotMapper.selectAvailableByAdType( null,
 					CampaignType.all);
 			AdvUtils.executThreadForAdv( getReadSnapShotRunnable(list1),
-					"readSnapshot" + AdvResponseRecordType.campaign + CampaignType.all,5,30);
+					"readSnapshot" + AdvResponseRecordType.campaign + CampaignType.all,5,400);
 		}catch(Exception e) {
 			e.printStackTrace();
 		}
