@@ -7,9 +7,8 @@
 	  <el-divider v-if="!border" direction="vertical"></el-divider>
 	  <span v-else class="m-r-8"></span>
 	  <el-select   v-model="marketplaceid"  :size="selectSize"  placeholder="全部国家" @change="marketChange">
-	        <el-option  v-for="item in marketList"  :key="item.id"  :label="item.name"  :value="item.id"   >
-				{{item.name}}
-				<span v-if="item.ftype">-{{item.ftype}}</span>
+	        <el-option  v-for="item in marketList"  :key="item.id"  :label="siteLabel(item)"  :value="item.id"   >
+				{{siteLabel(item)}}
 	        </el-option>
 	  </el-select>
 	  </div>
@@ -124,6 +123,13 @@
 	
 	function marketChange(val){
 		emit("change",getData())
+	}
+	// 站点展示统一为国家代码 US/CA/MX（后端已返回 market 字段），不再显示 xxx-seller
+	function siteLabel(item){
+		if(item.market){
+			return item.market;
+		}
+		return item.name;
 	}
 	function getData(){
 		sessionStorage.setItem("ad_group_com_groupid",state.groupid);

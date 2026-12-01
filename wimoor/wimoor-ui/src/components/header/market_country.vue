@@ -1,6 +1,6 @@
 <template>
 	  <el-select   v-model="country" style="width: 100px"  :multiple="multiple"  placeholder="全部国家" @change="marketChange">
-	        <el-option  v-for="item in marketList"   :key="item.market"  :label="item.name" :value="item.market"   >
+	        <el-option  v-for="item in marketList"   :key="item.market"  :label="item.market||item.name" :value="item.market"   >
 	        </el-option>
 	  </el-select>
 </template>
