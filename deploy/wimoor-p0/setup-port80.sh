@@ -4,7 +4,7 @@
 # 零中断：用 iptables REDIRECT，不动正在运行的服务；systemd unit 保证重启后仍生效。
 set -euo pipefail
 
-RULE_DESC="wimoor port80->8080 redirect (Cloudflare origin)"
+RULE_DESC="AEC port80->8080 redirect (Cloudflare origin)"
 
 install_redirect() {
   if ! iptables -t nat -C PREROUTING -p tcp --dport 80 -j REDIRECT --to-ports 8080 2>/dev/null; then
@@ -19,10 +19,10 @@ install_redirect() {
 install_redirect
 
 # 2) 持久化：systemd oneshot，开机自动确保规则存在
-UNIT=/etc/systemd/system/wimoor-port80.service
+UNIT=/etc/systemd/system/aec-port80.service
 cat > "$UNIT" <<'EOF'
 [Unit]
-Description=Wimoor port 80 to 8080 redirect (Cloudflare origin)
+Description=AEC port 80 to 8080 redirect (Cloudflare origin)
 After=network-online.target docker.service
 Wants=network-online.target
 
@@ -36,8 +36,8 @@ ExecStop=/bin/bash -c 'iptables -t nat -D PREROUTING -p tcp --dport 80 -j REDIRE
 WantedBy=multi-user.target
 EOF
 systemctl daemon-reload
-systemctl enable wimoor-port80 >/dev/null 2>&1 || true
-systemctl start wimoor-port80
+systemctl enable aec-port80 >/dev/null 2>&1 || true
+systemctl start aec-port80
 echo "已安装并启用 systemd unit: $UNIT"
 
 # 3) 验证

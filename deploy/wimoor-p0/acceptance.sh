@@ -78,7 +78,7 @@ fi
 # 6) Worker（Java 栈无独立进程，检查内嵌任务的宿主服务进程存活）
 SVC_COUNT=0
 for svc in gateway admin erp amazon finance data gen quote ai amazon-adv; do
-  systemctl is-active --quiet "wimoor-$svc" 2>/dev/null && SVC_COUNT=$((SVC_COUNT+1)) || true
+  systemctl is-active --quiet "aec-$svc" 2>/dev/null && SVC_COUNT=$((SVC_COUNT+1)) || true
 done
 if [ "$SVC_COUNT" -gt 0 ]; then
   result "worker" PASS "systemd 活跃服务=$SVC_COUNT（任务内嵌于 boot 服务）"
