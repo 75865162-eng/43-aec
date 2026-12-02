@@ -1,5 +1,7 @@
 server:
-  port: 8102
+  # nginx location /ai/api 固定转发到 8110；此前默认 8102 导致新 jar 与 nginx 端口错位，
+  # 请求永远落到遗留的旧 ai 进程（8110），market-mcp 等新端点 404。统一为 8110。
+  port: 8110
 
 spring:
   application:

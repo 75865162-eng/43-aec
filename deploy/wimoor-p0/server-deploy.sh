@@ -25,6 +25,12 @@ mkdir -p "$RELEASES" "$LOG_DIR"
 
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 
+# privkey.pem 常以 root:root 600 落地（certbot/setup-https），ubuntu 普通用户无法读取。
+# 证书复制统一走此函数：先试普通 cp，失败则 sudo -n 提权复制（本机 sudo 免密已配置）。
+cp_cert() {
+  cp -a "$@" 2>/dev/null || sudo -n cp -a "$@" 2>/dev/null
+}
+
 # ---- 耗时采集与报告 ----
 T0=$(date +%s)
 declare -A STAGE_T
@@ -137,7 +143,7 @@ if [ -d "$NEW/deploy/wimoor-p0" ]; then
       for src in "$OLD_TARGET_CERTS/$f" "$ROOT/certs/$f" \
                  "/home/ubuntu/tt/deploy/wimoor-p0/certs/$f" "$(dirname "$HTML_LINK")/certs/$f" \
                  "$LE_LIVE_CERTS/$f"; do
-        [ -n "$src" ] && [ -f "$src" ] && cp -a "$src" "$CERTS_LIVE/$f" 2>/dev/null && break
+        [ -n "$src" ] && [ -f "$src" ] && cp_cert "$src" "$CERTS_LIVE/$f" && break
       done
     fi
     # 终极兜底：从正在运行的 nginx 容器导出（容器当前挂载的证书一定是生效中的）。
@@ -151,18 +157,18 @@ if [ -d "$NEW/deploy/wimoor-p0" ]; then
   NGINX_CERTS="$NEW/deploy/wimoor-p0/certs"
   if [ -f "$CERTS_LIVE/fullchain.pem" ] && [ -f "$CERTS_LIVE/privkey.pem" ]; then
     mkdir -p "$NGINX_CERTS"
-    cp -a "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ 2>/dev/null \
+    cp_cert "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ \
       || log "[switch] 警告：证书复制到版本目录失败（nginx 可能因缺证书启动失败）" >&2
   else
     # 证书缺失会导致 nginx 因 ssl_certificate 文件不存在整体启动失败（连 80 也起不来 → web=0 回滚）。
     # 先尽力从旧版本目录再取一次（回滚链路上 OLD_TARGET 可能有证书）。
     for f in fullchain.pem privkey.pem; do
       if [ ! -f "$CERTS_LIVE/$f" ] && [ -n "$OLD_TARGET_CERTS" ] && [ -f "$OLD_TARGET_CERTS/$f" ]; then
-        cp -a "$OLD_TARGET_CERTS/$f" "$CERTS_LIVE/$f" 2>/dev/null || true
+        cp_cert "$OLD_TARGET_CERTS/$f" "$CERTS_LIVE/$f" || true
       fi
     done
     if [ -f "$CERTS_LIVE/fullchain.pem" ] && [ -f "$CERTS_LIVE/privkey.pem" ]; then
-      mkdir -p "$NGINX_CERTS" && cp -a "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ 2>/dev/null || true
+      mkdir -p "$NGINX_CERTS" && cp_cert "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ || true
       log "[switch] 证书已从当前运行版本目录补齐到新版本" >&2
     else
       # 最终兜底：所有权威/历史路径均无证书时，从版本内 nginx.conf 移除 443 server 块。
