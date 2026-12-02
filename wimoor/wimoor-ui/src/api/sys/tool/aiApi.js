@@ -1,7 +1,7 @@
 import request from "@/utils/request.js";
 
 /**
- * AEC-AI 能力模块 API（对接 /ai/api/v1/*，服务端口 8102，经 nginx/vite 代理）。
+ * AEC-AI 能力模块 API（对接 /ai/api/v1/*，服务端口 8110，经 nginx/vite 代理）。
  * 只读端点无需租户参数；写端点需 org/workspace/user（生产由网关注入鉴权）。
  */
 export const aiApi = {
@@ -27,14 +27,19 @@ export const aiApi = {
   runStatus: (scope, id) => request.get(`/ai/api/v1/runs/${id}`, { params: scope }),
   cancelRun: (scope, id) => request.post(`/ai/api/v1/runs/${id}/cancel`, {}, { params: scope }),
 
+  // AEC AI 问答：一次请求完成 准备消息→建Run→编排器调用模型→落库 全链路
+  chat: (scope, payload) => request.post('/ai/api/v1/chat', payload, { params: scope }),
+
   // MCP 服务端点（Lili MCP，只读）：注册信息 / JSON-RPC / 工具可用性映射
   mcpInfo: () => request.get('/ai/api/v1/mcp'),
   mcpRpc: (payload) => request.post('/ai/api/v1/mcp', payload),
   mcpMappings: () => request.get('/ai/api/v1/tool-config/mappings'),
 
-  // 市场数据源 MCP（卖家精灵 / 西柚）：配置读写 / 连接测试 / 工具目录
+  // 市场数据源 MCP（卖家精灵 / 西柚 / 任意自定义）：列表 / 配置读写 / 连接测试 / 工具目录 / 删除
+  listMarketMcp: () => request.get('/ai/api/v1/market-mcp/list'),
   marketMcpSettings: (provider) => request.get(`/ai/api/v1/market-mcp/${provider}/settings`),
   saveMarketMcpSettings: (provider, payload) => request.put(`/ai/api/v1/market-mcp/${provider}/settings`, payload),
+  deleteMarketMcpSettings: (provider) => request.delete(`/ai/api/v1/market-mcp/${provider}/settings`),
   testMarketMcp: (provider) => request.post(`/ai/api/v1/market-mcp/${provider}/test`),
   marketMcpTools: (provider) => request.get(`/ai/api/v1/market-mcp/${provider}/tools`),
 

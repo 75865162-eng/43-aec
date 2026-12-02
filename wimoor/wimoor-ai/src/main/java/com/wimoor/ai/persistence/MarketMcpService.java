@@ -11,7 +11,7 @@ import com.wimoor.ai.research.LiliTransport;
 import com.wimoor.ai.research.ResearchTypes;
 
 /**
- * 市场数据源 MCP 服务（条条 ERP 迁移补齐）。
+ * 市场数据源 MCP 服务（AEC 迁移补齐）。
  *
  * <p>基于已移植的 {@link LiliTransport}（initialize → notifications/initialized → tools/list → tools/call，
  * 含 SSE 解析、会话保持、密文回显保护）真实调用卖家精灵 / 西柚的远程 MCP。
@@ -34,8 +34,11 @@ public final class MarketMcpService {
         Map<String, String> extra = new LinkedHashMap<>();
         String secret = key;
         if (MarketMcpSettingsStore.SELLERSPRITE.equals(provider)) {
-            // 卖家精灵：header 名固定 secret-key（官网契约），同时带 auth/x-api 兼容不同版本
-            authorization = "Bearer " + key;
+            // 卖家精灵官网契约：仅用 secret-key header 鉴权。
+            // 不可同时带 Authorization: Bearer —— 服务端会返回 AUTH_CREDENTIAL_CONFLICT(400)。
+            // 故此处 authorization 传 null（LiliTransport 不加 authorization header），
+            // secret 仍显式传入以保持响应回显保护。X-API-Key 为兼容旧版本保留。
+            authorization = null;
             extra.put("secret-key", key);
             extra.put("X-API-Key", key);
         } else {

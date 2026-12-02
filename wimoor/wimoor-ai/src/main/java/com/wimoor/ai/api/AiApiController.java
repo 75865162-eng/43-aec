@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 /**
- * wimoor-ai 对外 HTTP 入口（对应条条 ERP 的 /api/lili、/api/skills、/api/selection-research、
+ * AEC AI 对外 HTTP 入口（对应AEC 的 /api/lili、/api/skills、/api/selection-research、
  * /api/ai/chat/data-sources 的只读能力部分）。
  *
  * <p>全部端点为只读：返回真实移植后的技能目录 / 数据源配置 / 指标计算 / manifest 版本。

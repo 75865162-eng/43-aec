@@ -19,7 +19,7 @@ import java.util.Set;
 
 /**
  * 真实 IO 自动装配：仅当 {@code ai.persistence=jdbc} 时生效。
- * 默认（memory）不加载此类，wimoor-ai 保持纯内存低内存启动，200 测试与冒烟不受影响。
+ * 默认（memory）不加载此类，AEC AI 保持纯内存低内存启动，200 测试与冒烟不受影响。
  */
 @Configuration
 @ConditionalOnProperty(name = "ai.persistence", havingValue = "jdbc")
@@ -59,13 +59,15 @@ public class JdbcAutoConfiguration {
     @Bean
     public LlmClient httpLlmClient(Environment env) {
         long timeoutMs = Long.parseLong(env.getProperty("ai.llm.timeoutMs", "60000"));
-        return new HttpLlmClient(Duration.ofMillis(timeoutMs));
+        // ToGo API 要求的固定请求头；可通过环境变量覆盖为空或其它值。
+        String actorAuthorization = env.getProperty("ai.llm.actorAuthorization", "local-image-extension");
+        return new HttpLlmClient(Duration.ofMillis(timeoutMs), actorAuthorization);
     }
 
     /** AI 模型配置持久化存储（apiKey/endpoint/model），供前端配置窗口与 probe/chat 读取。 */
     @Bean
-    public JdbcModelSettingsStore jdbcModelSettingsStore(JdbcTemplate aiJdbcTemplate) {
-        return new JdbcModelSettingsStore(aiJdbcTemplate);
+    public JdbcModelSettingsStore jdbcModelSettingsStore(JdbcTemplate aiJdbcTemplate, Environment env) {
+        return new JdbcModelSettingsStore(aiJdbcTemplate, env);
     }
 
     /** 市场数据源 MCP 配置存储（卖家精灵 / 西柚）。 */

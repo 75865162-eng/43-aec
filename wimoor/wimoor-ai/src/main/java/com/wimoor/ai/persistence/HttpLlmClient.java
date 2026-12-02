@@ -23,11 +23,16 @@ public final class HttpLlmClient implements LlmClient {
     private final HttpClient http;
     private final ObjectMapper mapper = new ObjectMapper();
     private final Duration timeout;
+    /** 可选的请求头（如 ToGo API 需要的 x-openai-actor-authorization），由部署方注入。 */
+    private final String actorAuthorization;
 
     public HttpLlmClient() { this(Duration.ofSeconds(60)); }
 
-    public HttpLlmClient(Duration timeout) {
+    public HttpLlmClient(Duration timeout) { this(timeout, null); }
+
+    public HttpLlmClient(Duration timeout, String actorAuthorization) {
         this.timeout = timeout;
+        this.actorAuthorization = actorAuthorization;
         this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
     }
 
@@ -39,12 +44,14 @@ public final class HttpLlmClient implements LlmClient {
         String body = settings.isChatCompletions()
                 ? chatCompletionsBody(settings, system, user)
                 : responsesBody(settings, system, user);
-        HttpRequest req = HttpRequest.newBuilder(URI.create(settings.getEndpoint()))
+        HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(settings.getEndpoint()))
                 .timeout(timeout)
                 .header("Content-Type", "application/json")
-                .header("Authorization", "Bearer " + settings.getApiKey())
-                .POST(HttpRequest.BodyPublishers.ofString(body))
-                .build();
+                .header("Authorization", "Bearer " + settings.getApiKey());
+        if (actorAuthorization != null && !actorAuthorization.isEmpty()) {
+            builder.header("x-openai-actor-authorization", actorAuthorization);
+        }
+        HttpRequest req = builder.POST(HttpRequest.BodyPublishers.ofString(body)).build();
         try {
             HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
             if (resp.statusCode() < 200 || resp.statusCode() >= 300) {

@@ -159,7 +159,7 @@ public final class Runner implements SkillRunner {
     /** 与 runner.ts 的 systemInstructions 等价的严格约束提示。 */
     static String systemInstructions(SkillView view, String body, String dataContext) {
         StringBuilder sb = new StringBuilder();
-        sb.append("你是条条 ERP 的运营分析助手，基于给定 Skill 定义与可用的本地数据事实，输出分析报告。\n");
+        sb.append("你是 AEC 的运营分析助手，基于给定 Skill 定义与可用的本地数据事实，输出分析报告。\n");
         sb.append("严格约束：\n");
         sb.append("1. 只能使用下方『本地数据事实』中实际提供的数值；没有提供的事实一律写 ").append(NEEDS_DATA)
                 .append("，严禁编造、估算或补零。\n");

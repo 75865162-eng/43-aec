@@ -265,10 +265,10 @@ if [ "$USE_SYSTEMD" -eq 1 ]; then
   else
     # 只优雅重启受影响服务（SIGTERM），未变更服务保持运行。
     for svc in $RESTART_SVCS; do
-      systemctl stop "wimoor-$svc" 2>/dev/null || true
+      systemctl stop "aec-$svc" 2>/dev/null || true
     done
     for svc in $RESTART_SVCS; do
-      systemctl start "wimoor-$svc" 2>/dev/null || true
+      systemctl start "aec-$svc" 2>/dev/null || true
     done
     log "[start] systemd 重启完成: $RESTART_SVCS"
   fi
@@ -357,8 +357,8 @@ if [ "$ok" -ne 1 ] || [ "$AC_OK" -ne 1 ]; then
     if [ "$USE_SYSTEMD" -eq 1 ]; then
       # 回滚重启范围与部署一致；ui 档无后端变更则无需回滚后端。
       for svc in $RESTART_SVCS; do
-        systemctl stop "wimoor-$svc" 2>/dev/null || true
-        systemctl start "wimoor-$svc" 2>/dev/null || true
+        systemctl stop "aec-$svc" 2>/dev/null || true
+        systemctl start "aec-$svc" 2>/dev/null || true
       done
     elif [ -n "$RESTART_SVCS" ]; then
       bash "$OLD_TARGET/deploy/wimoor-p0/start-all.sh" 9>&- > "$LOG_DIR/rollback-$SHA.log" 2>&1 || true
@@ -384,7 +384,7 @@ find "$RELEASES" -mindepth 1 -maxdepth 1 -type d | sort -r | awk -v keep="$KEEP_
   in_use=false
   if [ "$USE_SYSTEMD" -eq 1 ]; then
     for svc in gateway admin erp amazon amazon-adv finance data gen quote ai; do
-      pid=$(systemctl show "wimoor-$svc" --property=MainPID --value 2>/dev/null || echo 0)
+      pid=$(systemctl show "aec-$svc" --property=MainPID --value 2>/dev/null || echo 0)
       cwd=$(readlink -f "/proc/$pid/cwd" 2>/dev/null || true)
       case "$cwd" in "$old"|"$old"/*) in_use=true ;; esac
     done

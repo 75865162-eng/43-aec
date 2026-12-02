@@ -52,7 +52,7 @@ public final class LiliTransport implements ResearchTransport {
     }
 
     /**
-     * 通用 MCP transport 构造（条条 ERP 市场数据源迁移补齐）。
+     * 通用 MCP transport 构造（AEC 市场数据源迁移补齐）。
      *
      * @param extraHeaders 附加请求头，如卖家精灵的 secret-key / X-API-Key；可为 null。
      * @param secret       需要在响应中检测回显的明文凭证；为 null 时从 authorization 推导。

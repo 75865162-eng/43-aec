@@ -51,12 +51,16 @@
         <div class="card-header">
           <div>
             <span class="title">市场数据源 MCP</span>
-            <span class="subtitle">卖家精灵 / 西柚：配置密钥后可测试连接并查看远程只读工具目录</span>
+            <span class="subtitle">卖家精灵 / 西柚 / 自定义：配置密钥后可测试连接、查看工具目录，可新增和删除</span>
           </div>
-          <el-button :loading="marketLoading" @click="loadAllMarket">刷新</el-button>
+          <div>
+            <el-button type="primary" size="small" @click="openAddMarket">新增 MCP</el-button>
+            <el-button :loading="marketLoading" @click="loadAllMarket">刷新</el-button>
+          </div>
         </div>
       </template>
-      <el-tabs v-model="marketTab">
+      <el-empty v-if="!marketProviders.length" description="暂无 MCP 配置，点击右上角「新增 MCP」添加" />
+      <el-tabs v-model="marketTab" v-else>
         <el-tab-pane v-for="p in marketProviders" :key="p.key" :label="p.label" :name="p.key">
           <el-alert type="info" :closable="false" show-icon class="tip">
             {{ p.tip }}
@@ -89,6 +93,7 @@
               <el-button type="primary" :loading="marketSaving[p.key]" @click="saveMarket(p.key)">保存配置</el-button>
               <el-button :loading="marketTesting[p.key]" @click="testMarket(p.key)">测试连接</el-button>
               <el-button :loading="marketToolsLoading[p.key]" @click="loadMarketTools(p.key)">查看工具目录</el-button>
+              <el-button type="danger" plain :loading="marketDeleting[p.key]" @click="deleteMarket(p.key)">删除配置</el-button>
             </el-form-item>
           </el-form>
           <el-alert v-if="marketResult[p.key]" :type="marketResult[p.key].ok ? 'success' : 'error'" :closable="false" show-icon class="result">
@@ -155,12 +160,37 @@
         </el-descriptions-item>
       </el-descriptions>
     </el-dialog>
+
+    <el-dialog v-model="addVisible" title="新增 MCP 数据源" width="520px">
+      <el-form :model="addForm" label-width="110px" class="form">
+        <el-form-item label="provider 标识" required>
+          <el-input v-model="addForm.provider" placeholder="小写字母/数字/下划线/中划线，最长 32 位，如 mcp_custom" />
+          <div class="hint">唯一标识，保存后不可修改（删除后可重新添加）</div>
+        </el-form-item>
+        <el-form-item label="显示名称">
+          <el-input v-model="addForm.label" placeholder="如：自定义数据源" />
+        </el-form-item>
+        <el-form-item label="密钥标签">
+          <el-input v-model="addForm.keyLabel" placeholder="如：API Key / Token" />
+        </el-form-item>
+        <el-form-item label="MCP 端点">
+          <el-input v-model="addForm.serverUrl" placeholder="https://example.com/mcp" />
+        </el-form-item>
+        <el-form-item label="提示说明">
+          <el-input v-model="addForm.tip" placeholder="选填，配置页展示的说明" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="addVisible = false">取消</el-button>
+        <el-button type="primary" :loading="addSaving" @click="addMarket">确定新增</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { aiApi } from '@/api/sys/tool/aiApi.js'
 
 const loading = ref(false)
@@ -190,7 +220,7 @@ async function load() {
     const [h, i, r] = await Promise.all([
       aiApi.health(), aiApi.mcpInfo(),
       aiApi.mcpRpc({ jsonrpc: '2.0', id: 'mcp-ui-init', method: 'initialize',
-        params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'wimoor-ui', version: '1.0.0' } } })
+        params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'aec-ui', version: '1.0.0' } } })
     ])
     health.value = h
     info.scope = i?.scope || ''
@@ -212,7 +242,7 @@ async function testConnection() {
   probeResult.value = null
   try {
     const r = await aiApi.mcpRpc({ jsonrpc: '2.0', id: 'mcp-ui-probe', method: 'initialize',
-      params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'wimoor-ui', version: '1.0.0' } } })
+      params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'aec-ui', version: '1.0.0' } } })
     if (r?.error) {
       probeResult.value = { ok: false, message: 'MCP 返回错误：' + (r.error.message || JSON.stringify(r.error)) }
     } else {
@@ -244,33 +274,58 @@ function copy(text) {
   }
 }
 
-// ---------- 市场数据源 MCP（卖家精灵 / 西柚） ----------
-const marketTab = ref('sellersprite')
-const marketProviders = [
-  { key: 'sellersprite', label: '卖家精灵 SellerSprite', keyLabel: 'secret-key',
+// ---------- 市场数据源 MCP（卖家精灵 / 西柚 / 任意自定义） ----------
+// 预设 provider 的展示元数据；自定义 provider 用通用文案兜底
+const PRESET_META = {
+  sellersprite: { label: '卖家精灵 SellerSprite', keyLabel: 'secret-key',
     defaultUrl: 'https://mcp.sellersprite.com/v2/mcp',
     keyPlaceholder: '填写卖家精灵 MCP 密钥（secret-key）',
-    tip: '在卖家精灵数据开放平台创建 MCP 密钥；header 固定 secret-key。V1 的 /mcp 将于 2026-12-08 停服，请用 V2 地址。' },
-  { key: 'xiyou', label: '西柚洞察 XianYou', keyLabel: 'MCP Token',
+    tip: 'header 固定 secret-key；官网 V1 /mcp 将于 2026-12-08 停服，请用 V2 地址。' },
+  xiyou: { label: '西柚洞察 XiYou', keyLabel: 'MCP Token',
     defaultUrl: 'https://mcp.xydc.com/mcp',
     keyPlaceholder: '填写西柚 MCP Token（不含 Bearer 前缀）',
-    tip: '在西柚洞察开放平台创建 MCP Token，粘贴 Token 本身，不加 Bearer 前缀。' },
-]
+    tip: '粘贴 Token 本身，不加 Bearer 前缀。' },
+}
+function metaFor(key, saved) {
+  const preset = PRESET_META[key] || {}
+  return {
+    key,
+    label: preset.label || saved?.label || key,
+    keyLabel: preset.keyLabel || 'API Key',
+    defaultUrl: preset.defaultUrl || saved?.serverUrl || '',
+    keyPlaceholder: preset.keyPlaceholder || '填写密钥',
+    tip: preset.tip || saved?.tip || '自定义 MCP 数据源；若服务端要求特定鉴权 header，请联系管理员。',
+  }
+}
+
+const marketTab = ref('')
+const marketProviders = ref([])
 const marketLoading = ref(false)
-const market = reactive({
-  sellersprite: reactive({ enabled: false, serverUrl: '', apiKey: '', marketplace: 'US', timeoutSeconds: 30, protocolVersion: 'streamableHttp', configured: false, hasApiKey: false }),
-  xiyou: reactive({ enabled: false, serverUrl: '', apiKey: '', marketplace: 'US', timeoutSeconds: 30, protocolVersion: 'streamableHttp', configured: false, hasApiKey: false }),
-})
-const marketSaving = reactive({ sellersprite: false, xiyou: false })
-const marketTesting = reactive({ sellersprite: false, xiyou: false })
-const marketToolsLoading = reactive({ sellersprite: false, xiyou: false })
-const marketResult = reactive({ sellersprite: null, xiyou: null })
-const marketToolList = reactive({ sellersprite: [], xiyou: [] })
+const market = reactive({})
+const marketSaving = reactive({})
+const marketTesting = reactive({})
+const marketToolsLoading = reactive({})
+const marketDeleting = reactive({})
+const marketResult = reactive({})
+const marketToolList = reactive({})
+
+// 新增弹窗
+const addVisible = ref(false)
+const addSaving = ref(false)
+const addForm = reactive({ provider: '', label: '', keyLabel: '', serverUrl: '', tip: '' })
+
+function ensureKey(key) {
+  if (!market[key]) market[key] = reactive({ enabled: false, serverUrl: '', apiKey: '', marketplace: 'US', timeoutSeconds: 30, protocolVersion: 'streamableHttp', configured: false, hasApiKey: false })
+  for (const bag of [marketSaving, marketTesting, marketToolsLoading, marketDeleting, marketResult, marketToolList]) {
+    if (!(key in bag)) bag[key] = (bag === marketResult ? null : bag === marketToolList ? [] : false)
+  }
+}
 
 function applyMarket(key, v) {
+  ensureKey(key)
   Object.assign(market[key], {
     enabled: !!v?.enabled,
-    serverUrl: v?.serverUrl || marketProviders.find(p => p.key === key).defaultUrl,
+    serverUrl: v?.serverUrl || (PRESET_META[key]?.defaultUrl || ''),
     apiKey: '', // 密钥永不回填
     marketplace: v?.marketplace || 'US',
     timeoutSeconds: v?.timeoutSeconds || 30,
@@ -283,13 +338,72 @@ function applyMarket(key, v) {
 async function loadAllMarket() {
   marketLoading.value = true
   try {
-    const [s, x] = await Promise.all([aiApi.marketMcpSettings('sellersprite'), aiApi.marketMcpSettings('xiyou')])
-    applyMarket('sellersprite', s)
-    applyMarket('xiyou', x)
+    const rows = await aiApi.listMarketMcp()
+    const list = Array.isArray(rows) ? rows : []
+    marketProviders.value = list.map(r => metaFor(r.provider, r))
+    for (const r of list) ensureKey(r.provider)
+    // 逐条读取脱敏视图（含 hasApiKey/configured）；list 接口本身不回传这些
+    await Promise.all(list.map(async r => {
+      try { applyMarket(r.provider, await aiApi.marketMcpSettings(r.provider)) }
+      catch (e) { applyMarket(r.provider, r) }
+    }))
+    if (!marketProviders.value.find(p => p.key === marketTab.value)) {
+      marketTab.value = marketProviders.value[0]?.key || ''
+    }
   } catch (e) {
     ElMessage.error('读取市场数据源配置失败：' + (e?.message || e))
   } finally {
     marketLoading.value = false
+  }
+}
+
+function openAddMarket() {
+  Object.assign(addForm, { provider: '', label: '', keyLabel: '', serverUrl: '', tip: '' })
+  addVisible.value = true
+}
+
+async function addMarket() {
+  const key = (addForm.provider || '').trim().toLowerCase()
+  if (!/^[a-z0-9_-]{1,32}$/.test(key)) {
+    ElMessage.warning('provider 仅允许小写字母、数字、下划线、中划线，长度 1-32')
+    return
+  }
+  if (marketProviders.value.find(p => p.key === key)) {
+    ElMessage.warning('该 provider 已存在')
+    return
+  }
+  addSaving.value = true
+  try {
+    await aiApi.saveMarketMcpSettings(key, {
+      enabled: false, serverUrl: addForm.serverUrl || '', apiKey: '',
+      marketplace: 'US', timeoutSeconds: 30, protocolVersion: 'streamableHttp',
+    })
+    addVisible.value = false
+    ElMessage.success('已新增 ' + key + '，请填写密钥并保存')
+    await loadAllMarket()
+    marketTab.value = key
+  } catch (e) {
+    ElMessage.error('新增失败：' + (e?.message || e))
+  } finally {
+    addSaving.value = false
+  }
+}
+
+async function deleteMarket(key) {
+  try {
+    await ElMessageBox.confirm(`确认删除 MCP「${key}」的配置？删除后不可恢复。`, '删除确认', { type: 'warning' })
+  } catch (_) { return }
+  marketDeleting[key] = true
+  marketResult[key] = null
+  try {
+    await aiApi.deleteMarketMcpSettings(key)
+    ElMessage.success('已删除 ' + key)
+    await loadAllMarket()
+  } catch (e) {
+    marketResult[key] = { ok: false, message: e?.message || String(e) }
+    ElMessage.error('删除失败：' + (e?.message || e))
+  } finally {
+    marketDeleting[key] = false
   }
 }
 

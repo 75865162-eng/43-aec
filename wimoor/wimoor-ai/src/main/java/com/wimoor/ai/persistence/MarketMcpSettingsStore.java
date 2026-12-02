@@ -6,7 +6,7 @@ import java.util.Map;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
- * 市场数据源 MCP 配置存储（条条 ERP 迁移补齐）。
+ * 市场数据源 MCP 配置存储（AEC 迁移补齐）。
  *
  * <p>保存卖家精灵 / 西柚的 MCP 连接配置（端点、密钥、站点、超时、协议）。
  * 全局单条按 provider 区分（scope='sellersprite' / 'xiyou'）。密钥为服务端持有，
@@ -51,6 +51,31 @@ public final class MarketMcpSettingsStore {
                 + "protocol_version=VALUES(protocol_version),updated_at=VALUES(updated_at)",
                 provider, bool(s.get("enabled")), str(s.get("serverUrl")), str(s.get("apiKey")),
                 str(s.get("marketplace")), integer(s.get("timeoutSeconds"), 30), str(s.get("protocolVersion")), now);
+    }
+
+    /** 列出全部已保存配置（仅 provider 列表，供管理页动态渲染）。 */
+    public java.util.List<Map<String, Object>> list() {
+        try {
+            return jdbc.query("SELECT provider,enabled,server_url,marketplace,timeout_seconds,protocol_version,updated_at "
+                    + "FROM ai_market_mcp_settings ORDER BY provider", (rs, rowNum) -> {
+                Map<String, Object> m = new LinkedHashMap<>();
+                m.put("provider", rs.getString("provider"));
+                m.put("enabled", rs.getBoolean("enabled"));
+                m.put("serverUrl", rs.getString("server_url"));
+                m.put("marketplace", rs.getString("marketplace"));
+                m.put("timeoutSeconds", rs.getInt("timeout_seconds"));
+                m.put("protocolVersion", rs.getString("protocol_version"));
+                m.put("updatedAt", rs.getLong("updated_at"));
+                return m;
+            });
+        } catch (Exception e) {
+            return java.util.Collections.emptyList();
+        }
+    }
+
+    /** 删除一条配置（幂等）。 */
+    public void delete(String provider) {
+        jdbc.update("DELETE FROM ai_market_mcp_settings WHERE provider=?", provider);
     }
 
     /** 脱敏视图：apiKey 只标记是否已配置，绝不回传明文。 */
