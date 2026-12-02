@@ -116,9 +116,20 @@ quote|wimoor/wimoor-quote/quote-boot/target/quote-boot.jar|quote-boot.jar
 ai|wimoor/wimoor-ai/target/wimoor-ai-2.0.0.jar|wimoor-ai.jar
 EOF
 [ "$(find "$BUNDLE/jars" -name '*.jar' | wc -l)" -eq 10 ] || fail "jar 数量不足 10"
-# 品牌改造后 systemd(aec-ai.service) 指向 aec-ai.jar，而 start-all.sh 仍按 wimoor-ai.jar 查找；
-# 两条启动路径命名不一致会导致其中一条拿到旧 jar（新 API 404）。此处同时产出别名，两端都命中新版本。
-cp "$BUNDLE/jars/wimoor-ai.jar" "$BUNDLE/jars/aec-ai.jar"
+# 品牌改造后 systemd(aec-*.service) 的 ExecStart 指向 aec-*.jar，而构建产出的是
+# wimoor-gateway/finance/data/gen/ai.jar（其余服务 jar 名本就与 systemd 一致）。
+# 命名不一致会导致 systemd 重启时 "Unable to access jarfile aec-*.jar" 反复失败
+# （旧版本目录恰好残留别名才能侥幸启动，一旦换目录即暴露）。此处为全部别名服务
+# 同时产出 aec-*.jar，保证 systemd 与 start-all.sh 两条启动路径都命中新版本。
+while IFS='|' read -r real alias; do
+  cp "$BUNDLE/jars/$real" "$BUNDLE/jars/$alias"
+done <<'EOF'
+wimoor-ai.jar|aec-ai.jar
+wimoor-gateway.jar|aec-gateway.jar
+wimoor-finance.jar|aec-finance.jar
+wimoor-data.jar|aec-data.jar
+wimoor-gen.jar|aec-gen.jar
+EOF
 # 前端 html（从 CI 推送的 dist tar 解压）
 # CI 打包命令为 tar -czf wimoor-ui-dist.tar.gz dist，包内顶层是 dist/ 目录；
 # 历史手动包则不带顶层目录。两种格式都兼容：若解压出 html/dist/ 则上移一层，
