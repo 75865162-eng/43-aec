@@ -1,0 +1,11 @@
+{
+  "apis": [
+    {
+      "st": 200,
+      "m": "POST",
+      "url": "/ai/api/v1/chat?org=system&ws=default&user=admin",
+      "b": "{\"duplicate\":false,\"conversationId\":\"5980e3aa343b4b8496584ebcbbd88662\",\"runId\":\"fe34d9e4dca14df484e49ca2edaec1cc\",\"answer\":{\"text\":\"目前没有可用的数据查询工具，无法核实美国站最近7天的销售额。\",\"skill\":null,\"tools\":[],\"providers\":[],\"coverage\":[\"未能查询；日期范围、时区与币种均无法确认\"],\"skipped\":[\"未查询销售数据，原因：当前没有可用工具\"],\"model\":\"gpt-6-astra\",\"runId\":\"fe34d9e4dca14df484e49ca2edaec1cc\"}}"
+    }
+  ],
+  "answer": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 AEC AI 问答多轮编排 · 受控只读工具 · 真实模型推理 服务状态未知 新对话 我 美国站最近7天的销售额是多少？ AEC 助手 目前没有可用的数据查询工具，无法核实美国站最近7天的销售额。 范围：未能查询；日期范围、时区与币种均无法确认 发送 租户标识（一般由网关注入，可手动指定）："
+}

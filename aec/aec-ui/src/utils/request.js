@@ -258,6 +258,11 @@ request.interceptors.response.use(
 		if (response.config.responseType === 'blob') {
 			return res
 		}
+		// AEC AI 模块返回裸 JSON（无 code 包装，如 chat 的 answer / skills 数组），直接放行，
+		// 避免被下方 code==200 校验误判为业务失败并 reject（导致前端显示 [object Object]）。
+		if (response.config.url && response.config.url.indexOf('/ai/api/') >= 0) {
+			return res
+		}
 		// 兼容服务端返回的字符串数据
 		if (typeof res === 'string') {
 			if (res == "noauth") {

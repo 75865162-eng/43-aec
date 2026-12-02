@@ -1,0 +1,517 @@
+{
+  "generatedAt": "2026-12-02T22:01:26.029Z",
+  "total": 21,
+  "summary": {
+    "OK": 21
+  },
+  "results": [
+    {
+      "g": "产品域",
+      "name": "商品分析",
+      "path": "/amazon/sale/listing",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/sale/listing",
+      "class": "OK",
+      "dom": {
+        "textLen": 4645,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 店铺 不限 Aecob 站点 不限 美国 加拿大 墨西哥 巴西 欧洲(不含UK) 产品销售状态 产品负责人 未隐藏 ASIN 父ASIN SKU 指数过滤 重置 同步商品 批量同步FBA库存 批量修改负责人 批量修改商品价格 批量修改销售状态 批量同步商品 批量下载本地SKU信息 图片 产品信",
+        "tableRows": 34,
+        "hasEmptyState": false,
+        "interactives": 132
+      },
+      "api": {
+        "total": 18,
+        "ok": 18,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "产品域",
+      "name": "商品搜索",
+      "path": "/amazon/listing/catalog",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/listing/catalog",
+      "class": "OK",
+      "dom": {
+        "textLen": 61,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 站点语言 搜索 导出 总计：0 条记录 暂无数据 总计：0 条记录 上一页 下一页",
+        "tableRows": 0,
+        "hasEmptyState": true,
+        "interactives": 13
+      },
+      "api": {
+        "total": 12,
+        "ok": 12,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "销售域",
+      "name": "订单列表",
+      "path": "/amazon/sale/order/list",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/sale/order/list",
+      "class": "OK",
+      "dom": {
+        "textLen": 578,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 全部 已发货 未发货 进行中 已取消 Aecob 美国 客户类型 至 SKU 重置 邀请评论 导出 上传报告 图片 商品信息 订单号 订单总金额 数量/单价 订购时间 邀评状态 备注 操作 MOOCY 8\" Small Hard Case with Pluck Foam Insert, 8.6",
+        "tableRows": 16,
+        "hasEmptyState": false,
+        "interactives": 48
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "销售域",
+      "name": "今日订单",
+      "path": "/amazon/sale/order/today",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/sale/order/today",
+      "class": "OK",
+      "dom": {
+        "textLen": 2100,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 全部状态 客户类型 发货方式 SKU 导出 美国时间：:2026-12-02 14:00:16 69 订单数量 89 销量 $1165.31 订单金额 1.29 每单平均销量 $13.09 平均单品净销售额 美国时间：:2026-12-01 23:59:59 124 订单数量",
+        "tableRows": 10,
+        "hasEmptyState": false,
+        "interactives": 28
+      },
+      "api": {
+        "total": 15,
+        "ok": 15,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "销售域",
+      "name": "退货订单",
+      "path": "/amazon/sale/order/refund",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/sale/order/refund",
+      "class": "OK",
+      "dom": {
+        "textLen": 81,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob NA 至 SKU 高级搜索 导出 概览图表 SKU汇总 订单列表 退货数量 10 退款金额 161.93 退货率 1.04% 销量 966",
+        "tableRows": 14,
+        "hasEmptyState": false,
+        "interactives": 34
+      },
+      "api": {
+        "total": 14,
+        "ok": 14,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "销售域",
+      "name": "移除订单",
+      "path": "/amazon/sale/order/remove",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/sale/order/remove",
+      "class": "OK",
+      "dom": {
+        "textLen": 93,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob NA 订单时间 至 SKU 导出 图片 商品信息 订单号 订单类型 订单时间 更新时间 请求数量 处理数量 完成数量 费用 币种 暂无数据！ 共 0 条 10条/页 1 前往 页",
+        "tableRows": 14,
+        "hasEmptyState": true,
+        "interactives": 36
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "销售域",
+      "name": "手动订单",
+      "path": "/amazon/sale/order/fulfillment",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/sale/order/fulfillment",
+      "class": "OK",
+      "dom": {
+        "textLen": 84,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 至 订单状态 亚马逊订单号 其它平台订单号 购买时间 订单评论 订单状态 订单联系信息 操作 暂无数据！ 共 0 条 10条/页 1 前往 页",
+        "tableRows": 14,
+        "hasEmptyState": true,
+        "interactives": 31
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "广告域",
+      "name": "广告统计",
+      "path": "/amazon/a/summary",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/a/summary",
+      "class": "OK",
+      "dom": {
+        "textLen": 464,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 运行中活动 18 广告活动数 1245 广组数 10096 商品广告数 271558 关键词数 异常数据预警 商品广告 关键词 同期变动 曝光量突降 点击量突降 转化率突降 ACOS突增 最近七天广告转化数据 Aecob US 536099 曝光量 点击率:0.67% 3618 点击次数 转化",
+        "tableRows": 40,
+        "hasEmptyState": false,
+        "interactives": 43
+      },
+      "api": {
+        "total": 23,
+        "ok": 23,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": [
+        "PAGEERROR: canceled"
+      ]
+    },
+    {
+      "g": "广告域",
+      "name": "广告规则",
+      "path": "/amazon/a/rules",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/a/rules",
+      "class": "OK",
+      "dom": {
+        "textLen": 90,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 预算规则 竞价规则 Aecob US 商品推广 品牌推广 展示推广 新建 创建时间 名称 状态 预算增加依据 区间 执行频率 指标 暂无数据！ 共 0 条 10条/页 1 前往 页",
+        "tableRows": 0,
+        "hasEmptyState": true,
+        "interactives": 17
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "财务域",
+      "name": "利润报表",
+      "path": "/finance/profitReport",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/finance/profitReport",
+      "class": "OK",
+      "dom": {
+        "textLen": 1337,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 SKU MSKU ASIN 父ASIN 品类 店铺 店铺 不限 Aecob 站点 不限 美国 加拿大 墨西哥 巴西 人民币 品类 产品负责人 至 SKU 重置 导出 导出（旧） 重算 商品信息 销售额 销量 订单 平均售价 广告销售额 广告销量 退款数量 退款金额 退款率 FBA费用 销售佣金",
+        "tableRows": 16,
+        "hasEmptyState": false,
+        "interactives": 56
+      },
+      "api": {
+        "total": 18,
+        "ok": 18,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": [
+        "PAGEERROR: canceled"
+      ]
+    },
+    {
+      "g": "财务域",
+      "name": "账期SKU",
+      "path": "/finance/settlementsku",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/finance/settlementsku",
+      "class": "OK",
+      "dom": {
+        "textLen": 891,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 SKU详情 账期SKU Aecob US 导出 所有费用使用站点币种 图片 SKU/名称 销售额(含税) 销售额 销量 订单量 退货数 退货金额 FBA费 数字服务费 佣金 赔偿金 仓储费 广告花费 其他费用 采购成本 毛利润 毛利率 V3-PLG8-83A2 7540.51 7094.84 ",
+        "tableRows": 13,
+        "hasEmptyState": false,
+        "interactives": 37
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "财务域",
+      "name": "店铺利润",
+      "path": "/finance/profitGroup",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/finance/profitGroup",
+      "class": "OK",
+      "dom": {
+        "textLen": 280,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 店铺利润 月度结算 月度结算(简洁版) 店铺 不限 Aecob 站点 不限 美国 加拿大 墨西哥 巴西 结算日期 至 人民币 导出 店铺 币种 销售额 销售佣金 FBA费用 退款金额 仓储费 广告费 其它 结算收入 采购成本 利润 Aecob 278,683.13 -37,969.56 -77",
+        "tableRows": 16,
+        "hasEmptyState": false,
+        "interactives": 27
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "库存域",
+      "name": "FBA库存",
+      "path": "/amazon/inventory/fba",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/inventory/fba",
+      "class": "OK",
+      "dom": {
+        "textLen": 1323,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 导出 头程费用导入 上传报告 产品信息 仓库 库存 可售库存 预留库存 正在发货 待接收 正在接收 不可用 异常 安全库存周期 最小发货周期 头程运输成本 MOOCY Tripod Carrying Case Bag - Padded Heavy Duty Tripod Ca",
+        "tableRows": 10,
+        "hasEmptyState": false,
+        "interactives": 30
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "财务域",
+      "name": "FBA费用",
+      "path": "/amazon/report/fbafee",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/report/fbafee",
+      "class": "OK",
+      "dom": {
+        "textLen": 197,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 自测尺寸对比FBA尺寸 SKU 超收费用的SKU 重要提示：当本地录入的产品类型与亚马逊分类不一致时，可能造成FBA费用不一样。如：Apparel/Clothing类型的产品，在美国站点每笔加收$0.4. 图片 商品信息 参数类型 尺寸(长*宽*高cm) 重量（kg） 价格 ",
+        "tableRows": 0,
+        "hasEmptyState": true,
+        "interactives": 20
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "设置域",
+      "name": "店铺授权",
+      "path": "/amazon/storeAuth",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/amazon/storeAuth",
+      "class": "OK",
+      "dom": {
+        "textLen": 199,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 店铺账号列表 用于区分店铺的名称 新增 排序 Aecob 创建于：2026-11-27 店铺授权 广告授权 店铺名称 卖家ID 区域 国家 店铺授权 广告授权 授权日期 操作 Aecob A15ERE5CU8QFV0 北美 加拿大 巴西 墨西哥 美国 已授权 刷新 报表进度 过期日期： 202",
+        "tableRows": 1,
+        "hasEmptyState": false,
+        "interactives": 14
+      },
+      "api": {
+        "total": 13,
+        "ok": 13,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "AI域",
+      "name": "AI问答",
+      "path": "/sys/ai/chat",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/sys/ai/chat",
+      "class": "OK",
+      "dom": {
+        "textLen": 131,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 AEC AI 问答多轮编排 · 受控只读工具 · 真实模型推理 服务状态未知 新对话 你好，我是 AEC 经营分析助手。 我会基于真实数据回答，缺失的数据会明确标注，不会编造。试试问我一个经营问题。 发送 租户标识（一般由网关注入，可手动指定）：",
+        "tableRows": 0,
+        "hasEmptyState": false,
+        "interactives": 12
+      },
+      "api": {
+        "total": 11,
+        "ok": 11,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "AI域",
+      "name": "AI模型配置",
+      "path": "/sys/ai/settings",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/sys/ai/settings",
+      "class": "OK",
+      "dom": {
+        "textLen": 289,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 AI 模型配置配置大模型凭证，供 Lili Skill / AI 对话调用（密钥仅存服务端） 刷新 apiKey 仅保存在服务端 db_ai，保存后前端不再回传明文；留空表示沿用已保存密钥。凭证只在工作站本机内网调用模型端点，不经第三方中转。 配置状态 已配置，可调用 （密钥已保存） 供应商 ",
+        "tableRows": 0,
+        "hasEmptyState": false,
+        "interactives": 16
+      },
+      "api": {
+        "total": 11,
+        "ok": 11,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "AI域",
+      "name": "AI技能中心",
+      "path": "/sys/ai/skills",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/sys/ai/skills",
+      "class": "OK",
+      "dom": {
+        "textLen": 4300,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Lili 技能中心来自 AEC-AI 真实技能目录（Catalog） 刷新 技能数 116 工具数 107 工作流数 13 版本 0 技能 Skills 工具 Tools 工作流 Workflows Slug 名称 分类 说明 操作 ads-playbook-interview ads Man",
+        "tableRows": 236,
+        "hasEmptyState": false,
+        "interactives": 123
+      },
+      "api": {
+        "total": 14,
+        "ok": 14,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "AI域",
+      "name": "AI运行历史",
+      "path": "/sys/ai/history",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/sys/ai/history",
+      "class": "OK",
+      "dom": {
+        "textLen": 72,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 AI 运行历史真实持久化 · 租户隔离 · revision 乐观锁 查询 会话 ID 标题 状态 版本 更新时间 操作 暂无数据",
+        "tableRows": 0,
+        "hasEmptyState": true,
+        "interactives": 12
+      },
+      "api": {
+        "total": 11,
+        "ok": 11,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "AI域",
+      "name": "选品研究",
+      "path": "/sys/ai/research",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/sys/ai/research",
+      "class": "OK",
+      "dom": {
+        "textLen": 133,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 选品研究五阶段状态机 · 人工门 · crash-safe 落库 服务状态 AEC-AI · skills 116 / tools 107 1 找细分 2 产品研究 3 评论分析 4 关税测算 5 选品评分 研究 ID 需求描述 目标市场 US 组织 / 用户 创建研究 Run 读取 Run",
+        "tableRows": 0,
+        "hasEmptyState": false,
+        "interactives": 14
+      },
+      "api": {
+        "total": 11,
+        "ok": 11,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    },
+    {
+      "g": "AI域",
+      "name": "MCP服务配置",
+      "path": "/sys/ai/mcp",
+      "title": "",
+      "status": 200,
+      "finalUrl": "/sys/ai/mcp",
+      "class": "OK",
+      "dom": {
+        "textLen": 557,
+        "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 MCP 服务配置Lili MCP 服务端点状态与已注册工具（只读能力，服务端代理 ERP 登录态） 刷新 本页展示 ERP 对外提供的 MCP 服务运行状态。工具调用由服务端使用系统调度账号代理完成，调用方无需也无法拿到 ERP 登录态；所有 ERP 工具均为只读（readOnlyHint=t",
+        "tableRows": 3,
+        "hasEmptyState": true,
+        "interactives": 37
+      },
+      "api": {
+        "total": 15,
+        "ok": 15,
+        "fail": 0,
+        "c4xx": 0
+      },
+      "apiErrors": [],
+      "jsErrors": []
+    }
+  ]
+}
