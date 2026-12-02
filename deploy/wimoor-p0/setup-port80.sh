@@ -4,7 +4,7 @@
 # 零中断：用 iptables REDIRECT，不动正在运行的服务；systemd unit 保证重启后仍生效。
 set -euo pipefail
 
-RULE_DESC="wimoor port80->8080 redirect (Cloudflare origin)"
+RULE_DESC="AEC port80->8080 redirect (Cloudflare origin)"
 
 install_redirect() {
   if ! iptables -t nat -C PREROUTING -p tcp --dport 80 -j REDIRECT --to-ports 8080 2>/dev/null; then
