@@ -322,9 +322,11 @@ jobs:
           # 传输函数：rsync 增量优先，scp 全量兜底；超时放宽到 1800s 适配慢链路大 jar。
           upload_bundle() {
             if [ "${HAS_RSYNC:-no}" = "yes" ]; then
-              # --checksum 按内容比对（fat jar 每次重编时间戳都变，不能靠 mtime），字节相同才跳过。
-              echo "[upload] rsync 增量同步（--checksum，只传变化字节）"
-              timeout 1800 rsync -a --checksum --delete -e "ssh $SSHOPT" \
+              # 根治慢链路卡死：不用 --checksum（会对两端 1.5GB 全量算 SHA，慢链路光校验就超时）。
+              # 缓存复用的未变 jar mtime/size 稳定，rsync 默认比对即可跳过；--partial 保留中断的
+              # 部分文件，重试时 rsync delta 算法只补差异，从断点续传而非从头重传 1.5GB。
+              echo "[upload] rsync 增量同步（--partial 断点续传，按 size+mtime 跳过未变文件）"
+              timeout 1800 rsync -a --partial --delete -e "ssh $SSHOPT" \
                 bundle/ ubuntu@"$HOST":"$STAGE/"
             else
               echo "[upload] 服务器无 rsync，scp 全量"
@@ -338,18 +340,24 @@ jobs:
           }
 
           # 治本：fat jar 体积大，慢链路可能中途中断导致 .incoming 半更新（清单新、jar旧）。
-          # 传输后必须先校验完整性；失败则清空暂存目录重传一次；仍失败则明确 fail，
-          # 绝不带着不完整产物进入 server-deploy.sh（否则校验失败、job 假死卡住）。
+          # 关键：绝不 rm -rf STAGE —— 清空基线会让每次重传都变成 1.5GB 全量，慢链路上
+          # 形成"中断→清空→全量重传→再中断"的死亡循环（历史多次 job 卡死的根因）。
+          # 改为有限次续传：--partial 已保留已传部分，重试只补差异；4 次仍失败则明确 fail，
+          # 绝不带着不完整产物进入 server-deploy.sh。
           echo "[upload] 首次传输"
           upload_bundle || true
-          if ! verify_bundle; then
-            echo "[verify] 首次传输校验失败，清空暂存目录后重传一次" >&2
-            timeout 60 ssh $SSHOPT ubuntu@"$HOST" "rm -rf '$STAGE'/*" || true
-            echo "[upload] 重传"
-            upload_bundle
-            verify_bundle || { echo "[verify] 重传后校验仍失败，中止部署" >&2; exit 1; }
-          fi
-          echo "[upload] 上传完成且校验通过，暂存目录大小："
+          ATTEMPT=1
+          MAX_ATTEMPT=4
+          while ! verify_bundle; do
+            if [ "$ATTEMPT" -ge "$MAX_ATTEMPT" ]; then
+              echo "[verify] 续传 $ATTEMPT 次仍校验失败，中止部署（保留 STAGE 不清空，下次可从断点续传）" >&2
+              exit 1
+            fi
+            ATTEMPT=$((ATTEMPT+1))
+            echo "[verify] 第 $((ATTEMPT-1)) 次校验失败，保留 STAGE 续传补齐（第 $ATTEMPT 次）" >&2
+            upload_bundle || true
+          done
+          echo "[upload] 上传完成且校验通过（尝试 $ATTEMPT 次），暂存目录大小："
           timeout 20 ssh $SSHOPT ubuntu@"$HOST" "du -sh $STAGE 2>/dev/null || echo n/a"
           echo "[deploy] 远程部署"
           timeout 600 ssh $SSHOPT ubuntu@"$HOST" \
