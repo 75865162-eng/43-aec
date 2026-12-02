@@ -31,6 +31,22 @@ class ErpReadOnlyTransportTest {
         assertTrue(names.contains("product_list"));
         assertTrue(names.contains("product_pageviews"));
         assertTrue(names.contains("product_inventory"));
+        assertTrue(names.contains("product_price_history"));
+        assertTrue(names.contains("inventory_warehouse"));
+        assertTrue(names.contains("sales_summary"));
+        assertTrue(names.contains("settlement_profit"));
+    }
+
+    @Test
+    void campaignTypeNormalizationMatchesErpCaseConvention() {
+        // ERP: SP/SD/SB 大写有数据、小写返回空；all 小写有数据、大写返回空
+        assertEquals("SP", ErpReadOnlyTransport.normalizeCampaignType("sp"));
+        assertEquals("SP", ErpReadOnlyTransport.normalizeCampaignType("SP"));
+        assertEquals("SD", ErpReadOnlyTransport.normalizeCampaignType("sd"));
+        assertEquals("SB", ErpReadOnlyTransport.normalizeCampaignType("sb"));
+        assertEquals("all", ErpReadOnlyTransport.normalizeCampaignType("ALL"));
+        assertEquals("all", ErpReadOnlyTransport.normalizeCampaignType("all"));
+        assertEquals("SP", ErpReadOnlyTransport.normalizeCampaignType(null));
     }
 
     @Test
