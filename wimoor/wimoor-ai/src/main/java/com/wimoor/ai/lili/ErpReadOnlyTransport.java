@@ -53,6 +53,19 @@ public final class ErpReadOnlyTransport implements McpTransport {
         return s.endsWith("/") ? s.substring(0, s.length() - 1) : s;
     }
 
+    /**
+     * 广告活动类型归一化：ERP service 按大写 SP/SD/SB/ALL 判断，默认 SP。
+     * 包级可见便于确定性单测（修复小写 sp 导致汇总/关键词返回空的历史 bug）。
+     */
+    static String normalizeCampaignType(Object value) {
+        String s = value == null ? "SP" : String.valueOf(value).trim();
+        if (s.isEmpty()) return "SP";
+        // ERP 大小写约定不一致：SP/SD/SB 判断用大写，而 "all" 判断用小写。
+        // 实测：sp->空、SP->有数据；ALL->空、all->有数据。故 all 特判小写，其余转大写。
+        if ("all".equalsIgnoreCase(s)) return "all";
+        return s.toUpperCase(java.util.Locale.ROOT);
+    }
+
     /** 工具注册清单：全部 readOnlyHint=true。 */
     @Override
     public List<Map<String, Object>> listTools() {
@@ -79,8 +92,35 @@ public final class ErpReadOnlyTransport implements McpTransport {
             "读取商品 7 日访问量与转化率（sessions/unitSessionPercentage）。需要 groupid、marketplaceid；search、日期可选。只读。",
             new String[]{"groupid", "marketplaceid"}, "search", "startDate", "endDate", "current", "size"));
         tools.add(tool("product_inventory",
-            "读取 FBA 可售库存。需要 groupid、marketplaceid、skuStr；只读。",
-            new String[]{"groupid", "marketplaceid", "skuStr"}));
+            "读取单个 SKU 的 FBA 库存与补货建议（来自已落库的库存表 AmzInventoryPlanning/FBAInventory，不实时调 Amazon API）。需要 groupid、marketplaceid、sku；只读。",
+            new String[]{"groupid", "marketplaceid", "sku"}));
+        tools.add(tool("product_price_history",
+            "读取商品调价历史（已落库的改价记录：price/shipprice/oldprice/lowestprice/refprice）。需要 pid（商品ID，可由 product_list 的 id 获得）；byday 可选（起始日期）。只读。",
+            new String[]{"pid"}, "byday"));
+        tools.add(tool("inventory_warehouse",
+            "读取 FBA 仓库库存分页（已落库：可售/预留/在途/不可售等）。需要 groupid、marketplaceid；search、current、size 可选。只读。",
+            new String[]{"groupid", "marketplaceid"}, "search", "current", "size"));
+        tools.add(tool("inventory_fba_daily",
+            "读取 FBA 库存按日明细（已落库历史表）。需要 groupid、fromdate、enddate；sku、warehouse、current、size 可选。只读。",
+            new String[]{"groupid", "fromdate", "enddate"}, "sku", "warehouse", "current", "size"));
+        tools.add(tool("sales_summary",
+            "读取销售报表（按日/周/月汇总，已落库）。需要 groupid、fromdatestr、enddatestr；summaryType(day/week/month)、sku、marketplace 可选。只读。",
+            new String[]{"groupid", "fromdatestr", "enddatestr"}, "summaryType", "sku", "marketplace"));
+        tools.add(tool("settlement_profit",
+            "读取商品利润总览（销售额/退款/FBA费/佣金/广告费/利润/利润率，已落库结算表）。需要 groupid、fromDate、endDate；marketplaceid、currency 可选。只读。",
+            new String[]{"groupid", "fromDate", "endDate"}, "marketplaceid", "currency"));
+        tools.add(tool("fee_summary_by_type",
+            "读取交易费用按类型汇总（已落库交易报告表）。需要 groupid、marketplaceid、startDate、endDate。只读。",
+            new String[]{"groupid", "marketplaceid", "startDate", "endDate"}));
+        tools.add(tool("ads_cost_by_month",
+            "读取广告费用按月汇总（已落库广告报表）。需要 groupid、profileid、begin、end（均为 YYYY-MM-DD 完整日期）；currency 可选。只读。",
+            new String[]{"groupid", "profileid", "begin", "end"}, "currency"));
+        tools.add(tool("ads_product_report",
+            "读取广告产品(SKU/ASIN)报表分页（已落库）。需要 groupid、profileid、fromDate、endDate；campaignType、current、size 可选。只读。",
+            new String[]{"groupid", "profileid", "fromDate", "endDate"}, "campaignType", "current", "size"));
+        tools.add(tool("product_rank_history",
+            "读取商品 BSR 排名历史（已落库）。需要 id（商品ID）。只读。",
+            new String[]{"id"}));
         return tools;
     }
 
@@ -142,9 +182,76 @@ public final class ErpReadOnlyTransport implements McpTransport {
                     return post(sid, "/amazon/api/v1/report/product/amzProductPageviews/getPageViewsList", body);
                 }
                 case "product_inventory":
-                    return get(sid, "/amazon/api/v0/inventry/getInventorySupply",
+                    // 改为读已落库库存表（AmzInventoryPlanning/FBAInventory），不再实时调 Amazon SP-API。
+                    return get(sid, "/amazon/api/v0/inventry/findFBA",
                         "groupid=" + enc(args.get("groupid")) + "&marketplaceid=" + enc(args.get("marketplaceid"))
-                            + "&skuStr=" + enc(args.get("skuStr")));
+                            + "&sku=" + enc(args.get("sku")));
+                case "product_price_history":
+                    return get(sid, "/amazon/api/v1/product/priceRecord/getPriceRecord",
+                        "pid=" + enc(args.get("pid")) + "&byday=" + enc(args.get("byday")));
+                case "inventory_warehouse": {
+                    ObjectNode body = mapper.createObjectNode();
+                    put(body, "groupid", args.get("groupid"));
+                    put(body, "marketplaceid", args.get("marketplaceid"));
+                    put(body, "search", args.get("search"));
+                    body.put("current", clampInt(args.get("current"), 1, 1, 10000));
+                    body.put("size", clampInt(args.get("size"), MAX_ROWS, 1, MAX_ROWS));
+                    return post(sid, "/amazon/api/v1/inventoryRpt/getWarehouse", body);
+                }
+                case "inventory_fba_daily": {
+                    ObjectNode body = mapper.createObjectNode();
+                    put(body, "groupid", args.get("groupid"));
+                    put(body, "sku", args.get("sku"));
+                    put(body, "warehouse", args.get("warehouse"));
+                    put(body, "fromdate", args.get("fromdate"));
+                    put(body, "enddate", args.get("enddate"));
+                    body.put("current", clampInt(args.get("current"), 1, 1, 10000));
+                    body.put("size", clampInt(args.get("size"), MAX_ROWS, 1, MAX_ROWS));
+                    return post(sid, "/amazon/api/v1/inventoryRpt/getFBAInvDayDetail", body);
+                }
+                case "sales_summary": {
+                    ObjectNode body = mapper.createObjectNode();
+                    put(body, "groupid", args.get("groupid"));
+                    put(body, "fromdatestr", args.get("fromdatestr"));
+                    put(body, "enddatestr", args.get("enddatestr"));
+                    put(body, "summaryType", args.getOrDefault("summaryType", "day"));
+                    put(body, "sku", args.get("sku"));
+                    put(body, "marketplace", args.get("marketplace"));
+                    body.put("current", clampInt(args.get("current"), 1, 1, 10000));
+                    body.put("size", clampInt(args.get("size"), MAX_ROWS, 1, MAX_ROWS));
+                    return post(sid, "/amazon/api/v1/salessum/getOrderData", body);
+                }
+                case "settlement_profit": {
+                    ObjectNode body = mapper.createObjectNode();
+                    put(body, "groupid", args.get("groupid"));
+                    put(body, "marketplaceid", args.get("marketplaceid"));
+                    put(body, "fromDate", args.get("fromDate"));
+                    put(body, "endDate", args.get("endDate"));
+                    put(body, "currency", args.get("currency"));
+                    return post(sid, "/amazon/api/v1/settlement/getSettlementOverAll", body);
+                }
+                case "fee_summary_by_type": {
+                    ObjectNode body = mapper.createObjectNode();
+                    put(body, "groupid", args.get("groupid"));
+                    put(body, "marketplaceid", args.get("marketplaceid"));
+                    put(body, "startDate", args.get("startDate"));
+                    put(body, "endDate", args.get("endDate"));
+                    return post(sid, "/amazon/api/v1/fin/transactionReport/getFeeSummaryByType", body);
+                }
+                case "ads_cost_by_month": {
+                    ObjectNode body = mapper.createObjectNode();
+                    put(body, "groupid", args.get("groupid"));
+                    put(body, "profileid", args.get("profileid"));
+                    put(body, "begin", args.get("begin"));
+                    put(body, "end", args.get("end"));
+                    put(body, "currency", args.get("currency"));
+                    return post(sid, "/amazonadv/api/v1/advReport/getCostGroupByMonth", body);
+                }
+                case "ads_product_report":
+                    return post(sid, "/amazonadv/api/v1/advProductAdsManager/getProductAdList", adsQuery(args));
+                case "product_rank_history":
+                    return get(sid, "/amazon/api/v1/report/product/productRank/rank",
+                        "id=" + enc(args.get("id")));
                 default:
                     throw new ToolNotDispatchedException("RUNTIME_TOOL_UNAVAILABLE_OR_FORBIDDEN");
             }
@@ -159,7 +266,9 @@ public final class ErpReadOnlyTransport implements McpTransport {
         ObjectNode body = mapper.createObjectNode();
         put(body, "groupid", args.get("groupid"));
         put(body, "profileid", args.get("profileid"));
-        put(body, "campaignType", args.getOrDefault("campaignType", "sp"));
+        // 修复：ERP 的 getSumCampaigns/getKeywordList 按大写 SP/SD/SB/ALL 判断，
+        // 传小写 sp 会导致汇总指标和关键词系统性返回空。统一转大写。
+        put(body, "campaignType", normalizeCampaignType(args.get("campaignType")));
         put(body, "fromDate", args.get("fromDate"));
         put(body, "endDate", args.get("endDate"));
         put(body, "name", args.get("name"));
