@@ -165,16 +165,18 @@ if [ -d "$NEW/deploy/wimoor-p0" ]; then
       mkdir -p "$NGINX_CERTS" && cp -a "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ 2>/dev/null || true
       log "[switch] 证书已从当前运行版本目录补齐到新版本" >&2
     else
-      # 最终兜底：所有权威/历史路径均无证书时，从版本内 nginx.conf 移除 443 server 块。
-      # 保证 nginx 只启 80 一定能起来、web=200 验收通过、新版本(含新 API)能上线。
-      # 否则 nginx 整体启动失败 → web=0 → 回滚 → 新功能永远上不了线。
-      NGINX_CONF_LOCAL="$NEW/deploy/wimoor-p0/nginx.conf"
-      if [ -f "$NGINX_CONF_LOCAL" ] && grep -q "listen 443 ssl" "$NGINX_CONF_LOCAL" 2>/dev/null; then
-        sed -i '/^# HTTPS (443)/,$d' "$NGINX_CONF_LOCAL" \
-          && log "[switch] 未找到证书，已从 nginx.conf 移除 443 块降级（保证 80/web 可用，新 API 可上线）" >&2
-      else
-        log "[switch] 警告：未找到 SSL 证书且 nginx.conf 无可降级 443 块（需人工放置证书）" >&2
-      fi
+      # 【2026-12-02 事故修复】不再静默删除 443 块。
+      # 旧逻辑在所有证书候选都失败时，用 sed 删掉整个 443 server 块，让 nginx 只启 80，
+      # 于是 web=200 验收通过、部署"成功"，但 aecob.com 的 HTTPS 已全部 502
+      # （实测生产 HTTPS 由源站 443 直接承载，CF Pingora 回源到此）。80 健康检查发现不了。
+      # 上面已有多级兜底（OLD_TARGET / LE权威路径 / docker cp 运行中容器 / 旧版本目录），
+      # 走到这里说明证书确实缺失，应让问题暴露：保留 443 配置，nginx 因 ssl_certificate
+      # 缺失启动失败 → 验收 FAIL → 回滚 → 人工介入，而不是悄悄降级成一个"半瘫"的站点。
+      MISSING=""
+      [ -f "$CERTS_LIVE/fullchain.pem" ] || MISSING="$MISSING fullchain.pem"
+      [ -f "$CERTS_LIVE/privkey.pem" ] || MISSING="$MISSING privkey.pem"
+      FAIL_REASON="SSL 证书耗尽所有候选仍缺失（缺:$MISSING），保留443配置，需人工补齐"
+      log "[switch] 严重警告：$FAIL_REASON" >&2
     fi
   fi
   # 2) html：start-all.sh 用 $NEW/deploy/wimoor-p0 作为 compose 目录，nginx 挂载 ./html
