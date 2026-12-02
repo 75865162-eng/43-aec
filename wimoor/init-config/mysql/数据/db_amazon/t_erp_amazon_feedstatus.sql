@@ -33,7 +33,7 @@ INSERT INTO `t_erp_amazon_feedstatus` (`status`, `name`, `remark`) VALUES
 	('_IN_SAFETY_NET_', '请求正在处理，但系统发现上传数据可能包含潜在错误', '请求正在处理，但系统发现上传数据可能包含潜在错误（例如，请求将删除卖家账户中的所有库存）。亚马逊卖家支持团队将联系卖家，以确认是否应处理该上传数据。'),
 	('_SUBMITTED_', '已收到请求，但尚未开始处理。', '已收到请求，但尚未开始处理。'),
 	('_UNCONFIRMED_', '请求等待中', '请求等待中'),
-	('waiting', '系统排队中', 'wimoor还没有通过API提交给亚马逊');
+	('waiting', '系统排队中', 'aecob还没有通过API提交给亚马逊');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;

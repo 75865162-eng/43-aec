@@ -167,7 +167,7 @@ Date.prototype.Format = function(fmt)
 setTimeout(function(){
           if(location.href.indexOf("DetailSalesTrafficBySKU")){
         	  $("body").find("#wimoorupmodal").remove();
-        	  $("body").append("<div class='css-1lafdix'   id='wimoorupmodal'> <kat-button variant='primary' size='base' type='button' label='上传Wimoor'></kat-button></div>");
+        	  $("body").append("<div class='css-1lafdix'   id='wimoorupmodal'> <kat-button variant='primary' size='base' type='button' label='上传aecob'></kat-button></div>");
         	  $("body").find('#myWimoorModal').remove();
         	  $("body").find("#wimoorupmodal").attr("style","top:"+(document.querySelector(".css-1lafdix").offsetTop)+"px;left:"+(document.querySelector(".css-1lafdix").offsetLeft+180)+"px");
         	  var html='<br><br>'

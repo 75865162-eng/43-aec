@@ -1,8 +1,8 @@
 ﻿{
 	"manifest_version": 2,
-	"name": "wimoor亚马逊卖家插件",
+	"name": "aecob亚马逊卖家插件",
 	"version": "1.0.20",
-	"description": "wimoor亚马逊卖家插件",
+	"description": "aecob亚马逊卖家插件",
 	"icons":
 	   {
 		"16": "img/icon.png",
@@ -46,8 +46,8 @@
 	"browser_action": 
 	{
 		"default_icon": "img/icon.png",
-		"default_title": "Wimoor",
-        "default_badge": "Wimoor",
+		"default_title": "aecob",
+        "default_badge": "aecob",
 		"default_popup": "popup.html"
 	},
 	"content_scripts": 
