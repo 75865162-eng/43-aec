@@ -2,8 +2,11 @@
 # 服务器本地编译部署（方式A）：绕开海外 runner 传 1.5GB bundle 的慢链路。
 # 用法: build-on-server.sh [commit]
 #   commit 可选：指定则 git checkout 到该提交；缺省用当前 HEAD。
-# 流程: git 增量更新 -> 私有jar + mvn 编译 -> 前端 pnpm build -> 组装 bundle(对齐 server-deploy.sh 契约) -> 调 server-deploy.sh 原子切换+验收。
-# 红线: 生产端编译必须限制内存（10 个 Java 服务共约 4.8GB），前端 vite build 用 2048m heap 防止拖垮生产。
+# 流程: git 增量更新 -> 私有jar + mvn 后端编译 -> 解压 CI 推送的前端 dist -> 组装 bundle -> 调 server-deploy.sh 原子切换+验收。
+# 分工: 后端 jar 在服务器本地编译（阿里云镜像+缓存，根治 1.5GB 国际链路）；
+#       前端 dist 由 CI 在内存充足环境编译后推送（$UI_DIST_TAR，约 9-26M）。
+# 红线: 严禁在服务器跑 vite build —— 实测即使限制 2048m heap 仍在 gzip 阶段被 OOM killer 杀死(exit 137)，
+#       会拖垮同机 10 个生产 Java 服务（服务器仅 7.5Gi 内存）。
 set -uo pipefail
 
 TARGET_COMMIT="${1:-}"
@@ -54,14 +57,13 @@ mvn -B -pl "$FULL" -am -DskipTests -Dmaven.test.skip=true -Djava.version=11 pack
 grep -q "BUILD SUCCESS" /tmp/build-on-server-mvn.log || { tail -30 /tmp/build-on-server-mvn.log; fail "后端编译未成功"; }
 log "[mvn] 编译成功"
 
-# ---- 4) 前端编译（限制内存，防止拖垮生产 JVM） ----
-cd "$SRC/wimoor/wimoor-ui" || fail "缺失 wimoor-ui 目录"
-log "[pnpm] 前端编译（NODE_OPTIONS=2048m 保护生产内存）"
-export NODE_OPTIONS=--max-old-space-size=2048
-pnpm install --frozen-lockfile > /tmp/build-on-server-pnpm.log 2>&1 || { tail -20 /tmp/build-on-server-pnpm.log; fail "pnpm install 失败"; }
-pnpm run build >> /tmp/build-on-server-pnpm.log 2>&1 || { tail -20 /tmp/build-on-server-pnpm.log; fail "前端编译失败"; }
-[ -d dist ] || fail "前端 dist 未生成"
-log "[pnpm] 前端编译成功: $(du -sh dist | cut -f1)"
+# ---- 4) 前端 dist（严禁在服务器编译：vite build 会 OOM 拖垮生产 JVM） ----
+# 服务器仅 7.5Gi 内存且跑 10 个 Java 服务（约 4.8GB），实测 vite build 即使限制
+# --max-old-space-size=2048 仍在 computing gzip size 阶段被 OOM killer 杀死（exit 137）。
+# 前端 dist 必须由 CI/外部在内存充足的环境编译后，scp 到 $UI_DIST_TAR（约 9-26M，传输不卡）。
+UI_DIST_TAR="${UI_DIST_TAR:-/opt/wimoor/.ui-dist.tar.gz}"
+[ -f "$UI_DIST_TAR" ] || fail "缺少前端 dist 包: $UI_DIST_TAR（需由 CI 编译后推送；禁止在服务器本地 vite build）"
+log "[ui] 使用外部编译的前端 dist: $UI_DIST_TAR ($(du -sh "$UI_DIST_TAR" | cut -f1))"
 
 # ---- 5) 组装 bundle（对齐 server-deploy.sh 契约） ----
 log "[bundle] 组装部署包"
@@ -83,9 +85,10 @@ quote|wimoor/wimoor-quote/quote-boot/target/quote-boot.jar|quote-boot.jar
 ai|wimoor/wimoor-ai/target/wimoor-ai-2.0.0.jar|wimoor-ai.jar
 EOF
 [ "$(find "$BUNDLE/jars" -name '*.jar' | wc -l)" -eq 10 ] || fail "jar 数量不足 10"
-# 前端 html
+# 前端 html（从 CI 推送的 dist tar 解压）
 mkdir -p "$BUNDLE/html"
-cp -a "$SRC/wimoor/wimoor-ui/dist/." "$BUNDLE/html/"
+tar -xzf "$UI_DIST_TAR" -C "$BUNDLE/html"
+[ "$(find "$BUNDLE/html" -type f | wc -l)" -gt 100 ] || fail "前端 dist 解压异常（文件数不足）"
 # 部署脚本 / 文档 / 工具
 cp -a "$SRC/deploy" "$BUNDLE/deploy"
 cp -a "$SRC/docs" "$BUNDLE/docs"
