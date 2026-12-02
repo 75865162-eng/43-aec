@@ -34,7 +34,16 @@
    - `PRODUCTION_SSH_PRIVATE_KEY`：SSH 私钥
    - `PRODUCTION_SERVER_DIR`：部署根目录，缺省 `/opt/wimoor`
    - `PRODUCTION_SOURCE_DIR`：服务器源码目录，缺省 `/home/ubuntu/aec-src`
-3. 服务器上已具备：JDK 11、Maven、私有 jar 已 `install` 到本地仓库、源码目录存在、`server-deploy.sh` 及 nginx/证书链路完好。这些是一次性环境准备，不在每次部署范围。
+3. 服务器上已具备：JDK 11、Maven、私有 jar 已 `install` 到本地仓库、`server-deploy.sh` 及 nginx/证书链路完好。这些是一次性环境准备，不在每次部署范围。
+4. **服务器源码目录的 `origin` 必须指向 `43-aec`**（脚本第一步 `git fetch origin main` 后 checkout 到 CI 传入的 commit，origin 指错仓库会 checkout 失败）。首次准备：
+   ```bash
+   # 在服务器上（路径与 PRODUCTION_SOURCE_DIR 一致）
+   git clone https://github.com/75865162-eng/43-aec.git /home/ubuntu/aec-src
+   cd /home/ubuntu/aec-src && git remote -v   # 确认 origin = 43-aec
+   ```
+   已有源码目录若指向旧仓库（`aec`/`tt`），用 `git remote set-url origin https://github.com/75865162-eng/43-aec.git` 修正。
+
+> 关键前提：CI 传给脚本的是触发本次 workflow 的 `github.sha`。手动触发部署时，请确保该 commit 已在 `origin/main` 上（即 main 无更新提交抢先），否则浅克隆 `fetch --depth 1` 拉不到该 SHA 会导致 checkout 失败；遇此情况重跑一次 workflow 即可对齐到最新 main。
 
 ### 方式一：GitHub Actions（推荐，团队统一入口）
 
