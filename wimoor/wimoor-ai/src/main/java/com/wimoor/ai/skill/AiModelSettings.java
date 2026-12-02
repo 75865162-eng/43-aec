@@ -1,7 +1,7 @@
 package com.wimoor.ai.skill;
 
 /**
- * AI 模型配置（移植自条条 ERP {@code src/lib/ai-settings} 的 AiModelSettings 子集）。
+ * AI 模型配置（移植自AEC {@code src/lib/ai-settings} 的 AiModelSettings 子集）。
  * 对话编排器与 Skill runner 共用同一份配置；apiKey 只允许服务端持有，
  * 返回给前端/工具结果时必须通过安全校验（不得泄漏）。
  */

@@ -19,7 +19,7 @@ import com.wimoor.ai.lili.Ports.McpTransport;
 import com.wimoor.ai.lili.Ports.ToolNotDispatchedException;
 
 /**
- * ERP 只读数据 transport（条条 ERP 迁移补齐）。
+ * ERP 只读数据 transport（AEC 迁移补齐）。
  *
  * <p>把现有 ERP 的只读查询 API 暴露为 MCP 工具：内部用调度账号(默认 1/1)登录本机网关拿
  * jsessionid，缓存 30 分钟，再带登录态调用 /amazon 与 /amazonadv 的现成查询端点。

@@ -1,7 +1,7 @@
 import request from "@/utils/request.js";
 
 /**
- * AEC-AI 能力模块 API（对接 /ai/api/v1/*，服务端口 8102，经 nginx/vite 代理）。
+ * AEC-AI 能力模块 API（对接 /ai/api/v1/*，服务端口 8110，经 nginx/vite 代理）。
  * 只读端点无需租户参数；写端点需 org/workspace/user（生产由网关注入鉴权）。
  */
 export const aiApi = {
@@ -26,6 +26,9 @@ export const aiApi = {
   createRun: (scope, payload) => request.post('/ai/api/v1/runs', payload, { params: scope }),
   runStatus: (scope, id) => request.get(`/ai/api/v1/runs/${id}`, { params: scope }),
   cancelRun: (scope, id) => request.post(`/ai/api/v1/runs/${id}/cancel`, {}, { params: scope }),
+
+  // AEC AI 问答：一次请求完成 准备消息→建Run→编排器调用模型→落库 全链路
+  chat: (scope, payload) => request.post('/ai/api/v1/chat', payload, { params: scope }),
 
   // MCP 服务端点（Lili MCP，只读）：注册信息 / JSON-RPC / 工具可用性映射
   mcpInfo: () => request.get('/ai/api/v1/mcp'),

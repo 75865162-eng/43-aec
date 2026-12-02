@@ -11,7 +11,7 @@ import com.wimoor.ai.research.LiliTransport;
 import com.wimoor.ai.research.ResearchTypes;
 
 /**
- * 市场数据源 MCP 服务（条条 ERP 迁移补齐）。
+ * 市场数据源 MCP 服务（AEC 迁移补齐）。
  *
  * <p>基于已移植的 {@link LiliTransport}（initialize → notifications/initialized → tools/list → tools/call，
  * 含 SSE 解析、会话保持、密文回显保护）真实调用卖家精灵 / 西柚的远程 MCP。

@@ -220,7 +220,7 @@ async function load() {
     const [h, i, r] = await Promise.all([
       aiApi.health(), aiApi.mcpInfo(),
       aiApi.mcpRpc({ jsonrpc: '2.0', id: 'mcp-ui-init', method: 'initialize',
-        params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'wimoor-ui', version: '1.0.0' } } })
+        params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'aec-ui', version: '1.0.0' } } })
     ])
     health.value = h
     info.scope = i?.scope || ''
@@ -242,7 +242,7 @@ async function testConnection() {
   probeResult.value = null
   try {
     const r = await aiApi.mcpRpc({ jsonrpc: '2.0', id: 'mcp-ui-probe', method: 'initialize',
-      params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'wimoor-ui', version: '1.0.0' } } })
+      params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'aec-ui', version: '1.0.0' } } })
     if (r?.error) {
       probeResult.value = { ok: false, message: 'MCP 返回错误：' + (r.error.message || JSON.stringify(r.error)) }
     } else {

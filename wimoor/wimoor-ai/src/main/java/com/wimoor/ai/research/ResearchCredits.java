@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * 研究服务积分规则（移植自条条 ERP src/lib/selection-research/credits.ts）。
+ * 研究服务积分规则（移植自AEC src/lib/selection-research/credits.ts）。
  * 注意：仅研究服务成本；采购、关税、物流属于 economics 域，不在此处。
  * 1 研究积分 = ¥0.01；单次按 0.001 积分精度四舍五入，聚合用整数 milli-credits。
  */

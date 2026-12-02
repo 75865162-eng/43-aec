@@ -27,7 +27,7 @@ import com.wimoor.ai.lili.RuntimeTools.ProviderId;
 import com.wimoor.ai.lili.RuntimeTools.RuntimeProvider;
 
 /**
- * Lili MCP 的 HTTP 挂载点（条条 ERP 迁移补齐）。
+ * Lili MCP 的 HTTP 挂载点（AEC 迁移补齐）。
  *
  * <p>迁移过来的 {@link Api} 已实现完整 MCP JSON-RPC 协议（initialize/ping/tools/list/tools/call），
  * 但缺少宿主 HTTP 绑定与真实数据 transport，导致此前 /api/lili/mcp 返回 404。

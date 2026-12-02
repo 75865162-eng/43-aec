@@ -6,7 +6,7 @@ import java.util.Map;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
- * 市场数据源 MCP 配置存储（条条 ERP 迁移补齐）。
+ * 市场数据源 MCP 配置存储（AEC 迁移补齐）。
  *
  * <p>保存卖家精灵 / 西柚的 MCP 连接配置（端点、密钥、站点、超时、协议）。
  * 全局单条按 provider 区分（scope='sellersprite' / 'xiyou'）。密钥为服务端持有，

@@ -5,7 +5,7 @@
         <div class="card-header">
           <div>
             <span class="title">销量统计（Sellfox）</span>
-            <span class="subtitle">条条 ERP 独有能力迁入 · 真实指标计算</span>
+            <span class="subtitle">AEC 独有能力迁入 · 真实指标计算</span>
           </div>
           <el-button type="primary" :loading="loading" @click="load">计算指标</el-button>
         </div>
