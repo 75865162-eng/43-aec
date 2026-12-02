@@ -1,12 +1,12 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  com.aecob.common.mvc.FileUpload,\
-  com.aecob.common.service.impl.StorageService,\
-  com.aecob.common.service.util.FTPServerUtil,\
-  com.aecob.common.service.util.MinIOApiUtil,\
-  com.aecob.common.service.util.OSSApiUtil,\
-  com.aecob.common.service.impl.StorageLargeService,\
-  com.aecob.common.service.util.FTPLargeServerUtil,\
-  com.aecob.common.service.util.MinIOLargeApiUtil,\
-  com.aecob.common.service.util.OSSLargeApiUtil,\
-  com.aecob.common.mvc.GlobalExceptionHandler
+  com.aec.common.mvc.FileUpload,\
+  com.aec.common.service.impl.StorageService,\
+  com.aec.common.service.util.FTPServerUtil,\
+  com.aec.common.service.util.MinIOApiUtil,\
+  com.aec.common.service.util.OSSApiUtil,\
+  com.aec.common.service.impl.StorageLargeService,\
+  com.aec.common.service.util.FTPLargeServerUtil,\
+  com.aec.common.service.util.MinIOLargeApiUtil,\
+  com.aec.common.service.util.OSSLargeApiUtil,\
+  com.aec.common.mvc.GlobalExceptionHandler
 

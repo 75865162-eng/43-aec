@@ -1,13 +1,13 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  com.aecob.common.mybatisplus.MybatisPlusConfig,\
-  com.aecob.common.mybatisplus.MyMetaObjectHandler,\
-  com.aecob.common.mvc.WebMvcConfig,\
-  com.aecob.common.mvc.GlobalExceptionHandler,\
-  com.aecob.common.mybatis.ReplaceTableInterceptor,\
-  com.aecob.common.mybatis.MyDataSourceInterceptorConfig,\
-  com.aecob.common.service.impl.SystemLogAspect,\
-  com.aecob.common.service.impl.StorageService,\
-  com.aecob.common.service.util.FTPServerUtil,\
-  com.aecob.common.service.util.MinIOApiUtil,\
-  com.aecob.common.service.util.OSSApiUtil
+  com.aec.common.mybatisplus.MybatisPlusConfig,\
+  com.aec.common.mybatisplus.MyMetaObjectHandler,\
+  com.aec.common.mvc.WebMvcConfig,\
+  com.aec.common.mvc.GlobalExceptionHandler,\
+  com.aec.common.mybatis.ReplaceTableInterceptor,\
+  com.aec.common.mybatis.MyDataSourceInterceptorConfig,\
+  com.aec.common.service.impl.SystemLogAspect,\
+  com.aec.common.service.impl.StorageService,\
+  com.aec.common.service.util.FTPServerUtil,\
+  com.aec.common.service.util.MinIOApiUtil,\
+  com.aec.common.service.util.OSSApiUtil
 
