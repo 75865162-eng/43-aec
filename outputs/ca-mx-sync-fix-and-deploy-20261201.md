@@ -9,7 +9,7 @@
 ## 二、三条修复（均已落地）
 
 ### 修复①：补齐 Listings 全量报表发现闭环（根治）
-- 新增 `deploy/wimoor-p0/mysql-init/11-add-listings-report-task.sql`
+- 新增 `deploy/aec-p0/mysql-init/11-add-listings-report-task.sql`
 - 幂等插入调度任务 `AEC-SYNC-REQ-PRODUCTLISTINGS`：
   - path = `requestReport/ProductListings`（ename → `reportAmzProductAllListService`，bean 映射已验证）
   - cron = `0 12 5 * * ?`（每日 5:12，错峰在结算 5:10 之后、FBA 费用 5:15 之前）
@@ -17,14 +17,14 @@
 - `requestReport` 内部遍历每个授权的全部站点（US/CA/MX/BR），补上"发现新商品"的根链路；报表由既有 REFRESH(15min) + PROCESS(15min) 任务下载解析入库。
 
 ### 修复②：清理 175 条 NULL 脏数据
-- 新增 `deploy/wimoor-p0/mysql-init/12-cleanup-null-marketplace.sql`
+- 新增 `deploy/aec-p0/mysql-init/12-cleanup-null-marketplace.sql`
 - 先 `CREATE TABLE IF NOT EXISTS t_product_info_null_backup_20261201 AS SELECT ...` 整行备份，再 `DELETE WHERE marketplaceid IS NULL`，最后双校验计数。
 - 依据：这 175 条 name 与 US 重合、createdate 全 NULL，属历史残缺副本；MySQL 唯一键中 NULL 互不相等，既不与正常记录冲突也无业务价值。
 - 幂等可重跑；报告内附回滚语句。
 
 ### 修复③：CA/MX 一次性补同步
-- 新增 `deploy/wimoor-p0/backfill-listings-once.sh`，挂载到 `server-deploy.sh` health 之后：
-  - marker（`/opt/wimoor/.listings-backfill-done`）幂等，仅首次部署触发
+- 新增 `deploy/aec-p0/backfill-listings-once.sh`，挂载到 `server-deploy.sh` health 之后：
+  - marker（`/opt/aec/.listings-backfill-done`）幂等，仅首次部署触发
   - 登录拿 session → 调用 `requestReportIgnore/ProductListings`（`ignore=true` 跳过 6h 去重，强制立即发起）
   - `9>&-` 关闭部署锁 fd（延续上一轮 fd 泄漏修复纪律），失败只记日志返回 0，绝不影响部署主流程
 
@@ -48,7 +48,7 @@
 - **需用户配置 AEC 仓库 Secrets 后重新触发部署**：
   - `PRODUCTION_SERVER_HOST` = `43.143.28.153`（22 端口可达）
   - `PRODUCTION_SSH_PRIVATE_KEY` = 可登录服务器 root 的 ed25519 私钥
-  - `PRODUCTION_SERVER_DIR` = `/opt/wimoor`（可选，有默认值）
+  - `PRODUCTION_SERVER_DIR` = `/opt/aec`（可选，有默认值）
 - 配置后 workflow_dispatch 勾选 deploy_production 即可完成推服务器。
 
 ## 六、注意事项

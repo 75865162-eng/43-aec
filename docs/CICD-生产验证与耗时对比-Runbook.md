@@ -1,6 +1,6 @@
 # CI/CD 生产验证与耗时对比 Runbook（阶段 4 交付）
 
-> 配套：`ERP-CI-CD改造方案-适配Wimoor-Java栈.md`、`.github/workflows/build.yml`、`server-deploy.sh`、`acceptance.sh`
+> 配套：`ERP-CI-CD改造方案-适配Aec-Java栈.md`、`.github/workflows/build.yml`、`server-deploy.sh`、`acceptance.sh`
 > 状态：验证脚本已落地；**7 项生产真实验证需部署凭证（GitHub Secrets 或 43 服务器 SSH），当前未执行，不虚报**。
 
 ## 一、阶段 2–4 已落地的代码
@@ -24,7 +24,7 @@
 
 | # | 验证项 | 操作方法 | 通过标准 |
 |---|---|---|---|
-| 1 | 普通代码变更快速部署 | 只改 `wimoor-ui/src/views/**.vue`，push，观察 change-tier 判 fast，走快速发布 | 报告 `change_tier=fast`，部署成功，验收无 FAIL |
+| 1 | 普通代码变更快速部署 | 只改 `aec-ui/src/views/**.vue`，push，观察 change-tier 判 fast，走快速发布 | 报告 `change_tier=fast`，部署成功，验收无 FAIL |
 | 2 | 数据库变更安全部署 | 新增一个幂等 SQL 到 mysql-init，首次部署执行、二次部署 SKIP | 报告 `migrate` 首个执行、第二个 SKIP；`schema_migrations` 表有记录 |
 | 3 | 部署失败快速停止 | 故意上传损坏产物（改 SHA256SUMS 一行），触发部署 | 校验阶段即失败退出，耗时 < 30s，旧版本未受影响 |
 | 4 | 服务异常安全恢复 | 部署后手动停一个服务，或在验收阶段制造 FAIL | 报告 `rolled_back=true`，切回旧版本且 8080 恢复 200 |

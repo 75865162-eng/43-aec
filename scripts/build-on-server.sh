@@ -12,7 +12,7 @@ set -uo pipefail
 TARGET_COMMIT="${1:-}"
 # 目录支持环境变量覆盖（默认沿用已验证路径，向后兼容）；CI 通过 SOURCE_DIR 透传。
 SRC="${SOURCE_DIR:-/home/ubuntu/aec-src}"
-ROOT="${ROOT_DIR:-/opt/wimoor}"
+ROOT="${ROOT_DIR:-/opt/aec}"
 BUNDLE="$ROOT/.build-bundle"
 
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
@@ -70,7 +70,7 @@ COMMIT=$(git rev-parse --short HEAD)
 log "[git] 当前 HEAD: $COMMIT"
 
 # ---- 2) 私有 jar 安装 ----
-cd "$SRC/wimoor/wimoor-erp/erp-boot" || fail "缺失 erp-boot 目录"
+cd "$SRC/aec/aec-erp/erp-boot" || fail "缺失 erp-boot 目录"
 log "[jar] 安装私有 jar"
 mvn -B -q install:install-file \
   -Dfile=src/main/resources/lib/ocean.client.java.biz.jar \
@@ -80,8 +80,8 @@ mvn -B -q install:install-file \
   -DgroupId=alibaba.message -DartifactId=alibaba.message -Dversion=0.9.0 -Dpackaging=jar 2>&1 | tail -2
 
 # ---- 3) 后端全量编译（服务器 .m2 缓存复用，阿里云镜像） ----
-cd "$SRC/wimoor" || fail "缺失 wimoor 目录"
-FULL="wimoor-gateway,wimoor-admin/admin-boot,wimoor-erp/erp-boot,wimoor-amazon/amazon-boot,wimoor-amazon-adv/amazon-adv-boot,wimoor-finance,wimoor-data,wimoor-gen,wimoor-quote/quote-boot,wimoor-ai"
+cd "$SRC/aec" || fail "缺失 aec 目录"
+FULL="aec-gateway,aec-admin/admin-boot,aec-erp/erp-boot,aec-amazon/amazon-boot,aec-amazon-adv/amazon-adv-boot,aec-finance,aec-data,aec-gen,aec-quote/quote-boot,aec-ai"
 log "[mvn] 全量编译 10 个服务（阿里云镜像 + 本地缓存）"
 mvn -B -pl "$FULL" -am -DskipTests -Dmaven.test.skip=true -Djava.version=11 package \
   > /tmp/build-on-server-mvn.log 2>&1 || { tail -30 /tmp/build-on-server-mvn.log; fail "后端编译失败"; }
@@ -92,7 +92,7 @@ log "[mvn] 编译成功"
 # 服务器仅 7.5Gi 内存且跑 10 个 Java 服务（约 4.8GB），实测 vite build 即使限制
 # --max-old-space-size=2048 仍在 computing gzip size 阶段被 OOM killer 杀死（exit 137）。
 # 前端 dist 必须由 CI/外部在内存充足的环境编译后，scp 到 $UI_DIST_TAR（约 9-26M，传输不卡）。
-UI_DIST_TAR="${UI_DIST_TAR:-/opt/wimoor/.ui-dist.tar.gz}"
+UI_DIST_TAR="${UI_DIST_TAR:-/opt/aec/.ui-dist.tar.gz}"
 [ -f "$UI_DIST_TAR" ] || fail "缺少前端 dist 包: $UI_DIST_TAR（需由 CI 编译后推送；禁止在服务器本地 vite build）"
 log "[ui] 使用外部编译的前端 dist: $UI_DIST_TAR ($(du -sh "$UI_DIST_TAR" | cut -f1))"
 
@@ -104,34 +104,34 @@ while IFS='|' read -r svc path name; do
   mkdir -p "$BUNDLE/jars"
   cp "$SRC/$path" "$BUNDLE/jars/$name" 2>/dev/null || fail "缺失 jar: $path"
 done <<'EOF'
-gateway|wimoor/wimoor-gateway/target/wimoor-gateway.jar|wimoor-gateway.jar
-admin|wimoor/wimoor-admin/admin-boot/target/admin-boot.jar|admin-boot.jar
-erp|wimoor/wimoor-erp/erp-boot/target/erp-boot.jar|erp-boot.jar
-amazon|wimoor/wimoor-amazon/amazon-boot/target/amazon-boot.jar|amazon-boot.jar
-amazon-adv|wimoor/wimoor-amazon-adv/amazon-adv-boot/target/amazon-adv-boot.jar|amazon-adv-boot.jar
-finance|wimoor/wimoor-finance/target/wimoor-finance.jar|wimoor-finance.jar
-data|wimoor/wimoor-data/target/wimoor-data.jar|wimoor-data.jar
-gen|wimoor/wimoor-gen/target/wimoor-gen.jar|wimoor-gen.jar
-quote|wimoor/wimoor-quote/quote-boot/target/quote-boot.jar|quote-boot.jar
-ai|wimoor/wimoor-ai/target/wimoor-ai-2.0.0.jar|wimoor-ai.jar
+gateway|aec/aec-gateway/target/aec-gateway.jar|aec-gateway.jar
+admin|aec/aec-admin/admin-boot/target/admin-boot.jar|admin-boot.jar
+erp|aec/aec-erp/erp-boot/target/erp-boot.jar|erp-boot.jar
+amazon|aec/aec-amazon/amazon-boot/target/amazon-boot.jar|amazon-boot.jar
+amazon-adv|aec/aec-amazon-adv/amazon-adv-boot/target/amazon-adv-boot.jar|amazon-adv-boot.jar
+finance|aec/aec-finance/target/aec-finance.jar|aec-finance.jar
+data|aec/aec-data/target/aec-data.jar|aec-data.jar
+gen|aec/aec-gen/target/aec-gen.jar|aec-gen.jar
+quote|aec/aec-quote/quote-boot/target/quote-boot.jar|quote-boot.jar
+ai|aec/aec-ai/target/aec-ai-2.0.0.jar|aec-ai.jar
 EOF
 [ "$(find "$BUNDLE/jars" -name '*.jar' | wc -l)" -eq 10 ] || fail "jar 数量不足 10"
 # 品牌改造后 systemd(aec-*.service) 的 ExecStart 指向 aec-*.jar，而构建产出的是
-# wimoor-gateway/finance/data/gen/ai.jar（其余服务 jar 名本就与 systemd 一致）。
+# aec-gateway/finance/data/gen/ai.jar（其余服务 jar 名本就与 systemd 一致）。
 # 命名不一致会导致 systemd 重启时 "Unable to access jarfile aec-*.jar" 反复失败
 # （旧版本目录恰好残留别名才能侥幸启动，一旦换目录即暴露）。此处为全部别名服务
 # 同时产出 aec-*.jar，保证 systemd 与 start-all.sh 两条启动路径都命中新版本。
 while IFS='|' read -r real alias; do
   cp "$BUNDLE/jars/$real" "$BUNDLE/jars/$alias"
 done <<'EOF'
-wimoor-ai.jar|aec-ai.jar
-wimoor-gateway.jar|aec-gateway.jar
-wimoor-finance.jar|aec-finance.jar
-wimoor-data.jar|aec-data.jar
-wimoor-gen.jar|aec-gen.jar
+aec-ai.jar|aec-ai.jar
+aec-gateway.jar|aec-gateway.jar
+aec-finance.jar|aec-finance.jar
+aec-data.jar|aec-data.jar
+aec-gen.jar|aec-gen.jar
 EOF
 # 前端 html（从 CI 推送的 dist tar 解压）
-# CI 打包命令为 tar -czf wimoor-ui-dist.tar.gz dist，包内顶层是 dist/ 目录；
+# CI 打包命令为 tar -czf aec-ui-dist.tar.gz dist，包内顶层是 dist/ 目录；
 # 历史手动包则不带顶层目录。两种格式都兼容：若解压出 html/dist/ 则上移一层，
 # 保证 index.html 直接位于 html/ 根，避免前端因多套一层 dist/ 而 404。
 mkdir -p "$BUNDLE/html"
@@ -143,21 +143,21 @@ if [ -d "$BUNDLE/html/dist" ]; then
 fi
 [ -f "$BUNDLE/html/index.html" ] || fail "前端 dist 解压异常：html/ 下无 index.html"
 [ "$(find "$BUNDLE/html" -type f | wc -l)" -gt 100 ] || fail "前端 dist 解压异常（文件数不足）"
-# 品牌净化：源码若仍含 wimoor 品牌域名/标识，构建产物在此统一替换为 aec/aecob（落位：服务器端兜底，防止源码回退）
+# 品牌净化：源码若仍含 aec 品牌域名/标识，构建产物在此统一替换为 aec/aecob（落位：服务器端兜底，防止源码回退）
 BRAND_FIXED=0
 while IFS= read -r -d '' uif; do
-  if grep -qi 'wimoor' "$uif" 2>/dev/null; then
+  if grep -qi 'aec' "$uif" 2>/dev/null; then
     sed -i \
-      -e 's#photo\.wimoor\.com#photo.aecob.com#g' \
-      -e 's#app\.wimoor\.com#app.aecob.com#g' \
-      -e 's#h5\.wimoor\.com#h5.aecob.com#g' \
-      -e 's#wimoor-file\.oss-cn-shenzhen\.aliyuncs\.com#aecob-file.oss-cn-shenzhen.aliyuncs.com#g' \
-      -e 's#wimoor_supplier_login_#aec_supplier_login_#g' \
-      -e 's#wimoor-ui#aec-ui#g' \
+      -e 's#photo\.aec\.com#photo.aecob.com#g' \
+      -e 's#app\.aec\.com#app.aecob.com#g' \
+      -e 's#h5\.aec\.com#h5.aecob.com#g' \
+      -e 's#aec-file\.oss-cn-shenzhen\.aliyuncs\.com#aecob-file.oss-cn-shenzhen.aliyuncs.com#g' \
+      -e 's#aec_supplier_login_#aec_supplier_login_#g' \
+      -e 's#aec-ui#aec-ui#g' \
       "$uif" && BRAND_FIXED=$((BRAND_FIXED+1))
   fi
 done < <(find "$BUNDLE/html" -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' \) -print0)
-log "[brand] 前端品牌净化完成：修正 $BRAND_FIXED 个文件（wimoor -> aec/aecob）"
+log "[brand] 前端品牌净化完成：修正 $BRAND_FIXED 个文件（aec -> aec/aecob）"
 # 部署脚本 / 文档 / 工具
 cp -a "$SRC/deploy" "$BUNDLE/deploy"
 cp -a "$SRC/docs" "$BUNDLE/docs"
@@ -182,5 +182,5 @@ log "[bundle] 组装完成: $(du -sh "$BUNDLE" | cut -f1), jar=10"
 
 # ---- 6) 调用 server-deploy.sh（复用验收/回滚/证书） ----
 log "[deploy] 调用 server-deploy.sh"
-bash "$BUNDLE/deploy/wimoor-p0/server-deploy.sh" "$BUNDLE" "$ROOT"
+bash "$BUNDLE/deploy/aec-p0/server-deploy.sh" "$BUNDLE" "$ROOT"
 log "=== 完成 ==="

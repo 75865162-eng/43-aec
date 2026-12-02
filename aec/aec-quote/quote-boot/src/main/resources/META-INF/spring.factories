@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.aecob.common.mybatisplus.MybatisPlusConfig,\
+  com.aecob.common.mybatisplus.MyMetaObjectHandler
+

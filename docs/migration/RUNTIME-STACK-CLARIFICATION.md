@@ -1,25 +1,25 @@
-# 运行栈澄清：Wimoor(Java+MySQL) 为唯一生产栈
+# 运行栈澄清：Aec(Java+MySQL) 为唯一生产栈
 
 > 记录时间：2026-11-26
-> 背景：以 Wimoor/WMS 为标准的迁移完成后，运行态只剩一套栈；老 woker（条条）栈已清理。
+> 背景：以 Aec/WMS 为标准的迁移完成后，运行态只剩一套栈；老 woker（条条）栈已清理。
 
 ## 一句话结论
 
-**对外服务 = Java + MySQL（Wimoor 标准），PostgreSQL 已清除。** 仓库根目录的 `docker-compose.yml`（woker 老栈：postgres+redis）已于 2026-11-26 执行 `docker compose down -v` 彻底删除容器与数据卷，仅保留 `deploy/wimoor-p0/` 下的 Wimoor 栈。
+**对外服务 = Java + MySQL（Aec 标准），PostgreSQL 已清除。** 仓库根目录的 `docker-compose.yml`（woker 老栈：postgres+redis）已于 2026-11-26 执行 `docker compose down -v` 彻底删除容器与数据卷，仅保留 `deploy/aec-p0/` 下的 Aec 栈。
 
-## 当前唯一生产栈（deploy/wimoor-p0/）
+## 当前唯一生产栈（deploy/aec-p0/）
 
 | 层 | 技术 | 端口 | 数据 |
 |---|---|---|---|
-| 前端 | wimoor-ui (Vue/Vite) 静态 dist | nginx 8080 | — |
-| 网关 | wimoor-gateway (Java 11) | 8099 | — |
+| 前端 | aec-ui (Vue/Vite) 静态 dist | nginx 8080 | — |
+| 网关 | aec-gateway (Java 11) | 8099 | — |
 | 业务 | admin-boot / erp-boot (Java 11) | 8100 / 8101 | MySQL |
-| AI | wimoor-ai (Java 11, jdbc 模式) | 8102 | db_ai |
+| AI | aec-ai (Java 11, jdbc 模式) | 8102 | db_ai |
 | 基础设施 | MySQL 8 / Redis / Nacos | 13306 / 16379 / 8848 | — |
 
 - Nacos 配置全部指向 `jdbc:mysql://${mysql.host}:${mysql.port}/...`
 - MySQL 实际库：`db_admin`(84表)、`db_erp`(191)、`db_amazon`(245)、`db_amazon_adv`(155)、`db_finance`(46)、`db_quartz`(11)、`db_quote`(22)、`db_ai`(9)
-- 登录账号：`admin@wimoor.com` / `123456`
+- 登录账号：`admin@aecob.com` / `123456`
 
 ## 已清理的老栈（不要再启动）
 
@@ -34,7 +34,7 @@
 
 - **现象**：登录后菜单接口 `/api/admin/api/v1/menus/route` 返回 SPA 的 index.html（200 但非 JSON），前端解析失败 → 会话被清、跳 ssologin、疯狂重试。
 - **根因**：前端有约 212 处 API 调用使用 `/api/...` 前缀（finance 模块、菜单路由等）。开发期靠 Vite `proxy./api` 的 rewrite 去掉前缀；生产构建由 nginx 托管，而 nginx 没有 `/api/` 转发规则，落到 `try_files → index.html`。
-- **修复**：在 `deploy/wimoor-p0/nginx.conf` 增加：
+- **修复**：在 `deploy/aec-p0/nginx.conf` 增加：
   ```
   location /api/ {
       rewrite ^/api/(.*)$ /$1 break;

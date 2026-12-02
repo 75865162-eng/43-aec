@@ -33,7 +33,7 @@
 - `AmzAdvRemindServiceImpl` 的告警通知 — 上一轮新增，有效
 
 ### 2.4 验证
-后端 `mvn -pl wimoor-amazon-adv/amazon-adv-boot -am -DskipTests compile` → **EXIT=0**。删除后无残留编译引用。
+后端 `mvn -pl aec-amazon-adv/amazon-adv-boot -am -DskipTests compile` → **EXIT=0**。删除后无残留编译引用。
 
 ## 三、利润公式核实结论（更正上一轮）
 
@@ -84,7 +84,7 @@
 ## 五、部署与验收（43.143.28.153，已完成）
 
 ### 5.1 部署内容
-- **后端 adv jar**：替换 `jars/amazon-adv-boot.jar`，重启 `wimoor-amazon-adv.service`
+- **后端 adv jar**：替换 `jars/amazon-adv-boot.jar`，重启 `aec-amazon-adv.service`
 - **前端**：全量上传 dist 到 `current/html/`，index.html 已是 MOOCY 版（`<title>MOOCY | Outdoor Water Gear</title>`），MOOCY logo/隐私政策/7 张 canopy 图完整保留
 - 部署前均做了备份（`.bak_pre_deadcode_*`、`html_bak_*`）
 
@@ -93,15 +93,15 @@
   原因：删除了源码 XML/POJO，但 `target/classes` 里残留孤儿 `mapper/task/*.xml` 被一起打进 jar，MyBatis 加载时找不到类。
   修复：`mvn clean package` 彻底清理残留。
 - **故障 2**：clean 后仍起不来——`NoSuchBeanDefinitionException: LocalDiskApiUtil`。
-  原因：合并远端后 `common-storage.StorageService` 依赖 `LocalDiskApiUtil`，但 adv 启动类限扫 `com.wimoor.amazon.adv.*`，扫不到 `com.wimoor.common.service.util` 包的 Bean。
-  修复：`AmazonAdvApplication` 的 `@ComponentScan` 增加 `com.wimoor.common.service.util`（与 amazon-boot 一致），已提交 `d5cae0c3`。
+  原因：合并远端后 `common-storage.StorageService` 依赖 `LocalDiskApiUtil`，但 adv 启动类限扫 `com.aec.amazon.adv.*`，扫不到 `com.aecob.common.service.util` 包的 Bean。
+  修复：`AmazonAdvApplication` 的 `@ComponentScan` 增加 `com.aecob.common.service.util`（与 amazon-boot 一致），已提交 `d5cae0c3`。
 - 两次故障期间均已立即回滚到备份 jar 恢复服务，最终版本启动成功。
 
 ### 5.3 端到端验收结果
 | 项 | 结果 |
 |---|---|
 | adv 服务 | `active (running)`，22:42:06 `Started AmazonAdvApplication`，无异常 |
-| Nacos 注册 | `DEFAULT_GROUP@@wimoor-amazon-adv` healthy=true |
+| Nacos 注册 | `DEFAULT_GROUP@@aec-amazon-adv` healthy=true |
 | 广告接口（jsessionid 鉴权） | `getRegionByAdvGroup`/`getProfileIdByGroup`/`getAdvSummary` 均 HTTP 200 |
 | Excel 导入新端点 | `/advKeywordManager/importKeywords/{profileid}/{campaignType}` 已注册（HTTP 400 参数校验响应，非 404） |
 | 前端首页 | `aecob.com` HTTP 200，入口引用新 chunk `authadv-DkTvdBVD.js` HTTP 200 |

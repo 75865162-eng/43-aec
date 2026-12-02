@@ -34,7 +34,7 @@
 | 可售库存 | `afnFulfillableQuantity` | FBA 库存报表 | ✅ 全部符合前端空值规则 |
 | 可售天数 | `dayfulfilla` | 库存/销量推算 | ✅ 全部符合前端封顶规则 |
 
-**所谓"不匹配"逐条溯源，全部是前端格式化约定，无一是数据错误**（均已在前端源码 `wimoor-ui/src/.../products/components/table.vue` 与 `utils/index.js`、`utils/null-transform.js` 中确认）：
+**所谓"不匹配"逐条溯源，全部是前端格式化约定，无一是数据错误**（均已在前端源码 `aec-ui/src/.../products/components/table.vue` 与 `utils/index.js`、`utils/null-transform.js` 中确认）：
 
 - `NullTransform`：null/undefined/空串 → 显示 `-`（如 `buybox=null` → `-%`、`sessions=0` 相关显示）
 - `formatFloat(src,2)`：四舍五入保留 2 位（如 `97.725` → `97.73`）

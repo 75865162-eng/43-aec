@@ -17,7 +17,7 @@ if [ "$BATCH" = "--report" ]; then
 fi
 
 echo "=== [1/2] 确保服务就绪 ==="
-bash deploy/wimoor-p0/start-all.sh >/tmp/resume-services.log 2>&1 &
+bash deploy/aec-p0/start-all.sh >/tmp/resume-services.log 2>&1 &
 SVC_PID=$!
 # 等待前端可用，最多 150 秒（期间服务脚本在后台跑）
 for i in $(seq 1 75); do

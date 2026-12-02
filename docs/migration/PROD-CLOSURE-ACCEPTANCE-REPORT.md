@@ -1,16 +1,16 @@
 # 生产级闭环收口 · 验收报告（2026-11-25）
 
-> 分支：`migration/wimoor-slim-8gb`。基线：P0-P4 已全量落地（197 类 / 3 万行 / 200 测试全绿）。
+> 分支：`migration/aec-slim-8gb`。基线：P0-P4 已全量落地（197 类 / 3 万行 / 200 测试全绿）。
 > 本轮交付：三层口径落地、瘦身去赛狐、UI 重建（B 类）、真实 IO 接入（JDBC/HTTP）、生产级验收循环。
 
 ## 一、本轮改了什么
 
 ### 1. 瘦身（用户明确的"去掉不要的"）
 - 移除 woker ERP 首页的赛狐搜索词合并入口（`src/app/(erp)/erp/page.tsx`）。
-- Wimoor 页面保持 P1 已验证的自洽态（690 个 .vue）；审计确认表格 126 组件 100% 存在，未冒进删除（避免重蹈误删断链）。
-- 赛狐数据模块（sellfox 销量统计）作为 B 类能力保留并迁入 Wimoor。
+- Aec 页面保持 P1 已验证的自洽态（690 个 .vue）；审计确认表格 126 组件 100% 存在，未冒进删除（避免重蹈误删断链）。
+- 赛狐数据模块（sellfox 销量统计）作为 B 类能力保留并迁入 Aec。
 
-### 2. 真实 IO 接入（wimoor-ai，生产级闭环核心）
+### 2. 真实 IO 接入（aec-ai，生产级闭环核心）
 - `pom.xml` 加 `spring-boot-starter-jdbc` + mysql-connector（runtime）。
 - `application.yml` 默认排除 DataSource 自动配置，`ai.persistence=memory` 保持低内存。
 - 新增 `persistence/` 包：
@@ -53,13 +53,13 @@
 
 ## 四、复现命令
 ```bash
-cd wimoor && bash verify-migration.sh all          # 全量（内存态）
+cd aec && bash verify-migration.sh all          # 全量（内存态）
 # 真实库集成（需 MySQL）
-mvn -pl wimoor-ai test -Dtest=JdbcPersistenceIT \
+mvn -pl aec-ai test -Dtest=JdbcPersistenceIT \
   -Dai.it.url='jdbc:mysql://127.0.0.1:13307/db_ai?...' -Dai.it.user=root -Dai.it.password=xxx
 # 生产模式启动
-java -jar wimoor-ai/target/wimoor-ai-2.0.0.jar \
+java -jar aec-ai/target/aec-ai-2.0.0.jar \
   --ai.persistence=jdbc --ai.datasource.url=jdbc:mysql://.../db_ai \
   --ai.datasource.username=root --ai.datasource.password=xxx
-cd wimoor-ui && pnpm build
+cd aec-ui && pnpm build
 ```

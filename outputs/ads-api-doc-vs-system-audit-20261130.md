@@ -1,7 +1,7 @@
 # 亚马逊官方 Ads API 配置文档 vs 现有系统 全面对比（2026-11-30）
 
 > 依据：用户提供的《亚马逊官方文档 Ads-API 官方文档配置手册》（采集 2026-11-05，含 11 章导读 + 逐 operation 定义）。
-> 对象：`/workspace/tt/wimoor/wimoor-amazon-adv`（amazon-adv-boot）。
+> 对象：`/workspace/tt/aec/aec-amazon-adv`（amazon-adv-boot）。
 > 方法：文档 11 章逐条 × 代码实证（文件:行号）。结论分四档：**已符合 / 需升级 / 需修改 / 可优化**。
 
 ## 一、总览结论

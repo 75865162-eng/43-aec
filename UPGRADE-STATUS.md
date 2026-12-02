@@ -258,10 +258,10 @@
 | Ads 五类报表（种子授权 + 假传输 + 回读，已清理种子） | 通过（campaign/advertised-product/search-term/placement/targeting） |
 
 ### 14.3 浏览器 E2E（Playwright harness + mock，27 个 config）
-- 全部 27 个配置通过。代表性：amazon-ads 61、sellfox 44、sync-center 60、wimoor-ui 42、operations 19、product-edit 18、selection-research 14、agent-chain 6、three-core-port 11、wimoor-port 14、wms-risk 1 等。
+- 全部 27 个配置通过。代表性：amazon-ads 61、sellfox 44、sync-center 60、aec-ui 42、operations 19、product-edit 18、selection-research 14、agent-chain 6、three-core-port 11、aec-port 14、wms-risk 1 等。
 - `product-edit` 4 项失败经基线对照确认为 **main2 合并引入的回归**：编辑器外壳由自绘 div 改为原生 `<dialog>`（bare，`aria-label="对话框"`），使 `getByRole('dialog')` 恒匹配到外壳；测试改用 `dialog[aria-labelledby]` 精确定位子模态后 18/18 通过。
 - `notifications` / `operations` 各 1 项失败同为 main2 UI 重构后断言过时（浮层底座改原生 dialog、图片改 ImageThumb 固定尺寸容器）：更新选择器/尺寸断言后分别 2/2、19/19 通过。
-- `wimoor-ui`（42 用例）最初全挂，深入定位为**两个独立问题**，均已修复至 42/42 通过：
+- `aec-ui`（42 用例）最初全挂，深入定位为**两个独立问题**，均已修复至 42/42 通过：
   1. **测试基础设施缺陷**：该 spec 的 esbuild `define` 只替换 `process.env.NODE_ENV`，harness 经 `purchase-payment-records → next/link → has-base-path` 间接引入的模块在初始化时读 `process.env.__NEXT_ROUTER_BASEPATH`，残留裸 `process` 访问导致 bundle 运行时崩溃（整页白屏，0 行 0 按钮）。改为与其他同类 spec 一致的整体替换 `define: {'process.env': '{"NODE_ENV":"development"}'}` 后 41/42 通过。
   2. **main2 合并引入的真实回归**（基线 5ae9fa2 对照通过、当前失败）：统一浮层底座 `Dialog`/`Drawer` 的 `onCancel` 相比原 `WorkbenchDialog` 丢了 `event.stopPropagation()`，导致嵌套浮层（采购单详情抽屉内再开"到货记录详情"抽屉）按 Escape 时 cancel 穿透到外层、连带关掉外层详情，进度区域随之消失。给两处 `onCancel` 补回 `stopPropagation()` 后 42/42 通过。
 
@@ -269,7 +269,7 @@
 - `scripts/acceptance-run.ts`：独立验收组织为非 owner 复核账号补建 workspaceMembership（匹配正确的 assertWorkspaceAccess 校验）。
 - `scripts/smoke-ops-extensions.ts`、`scripts/smoke-ext-domains.ts`：账号/组织解析改为从真实 owner 成员获取，不再拼接 id 假设。
 - `tests/browser/notifications.spec.ts`、`tests/browser/operations.spec.ts`、`tests/browser/product-edit.spec.ts`：适配 main2 统一浮层底座与 ImageThumb 的 DOM/选择器。
-- `tests/browser/wimoor-ui.spec.ts`：esbuild define 改为整体替换 `process.env`（修复白屏）。
+- `tests/browser/aec-ui.spec.ts`：esbuild define 改为整体替换 `process.env`（修复白屏）。
 - `src/components/ui/overlays.tsx`（**业务代码**）：`Dialog` / `Drawer` 的 `onCancel` 补回 `event.stopPropagation()`，修复 main2 合并丢失的嵌套浮层 Escape 隔离（恢复原 WorkbenchDialog 的正确行为）。
 
 ### 14.5 最终验证

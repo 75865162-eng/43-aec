@@ -22,7 +22,7 @@
 |---|---|---|
 | `PRODUCTION_SERVER_HOST` | `43.143.28.153` | 部署服务器公网 IP |
 | `PRODUCTION_SSH_PRIVATE_KEY` | `<root 用户的 SSH 私钥>` | workflow 用 `root@$HOST` 登录（OpenSSH 私钥全文） |
-| `PRODUCTION_SERVER_DIR` | `/opt/wimoor` | 部署根目录；留空则 workflow 默认 `/opt/wimoor` |
+| `PRODUCTION_SERVER_DIR` | `/opt/aec` | 部署根目录；留空则 workflow 默认 `/opt/aec` |
 
 > 私钥需是服务器上允许 root 登录的那一对；把公钥追加到 root 的 `~/.ssh/authorized_keys`。
 > 本机 fine-grained token 无 `Administration:write`，无法用 API 写 Secrets，须网页手动配置。
@@ -72,7 +72,7 @@ node scripts/page-acceptance.mjs --json outputs/page-acceptance-latest.json
    |---|---|
    | `PRODUCTION_SERVER_HOST` | `43.143.28.153` |
    | `PRODUCTION_SSH_PRIVATE_KEY` | root 用户的 OpenSSH 私钥全文 |
-   | `PRODUCTION_SERVER_DIR` | `/opt/wimoor` |
+   | `PRODUCTION_SERVER_DIR` | `/opt/aec` |
 
 3. 配好后，用 `workflow_dispatch` 勾选 `deploy_production=true` 触发（push main 只构建不部署）。
 4. 部署完成后验证：登录接口 200、`version.json` 为新版本、删除店铺功能可用。

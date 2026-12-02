@@ -2,7 +2,7 @@
 
 > 面向使用者：拿到真实 Amazon 凭证后，按本文顺序填配置和页面，即可让系统自动拉取订单/广告数据。
 > 全程**不走 OAuth 浏览器授权**，用 refresh token。所有字段名、端点均来自当前代码核实。
-> 访问地址：`http://43.143.28.153:8080/`（需安全组放行 8080），账号 `admin@wimoor.com` / `123456`。
+> 访问地址：`http://43.143.28.153:8080/`（需安全组放行 8080），账号 `admin@aecob.com` / `123456`。
 
 ## 重要前提（先读）
 
@@ -48,7 +48,7 @@
 
 ### 2.1 SP 服务全局凭证
 
-进入 Nacos 控制台 `http://43.143.28.153:8848/nacos`（默认账号 nacos/nacos），找到配置 `wimoor-amazon`（DEFAULT_GROUP），把占位串替换为真实值：
+进入 Nacos 控制台 `http://43.143.28.153:8848/nacos`（默认账号 nacos/nacos），找到配置 `aec-amazon`（DEFAULT_GROUP），把占位串替换为真实值：
 
 ```yaml
 auth:
@@ -160,7 +160,7 @@ SELECT COUNT(*) FROM db_amazon_adv.t_amz_adv_auth;
 SELECT COUNT(*) FROM db_amazon_adv.t_amz_adv_profile;
 ```
 
-- 服务日志目录：`/tmp/wimoor-p0-logs/amazon.log`、`/tmp/wimoor-p0-logs/amazon-adv.log`。
+- 服务日志目录：`/tmp/aec-p0-logs/amazon.log`、`/tmp/aec-p0-logs/amazon-adv.log`。
 - 若 `status` 变 `invalid` 或日志出现 `invalid_grant` → refresh token 已失效，需重新获取并在页面重填。
 
 ---
@@ -179,7 +179,7 @@ SELECT COUNT(*) FROM db_amazon_adv.t_amz_adv_profile;
 ## 配好即用的判定标准
 
 - [ ] 店铺组已建，授权页下拉能选到店铺
-- [ ] Nacos `wimoor-amazon` 已填真实凭证并重启服务，服务正常启动（不再 `clientId为空`）
+- [ ] Nacos `aec-amazon` 已填真实凭证并重启服务，服务正常启动（不再 `clientId为空`）
 - [ ] `t_amz_region`（adv）已补真实区域行
 - [ ] 每个 SP 店铺已在开发者模式绑定 refresh token，保存成功
 - [ ] 每个广告店铺已用 refresh token 直配成功，Profile 已抓到

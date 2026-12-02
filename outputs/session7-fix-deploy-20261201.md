@@ -17,7 +17,7 @@
 ### 代码（已 commit/push/部署）
 - `ReportAmzSalesAndTrafficBusinessServiceImpl.treatResponse`：SKU 列统一优先写 ASIN（childAsin>parentAsin，报表 sku 仅兜底），恢复与汇总 SQL 的约定。
 - commit `2f0ae801`，merge 远端 `7fc395ae`/`cec3f85e`（自动补图框架、Listings 状态修复，无文件交集），推送 aec/main：`7fc395ae..e594e8d5`，本地与 aec/main 0 0。
-- jar 重打包（238M，含 reportSku 修复 + 远端新类），备份旧 jar `.bak-before-sku-fix-20261201`，原子替换，重启 wimoor-amazon，服务 active，接口就绪。
+- jar 重打包（238M，含 reportSku 修复 + 远端新类），备份旧 jar `.bak-before-sku-fix-20261201`，原子替换，重启 aec-amazon，服务 active，接口就绪。
 
 ### 数据（生产写，已执行）
 1. 数据订正：主表 39 行 + download 表，`sku=SellerSKU` 回填为 `child_asin`（ASIN），订正后剩余不匹配 0。

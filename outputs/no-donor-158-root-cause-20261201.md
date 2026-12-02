@@ -48,4 +48,4 @@
 - `outputs/no-donor-158.txt`：158 条清单
 - `outputs/catalog-68-result.json`：68 个 ASIN 的 Catalog 查询结果（found/has_image/main_link）
 - `outputs/asin-catalog-fix-plan.json`：可纯 DB 补的 ASIN→image ID 映射
-- 日志：`/opt/wimoor/logs/amazon.log`（`[image-fill]`、`由FBA库存补建商品`、`NOT_FOUND`）
+- 日志：`/opt/aec/logs/amazon.log`（`[image-fill]`、`由FBA库存补建商品`、`NOT_FOUND`）

@@ -51,7 +51,7 @@
 
 ### 阶段 3：部署验证
 - 4 个容器（mysql/redis/nacos/nginx）健康运行。
-- 11 项 Nacos 配置导入成功（含 `wimoor-amazon-adv`）。
+- 11 项 Nacos 配置导入成功（含 `aec-amazon-adv`）。
 - 菜单收敛 SQL 执行：229 总 / 173 可见 / 56 隐藏，tiaotiao 4 入口可见。
 - 5 个核心服务全部 STARTED，登录接口返回 200 真实数据。
 

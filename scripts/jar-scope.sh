@@ -15,16 +15,16 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # service -> "maven -pl 路径|产物文件名"  (产物路径相对 ROOT)
 svc_info() {
   case "$1" in
-    gateway)    echo "wimoor-gateway|wimoor/wimoor-gateway/target/wimoor-gateway.jar|wimoor-gateway.jar" ;;
-    admin)      echo "wimoor-admin/admin-boot|wimoor/wimoor-admin/admin-boot/target/admin-boot.jar|admin-boot.jar" ;;
-    erp)        echo "wimoor-erp/erp-boot|wimoor/wimoor-erp/erp-boot/target/erp-boot.jar|erp-boot.jar" ;;
-    amazon)     echo "wimoor-amazon/amazon-boot|wimoor/wimoor-amazon/amazon-boot/target/amazon-boot.jar|amazon-boot.jar" ;;
-    amazon-adv) echo "wimoor-amazon-adv/amazon-adv-boot|wimoor/wimoor-amazon-adv/amazon-adv-boot/target/amazon-adv-boot.jar|amazon-adv-boot.jar" ;;
-    finance)    echo "wimoor-finance|wimoor/wimoor-finance/target/wimoor-finance.jar|wimoor-finance.jar" ;;
-    data)       echo "wimoor-data|wimoor/wimoor-data/target/wimoor-data.jar|wimoor-data.jar" ;;
-    gen)        echo "wimoor-gen|wimoor/wimoor-gen/target/wimoor-gen.jar|wimoor-gen.jar" ;;
-    quote)      echo "wimoor-quote/quote-boot|wimoor/wimoor-quote/quote-boot/target/quote-boot.jar|quote-boot.jar" ;;
-    ai)         echo "wimoor-ai|wimoor/wimoor-ai/target/wimoor-ai-2.0.0.jar|wimoor-ai.jar" ;;
+    gateway)    echo "aec-gateway|aec/aec-gateway/target/aec-gateway.jar|aec-gateway.jar" ;;
+    admin)      echo "aec-admin/admin-boot|aec/aec-admin/admin-boot/target/admin-boot.jar|admin-boot.jar" ;;
+    erp)        echo "aec-erp/erp-boot|aec/aec-erp/erp-boot/target/erp-boot.jar|erp-boot.jar" ;;
+    amazon)     echo "aec-amazon/amazon-boot|aec/aec-amazon/amazon-boot/target/amazon-boot.jar|amazon-boot.jar" ;;
+    amazon-adv) echo "aec-amazon-adv/amazon-adv-boot|aec/aec-amazon-adv/amazon-adv-boot/target/amazon-adv-boot.jar|amazon-adv-boot.jar" ;;
+    finance)    echo "aec-finance|aec/aec-finance/target/aec-finance.jar|aec-finance.jar" ;;
+    data)       echo "aec-data|aec/aec-data/target/aec-data.jar|aec-data.jar" ;;
+    gen)        echo "aec-gen|aec/aec-gen/target/aec-gen.jar|aec-gen.jar" ;;
+    quote)      echo "aec-quote/quote-boot|aec/aec-quote/quote-boot/target/quote-boot.jar|quote-boot.jar" ;;
+    ai)         echo "aec-ai|aec/aec-ai/target/aec-ai-2.0.0.jar|aec-ai.jar" ;;
     *)          return 1 ;;
   esac
 }

@@ -61,14 +61,14 @@
 
 ## 三、编译验证
 
-- 后端：`mvn -pl wimoor-amazon-adv/amazon-adv-boot -am -DskipTests compile` → **EXIT=0**（全量）
+- 后端：`mvn -pl aec-amazon-adv/amazon-adv-boot -am -DskipTests compile` → **EXIT=0**（全量）
 - 前端：`vite build` → **EXIT=0**，`✓ built in 59.44s`
 - 改动文件 7 个，均为最小必要修改，无数据表结构变更、无新依赖。
 
 ## 四、部署（需用户明确授权后才执行）
 
-1. 后端 jar：`wimoor-amazon-adv/amazon-adv-boot` target 产物 → 替换生产 `amazon-adv-boot.jar`，重启 adv 服务。
-2. 前端：`wimoor-ui` dist static 全量上传，**保留 MOOCY 官网登录页**（用户有意覆盖，勿恢复 ERP 登录页）。
+1. 后端 jar：`aec-amazon-adv/amazon-adv-boot` target 产物 → 替换生产 `amazon-adv-boot.jar`，重启 adv 服务。
+2. 前端：`aec-ui` dist static 全量上传，**保留 MOOCY 官网登录页**（用户有意覆盖，勿恢复 ERP 登录页）。
 3. 无需改库：`t_amz_region` 已有 client_id/client_secret 字段。
 
 ## 五、风险与说明

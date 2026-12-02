@@ -1,11 +1,11 @@
 # 生产级闭环收口 · 实施清单（P5-P6-P7）
 
 > 依据：用户 2026-11-25 拍板——三层口径通过；UI 重建 + 真实 IO 接入开始做；8GB 内存足够、暂不压缩；先瘦身去掉不需要的；生产级闭环收口后做生产级验收循环。
-> 分支：`migration/wimoor-slim-8gb`。基线：P0-P4 已全量落地（197 类 / 3 万行 / 200 测试全绿）。
+> 分支：`migration/aec-slim-8gb`。基线：P0-P4 已全量落地（197 类 / 3 万行 / 200 测试全绿）。
 
 ## 调研结论（决定实现边界）
 
-1. **wimoor-ai 现状**：pom 仅 `spring-boot-starter-web` + test，**无数据库依赖**；47 个 interface 中大多数是内部策略/transport，真正需要真实 IO 的是少数持久化仓储与外部调用。
+1. **aec-ai 现状**：pom 仅 `spring-boot-starter-web` + test，**无数据库依赖**；47 个 interface 中大多数是内部策略/transport，真正需要真实 IO 的是少数持久化仓储与外部调用。
 2. **可复用的本地依赖**（无需联网）：`spring-boot-starter-jdbc:2.6.13`、`mysql-connector-java:8.0.33` 已在 `~/.m2`；根 pom 已管理 mybatis-plus 3.4.3、druid。
 3. **必须保留内存实现**：`InMemoryConversationRepository`(325行)、`InMemoryPointsLedger`、`InMemoryResearchStore/Repository`、`LlmClient.InMemory` 等承载全部业务规则且支撑 200 测试。真实实现走 `@ConditionalOnProperty(ai.persistence=jdbc)`，默认内存，测试不受影响。
 4. **已有真实 transport 骨架**：`LiliTransport`（JSON-RPC/MCP，宿主注入 HttpFetcher）、`SellerTransport`、`ReportingV1/V3Transport` 都已实现协议，只差注入真实 HTTP fetcher。
@@ -18,7 +18,7 @@
 - [ ] A2 核对 C 类归档页无引用回归，确认 `views` 清单内页面无 404
 - [ ] A3 `pnpm build` 通过
 
-### B. 真实 IO 接入（wimoor-ai）
+### B. 真实 IO 接入（aec-ai）
 - [ ] B1 pom 加 `spring-boot-starter-jdbc` + `mysql-connector-java`（scope runtime）
 - [ ] B2 新建 `db_ai` 建表 SQL：ai_conversation / ai_message / ai_run / ai_tool_call / ai_points_ledger / ai_research_run / ai_skill_run / ai_report_task
 - [ ] B3 `JdbcConversationRepository implements ConversationRepository`（租户三元组隔离、revision 乐观锁、clientKey/requestKey 幂等、run 状态机）
@@ -36,7 +36,7 @@
 - [ ] C3 skill 运行 + 历史 + 导出
 - [ ] C4 报表任务创建/轮询/下载
 
-### D. UI 重建（wimoor-ui，挂"工具"分组）
+### D. UI 重建（aec-ui，挂"工具"分组）
 - [ ] D1 AI 对话页（复用/改造 `sys/deepseek/index.vue`）
 - [ ] D2 Lili 技能中心（skills/tools/workflows 目录）
 - [ ] D3 选品研究向导（五阶段 + 人工门）

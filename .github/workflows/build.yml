@@ -1,4 +1,4 @@
-name: Build Wimoor Java+MySQL Stack
+name: Build Aec Java+MySQL Stack
 
 # 生产部署走「方式A」：CI 只编译并推送前端 dist；后端 jar 在服务器本地用 Maven 编译后原子切换。
 #   原因：海外 runner 向服务器传 1.5GB fat jar 的慢链路多次卡死；服务器本地编译走阿里云镜像 + .m2 缓存更快更稳。
@@ -46,10 +46,10 @@ jobs:
         with:
           node-version: '20'
           cache: pnpm
-          cache-dependency-path: wimoor/wimoor-ui/pnpm-lock.yaml
+          cache-dependency-path: aec/aec-ui/pnpm-lock.yaml
 
       - name: 安装依赖并构建
-        working-directory: wimoor/wimoor-ui
+        working-directory: aec/aec-ui
         env:
           # Vite 构建大型前端默认 2GB 堆会 OOM (exit 134 / heap out of memory)
           NODE_OPTIONS: --max-old-space-size=4096
@@ -61,16 +61,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          cd wimoor/wimoor-ui
+          cd aec/aec-ui
           [ -d dist ] || { echo "前端 dist 未生成" >&2; exit 1; }
-          tar -czf ../../artifacts/wimoor-ui-dist.tar.gz dist
-          ls -lh ../../artifacts/wimoor-ui-dist.tar.gz
+          tar -czf ../../artifacts/aec-ui-dist.tar.gz dist
+          ls -lh ../../artifacts/aec-ui-dist.tar.gz
 
       - name: 上传前端产物
         uses: actions/upload-artifact@v4
         with:
-          name: wimoor-ui-dist
-          path: artifacts/wimoor-ui-dist.tar.gz
+          name: aec-ui-dist
+          path: artifacts/aec-ui-dist.tar.gz
           retention-days: 14
 
   # 生产部署默认走「方式A」：CI 只编译前端 dist 并推送；后端 jar 在服务器本地编译。
@@ -96,7 +96,7 @@ jobs:
       - name: 下载前端 dist 产物
         uses: actions/download-artifact@v4
         with:
-          name: wimoor-ui-dist
+          name: aec-ui-dist
           path: artifacts
 
       - name: 配置 SSH（有限超时）
@@ -123,7 +123,7 @@ jobs:
           COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
-          ROOT_DIR="${REMOTE_DIR:-/opt/wimoor}"
+          ROOT_DIR="${REMOTE_DIR:-/opt/aec}"
           SRC_DIR="${SOURCE_DIR:-/home/ubuntu/aec-src}"
           SSHOPT="-o ConnectTimeout=8 -o BatchMode=yes -i ~/.ssh/id_ed25519"
           DIST_TAR="$ROOT_DIR/.ui-dist.tar.gz"
@@ -132,7 +132,7 @@ jobs:
           #    用 --partial 断点续传；服务器脚本用同一个固定路径读取。
           echo "[upload] 推送前端 dist 到 $DIST_TAR"
           timeout 30 ssh $SSHOPT ubuntu@"$HOST" "mkdir -p $ROOT_DIR"
-          timeout 600 scp $SSHOPT artifacts/wimoor-ui-dist.tar.gz ubuntu@"$HOST":"$DIST_TAR"
+          timeout 600 scp $SSHOPT artifacts/aec-ui-dist.tar.gz ubuntu@"$HOST":"$DIST_TAR"
           echo "[upload] 完成，大小："
           timeout 20 ssh $SSHOPT ubuntu@"$HOST" "ls -lh $DIST_TAR"
 
@@ -150,7 +150,7 @@ jobs:
           REMOTE_DIR: ${{ secrets.PRODUCTION_SERVER_DIR }}
         run: |
           set -uo pipefail
-          R="${REMOTE_DIR:-/opt/wimoor}/logs/report-last.json"
+          R="${REMOTE_DIR:-/opt/aec}/logs/report-last.json"
           timeout 20 scp -o ConnectTimeout=8 -o BatchMode=yes \
             -i ~/.ssh/id_ed25519 ubuntu@"$HOST":"$R" deployment-report.json 2>/dev/null || true
           if [ -f deployment-report.json ]; then

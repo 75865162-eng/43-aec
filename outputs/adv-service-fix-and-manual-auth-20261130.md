@@ -12,18 +12,18 @@
 
 ## 三、广告服务崩溃根因与修复
 ### 根因
-`AmazonAdvApplication` 启动类扫描范围写成 `@SpringBootApplication(scanBasePackages={"com.wimoor.amazon.adv.*"})`（全仓仅它这么写），漏扫 `com.wimoor.common.service.util` 下的 `@Component` bean。
+`AmazonAdvApplication` 启动类扫描范围写成 `@SpringBootApplication(scanBasePackages={"com.aec.amazon.adv.*"})`（全仓仅它这么写），漏扫 `com.aecob.common.service.util` 下的 `@Component` bean。
 生产 4-util 版 `StorageService` 注入 `LocalDiskApiUtil`，该 bean 未被注册 → `NoSuchBeanDefinitionException` → 启动失败，systemd 无限重启（NRestarts 曾达 379）。
 
 ### 修复（已执行）
-- 本地干净源码重编译 `wimoor-amazon-adv/amazon-adv-boot`，产物 `StorageService` 为 3-util 版（OSS/FTP/MinIO，不含 LocalDiskApiUtil 依赖），md5 `2a6abadfcc457a693d0249ad3aa2ec92`
-- 备份生产 jar：`/opt/wimoor/releases/cbb97e74fc7e/jars/amazon-adv-boot.jar.bak_pre_advfix_20261130`
+- 本地干净源码重编译 `aec-amazon-adv/amazon-adv-boot`，产物 `StorageService` 为 3-util 版（OSS/FTP/MinIO，不含 LocalDiskApiUtil 依赖），md5 `2a6abadfcc457a693d0249ad3aa2ec92`
+- 备份生产 jar：`/opt/aec/releases/cbb97e74fc7e/jars/amazon-adv-boot.jar.bak_pre_advfix_20261130`
 - 替换 + 重启，`reset-failed` 清标记
 
 ### 验证结果
 - `systemctl is-active` = active，`NRestarts=0`，`Started AmazonAdvApplication in 11.354s`
 - 20 秒后仍 active，不再崩溃循环
-- Nacos 服务列表出现 `wimoor-amazon-adv`（7 个服务）
+- Nacos 服务列表出现 `aec-amazon-adv`（7 个服务）
 - `POST /amazonadv/api/v1/advert/saveByRefreshToken` 返回 403（需鉴权，服务与路由正常）
 - 旧 bean 错误为历史日志，非本次启动
 

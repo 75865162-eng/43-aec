@@ -9,7 +9,7 @@
 | `scripts/change-tier.mjs` | 变更识别从 fast/full 升级为 ui/svc/full 三档；服务源码映射到 systemd 服务名；controller/api/mapper 只要能唯一映射即走 svc；公共模块/pom/SQL/部署脚本/高风险语义/新增删除仍判 full；识别失败回退 full |
 | `scripts/jar-scope.sh`（新增） | `plan` 决定编译范围（full/partial/reuse），`copy` 按范围汇总产物并校验 10-jar 完整 |
 | `.github/workflows/build.yml` | build-backend 增加滚动 jar 缓存（key=run_id，restore 前缀），reuse 档跳过编译；release.json 写入 services；deploy 阶段 scp 改为 rsync --checksum 增量传输，稳定暂存目录 `.incoming` 作比对基线，无 rsync 回退 scp |
-| `deploy/wimoor-p0/server-deploy.sh` | 读取 services/change_tier 计算 RESTART_SVCS；svc 档只重启受影响服务，ui 档不动后端，full/未知全量；回滚按相同范围；清理占用检查仍全量 |
+| `deploy/aec-p0/server-deploy.sh` | 读取 services/change_tier 计算 RESTART_SVCS；svc 档只重启受影响服务，ui 档不动后端，full/未知全量；回滚按相同范围；清理占用检查仍全量 |
 
 ## 协同机制
 - **增量编译**：未变更模块从缓存复用字节相同的 jar，只重编受影响模块。产物始终是完整 10-jar 包，原子版本目录 + SHA256 全量校验 + 回滚链路不变。

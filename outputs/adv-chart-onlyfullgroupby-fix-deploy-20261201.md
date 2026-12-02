@@ -1,7 +1,7 @@
 # 广告图表 SQL `ONLY_FULL_GROUP_BY` 报错修复与部署报告
 
 日期：2026-12-01
-服务：`wimoor-amazon-adv`（独立 jar）
+服务：`aec-amazon-adv`（独立 jar）
 
 ## 一、问题
 
@@ -56,10 +56,10 @@ Mapper: AmzAdvAdgroupsMapper.xml  getAdgroupChart
 
 ## 五、部署
 
-- 打包：`mvn -pl wimoor-amazon-adv/amazon-adv-boot -am package -DskipTests`，删除旧 jar 后重打，jar 内 mapper 已确认含修复、无残留。
-- 生产 jar：`/opt/wimoor/releases/4104d0aaae47/jars/amazon-adv-boot.jar`（target 内为软链指向它）。
+- 打包：`mvn -pl aec-amazon-adv/amazon-adv-boot -am package -DskipTests`，删除旧 jar 后重打，jar 内 mapper 已确认含修复、无残留。
+- 生产 jar：`/opt/aec/releases/4104d0aaae47/jars/amazon-adv-boot.jar`（target 内为软链指向它）。
 - 备份：`amazon-adv-boot.jar.bak-groupby-20261201_215518`。
-- 替换 + `systemctl restart wimoor-amazon-adv`，服务 active、加载新 jar、无启动异常。
+- 替换 + `systemctl restart aec-amazon-adv`，服务 active、加载新 jar、无启动异常。
 
 ## 六、影响面
 

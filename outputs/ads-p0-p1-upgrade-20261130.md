@@ -97,7 +97,7 @@ P0-P1 共 7 项，按"**能安全落地的做实、需业务决策的如实标�
 - `AmzAdvRemindServiceImpl.java`：P1-1 告警主动触达（注入 Feign/线程池/authService）
 - `AdvertKeywordManagerController.java`：P1-2 Excel 导入端点
 
-**前端（wimoor-ui）**
+**前端（aec-ui）**
 - `advKeywordsApi.js`、`javascript/keyword.js`、`sp/listKeywords.vue`：P1-2 导入 UI
 
 > 注：`git status` 中另有 BaseException/ApiBuildServiceImpl/HttpClientUtil/authadv.vue 等改动，属上一轮 P0-P3 API 加固的未提交累积，非本轮新增。

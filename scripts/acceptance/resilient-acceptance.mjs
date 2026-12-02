@@ -69,8 +69,8 @@ function ensureUp() {
   if (up) { console.log('服务已在运行'); return true; }
   console.log('服务未运行，自动拉起（start-all.sh）...');
   try {
-    const script = path.join(ROOT, 'deploy/wimoor-p0/start-all.sh');
-    execSync(`bash ${script}`, { cwd: path.join(ROOT, 'deploy/wimoor-p0'), stdio: 'inherit', timeout: 180000 });
+    const script = path.join(ROOT, 'deploy/aec-p0/start-all.sh');
+    execSync(`bash ${script}`, { cwd: path.join(ROOT, 'deploy/aec-p0'), stdio: 'inherit', timeout: 180000 });
     // 轮询等待前端就绪，最多 120 秒
     for (let i = 0; i < 60; i++) {
       try {
@@ -116,7 +116,7 @@ async function main() {
     try {
       await lp.goto(BASE + '/login', { waitUntil: 'domcontentloaded', timeout: 25000 });
       await sleep(1000);
-      await lp.locator('input').nth(0).fill('admin@wimoor.com');
+      await lp.locator('input').nth(0).fill('admin@aecob.com');
       await lp.locator('input').nth(1).fill('123456');
       await lp.locator('button').filter({ hasText: '登录' }).first().click();
       await sleep(3000);

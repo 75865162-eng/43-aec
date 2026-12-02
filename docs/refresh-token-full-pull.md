@@ -5,7 +5,7 @@
 
 ## 1. 为什么 refresh token 路线成立（代码证据）
 
-| 环节 | SP-API（wimoor-amazon） | ADS-API（wimoor-amazon-adv） |
+| 环节 | SP-API（aec-amazon） | ADS-API（aec-amazon-adv） |
 |---|---|---|
 | refresh token 存储 | `t_amazon_auth.refresh_token`，店铺级 `client_id/client_secret` 同表 | `t_amz_adv_auth.refresh_token`，client 凭证在 `t_amz_region.client_id/client_secret` |
 | 换 token 实现 | `ApiBuildService.getLWAAuthorizationCredentials()` 把 refresh token 交给官方 `amazon-sp-api` SDK，SDK 内部走 `https://api.amazon.com/auth/o2/token` 自动换 access token | `AmzAdvAuthServiceImpl.refreshToken()` 用 `grant_type=refresh_token` POST 同一端点换 access token |
@@ -19,22 +19,22 @@
 
 | 凭证 | 用途 | 落点 |
 |---|---|---|
-| LWA `client_id` / `client_secret` | 换 access token | SP：Nacos `wimoor-amazon.auth.clientId/clientSecret`；ADS：`db_amazon.t_amz_region.client_id/client_secret`（按区域） |
-| AWS `accessKeyId` / `secretKey` / `region` / SQS ARN | SP-API 签名 + 通知 | Nacos `wimoor-amazon.aws.*` |
-| `appid`（SP-API Application ID） | 请求头 | Nacos `wimoor-amazon.auth.appid` |
+| LWA `client_id` / `client_secret` | 换 access token | SP：Nacos `aec-amazon.auth.clientId/clientSecret`；ADS：`db_amazon.t_amz_region.client_id/client_secret`（按区域） |
+| AWS `accessKeyId` / `secretKey` / `region` / SQS ARN | SP-API 签名 + 通知 | Nacos `aec-amazon.aws.*` |
+| `appid`（SP-API Application ID） | 请求头 | Nacos `aec-amazon.auth.appid` |
 | 每个店铺 `sellerid` + `refresh_token` + `region` + `aws_region` | 逐店拉数主凭证 | `db_amazon.t_amazon_auth` |
 | 每个广告授权 `groupid/shopid` + `refresh_token` + `region` | 逐广告账户拉数 | `db_amazon_adv.t_amz_adv_auth` |
 | 广告区域 endpoint（`advpoint`，如 `advertising-api.amazon.com`） | 拼 API 域名 | `db_amazon.t_amz_region` / `db_amazon_adv.t_amz_region` |
 
-> 安全：这些值不要写进 git。当前仓库 `t_amz_region.sql`、`wimoor-amazon` Nacos 里全是示例占位串（`EXAMPLE_PLACEHOLDER`、`ABCD1EFGHIJK...`），**必须替换**，否则服务启动即因 `Assert.notBlank(clientId/clientSecret)` 失败，或调 API 返回 401。
+> 安全：这些值不要写进 git。当前仓库 `t_amz_region.sql`、`aec-amazon` Nacos 里全是示例占位串（`EXAMPLE_PLACEHOLDER`、`ABCD1EFGHIJK...`），**必须替换**，否则服务启动即因 `Assert.notBlank(clientId/clientSecret)` 失败，或调 API 返回 401。
 
 ## 3. 配置与注入步骤（按顺序）
 
 ### 3.1 Nacos（服务启动前）
-导入 `wimoor-amazon`、`wimoor-amazon-adv` 等配置（部署脚本已自动做端口本地化），然后把 §2 的 LWA/AWS/appid 真实值填入 `wimoor-amazon`。ADS 的 `auth.redirecturl` 由于不走 OAuth 可保留。
+导入 `aec-amazon`、`aec-amazon-adv` 等配置（部署脚本已自动做端口本地化），然后把 §2 的 LWA/AWS/appid 真实值填入 `aec-amazon`。ADS 的 `auth.redirecturl` 由于不走 OAuth 可保留。
 
 ### 3.2 广告区域表补数据（当前初始化 SQL 缺数据）
-`01-init.sql` 只建了 `t_amz_region` 表结构，没有 INSERT。原始数据在 `wimoor/init-config/mysql/数据/db_amazon_adv/t_amz_region.sql`（EU/FE/NA/TT 四行，但 client 是占位值）。需要在 `db_amazon` 和 `db_amazon_adv` 两库都补上真实区域行：
+`01-init.sql` 只建了 `t_amz_region` 表结构，没有 INSERT。原始数据在 `aec/init-config/mysql/数据/db_amazon_adv/t_amz_region.sql`（EU/FE/NA/TT 四行，但 client 是占位值）。需要在 `db_amazon` 和 `db_amazon_adv` 两库都补上真实区域行：
 ```sql
 INSERT INTO t_amz_region (code,name,advname,advpoint,client_id,client_secret) VALUES
 ('NA','北美','North America','advertising-api.amazon.com','<真实clientId>','<真实clientSecret>'),

@@ -21,5 +21,5 @@ bundle/
 logs/
 
 # 例外：项目运行必需的私有依赖 jar（Maven 中央仓库没有，必须随源码保留）
-!wimoor/wimoor-erp/erp-boot/src/main/resources/lib/
-!wimoor/wimoor-erp/erp-boot/src/main/resources/lib/*.jar
+!aec/aec-erp/erp-boot/src/main/resources/lib/
+!aec/aec-erp/erp-boot/src/main/resources/lib/*.jar

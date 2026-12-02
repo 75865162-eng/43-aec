@@ -42,16 +42,16 @@ function changedFiles() {
 
 // 源码模块目录 -> systemd 服务名（与 server-deploy.sh / setup-systemd.sh 的 svc 列表一致）
 const MODULE_TO_SERVICE = {
-  "wimoor/wimoor-gateway/": "gateway",
-  "wimoor/wimoor-admin/": "admin",
-  "wimoor/wimoor-erp/": "erp",
-  "wimoor/wimoor-amazon/amazon-boot/": "amazon",
-  "wimoor/wimoor-amazon-adv/amazon-adv-boot/": "amazon-adv",
-  "wimoor/wimoor-finance/": "finance",
-  "wimoor/wimoor-data/": "data",
-  "wimoor/wimoor-gen/": "gen",
-  "wimoor/wimoor-quote/quote-boot/": "quote",
-  "wimoor/wimoor-ai/": "ai",
+  "aec/aec-gateway/": "gateway",
+  "aec/aec-admin/": "admin",
+  "aec/aec-erp/": "erp",
+  "aec/aec-amazon/amazon-boot/": "amazon",
+  "aec/aec-amazon-adv/amazon-adv-boot/": "amazon-adv",
+  "aec/aec-finance/": "finance",
+  "aec/aec-data/": "data",
+  "aec/aec-gen/": "gen",
+  "aec/aec-quote/quote-boot/": "quote",
+  "aec/aec-ai/": "ai",
 };
 
 // 高风险路径：命中即 full（controller/api/mapper 只要能唯一映射到服务，走 svc 增量）
@@ -66,11 +66,11 @@ const HIGH_RISK = [
 const HIGH_RISK_WORD = /(auth|permission|rbac|tenant|scope|security|encrypt|credential|session|audit|isolation|migration|schema)/i;
 // 安全白名单：仅这些路径允许进 fast（ui 档）；服务源码单独走 svc 映射
 const SAFE_UI = [
-  /^wimoor\/wimoor-ui\/src\/views\/.*\.vue$/,
-  /^wimoor\/wimoor-ui\/src\/.*\.(css|scss|svg|js|ts|json)$/,
-  /^wimoor\/wimoor-ui\/public\/.*\.(json|ico|svg|png|html)$/,
-  /^wimoor\/wimoor-ui\/index\.html$/,
-  /^deploy\/wimoor-p0\/html\//,
+  /^aec\/aec-ui\/src\/views\/.*\.vue$/,
+  /^aec\/aec-ui\/src\/.*\.(css|scss|svg|js|ts|json)$/,
+  /^aec\/aec-ui\/public\/.*\.(json|ico|svg|png|html)$/,
+  /^aec\/aec-ui\/index\.html$/,
+  /^deploy\/aec-p0\/html\//,
 ];
 const SAFE_DOC = [/^docs\//, /^outputs\//];
 const MAX_FAST_FILES = 20;
@@ -106,7 +106,7 @@ function classify(files) {
     if (!isSafeUI && !isDoc) allSafeUI = false;
 
     // 判断是否全部落在 ui 目录（含 public/index.html 等，非白名单但仍是前端）
-    const isUIDir = /^wimoor\/wimoor-ui\//.test(path) || /^deploy\/wimoor-p0\/html\//.test(path);
+    const isUIDir = /^aec\/aec-ui\//.test(path) || /^deploy\/aec-p0\/html\//.test(path);
     if (!isUIDir && !isDoc) allUI = false;
 
     // 映射到服务：仅 Java 源码/资源文件，且必须能唯一映射

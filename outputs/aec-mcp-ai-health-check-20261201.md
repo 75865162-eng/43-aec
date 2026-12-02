@@ -58,8 +58,8 @@
 
 ### 部署终态
 - GitHub：`aec/main`、`origin/main` 均已推送到 `9f0f029c` ✅
-- 服务器：`wimoor-ai.jar` 已替换为含新代码版本并重启（PID 525417→1885277，health 200）；db_ai.ai_model_settings 建表 + 菜单 1012210 已迁移（含残缺占位行 UPDATE 补全）；前端 dist 已部署。
-- **路径 bug 修复**：nginx 容器 bind-mount 的真实源是 `/opt/wimoor/releases/4104d0aaae47/deploy/wimoor-p0/html`（旧版 index-DBnLiqk2.js），原部署脚本/我此前复制到了软链 `/home/ubuntu/tt/deploy/wimoor-p0/html`→`.../html`，导致新前端从未被加载。本次把 `/tmp/dist` 直接复制到 nginx 实际挂载目录（先备份 `.bak-preai-*`），实测 index 切换为 `index-D4e0qIYV.js`、settings chunk HTTP 200。
+- 服务器：`aec-ai.jar` 已替换为含新代码版本并重启（PID 525417→1885277，health 200）；db_ai.ai_model_settings 建表 + 菜单 1012210 已迁移（含残缺占位行 UPDATE 补全）；前端 dist 已部署。
+- **路径 bug 修复**：nginx 容器 bind-mount 的真实源是 `/opt/aec/releases/4104d0aaae47/deploy/aec-p0/html`（旧版 index-DBnLiqk2.js），原部署脚本/我此前复制到了软链 `/home/ubuntu/tt/deploy/aec-p0/html`→`.../html`，导致新前端从未被加载。本次把 `/tmp/dist` 直接复制到 nginx 实际挂载目录（先备份 `.bak-preai-*`），实测 index 切换为 `index-D4e0qIYV.js`、settings chunk HTTP 200。
 
 ### 三项能力——现在能用吗（终态：全部 ✅）
 | # | 检查项 | 实测结果 |

@@ -1,7 +1,7 @@
 # 生产级部署与真实验收报告
 
 > 日期：2026-11-25
-> 分支：`migration/wimoor-slim-8gb`
+> 分支：`migration/aec-slim-8gb`
 > 目标：按用户要求接「可真实验收」的部分，做生产级部署，本地拉起并开放外网预览。
 
 ## 一、结论先行
@@ -10,7 +10,7 @@
 |---|---|---|
 | 生产基础设施（MySQL/Redis/Nacos/nginx） | ✅ 已拉起 | 4 容器 Up，MySQL healthy |
 | 后端服务（gateway/admin/erp） | ✅ 已拉起 | 8099 监听 |
-| AI 能力模块（wimoor-ai，jdbc 生产模式） | ✅ 已拉起 | HikariPool 连库成功、health UP |
+| AI 能力模块（aec-ai，jdbc 生产模式） | ✅ 已拉起 | HikariPool 连库成功、health UP |
 | 前端静态站 | ✅ 200 | nginx 8080 返回页面 |
 | AI 经 nginx 反代 | ✅ 可用 | `/ai/api/v1/health` 经 8080 返回 UP |
 | **真实落库（会话/消息）** | ✅ 通过 | HTTP 写入后直查 `db_ai.ai_conversation/ai_message` 有记录 |
@@ -19,19 +19,19 @@
 
 ## 二、本次改动
 
-1. **`deploy/wimoor-p0/mysql-init/01-init.sql`**：追加 `db_ai` 9 张表建表语句（原来只在 `wimoor/init-config/.../ai_schema.sql`，生产初始化脚本缺失，AI jdbc 模式会没表）。
-2. **`deploy/wimoor-p0/deploy.sh`**：
-   - `step_start` 增加 `wimoor-ai` jar 以 `--ai.persistence=jdbc` 生产模式启动，连接 `db_ai`，凭证通过 `AI_LLM_*` / `AI_DATASOURCE_*` 环境变量注入。
+1. **`deploy/aec-p0/mysql-init/01-init.sql`**：追加 `db_ai` 9 张表建表语句（原来只在 `aec/init-config/.../ai_schema.sql`，生产初始化脚本缺失，AI jdbc 模式会没表）。
+2. **`deploy/aec-p0/deploy.sh`**：
+   - `step_start` 增加 `aec-ai` jar 以 `--ai.persistence=jdbc` 生产模式启动，连接 `db_ai`，凭证通过 `AI_LLM_*` / `AI_DATASOURCE_*` 环境变量注入。
    - `step_verify` 增加 AI health / skills / db_ai 表数检查。
 
 ## 三、真实验收过程（可复现）
 
 ```bash
 # 1. 启动基础设施
-cd deploy/wimoor-p0 && docker compose up -d
+cd deploy/aec-p0 && docker compose up -d
 
 # 2. 导入 Nacos 配置 + 启动后端 + ai(jdbc)
-cd ../.. && bash deploy/wimoor-p0/deploy.sh start
+cd ../.. && bash deploy/aec-p0/deploy.sh start
 
 # 3. 端到端：经 nginx 写会话 + 直查库
 B=http://127.0.0.1:8080/ai/api/v1
@@ -42,7 +42,7 @@ docker exec wm-p0-mysql mysql -uroot -p123456 -N \
 ```
 
 实测结果：
-- AI health：`{"module":"wimoor-ai","status":"UP","skills":116,"tools":107,"workflows":13}`
+- AI health：`{"module":"aec-ai","status":"UP","skills":116,"tools":107,"workflows":13}`
 - 建会话返回真实 UUID，直查库确认会话+消息均已落盘
 - 消息 requestKey 派生：`prodE2E:ws1:uProd:{convId}:idem-prod-1`，幂等正常
 
@@ -62,7 +62,7 @@ docker exec wm-p0-mysql mysql -uroot -p123456 -N \
 
 ### 登录账号（已实测通过）
 
-- 账号：`admin@wimoor.com`
+- 账号：`admin@aecob.com`
 - 密码：`123456`
 - 登录接口：`POST /admin/api/v1/auth/login`（经网关白名单 `/admin/api/v1/auth/**`）
 - 实测：返回 `{"code":200,... "msg":"一切ok"}`，经 nginx 与公网隧道均验证通过。

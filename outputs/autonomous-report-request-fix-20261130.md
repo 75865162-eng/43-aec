@@ -50,10 +50,10 @@ return this.getOne(enameQuery);
 
 ## 四、部署
 
-- 本地重编译 `amazon-boot` 模块（`mvn -pl wimoor-amazon/amazon-boot -am package`，BUILD SUCCESS）。
+- 本地重编译 `amazon-boot` 模块（`mvn -pl aec-amazon/amazon-boot -am package`，BUILD SUCCESS）。
 - 反编译验证新 jar 字节码含 code + ename 两段查询。
-- 旁路替换生产 jar（`/opt/wimoor/releases/9ab89bba7742/jars/amazon-boot.jar`），md5 `3062cfc5` → `0daa8cb1`；旧 jar 备份 `.bak_pre_typecode_20261130`。
-- 重启 `wimoor-amazon`，等待服务就绪（403=需鉴权，正常）。
+- 旁路替换生产 jar（`/opt/aec/releases/9ab89bba7742/jars/amazon-boot.jar`），md5 `3062cfc5` → `0daa8cb1`；旧 jar 备份 `.bak_pre_typecode_20261130`。
+- 重启 `aec-amazon`，等待服务就绪（403=需鉴权，正常）。
 - **保留 MOOCY 官网**（本轮只换后端 jar，未动前端 index.html）。
 
 ## 五、端到端验证（决定性）

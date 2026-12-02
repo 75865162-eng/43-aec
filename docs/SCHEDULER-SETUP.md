@@ -5,14 +5,14 @@
 
 ## 一、数据链路合规声明（重要）
 
-审计确认，所有数据请求**直连亚马逊官方域名，不经 wimoor 或任何第三方中转**：
+审计确认，所有数据请求**直连亚马逊官方域名，不经 aec 或任何第三方中转**：
 
 | 环节 | 实际端点 | 代码位置 |
 |---|---|---|
 | LWA token 换取 | `https://api.amazon.com/auth/o2/token` | `ApiBuildService.endpoint` |
 | SP-API 业务数据 | `https://sellingpartnerapi-{na\|eu\|fe}.amazon.com`（硬编码） | `ApiBuildService.getEndPoint()` |
 | 广告 API | `https://{t_amz_region.advpoint}`（NA/EU/FE 均为 `advertising-api*.amazon.com`） | 广告 `ApiBuildServiceImpl` |
-| 代理 | `needproxy:false`，代理对象是死代码（创建未使用） | Nacos `wimoor-amazon` |
+| 代理 | `needproxy:false`，代理对象是死代码（创建未使用） | Nacos `aec-amazon` |
 
 - 官方 §8.3：2023-10-02 起 SP-API 不再要求 AWS SigV4，SDK 只走 LWA 授权 → **AWS `accessKeyId/secretKey` 不参与拉数**，仅用于 SQS 通知（本方案不用 SQS，改用定时轮询下载兜底）。
 - 调度工具 `SchedulerApiUtil` 只登录**本机网关 127.0.0.1:8080**（纯内网回环），不产生任何外部数据外发。
@@ -32,7 +32,7 @@
 1. **店铺授权**：在「店铺授权」页用真实 LWA clientId/clientSecret + refresh token 绑定每个店铺（`t_amazon_auth` 当前为 0）。
 2. **广告授权**：广告走 `t_amz_adv_auth` 单独授权 + `captureProfile`（不走 SP-API 入口）。
 3. **广告 LWA 凭证**：`t_amz_region.client_id/client_secret` 填真实值（07 SQL 已留空）。
-4. **Nacos 全局 LWA**：`wimoor-amazon.auth.clientId/clientSecret` 需非空（有 `Assert.notBlank` 启动校验），每店手填优先、此为空时回退。
+4. **Nacos 全局 LWA**：`aec-amazon.auth.clientId/clientSecret` 需非空（有 `Assert.notBlank` 启动校验），每店手填优先、此为空时回退。
 
 > 没有真实凭证时，调度任务会正常执行但拉不到数据（各域为空态），这是业务数据未录入，不是代码 bug。
 
@@ -68,7 +68,7 @@
 - **任务是否加载**：系统任务页面 `listScheduler`，或查 `db_quartz.QRTZ_JOB_DETAILS`。
 - **登录是否成功**：admin 日志搜 `[scheduler] login ok`。
 - **调用是否成功**：admin 日志搜 `[scheduler] GET ... -> code=200`。
-- **403**：检查 `SchedulerApiUtil.gateway/account/password` 配置（默认 `http://127.0.0.1:8080` / `1` / `1`）；可在 Nacos `wimoor-admin` 覆盖 `scheduler.auth.*`。
+- **403**：检查 `SchedulerApiUtil.gateway/account/password` 配置（默认 `http://127.0.0.1:8080` / `1` / `1`）；可在 Nacos `aec-admin` 覆盖 `scheduler.auth.*`。
 - **`No instances available for 127.0.0.1`**：`SchedulerApiUtil` 内部用普通 `RestTemplate`（非 `@LoadBalanced`），因为 `@LoadBalanced` 的 `restTemplateApi` 会把 IP 当服务名去 Nacos 解析而失败。这是修复点，勿改回 `restTemplateApi`。
 - **429**：属正常限流，SDK 指数退避；如持续，调大对应域 cron 间隔。
 

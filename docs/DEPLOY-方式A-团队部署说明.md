@@ -15,7 +15,7 @@
 
 方式A的分工：
 
-- **CI（runner）**：编译前端 `dist`，打成 `wimoor-ui-dist.tar.gz`，SSH 推到服务器。
+- **CI（runner）**：编译前端 `dist`，打成 `aec-ui-dist.tar.gz`，SSH 推到服务器。
 - **服务器**：`git` 增量更新源码 → 本地 `mvn` 编译 10 个 jar（阿里云镜像 + `.m2` 缓存）→ 解压前端 dist → 组装 bundle → 调 `server-deploy.sh` 做原子切换 + 验收/回滚。
 
 编译结果仍是对同一份 `main` commit，代码版本由 CI 显式传入 `github.sha`，保证前后端一致。
@@ -32,7 +32,7 @@
 2. 仓库 `production` 环境已配置以下 Secrets（团队共用，已在 GitHub 上配好；如缺失联系管理员）：
    - `PRODUCTION_SERVER_HOST`：生产服务器 IP
    - `PRODUCTION_SSH_PRIVATE_KEY`：SSH 私钥
-   - `PRODUCTION_SERVER_DIR`：部署根目录，缺省 `/opt/wimoor`
+   - `PRODUCTION_SERVER_DIR`：部署根目录，缺省 `/opt/aec`
    - `PRODUCTION_SOURCE_DIR`：服务器源码目录，缺省 `/home/ubuntu/aec-src`
 3. 服务器上已具备：JDK 11、Maven、私有 jar 已 `install` 到本地仓库、`server-deploy.sh` 及 nginx/证书链路完好。这些是一次性环境准备，不在每次部署范围。
 4. **服务器源码目录的 `origin` 必须指向 `43-aec`**（脚本第一步 `git fetch origin main` 后 checkout 到 CI 传入的 commit，origin 指错仓库会 checkout 失败）。首次准备：
@@ -47,7 +47,7 @@
 
 ### 方式一：GitHub Actions（推荐，团队统一入口）
 
-1. 打开仓库 `43-aec` → **Actions** → 左侧 **Build Wimoor Java+MySQL Stack**。
+1. 打开仓库 `43-aec` → **Actions** → 左侧 **Build Aec Java+MySQL Stack**。
 2. 点 **Run workflow**，分支选 `main`，**勾选 `deploy_production`**，确认运行。
 3. CI 只跑 `build-frontend` → `deploy-production`：
    - 云端编译前端 dist 并推送（约 26M，不传 1.5GB bundle）；
@@ -66,14 +66,14 @@
 ```bash
 cd /home/ubuntu/aec-src
 git fetch origin main && git reset --hard origin/main
-# 前端 dist 需由 CI/外部编译后放到 /opt/wimoor/.ui-dist.tar.gz
-SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/wimoor \
-  UI_DIST_TAR=/opt/wimoor/.ui-dist.tar.gz \
+# 前端 dist 需由 CI/外部编译后放到 /opt/aec/.ui-dist.tar.gz
+SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/aec \
+  UI_DIST_TAR=/opt/aec/.ui-dist.tar.gz \
   bash scripts/build-on-server.sh          # 不传 commit 则用当前 HEAD
 # 或指定版本：bash scripts/build-on-server.sh <commit>
 ```
 
-脚本内部有单实例锁（`/opt/wimoor/.build.lock`），并发触发会直接失败退出，不会互相踩踏。
+脚本内部有单实例锁（`/opt/aec/.build.lock`），并发触发会直接失败退出，不会互相踩踏。
 
 ## 三、部署链路与关键文件
 
@@ -82,13 +82,13 @@ SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/wimoor \
 | `.github/workflows/build.yml` | CI 总入口；`deploy-production` job 为方式A部署入口 |
 | `scripts/build-on-server.sh` | 服务器本地编译 + 组装 + 部署主脚本（本次改造核心） |
 | `scripts/jar-scope.sh`、`scripts/change-tier.mjs` | 变更档位与编译范围识别（CI 构建阶段用） |
-| `deploy/wimoor-p0/server-deploy.sh` | 版本目录 `releases/<sha>` + `current` 软链切换 + 验收 + 证书提权复制 + 回滚 |
+| `deploy/aec-p0/server-deploy.sh` | 版本目录 `releases/<sha>` + `current` 软链切换 + 验收 + 证书提权复制 + 回滚 |
 | 本文 | 团队统一部署说明 |
 
 部署脚本的几个硬性约束（改动时务必保留）：
 
 - **禁止服务器本地 `vite build`**：实测即使限制 2048m heap 仍在 gzip 阶段被 OOM killer 杀死（exit 137）。
-- **前端 dist 必须外部编译传入**：`UI_DIST_TAR` 默认 `/opt/wimoor/.ui-dist.tar.gz`。
+- **前端 dist 必须外部编译传入**：`UI_DIST_TAR` 默认 `/opt/aec/.ui-dist.tar.gz`。
 - **证书复制走 `cp_cert()` 提权**：`privkey.pem` 为 `root:root 600`，普通 `cp` 会失败导致 `web=0`。
 - **AI 端口 8110**：对齐 nginx `proxy_pass http://host.docker.internal:8110`，勿改回 8102。
 - **代码版本一致**：CI 传 `github.sha` 给脚本 checkout，前后端出自同一 commit。

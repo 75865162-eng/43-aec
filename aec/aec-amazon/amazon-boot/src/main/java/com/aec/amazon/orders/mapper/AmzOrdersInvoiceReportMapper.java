@@ -1,0 +1,27 @@
+package com.aec.amazon.orders.mapper;
+
+import com.aec.amazon.orders.pojo.dto.AmazonOrdersDTO;
+import com.aec.amazon.orders.pojo.entity.AmzOrdersInvoiceReport;
+import com.aec.amazon.orders.pojo.vo.AmazonOrdersVo;
+
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+
+/**
+ * <p>
+ *  Mapper 接口
+ * </p>
+ *
+ * @author aec team
+ * @since 2022-08-20
+ */
+@Mapper
+public interface AmzOrdersInvoiceReportMapper extends BaseMapper<AmzOrdersInvoiceReport> {
+
+	IPage<AmazonOrdersVo> selectOrderList(Page<?> page,@Param("dto") AmazonOrdersDTO dto);
+ 
+}

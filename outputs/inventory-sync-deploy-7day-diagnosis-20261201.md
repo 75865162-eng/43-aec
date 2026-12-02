@@ -9,7 +9,7 @@
 1. 本地重打包 amazon-boot.jar（含库存翻页修复 + 参数名修复 + 标题维度），并合并 AEC 远端新提交 `31378a98`（评论分析占位符容错 JSON.java）——两者无文件交集，干净合并。
 2. 统计口径核验：git diff 确认时间窗口/sales7/profit 公式零改动。
 3. 提交 `f575e70e` + merge `6d8e3380`，推送 AEC：`31378a98..6d8e3380`。本地与 aec/main 差异 0 0。
-4. 服务器部署机制澄清：实际生效的是 systemd override.conf，服务加载 `releases/cbb97e74fc7e/jars/amazon-boot.jar`（非 current 软链路径）。备份旧 jar 为 `.bak-inventory-fix-20261201`，原子替换新 jar，重启 wimoor-amazon，05:16:29 Started 正常。
+4. 服务器部署机制澄清：实际生效的是 systemd override.conf，服务加载 `releases/cbb97e74fc7e/jars/amazon-boot.jar`（非 current 软链路径）。备份旧 jar 为 `.bak-inventory-fix-20261201`，原子替换新 jar，重启 aec-amazon，05:16:29 Started 正常。
 
 ### 触发与验证
 - reset 当前 auth（2126376047930757122）库存进度 → 触发 `taskInventoryDataByAuth`。
@@ -44,5 +44,5 @@
 
 ## 五、产物与状态
 - 代码：全部 commit+push 到 AEC main，本地与 aec/main 0 0，工作区无已跟踪改动。
-- 生产：7 个核心服务正常，wimoor-amazon 新 jar 运行中，库存数据已落库。
+- 生产：7 个核心服务正常，aec-amazon 新 jar 运行中，库存数据已落库。
 - 备份：服务器旧 jar `.bak-inventory-fix-20261201`，可回滚。

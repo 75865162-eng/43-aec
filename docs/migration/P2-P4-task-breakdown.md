@@ -1,22 +1,22 @@
 # P2–P4 增量模块文件级任务分解
 
-> 条条 ERP（TypeScript/Next.js）→ Wimoor（Java/Spring Boot + Vue3）的文件级映射。
+> 条条 ERP（TypeScript/Next.js）→ Aec（Java/Spring Boot + Vue3）的文件级映射。
 > 每个源文件需重写为目标技术栈等价实现，逐项字段级对账。**赛狐模块已剔除，不在本清单**。
 
 > 标记说明：✅ 待移植；本清单行数即最小工作单元。
 
-| 阶段 | 能力 | 源文件数 | 条条ERP源目录 | Wimoor目标 |
+| 阶段 | 能力 | 源文件数 | 条条ERP源目录 | Aec目标 |
 | --- | --- | ---: | --- | --- |
-| P2 | WMS增强 | 61 | `woker/src/lib/wms` | wimoor/wimoor-erp（仓库模块） |
-| P3 | Lili技能中心 | 31 | `woker/src/lib/lili` | wimoor-ai（新建） |
-| P3 | 选品研究 | 30 | `woker/src/lib/selection-research` | wimoor-ai（新建） |
-| P3 | AI对话 | 7 | `woker/src/lib/ai-chat` | wimoor-ai（新建） |
-| P3 | Skill引擎 | 6 | `woker/src/lib/skill-engine` | wimoor-ai（新建） |
+| P2 | WMS增强 | 61 | `woker/src/lib/wms` | aec/aec-erp（仓库模块） |
+| P3 | Lili技能中心 | 31 | `woker/src/lib/lili` | aec-ai（新建） |
+| P3 | 选品研究 | 30 | `woker/src/lib/selection-research` | aec-ai（新建） |
+| P3 | AI对话 | 7 | `woker/src/lib/ai-chat` | aec-ai（新建） |
+| P3 | Skill引擎 | 6 | `woker/src/lib/skill-engine` | aec-ai（新建） |
 
 ## 逐文件清单
 
 
-### P2 · WMS增强 → wimoor/wimoor-erp（仓库模块）（61 文件）
+### P2 · WMS增强 → aec/aec-erp（仓库模块）（61 文件）
 
 - ✅ `woker/src/lib/wms/access.ts`
 - ✅ `woker/src/lib/wms/aging-schedule-service.ts`
@@ -80,7 +80,7 @@
 - ✅ `woker/src/lib/wms/valuation-service.ts`
 - ✅ `woker/src/lib/wms/valuation-view.ts`
 
-### P3 · Lili技能中心 → wimoor-ai（新建）（31 文件）
+### P3 · Lili技能中心 → aec-ai（新建）（31 文件）
 
 - ✅ `woker/src/lib/lili/account-tool-access.ts`
 - ✅ `woker/src/lib/lili/api.ts`
@@ -114,7 +114,7 @@
 - ✅ `woker/src/lib/lili/tx.ts`
 - ✅ `woker/src/lib/lili/ui.ts`
 
-### P3 · 选品研究 → wimoor-ai（新建）（30 文件）
+### P3 · 选品研究 → aec-ai（新建）（30 文件）
 
 - ✅ `woker/src/lib/selection-research/action-input.ts`
 - ✅ `woker/src/lib/selection-research/ai-agent.ts`
@@ -147,7 +147,7 @@
 - ✅ `woker/src/lib/selection-research/types.ts`
 - ✅ `woker/src/lib/selection-research/validation-feedback.ts`
 
-### P3 · AI对话 → wimoor-ai（新建）（7 文件）
+### P3 · AI对话 → aec-ai（新建）（7 文件）
 
 - ✅ `woker/src/lib/ai-chat/billing.ts`
 - ✅ `woker/src/lib/ai-chat/data-sources.ts`
@@ -157,7 +157,7 @@
 - ✅ `woker/src/lib/ai-chat/skill-tools.ts`
 - ✅ `woker/src/lib/ai-chat/types.ts`
 
-### P3 · Skill引擎 → wimoor-ai（新建）（6 文件）
+### P3 · Skill引擎 → aec-ai（新建）（6 文件）
 
 - ✅ `woker/src/lib/skill-engine/config.ts`
 - ✅ `woker/src/lib/skill-engine/exporter.ts`

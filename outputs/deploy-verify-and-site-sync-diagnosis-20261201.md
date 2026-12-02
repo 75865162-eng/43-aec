@@ -7,7 +7,7 @@
 ### 部署过程中发现并修复的真实 Bug：部署锁永久泄漏
 
 - **现象**：第一次执行部署被互斥锁挡住（`已有部署进行中，本次放弃`）。
-- **根因**：`server-deploy.sh` 用 `exec 9>"$LOCK"` 加 `flock` 做互斥，但 fd 9 没有 close-on-exec。回退路径 `start-all.sh` 里 `nohup java ... &` 启动的后端进程继承了 fd 9（实测 PID 509086 = quote-boot 持有 `/opt/wimoor/.deploy.lock`）。部署脚本退出后 java 仍持有锁 → **后续所有部署被永久挡死**。
+- **根因**：`server-deploy.sh` 用 `exec 9>"$LOCK"` 加 `flock` 做互斥，但 fd 9 没有 close-on-exec。回退路径 `start-all.sh` 里 `nohup java ... &` 启动的后端进程继承了 fd 9（实测 PID 509086 = quote-boot 持有 `/opt/aec/.deploy.lock`）。部署脚本退出后 java 仍持有锁 → **后续所有部署被永久挡死**。
 - **修复**（本地已改并推送）：
   - `server-deploy.sh`：调用 `start-all.sh` 时加 `9>&-`（启动 / 回滚两处）。
   - `start-all.sh`：`nohup java ... 9>&- &`（双保险，单独调用也不泄漏）。
@@ -18,7 +18,7 @@
 | 项 | 结果 |
 |---|---|
 | 部署报告 | `result=success`，版本 `4104d0aaae47` |
-| 原子切换 | current → `/opt/wimoor/releases/4104d0aaae47` |
+| 原子切换 | current → `/opt/aec/releases/4104d0aaae47` |
 | nginx 挂载修复 | **生效**：443=200、8080=200，certs 证书就位、容器内 index.html 可见 |
 | 验收 | 8 PASS + 2 SKIP（轻量模式），MOOCY 品牌页正常 |
 | 服务 | gateway/admin/erp/amazon/amazon-adv/finance/data 全部 active（gen/quote 按要求暂停） |
@@ -72,6 +72,6 @@
 
 ## 三、代码与服务器状态
 
-- 本次仅改了 `deploy/wimoor-p0/server-deploy.sh`、`deploy/wimoor-p0/start-all.sh`（fd 锁修复），均已提交并推送 AEC 仓库。
+- 本次仅改了 `deploy/aec-p0/server-deploy.sh`、`deploy/aec-p0/start-all.sh`（fd 锁修复），均已提交并推送 AEC 仓库。
 - 临时 SSH 公钥、本地密钥、测试脚本均已清理；服务器原有 CI 部署 key 与密码登录未受影响。
 - 生产服务运行正常，8080/443=200，部署锁空闲。

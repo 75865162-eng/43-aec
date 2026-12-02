@@ -1,4 +1,4 @@
-# Wimoor 部署上线报告（43.143.28.153）
+# Aec 部署上线报告（43.143.28.153）
 
 > 部署时间：2026-11-26　目标机：腾讯云 Ubuntu 24.04.4 LTS（4 核 / 7.5G 内存 / 52G 磁盘）
 > 本报告只记录已实际验证的事实，未验证项明确标注。
@@ -18,28 +18,28 @@
 1. **制品预编译上传**：本机已编译 26 个 jar + 前端 dist，远程不装 Maven/Node，直接上传解压（1.5G，字节数校验一致）。
 2. **运行时**：JDK 11.0.33 + Docker 29.1.3 + Docker Compose v2.33.0；远程原缺 compose v2，从本机传二进制安装。
 3. **镜像**：远程拉 Docker Hub 卡死（加速器不稳），改为本机 `docker save` mysql/nacos 镜像 → SFTP 上传 → `docker load`；nginx/redis 远程拉取成功。
-4. **日志目录**：logback 写 `/logs/wimoor-*`，远程原无此目录导致服务启动即崩，已创建并授权。
-5. **AI 服务端口冲突**：`wimoor-ai` 默认 8102 与 amazon 冲突，改用 `--server.port=8110` 启动，已 Started。
+4. **日志目录**：logback 写 `/logs/aec-*`，远程原无此目录导致服务启动即崩，已创建并授权。
+5. **AI 服务端口冲突**：`aec-ai` 默认 8102 与 amazon 冲突，改用 `--server.port=8110` 启动，已 Started。
 
 ## 三、本次修复的代码问题
 
 | 文件 | 问题 | 修复 |
 |---|---|---|
-| `wimoor-ui/src/views/finance/report/items/index.vue` | 无财务报表模板时 `templates[0].name` 空数组越界，产生 `Cannot read properties of undefined` JS 错误 | 改为 `templates.length > 0 ? templates[0].name : ''` |
+| `aec-ui/src/views/finance/report/items/index.vue` | 无财务报表模板时 `templates[0].name` 空数组越界，产生 `Cannot read properties of undefined` JS 错误 | 改为 `templates.length > 0 ? templates[0].name : ''` |
 
 修复后重新构建前端并部署，复测该页 OK，全量 126/126 通过。
 
 ## 四、遗留事项（需你确认/操作）
 
 1. **公网访问被安全组拦截（关键）**：服务器系统防火墙未开启（ufw inactive / iptables ACCEPT），本机 `127.0.0.1:8080` 正常 200，但从公网访问 `http://43.143.28.153:8080` 超时。需在**腾讯云控制台安全组放行 TCP 8080**（如需直连网关再放行 8099）。放行后公网即可访问。
-2. **SP-API / ADS-API 真实数据拉取**：本次部署只证明系统与页面可用。要真实拉取 Amazon 数据，仍需：替换 Nacos `wimoor-amazon`/`wimoor-amazon-adv` 中的占位凭证、按 `docs/refresh-token-full-pull.md` 注入 refresh token 与店铺授权、补 `t_amz_region` 区域数据、配置定时调度。当前无真实凭证，未做真实数据验收（这是 Amazon 授权要求，非系统缺陷）。
+2. **SP-API / ADS-API 真实数据拉取**：本次部署只证明系统与页面可用。要真实拉取 Amazon 数据，仍需：替换 Nacos `aec-amazon`/`aec-amazon-adv` 中的占位凭证、按 `docs/refresh-token-full-pull.md` 注入 refresh token 与店铺授权、补 `t_amz_region` 区域数据、配置定时调度。当前无真实凭证，未做真实数据验收（这是 Amazon 授权要求，非系统缺陷）。
 3. **API 配置保存页面**：SP 侧 `storeAuth` 已有手动填写 Seller Id / Client Id / Client Secret / Refresh Token 并保存的入口（`authstore.vue` 高级模式）；ADS 侧目前仅 OAuth 入口，缺手动填 refresh token 的表单——如需 ADS 也走 refresh token 直配，需后续补一个配置页字段。
 4. **代码改动未提交推送**：财务报表修复 + 本部署报告 + `docs/refresh-token-full-pull.md` 目前在工作区，未 commit/push（按纪律需你明确授权）。
 
 ## 五、访问方式
 
 - 前端入口：`http://43.143.28.153:8080/`（安全组放行 8080 后）
-- 默认账号：`admin@wimoor.com` / `123456`
+- 默认账号：`admin@aecob.com` / `123456`
 - 网关直连：`8099`；各后端服务：`8100-8107`、`8110`(ai)
 - 基础设施端口：MySQL `13306`、Redis `16379`、Nacos `8848`
 
@@ -47,7 +47,7 @@
 
 ```bash
 cd /home/ubuntu/tt
-bash deploy/wimoor-p0/start-all.sh
+bash deploy/aec-p0/start-all.sh
 # ai 服务需单独用 8110 端口（避免与 amazon 的 8102 冲突）
 ```
 
@@ -66,7 +66,7 @@ bash deploy/wimoor-p0/start-all.sh
 
 ### 需要你决策的两个阻塞项
 1. **GitHub Secrets**（CI 自动部署必需）：网页打开 `https://github.com/75865162-eng/tt/settings/secrets/actions` 配 `SERVER_HOST=43.143.28.153`、`SERVER_USER=ubuntu`、`SERVER_PASSWORD=<密码>`、`SERVER_PORT=22`。当前 token 权限不足无法代配。
-2. **真实 Amazon 凭证**（真实拉数必需）：LWA clientId/Secret、AWS AK/SK、appid（填 Nacos `wimoor-amazon`），每店 sellerid+refresh_token+region（配置页或 `saveAuth`），广告 refresh_token（`authadv.vue` 直配），`t_amz_region` 区域行。拿到后按 `docs/refresh-token-full-pull.md` §6 清单逐项注入并冒烟。
+2. **真实 Amazon 凭证**（真实拉数必需）：LWA clientId/Secret、AWS AK/SK、appid（填 Nacos `aec-amazon`），每店 sellerid+refresh_token+region（配置页或 `saveAuth`），广告 refresh_token（`authadv.vue` 直配），`t_amz_region` 区域行。拿到后按 `docs/refresh-token-full-pull.md` §6 清单逐项注入并冒烟。
 
 ---
 
@@ -79,8 +79,8 @@ bash deploy/wimoor-p0/start-all.sh
 
 | # | 问题 | 根因 | 修复 | 生产验证 |
 |---|---|---|---|---|
-| 1 | 采购请款单列表 SQL 报错 | `PurchaseFinanceFormMapper.xml` 引用 `t.groupid`，但 `t_erp_purchase_fin_form` 表无此列（官方 schema 矛盾）；groupid 实际在关联采购单 `t_erp_purchase_form` 上 | GitHub main 上已有等价修复（远端提交 `053ce84` 给表加 `groupid` 列 + 幂等脚本 `03-fix`）；本轮生产 erp-boot.jar 采用改 SQL 方案（3 处 `t.groupid` → `f.groupid`），两套方案不冲突，生产库已加列 | 数据库直验：修复前 `ERROR 1054 Unknown column t.groupid`，修复后正常；接口 `POST /erp/api/v1/purchase_finance_form/list` 返回 `code:200 一切ok`。**erp 服务由 systemd 托管，须 `systemctl restart wimoor-erp`（直接 kill 会被自动拉起）** |
-| 2 | 点击页面跳登录 | 验收/登录仍用旧账号 `admin@wimoor.com/123456`，该账号已改造为超级账号 `1/1` | 验收脚本账号改为环境变量 `ACCEPT_ACCOUNT/ACCEPT_PASSWORD`（默认 `1/1`）；新增 `--base` 支持指向生产 | 用 `1/1` 登录后 126 页全程无 `REDIRECT_LOGIN`，session 有效、菜单正常 |
+| 1 | 采购请款单列表 SQL 报错 | `PurchaseFinanceFormMapper.xml` 引用 `t.groupid`，但 `t_erp_purchase_fin_form` 表无此列（官方 schema 矛盾）；groupid 实际在关联采购单 `t_erp_purchase_form` 上 | GitHub main 上已有等价修复（远端提交 `053ce84` 给表加 `groupid` 列 + 幂等脚本 `03-fix`）；本轮生产 erp-boot.jar 采用改 SQL 方案（3 处 `t.groupid` → `f.groupid`），两套方案不冲突，生产库已加列 | 数据库直验：修复前 `ERROR 1054 Unknown column t.groupid`，修复后正常；接口 `POST /erp/api/v1/purchase_finance_form/list` 返回 `code:200 一切ok`。**erp 服务由 systemd 托管，须 `systemctl restart aec-erp`（直接 kill 会被自动拉起）** |
+| 2 | 点击页面跳登录 | 验收/登录仍用旧账号 `admin@aecob.com/123456`，该账号已改造为超级账号 `1/1` | 验收脚本账号改为环境变量 `ACCEPT_ACCOUNT/ACCEPT_PASSWORD`（默认 `1/1`）；新增 `--base` 支持指向生产 | 用 `1/1` 登录后 126 页全程无 `REDIRECT_LOGIN`，session 有效、菜单正常 |
 | 3 | 账户/财务报表报错 | `t_erp_fin_account` 表缺 `findex` 列（实体 `@TableField` + Mapper `order by t.findex` 引用） | 新增幂等 DDL `04-fix-schema-gaps.sql` 补列 | 生产已执行，`getAccountAll` 返回 200；修复前 `Unknown column 'findex'` |
 | 4 | AI 问答页报错 | `db_admin.t_sys_help_doc` 表不存在 | 同一 DDL 脚本补建表 | 生产已执行，`help-doc/get-by-path` 返回 200 |
 | 5 | 系统角色/菜单管理 400 | `SysMenuServiceImpl` 菜单树递归 `menu.getParentId().equals(parentId)` 在 parentId 为 null 时 NPE（3 处） | 改 `java.util.Objects.equals(...)` null 安全，重新编译 admin-boot.jar 部署 | `menus/table`、`menus/companytree` 返回 200，菜单树正常 |
@@ -196,7 +196,7 @@ SQL 源文件是干净 UTF-8（校验 0 乱码），但初始化导入时数据�
 - 用完整 CP1252 反转映射表（含 `0x81/8D/8F/90/9D` 直映射兜底）本地确定性还原 76 行，全部校验通过（0 异常）。
 - 备份原值到 `outputs/mojibake-backup-result.txt`（可回滚），执行 `HEX(col)=原值` 幂等 UPDATE 精确修复。
 - 清 Redis 缓存 `dict:user_status:0/1/2`（缓存了旧乱码字典值，删除后自动重建为正确值）。
-- 修复 SQL 固化为幂等迁移 `deploy/wimoor-p0/mysql-init/05-fix-mojibake.sql`，已验证重复执行安全。
+- 修复 SQL 固化为幂等迁移 `deploy/aec-p0/mysql-init/05-fix-mojibake.sql`，已验证重复执行安全。
 
 ### 验证
 - 数据库：宽 pattern 全库复扫乱码 0；6 字段内容中文正常（标准版/专业版/性别/授权方式/性别/采购币种/个人买家/人民币…）。
@@ -223,16 +223,16 @@ if (accountkey 有旧值 && 旧值 != 新 session) {
 ```
 实验：账号1登录 A（正常）→ 再登录 B → A 立刻 403/401、跳登录页、sid 清空；单标签静置 141 秒不掉线。证据锁定为第二次登录踢出第一次。当前系统只有超级账号 `1`，多标签/多设备/SSO 静默重登都会互踢，表现为"几十秒掉线"。
 
-加剧因素：Nacos `config.cas-server=https://sso.wimoor.com`（官方 SaaS 域名，私有部署无法解析，日志 75+ 次 UnknownHostException）、`config.authority-server=http://localhost:8087/auth`（无效）。掉线后 CAS 静默恢复失败，只能手动重登，且每次探测产生 3s 超时异常。
+加剧因素：Nacos `config.cas-server=https://sso.aecob.com`（官方 SaaS 域名，私有部署无法解析，日志 75+ 次 UnknownHostException）、`config.authority-server=http://localhost:8087/auth`（无效）。掉线后 CAS 静默恢复失败，只能手动重登，且每次探测产生 3s 超时异常。
 
 ### 修复
 1. **代码**：`LoginController.setSession()` 去掉删除旧 session 的互踢逻辑。各 token 以自身 sessionkey 为 key 独立存放/过期，互不干扰；`accountkey` 仅保留为"最新会话"索引，供在线用户/强制下线使用（已核对 `SysUserOnlineController` 不依赖互踢）。
 2. **Nacos 配置**：`config.cas-server` 置空（关闭 CAS SSO）、`config.websit/ui-server/authority-server` 改为本机网关 `http://43.143.28.153:8080`。通过 Nacos API PUT 更新并回读确认。
-3. **部署**：重新编译 admin-boot.jar（mvn -pl wimoor-admin/admin-boot -am package），备份旧 jar 为 `.bak-pre-multilogin` 后上传替换，`systemctl restart wimoor-admin.service`。
+3. **部署**：重新编译 admin-boot.jar（mvn -pl aec-admin/admin-boot -am package），备份旧 jar 为 `.bak-pre-multilogin` 后上传替换，`systemctl restart aec-admin.service`。
 
 ### 验证
 - 服务 17.66s 启动正常，无异常。
-- `ssologinisrun` 返回 `{"code":200,"data":"false"}`（走本地登录），调用前后 sso.wimoor.com UnknownHost 计数 133→133，**零新增**。
+- `ssologinisrun` 返回 `{"code":200,"data":"false"}`（走本地登录），调用前后 sso.aecob.com UnknownHost 计数 133→133，**零新增**。
 - 决定性实验复跑：A/B 两次登录均 200，A 不再被踢，A 页面停留 sid 保持。
 - 稳定性探针：登录停留 122 秒，每 15s 探测 route 全 200，sid 不变，**零掉线、零 4xx**（修复前 77s 即 403）。
 - 全量页面回归：`outputs/page-acceptance-after-session-fix.json`。
@@ -254,7 +254,7 @@ if (accountkey 有旧值 && 旧值 != 新 session) {
 ### 已修（客观 bug，低风险防御性改动）
 | 类别 | 文件:行 | 问题 | 修法 |
 |---|---|---|---|
-| 编码 | `wimoor-data:6,11` | `useUnicode=true@characterEncoding` 分隔符写错致编码参数丢失；slave 硬编码 `127.0.0.1:3306`（生产 MySQL 在 13306） | `@`→`&`，slave 改 `${mysql.host}:${mysql.port}` 占位符 |
+| 编码 | `aec-data:6,11` | `useUnicode=true@characterEncoding` 分隔符写错致编码参数丢失；slave 硬编码 `127.0.0.1:3306`（生产 MySQL 在 13306） | `@`→`&`，slave 改 `${mysql.host}:${mysql.port}` 占位符 |
 | 会话 | `SystemLogoutFilter:23` | `delete(jsessionid)` 漏 `login_tokens:` 前缀，登出后 token 仍有效可重放 | 加 `CacheConstants.LOGIN_TOKEN_KEY` 前缀 |
 | 并发 | `common-mvc/UserInfoFilter`、`amazon-adv/UserInfoFilter` | `UserInfoContext.set` 后无 `remove`，线程池复用串号/越权 | `UserInfoContext` 加 `remove()`，Filter 用 try/finally 清理 |
 | NPE | `SecurityGlobalFilter:80` | `getUsertype().equals()` usertype 为 null 时 500 | 改 `"admin".equals(...)` |
@@ -263,7 +263,7 @@ if (accountkey 有旧值 && 旧值 != 新 session) {
 | NPE | `ResearchBearerMcp:202`、`QuoteOrderServiceImpl:441` | `findFirst().get()` 无兜底 | 改 `orElse(null)`+判空 |
 
 ### 需决策（未擅改）
-- **回调假域名**：`wimoor-amazon:9` `mywebsit.com/authresult`、`wimoor-amazon-adv:6` `app.wimoor.com/advresult`、`wimoor-commom-ext:2` `mywebsit.com`（图片服务）——需真实公网回调地址/图片反代路径，且 Amazon 回调需在开发者后台登记，不能盲改。
+- **回调假域名**：`aec-amazon:9` `mywebsit.com/authresult`、`aec-amazon-adv:6` `app.aecob.com/advresult`、`aec-commom-ext:2` `mywebsit.com`（图片服务）——需真实公网回调地址/图片反代路径，且 Amazon 回调需在开发者后台登记，不能盲改。
 - **弱口令/占位凭证**：MySQL/Redis `123456`、DeepSeek `sk-EXAMPLE_PLACEHOLDER`、区域表广告 appKey 占位符——改强密码/填真实凭证属运维与产品决策。
 - **StockTakingServiceImpl:258/464** 空 catch 吞 `BizException`（静默跳过错误行）——可能是"容错继续导入"的业务设计，改动会改变导入行为。
 - **LoginController.verifyWechatApp:366** 删 oldjsessionid——第三方授权"换绑"语义，非普通登录互踢，保留。
@@ -306,9 +306,9 @@ if (accountkey 有旧值 && 旧值 != 新 session) {
 | split越界 | `PictureServiceImpl:235`、`LargeFileServiceImpl:151` | 文件名无扩展名 `split(".")[1]` 崩 | 改 `length>1?ext:""` |
 
 ### 保留（产品/业务决策，未擅改）
-- `mywebsit.com`/`app.wimoor.com` OAuth 回调假域名：用户走 refresh token 模式不走 OAuth，且需在开发者后台登记真实地址，盲改会破坏对接。
+- `mywebsit.com`/`app.aecob.com` OAuth 回调假域名：用户走 refresh token 模式不走 OAuth，且需在开发者后台登记真实地址，盲改会破坏对接。
 - 明文弱口令/占位密钥（MySQL/Redis 123456、邮件/短信/OSS 占位 secret）：更换属运维凭证决策。
-- `wimoor-data` `serverTimezone=UTC` 与其他服务 `Asia/Shanghai` 不一致：改动影响时间语义，且当前日期显示正常，保留待评估。
+- `aec-data` `serverTimezone=UTC` 与其他服务 `Asia/Shanghai` 不一致：改动影响时间语义，且当前日期显示正常，保留待评估。
 - `DataSourceAspect` @Before/@After 嵌套调用清上下文：data 模块的 `@DataSource` 方法均为直接 JDBC 叶调用，无嵌套 service 触发路径，当前不会触发；改 @Around 属行为变更，保留。
 - `verifyWechatApp` 删 oldjsessionid：换绑语义，非普通登录互踢，保留。
 
@@ -493,7 +493,7 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 用户确认"确实要用"隐藏功能，并要求"部署前最后的数据收口闭环验证，没有数据的都确定好原因，并处理完成"。本轮授权数据契约变更。
 
 ### 一、补建缺失的表/列（DDL，已上生产）
-新增 `deploy/wimoor-p0/mysql-init/06-enable-hidden-features.sql`（幂等），生产执行结果：
+新增 `deploy/aec-p0/mysql-init/06-enable-hidden-features.sql`（幂等），生产执行结果：
 
 | 对象 | 结果 | 依据 |
 |---|---|---|
@@ -505,7 +505,7 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 
 ### 二、代码 bug 修复（重编译部署）
 - `TransactionReportMapper.xml` 3 处 `s.amazon_auth_id` → `s.amazonAuthId`（生产列名为驼峰无下划线）。
-- 重新编译 amazon-boot（BUILD SUCCESS），字节校验上传、备份 `.bak-pre-audit5`、原子替换、重启 wimoor-amazon，服务 active、网关 200。
+- 重新编译 amazon-boot（BUILD SUCCESS），字节校验上传、备份 `.bak-pre-audit5`、原子替换、重启 aec-amazon，服务 active、网关 200。
 
 ### 三、修复效果验证（运行时）
 | 接口 | 修复前 | 修复后 |
@@ -556,48 +556,48 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 - LWA 凭证落点：**每店一份，填在授权表单**（写入 `t_amazon_auth.client_id/client_secret`，运行时 `ApiBuildService` 优先用店铺级，Nacos 全局仅回退）。
 
 ### 编译验证（本地）
-- `mvn -o -pl wimoor-amazon/amazon-boot -am -DskipTests package`：成功，jar 19:44 更新（249488633 字节）。
-- `pnpm build`（wimoor-ui）：成功，`✓ built in 1m 12s`，无错误。
+- `mvn -o -pl aec-amazon/amazon-boot -am -DskipTests package`：成功，jar 19:44 更新（249488633 字节）。
+- `pnpm build`（aec-ui）：成功，`✓ built in 1m 12s`，无错误。
 - 未改数据库 schema、未改 API 契约、未动其它模块。
 
 ### 部署与验证（2026-11-27 19:49-20:05，已执行）
 - **Push**：`2cc41bd7..0d42ad27` 已推 GitHub main（远端提示仓库改名 TT.git，推送成功）。
-- **部署**：新 jar（MD5 `a643178ec2685e350ccf87d1f106b9dd`）+ 前端 dist（MD5 `e36bb6503c117305bc86737d96a126e1`）上传服务器，MD5 本地/服务器双向校验一致；备份 `.bak-pre-authfix`（jar 与 html 目录）；重启 wimoor-amazon。
+- **部署**：新 jar（MD5 `a643178ec2685e350ccf87d1f106b9dd`）+ 前端 dist（MD5 `e36bb6503c117305bc86737d96a126e1`）上传服务器，MD5 本地/服务器双向校验一致；备份 `.bak-pre-authfix`（jar 与 html 目录）；重启 aec-amazon。
 - **前端版本**：服务器 version.json 从 `1795758196533-nz3psxemf` 更新为 `1795779851209-g2br8h1at`；静态 JS 已含新文案 `LWA Client Id`（authstore-BRt3-EF5.js）。
-- **运行时验证**：wimoor-amazon active、新进程 19:58 启动、网关 200。
+- **运行时验证**：aec-amazon active、新进程 19:58 启动、网关 200。
 - **saveAuth 冒烟**（账号 1/1 登录态，proxyIp 留空、groupid 不存在）：HTTP 400 `{"code":400,"msg":"未找到对应店铺"}` —— 走业务校验而非 500 NPE，**证明 ProxyIp 空指针修复真实生效**；因 groupid 不存在未写入任何数据，无脏数据残留。
 
 ---
 
-## 全面品牌改造：Wimoor → AEC，域名 → aecob.com（2026-11-27 21:00-）
+## 全面品牌改造：Aec → AEC，域名 → aecob.com（2026-11-27 21:00-）
 
 ### 用户指令
-"全面审计 wimoor 在系统有哪些残留，帮我都改成系统名 AEC" → 追加"不影响系统稳定的、或改了确认没问题的都改掉" → 补充"我的域名是 aecob.com"。
+"全面审计 aec 在系统有哪些残留，帮我都改成系统名 AEC" → 追加"不影响系统稳定的、或改了确认没问题的都改掉" → 补充"我的域名是 aecob.com"。
 
 ### 审计方法
-全仓 grep `wimoor`（300+ 文件），按**用户可见品牌** vs **技术标识符/安全契约**两类精确切分。只替换前者；后者改了会导致系统或第三方登录崩溃，坚决不动。
+全仓 grep `aec`（300+ 文件），按**用户可见品牌** vs **技术标识符/安全契约**两类精确切分。只替换前者；后者改了会导致系统或第三方登录崩溃，坚决不动。
 
 ### 已改（48 文件，用户可见文案 + 官网外链 → aecob.com）
 **前端（26 文件）**
-- 品牌露出：settings.js 标题、index.html title、Login/Register 欢迎语、协议条款名、dashboard 欢迎语、"Wimoor完全免费"、AI skills/research 模块文案、条款页 clause.html（title/服务条款/隐私声明全文，wimoor.com→aecob.com）
+- 品牌露出：settings.js 标题、index.html title、Login/Register 欢迎语、协议条款名、dashboard 欢迎语、"Aec完全免费"、AI skills/research 模块文案、条款页 clause.html（title/服务条款/隐私声明全文，aecob.com→aecob.com）
 - 登录 logo：重绘 `login-logo.png`（保留橙色 W 图标，文字 WIMMOOR→AEC 跨境电商ERP），用 Noto Sans CJK 本地绘制，文字 100% 准确
-- 外链：HeaderAvatar（site/erp/wiki/bbs.wimoor.com→aecob.com）、menuApi（weilan/app）、账号安全邀请链接、飞书外的规则页/打印链接、vite 注释、router 注释
-- 其它：默认子账号密码 `wimoor!0`→`aec!0`、下载文件名 `wimoor.zip`→`AEC.zip`、管理员占位邮箱 `admin@aecob.com`、代码生成 tooltip `com.wimoor.system`→`com.aec.system`、凭证表格 CSS 类名 `wimoor-*`→`aec-*`（同文件 template+style 成对替换）
+- 外链：HeaderAvatar（site/erp/wiki/bbs.aecob.com→aecob.com）、menuApi（weilan/app）、账号安全邀请链接、飞书外的规则页/打印链接、vite 注释、router 注释
+- 其它：默认子账号密码 `aec!0`→`aec!0`、下载文件名 `aec.zip`→`AEC.zip`、管理员占位邮箱 `admin@aecob.com`、代码生成 tooltip `com.aec.system`→`com.aec.system`、凭证表格 CSS 类名 `aec-*`→`aec-*`（同文件 template+style 成对替换）
 
 **后端（22 文件）**
 - 可见文案：邮件文案（汇率说明/官方热线/每周每月财务汇总标题/客服邮箱→aecob.com）、PDF/Word 文档作者 `addAuthor("AEC")`、Swagger 标题（AEC 接口文档 / AEC Amazon ADV）与 contact 官网邮箱→aecob.com、AI 系统提示词"你是AEC ERP系统的AI智能助手"、AI 工具说明、GA 服务标识"AEC ERP"、接口注解"解除和AEC的绑定"
-- 外链：alibaba/erp.wimoor.com→aecob.com、线程名前缀 `AEC-Executor-`、代码生成作者 `AEC team`、AI health module `aec-ai`、下载文件名 `AEC.zip`
+- 外链：alibaba/erp.aecob.com→aecob.com、线程名前缀 `AEC-Executor-`、代码生成作者 `AEC team`、AI health module `aec-ai`、下载文件名 `AEC.zip`
 
 ### 故意保留（改了会崩/失效，属于技术标识符或安全契约）
 | 类别 | 具体内容 | 保留原因 |
 |---|---|---|
-| 登录安全 | `LoginController` 签名盐 `wimoor2018Fdds`、`TokenConstants.SECRET` | 改了已签发 token/登录签名全部失效 |
-| 短信签名 | `AliyunSmsUtils.setSignName("wimoor")` | 阿里云短信签名需重新审核，非代码可改 |
-| 飞书 OAuth | `feishu/index.vue` 回调 `app.wimoor.com/ssologin`、`h5.wimoor.com/...` | 飞书开放平台注册的重定向地址，改了飞书登录直接失败 |
-| OSS/图片 CDN | `wimoor-file` bucket、`photo.wimoor.com`、`wimoor-file.oss-cn-shenzhen.aliyuncs.com` | 改了历史图片/附件全部 404 |
-| Feign 服务发现 | `@FeignClient("wimoor-admin/amazon/erp/...")`、`ServiceNameConstants` | 改了服务间调用全部找不到服务 |
-| Nacos/配置 key | `${wimoor.admin-scope}`、`wimoor_version`、`JSON_WHITELIST={"com.wimoor"}` | 改了配置读不到、反序列化白名单失效 |
-| Java 包名/目录 | `com.wimoor.*`、`wimoor-ui/utils/wimoor.js` 文件名及 import | 技术标识符，重构数百文件且破坏编译 |
+| 登录安全 | `LoginController` 签名盐 `aec2018Fdds`、`TokenConstants.SECRET` | 改了已签发 token/登录签名全部失效 |
+| 短信签名 | `AliyunSmsUtils.setSignName("aec")` | 阿里云短信签名需重新审核，非代码可改 |
+| 飞书 OAuth | `feishu/index.vue` 回调 `app.aecob.com/ssologin`、`h5.aecob.com/...` | 飞书开放平台注册的重定向地址，改了飞书登录直接失败 |
+| OSS/图片 CDN | `aec-file` bucket、`photo.aecob.com`、`aecob-file.oss-cn-shenzhen.aliyuncs.com` | 改了历史图片/附件全部 404 |
+| Feign 服务发现 | `@FeignClient("aec-admin/amazon/erp/...")`、`ServiceNameConstants` | 改了服务间调用全部找不到服务 |
+| Nacos/配置 key | `${aec.admin-scope}`、`aec_version`、`JSON_WHITELIST={"com.aec"}` | 改了配置读不到、反序列化白名单失效 |
+| Java 包名/目录 | `com.aec.*`、`aec-ui/utils/aec.js` 文件名及 import | 技术标识符，重构数百文件且破坏编译 |
 
 ### 编译验证（本地）
 - 首次多模块 `-pl` 逗号路径写法导致 amazon-boot/amazon-adv/gen 被跳过（旧 jar），已单独重编修正。
@@ -608,8 +608,8 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
   | amazon-boot.jar | `AEC官方热线` | OK NEW |
   | amazon-adv-boot.jar | `AEC Amazon ADV` | OK NEW |
   | erp-boot.jar | `AEC team` | OK NEW |
-  | wimoor-ai-2.0.0.jar | `aec-ai` | OK NEW |
-  | wimoor-gen.jar | `AEC.zip` | OK NEW |
+  | aec-ai-2.0.0.jar | `aec-ai` | OK NEW |
+  | aec-gen.jar | `AEC.zip` | OK NEW |
 - 前端 `pnpm build` 成功（2m1s）；dist 校验含新 logo 文案 `AEC 跨境电商ERP`、新模块文案 `AEC-AI`。
 - 未改数据库 schema、未改 API 契约、未动任何技术标识符/密钥/第三方回调。
 
@@ -628,7 +628,7 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 ### 用户指令与关键决策
 - "帮我补这三件事"（凭证/报告落地/调度器）+"拉取哪些域，现有落地页全部拉回来，频率按文档 API 要求决定"。
 - 决策：①调度=**复用系统已有 Quartz，维修好**（不新建 crontab）；②基础数据=补种报告类型+广告区域；③频率=按官方限流+时效分层。
-- 追加要求："所有数据不走 wimoor、不经中转/转发" → 审计确认数据链路本就 100% 直连亚马逊官方域名（token=api.amazon.com、业务=sellingpartnerapi-*.amazon.com、广告=advertising-api*.amazon.com、代理死代码），无需改动；官方文档 §8.3 证实 2023-10-02 起不需 SigV4，AWS 凭证只供 SQS 不参与拉数。
+- 追加要求："所有数据不走 aec、不经中转/转发" → 审计确认数据链路本就 100% 直连亚马逊官方域名（token=api.amazon.com、业务=sellingpartnerapi-*.amazon.com、广告=advertising-api*.amazon.com、代理死代码），无需改动；官方文档 §8.3 证实 2023-10-02 起不需 SigV4，AWS 凭证只供 SQS 不参与拉数。
 
 ### 根因（为什么原调度全空跑）
 拉取端点都在网关鉴权后（jsessionid 校验），原 `QuartzTaskFactory`/`SysTaskController.runApi` 用 RestTemplate 裸调，无人登录时必然 403 `token已被禁止访问`，所有定时任务形同虚设。实测：裸调 403；登录拿 token 后带 token 调 `refreshMarket` 返回 200。
@@ -644,7 +644,7 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 | `SCHEDULER-SETUP.md`（新增） | 合规声明/频率依据/启用步骤/排障/边界 |
 
 ### 编译验证（本地）
-- `mvn -o -pl wimoor-admin/admin-boot -am -DskipTests package`：成功，jar 22:14 更新；字节校验 jar 内含 `SchedulerApiUtil.class`、`/admin/api/v1/auth/login`、`jsessionid`。
+- `mvn -o -pl aec-admin/admin-boot -am -DskipTests package`：成功，jar 22:14 更新；字节校验 jar 内含 `SchedulerApiUtil.class`、`/admin/api/v1/auth/login`、`jsessionid`。
 
 ### 待部署
 - 部署 admin-boot.jar、导入 07/08 SQL、重启 admin、验证任务加载与带 token 调用闭环。
@@ -677,10 +677,10 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 - **域名/证书现状修复**：
   - `aecob.com` / `www.aecob.com` DNS 已解析到 43.143.28.153；但 443 原证书签给 `esmorah.com`，`aecob.com` 报证书不匹配。
   - 用 certbot webroot 模式（webroot=前端 html 目录，ACME 路径外网可达已验证 200）签发 `aecob.com` + `www.aecob.com` 证书，到期 2027-02-25，自动续期已配。
-  - 备份旧证书/配置（`certs.bak-pre-aecob`、`nginx.conf.bak-pre-aecob`），新证书复制到挂载目录 `/home/ubuntu/tt/deploy/wimoor-p0/certs`。
+  - 备份旧证书/配置（`certs.bak-pre-aecob`、`nginx.conf.bak-pre-aecob`），新证书复制到挂载目录 `/home/ubuntu/tt/deploy/aec-p0/certs`。
   - nginx 443 server_name 增加 `aecob.com www.aecob.com`（80 server 不动），`nginx -t` 通过并 reload。
   - 验证：`https://aecob.com/` HTTP 200、SSL 校验 0（证书可信，SAN 含两域名）；回调端点 HTTPS 可达（缺参数返回 400，证明已转发到后端）。
-- **Nacos 配置同步**：`wimoor-amazon` 的 `auth.redirecturl` 由错误的 `https://mywebsit.com/authresult` 改为 `https://aecob.com/amazon/api/v1/amzauthority/authSeller`，发布并回读确认；重启 wimoor-amazon 使 `ApiBuildService`(@ConfigurationProperties, 无 RefreshScope) 生效。
+- **Nacos 配置同步**：`aec-amazon` 的 `auth.redirecturl` 由错误的 `https://mywebsit.com/authresult` 改为 `https://aecob.com/amazon/api/v1/amzauthority/authSeller`，发布并回读确认；重启 aec-amazon 使 `ApiBuildService`(@ConfigurationProperties, 无 RefreshScope) 生效。
 - **用户待办**：该 URI 填入亚马逊开发者后台 LWA 应用的 OAuth Login URI；并给应用勾选 Sellers（及后续 Orders/Reports/Products/Feeds）角色、重新授权生成新 refresh token 回填页面，拉站点 403 才会解除。此为亚马逊后台配置，我无法代劳。
 
 ### 【更正上条结论】拉站点 403 真正根因：沙箱 token 打生产端点（2026-11-28 00:36-00:45）
@@ -716,7 +716,7 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 
 **系统侧设计缺陷（本轮已修正配置层）**：
 - 缺陷1：Nacos `auth.sandbox` 被设为 `true`（上次误判为沙箱凭证时改的），导致生产 token 打沙箱端点拿假数据、系统显示"一切ok"的**假成功**。
-- 修复：Nacos `wimoor-amazon` 的 `auth.sandbox` 改回 `false` 并回读确认（备份 `/tmp/wimoor-amazon.bak`）；重启 wimoor-amazon（新 PID 1444018）；服务注册 Nacos 后端到端验证。
+- 修复：Nacos `aec-amazon` 的 `auth.sandbox` 改回 `false` 并回读确认（备份 `/tmp/aec-amazon.bak`）；重启 aec-amazon（新 PID 1444018）；服务注册 Nacos 后端到端验证。
 - 验证：`refreshMarketByAuth?authid=2126331287773880322` 返回 `{"code":400,"msg":"API调用错误：Unauthorized"}`——**假成功已消除**，生产 403 被真实暴露到前端。`saveAuth` 路径则该回传黄色警告（授权仍先落库）。
 
 **用户必须完成的后台操作（我无法代劳）**：
@@ -743,7 +743,7 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 
 **部署与验收（2026-11-28 02:07-02:11）**：
 - 提交 `cbd714e6` 已推送 GitHub main（`40e0317d..cbd714e6`）。
-- 前端 dist 全量替换 `/home/ubuntu/tt/deploy/wimoor-p0/html/`（备份 `html.bak-pre-crededit`，nginx docker 挂载该目录，无需重启 nginx）；后端新 jar 用 sudo cp 覆盖 root 属主文件（备份 `.bak-pre-crededit`），md5 `a590161158fc5ec6af24527c8fcc7c8d`，重启 wimoor-amazon。
+- 前端 dist 全量替换 `/home/ubuntu/tt/deploy/aec-p0/html/`（备份 `html.bak-pre-crededit`，nginx docker 挂载该目录，无需重启 nginx）；后端新 jar 用 sudo cp 覆盖 root 属主文件（备份 `.bak-pre-crededit`），md5 `a590161158fc5ec6af24527c8fcc7c8d`，重启 aec-amazon。
 - 验收：服务 active、Nacos 已注册（127.0.0.1:8102）、sandbox=false；前端 version `1795802451526` + `editCredential-BizuBlqB.js` 经 HTTP 200 可访问；新接口 `POST /amzauthority/updateCredentials` 用真实授权 id + 空凭证返回 `请至少填写一项要更新的凭证`——证明按主键定位逻辑生效，且未改动任何数据。
 - 用法：店铺管理 → 授权列表每行"编辑凭证"按钮 → 店铺/Seller ID/区域只读，三个凭证框留空=不修改，只填要换的项（如新 Refresh Token）→ 保存后自动重拉站点验证，失败回黄色警告。
 
@@ -787,14 +787,14 @@ admin-boot 重新编译 BUILD SUCCESS（含全部 4 处修复），单独替换 
 - **需用户在 GitHub 网页手动配置**（仓库 Settings → Secrets and variables → Actions → New repository secret）：
   - `PRODUCTION_SERVER_HOST` = `43.143.28.153`
   - `PRODUCTION_SSH_PRIVATE_KEY` = 服务器 SSH 私钥（对应 workflow 里 `root@$HOST` 登录，注意是 root 用户）
-  - 可选 `PRODUCTION_SERVER_DIR`（默认 `/opt/wimoor`，需与服务器实际部署目录一致）
+  - 可选 `PRODUCTION_SERVER_DIR`（默认 `/opt/aec`，需与服务器实际部署目录一致）
 - 配好后重新 `workflow_dispatch` 勾选 deploy_production 即可完成部署；部署后 moocy 店铺才能删除。
 
 ---
 
 ### moocy 删除功能上线 + 前台无数据诊断（2026-11-29 00:00-）
 
-**ssh 旁路部署**（用户授权例外，PAT 无权配 Secrets）：新 jar md5 `1f3a1ba5` 原子替换、前端 dist version `1795877938754`，重启 wimoor-amazon + nginx。删除接口 `DELETE /amzgroup/delete/102184196314759671` 返回 `{"code":200,"msg":"一切ok"}`，moocy 从列表消失，级联停用其授权（disable=1）。无临时残留，旧 jar 备份 `.bak-pre-delstore`。
+**ssh 旁路部署**（用户授权例外，PAT 无权配 Secrets）：新 jar md5 `1f3a1ba5` 原子替换、前端 dist version `1795877938754`，重启 aec-amazon + nginx。删除接口 `DELETE /amzgroup/delete/102184196314759671` 返回 `{"code":200,"msg":"一切ok"}`，moocy 从列表消失，级联停用其授权（disable=1）。无临时残留，旧 jar 备份 `.bak-pre-delstore`。
 
 **PAT 结论**：fine-grained PAT 权限满（admin/maintain/push 全 true），但 GitHub 平台封禁其通过 API/CLI 读写 Actions Secrets（`gh secret set` → 403 Resource not accessible by personal access token），与权限无关。
 

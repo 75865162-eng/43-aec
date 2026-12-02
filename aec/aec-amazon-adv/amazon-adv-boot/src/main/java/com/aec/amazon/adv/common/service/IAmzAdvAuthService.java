@@ -1,0 +1,87 @@
+package com.aec.amazon.adv.common.service;
+
+import java.math.BigInteger;
+import java.util.List;
+import java.util.Map;
+
+import com.aec.amazon.adv.common.pojo.AmzAdvAuth;
+import com.aec.amazon.adv.common.pojo.AmzAdvProfile;
+import com.aec.amazon.adv.common.pojo.AmzRegion;
+import com.aec.amazon.adv.common.pojo.Marketplace;
+
+public interface IAmzAdvAuthService extends IService<AmzAdvAuth>{
+	
+	public List<Map<String, Object>> getProfileBySellerid(String sellerid);
+	
+	public List<Map<String, Object>> getAdvDateStatus(String sellerid, String status);
+	
+	public String captureProfiles(String groupid,String region);
+	
+	public void createProfiles(String groupid,String region,String country);
+	
+	public void createBrand(String groupid, String region, String country, String brand);
+	
+	public List<AmzAdvProfile> getAmzAdvProfile(AmzAdvAuth advauth);	
+	
+	public AmzAdvProfile  getAmzAdvProfileByKey(BigInteger profileid);
+	
+	public AmzAdvAuth getAdvAuth(String groupid,String region);
+	
+	public AmzAdvAuth generateToken(String groupid,String region);
+	
+    public List<AmzRegion> getAllRegion();
+    
+	public String captureAmzAdvAuthByCode(String code,String region,String groupid);
+
+	/** 不走 OAuth，直接用 LWA 三件套落库并换取 access token（refresh token 直配模式，适配直销广告主） */
+	public String saveByRefreshToken(String groupid, String region, String refreshToken, String clientId, String clientSecret);
+	
+	public List<Map<String, Object>> getProfileByGroup(String groupid);
+	
+	public Map<String, Object> getProfileByGroupAndmarkplace(String groupid,String marketplaceid,String profileid);
+	
+	public List<Marketplace> getRegionByAdvGroup(String shopid, String advgroupid);
+	
+	public List<AmzAdvProfile> getProfileIdByGroup(String shopid, String advgroupid);
+	
+	public List<AmzAdvProfile> getProfileByAuth(String id);
+	
+	public List<Map<String,Object>> getSelleridBygroup(String groupid);
+	
+	public List<Map<String, Object>> findAmzAdvAuthWithDisable();
+	
+	public Map<String, Object> updateAmzAdvAuthForDisable(String id);
+	
+	public void deleteAmzAdvAuthDateWithDisable();
+	
+	public AmzAdvAuth getAuth(AmzAdvProfile profile);
+	
+	public AmzRegion getRegion(String region);
+	
+	Integer findBindAdvCount(String shopid);
+	
+	public int updateAdvAuthDisable(Map<String, Object> map);
+	
+	public int updateAdvAuthUndisable(String groupid, String region);
+	
+	public AmzRegion getClientIdByRegion(String region);
+	
+	public List<Map<String, Object>> getNoBindAdvRegion(String shopid, String groupid);
+	
+	public AmzAdvAuth getAdvAuthDisable(String groupid, String region);
+
+	public String getRedirecturl() ;
+
+	public AmzAdvAuth refreshToken(AmzAdvAuth advauth) ;
+
+	/** refresh token 到期诊断：返回 ageDays 与 nearExpiry（临近 365 天） */
+	public Map<String, Object> getRefreshTokenExpiry(AmzAdvAuth advauth);
+
+	public void checkProfileMessage(AmzAdvProfile profile,String msg);
+	public List<AmzAdvAuth> list();
+
+	public List<AmzAdvAuth> selectNotDisableList();
+
+	public List<AmzAdvAuth> selectLastAuthList(String ftype);
+
+}

@@ -1,7 +1,7 @@
 # API 权限全开后「有落地页信息是否全部入库」实时复核
 
 **复核时间**：2026-11-29 13:16 CST（生产 43.143.28.153）
-**当前版本**：`releases/7e3682ead0d9`，5 个 wimoor 服务全部 active running，网关 `/login` = 200
+**当前版本**：`releases/7e3682ead0d9`，5 个 aec 服务全部 active running，网关 `/login` = 200
 
 ## 结论：**部分成立，不是「全部入库」**
 
