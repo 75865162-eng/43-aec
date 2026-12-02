@@ -319,18 +319,37 @@ jobs:
           STAGE="$ROOT_DIR/.incoming"
           SSHOPT="-o ConnectTimeout=8 -o BatchMode=yes -i ~/.ssh/id_ed25519"
           timeout 20 ssh $SSHOPT ubuntu@"$HOST" "mkdir -p $STAGE"
-          if [ "${HAS_RSYNC:-no}" = "yes" ]; then
-            # 增量传输：--checksum 按内容比对（fat jar 每次重编时间戳都变，不能靠 mtime），
-            # 未变化的 jar 字节相同直接跳过；--delete 清掉不再需要的文件。
-            echo "[upload] rsync 增量同步（--checksum，只传变化字节）"
-            timeout 900 rsync -a --checksum --delete -e "ssh $SSHOPT" \
-              bundle/ ubuntu@"$HOST":"$STAGE/" \
-              || { echo "[upload] rsync 失败，回退 scp 全量" >&2; timeout 900 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"; }
-          else
-            echo "[upload] 服务器无 rsync，回退 scp 全量"
-            timeout 900 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"
+          # 传输函数：rsync 增量优先，scp 全量兜底；超时放宽到 1800s 适配慢链路大 jar。
+          upload_bundle() {
+            if [ "${HAS_RSYNC:-no}" = "yes" ]; then
+              # --checksum 按内容比对（fat jar 每次重编时间戳都变，不能靠 mtime），字节相同才跳过。
+              echo "[upload] rsync 增量同步（--checksum，只传变化字节）"
+              timeout 1800 rsync -a --checksum --delete -e "ssh $SSHOPT" \
+                bundle/ ubuntu@"$HOST":"$STAGE/"
+            else
+              echo "[upload] 服务器无 rsync，scp 全量"
+              timeout 1800 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"
+            fi
+          }
+          # 传输后完整性校验：确保 .incoming 产物与本次清单一致。
+          verify_bundle() {
+            timeout 180 ssh $SSHOPT ubuntu@"$HOST" \
+              "cd '$STAGE' && sha256sum -c SHA256SUMS >/dev/null 2>&1"
+          }
+
+          # 治本：fat jar 体积大，慢链路可能中途中断导致 .incoming 半更新（清单新、jar旧）。
+          # 传输后必须先校验完整性；失败则清空暂存目录重传一次；仍失败则明确 fail，
+          # 绝不带着不完整产物进入 server-deploy.sh（否则校验失败、job 假死卡住）。
+          echo "[upload] 首次传输"
+          upload_bundle || true
+          if ! verify_bundle; then
+            echo "[verify] 首次传输校验失败，清空暂存目录后重传一次" >&2
+            timeout 60 ssh $SSHOPT ubuntu@"$HOST" "rm -rf '$STAGE'/*" || true
+            echo "[upload] 重传"
+            upload_bundle
+            verify_bundle || { echo "[verify] 重传后校验仍失败，中止部署" >&2; exit 1; }
           fi
-          echo "[upload] 上传完成，暂存目录大小："
+          echo "[upload] 上传完成且校验通过，暂存目录大小："
           timeout 20 ssh $SSHOPT ubuntu@"$HOST" "du -sh $STAGE 2>/dev/null || echo n/a"
           echo "[deploy] 远程部署"
           timeout 600 ssh $SSHOPT ubuntu@"$HOST" \
