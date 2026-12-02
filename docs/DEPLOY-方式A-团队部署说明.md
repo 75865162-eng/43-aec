@@ -125,6 +125,19 @@ bash scripts/build-on-server.sh '' ui          # 只切前端，不碰后端
 
 ## 五、与其他文档的关系
 
-- 老链路的传输加固说明（rsync `--partial`、不断 open 清空 STAGE）见 `docs/CICD-生产验证与耗时对比-Runbook.md`；方式A不再传大 bundle，这些加固保留在 bundle artifact 路径上作离线分发用。
-- 环境/凭证准备见 `docs/CI-CD-SETUP.md`。
+- 本规范是部署与凭证的**唯一权威文档**；旧的 CI-CD-SETUP / CI-UPGRADE-PLAN / 生产验证 Runbook / ERP-CI-CD改造方案 / 一次性验收报告已清理，不再引用。
 - 本规范变更时同步更新长期记忆文档，保持源码、CI、文档一致。
+
+## 六、GitHub Secrets 与服务器前置条件
+
+在仓库 `Settings → Secrets and variables → Actions` 配置（以 `.github/workflows/build.yml` 的 `deploy-production` job 为准）：
+
+| Secret | 值 | 说明 |
+|---|---|---|
+| `PRODUCTION_SERVER_HOST` | `43.143.28.153` | 部署服务器公网 IP |
+| `PRODUCTION_SSH_PRIVATE_KEY` | root 用户 SSH 私钥全文 | workflow 用 `root@$HOST` 登录（非密码、非 ubuntu 用户） |
+| `PRODUCTION_SERVER_DIR` | `/opt/wimoor` | 服务器部署根；留空则用 workflow 默认值 |
+
+服务器前置条件：Docker + Compose v2 + JDK 11、`/logs` 已授权、mysql/redis/nacos/nginx 镜像就位、数据库已初始化；私钥对应公钥追加到服务器 root 的 `~/.ssh/authorized_keys`。
+
+> 注：部署根实际路径为 `/opt/wimoor`（历史沿用），systemd 服务名为 `aec-*.service`、jar 为 `aec-*.jar`。

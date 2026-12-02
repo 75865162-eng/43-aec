@@ -37,7 +37,7 @@
                     :defaultSort="{ prop: 'sku', order: 'descending' }"  @loadTable="loadTableData" :stripe="true"
                     style="width: 100%;margin-bottom:16px;">
          <template #field>
-           <el-table-column label="产品信息" prop="name"    sortable="custom" >
+           <el-table-column label="产品信息" prop="pname"   sortable="custom" >
              <template #default="scope">
                <div class="flex-center">
                  <el-image v-if="scope.row.image" :src="scope.row.image" class="img-40"  width="40" height="40"  ></el-image>
@@ -78,7 +78,7 @@
                     @loadTable="loadTableDataEU" :stripe="true"
                     style="width: 100%;margin-bottom:16px;">
          <template #field>
-           <el-table-column label="产品信息" prop="name"    sortable="custom" >
+           <el-table-column label="产品信息" prop="NAME"    sortable="custom" >
              <template #default="scope">
                <div class="flex-center">
                  <el-image v-if="scope.row.image" :src="scope.row.image" class="img-40"  width="40" height="40"  ></el-image>

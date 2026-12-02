@@ -48,11 +48,11 @@ bash deploy/aec-p0/restore.sh
 ## 验收
 
 ```bash
-cd aec && bash verify-migration.sh all   # 编译 + 200 单测 + 冒烟，全绿
-node scripts/page-acceptance.mjs             # 浏览器逐页验收 126 个菜单 href
+cd aec && bash verify-migration.sh all   # 编译 + 单测 + 冒烟
+node scripts/page-acceptance.mjs             # 浏览器逐页验收菜单 href（仓库根目录执行）
 ```
 
-详细验收结论见 `docs/migration/PROD-CLOSURE-ACCEPTANCE-REPORT.md` 与 `docs/migration/RUNTIME-STACK-CLARIFICATION.md`。
+运行栈与验收口径见 `docs/migration/RUNTIME-STACK-CLARIFICATION.md`；生产部署走 `docs/DEPLOY-方式A-团队部署说明.md`。
 
 ## 诚实边界
 
