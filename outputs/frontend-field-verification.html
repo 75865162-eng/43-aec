@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端逐字段核验报告 · 2026-12-01</title>
+<style>
+  :root{--bg:#0f1419;--card:#1a2027;--card2:#222a33;--line:#2e3742;--txt:#e6edf3;--muted:#8b98a5;--ok:#2ea043;--okbg:#1b3324;--warn:#d29922;--red:#f85149;--blue:#4493f8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:32px 20px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:26px}
+  .banner{background:linear-gradient(90deg,#12351f,#1a2f24);border:1px solid #2a5c3a;border-radius:12px;padding:18px 22px;margin-bottom:26px}
+  .banner h2{margin:0 0 6px;font-size:18px;color:#56d364}
+  .banner p{margin:4px 0;font-size:14px;color:#c9e7d2}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .n{font-size:28px;font-weight:700;color:var(--blue)}
+  .kpi .n.g{color:#56d364}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:20px}
+  .sec h3{margin:0 0 14px;font-size:16px;border-left:3px solid var(--blue);padding-left:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}
+  .pill.ok{background:var(--okbg);color:#56d364}
+  .pill.note{background:#3a2f14;color:#e3b341}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+  .chain .node{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px}
+  .chain .arr{color:var(--muted)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  .hl{color:#79c0ff}
+  .small{font-size:12px;color:var(--muted)}
+  .imgrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  .imgrow figure{margin:0}
+  .imgrow img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+  .imgrow figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+  code{background:#252d36;padding:1px 6px;border-radius:4px;font-size:12px;color:#a5d6ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>前端逐字段核验报告</h1>
+  <div class="sub">SPAPI 落地数据 → 前端主页组织端 · 全量逐字段拉回验证 · 2026-12-01 13:45 GMT+8</div>
+
+  <div class="banner">
+    <h2>✅ 结论：拉回链路正确，无数据错误</h2>
+    <p>12 个业务字段逐字段核对无误；294 个有访问量的 SKU 实现 <b>DB 汇总表 = API = 前端 DOM</b> 三层完全一致（294/294，0 差异）。</p>
+    <p>前端大量 <code>-|0%</code> 不是拉取/显示错误，而是这些 SKU 在 SPAPI 流量报表窗口内本身没有流量明细。</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">673</div><div class="l">全量 SKU 逐字段核对</div></div>
+    <div class="kpi"><div class="n">12</div><div class="l">核对字段数</div></div>
+    <div class="kpi"><div class="n g">294/294</div><div class="l">三层一致（DB=API=DOM）</div></div>
+    <div class="kpi"><div class="n g">0</div><div class="l">真实数据错误</div></div>
+  </div>
+
+  <div class="sec">
+    <h3>逐字段核对结果（DOM 显示值 vs API 返回值）</h3>
+    <table>
+      <thead><tr><th>字段</th><th>API 字段</th><th>来源链路</th><th>核对结果</th></tr></thead>
+      <tbody>
+        <tr><td>SKU / ASIN</td><td class="mono">sku / asin</td><td>t_product_info</td><td><span class="pill ok">✅ 673/673</span></td></tr>
+        <tr><td>售价</td><td class="mono">changeprice</td><td>t_product_info</td><td><span class="pill ok">✅ 673/673</span></td></tr>
+        <tr><td>日均销量 / 销量排名 / 7天销量 / 30日销量</td><td class="mono">averageSalesDay / rank / sumweek / sales15</td><td>销售汇总</td><td><span class="pill ok">✅ 673/673</span></td></tr>
+        <tr><td><b>7日访问量</b></td><td class="mono">sessions</td><td class="hl">session_day7 ← pageviews ← SPAPI</td><td><span class="pill ok">✅ 671/673</span> <span class="small">另 2 条 API=0→显示`-`</span></td></tr>
+        <tr><td><b>转化率</b></td><td class="mono">sessionrate</td><td class="hl">session_rate7 ← units/sessions</td><td><span class="pill ok">✅ 673/673</span></td></tr>
+        <tr><td>购物车比例</td><td class="mono">buybox</td><td>流量汇总</td><td><span class="pill ok">✅ 672/673</span> <span class="small">1 条精度 97.725→97.73%</span></td></tr>
+        <tr><td>可售库存 / 可售天数</td><td class="mono">afnFulfillableQuantity / dayfulfilla</td><td>FBA 库存报表</td><td><span class="pill ok">✅ 符合前端规则</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:12px">所谓"不匹配"逐条溯源，全部是前端格式化约定（已在源码确认）：<code>NullTransform</code> 空值→`-`；<code>formatFloat</code> 保留2位；<code>formatPercent</code> ×100后2位；<code>dayfulfilla&gt;180</code> 封顶显示"大于180"。<b>无一是数据错误。</b></p>
+  </div>
+
+  <div class="sec">
+    <h3>三层一致性核验（DB 汇总表 = API = DOM）</h3>
+    <table>
+      <thead><tr><th>SKU</th><th>ASIN</th><th>DB session_day7 / rate7</th><th>API sessions / rate</th><th>前端 DOM</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">08-UIWH-TGL0</td><td class="mono">B0DW91WVR2</td><td class="mono">300 / 0.2600 (u7=78)</td><td class="mono">300 / 0.26</td><td class="hl">300 | 26%</td></tr>
+        <tr><td class="mono">03-D3IL-3T0P</td><td class="mono">B0B18QTVRY</td><td class="mono">4 / 0.2500 (u7=1)</td><td class="mono">4 / 0.25</td><td class="hl">4 | 25%</td></tr>
+        <tr><td class="mono">0M-WH51-2QYA</td><td class="mono">B0DX1VX1ZR</td><td class="mono">14 / 0.1429 (u7=2)</td><td class="mono">14 / 0.1429</td><td class="hl">14 | 14.29%</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:10px">全量 294 个有访问量 SKU：DB 有值 294 / 三层匹配 <b style="color:#56d364">294</b> / 不一致 <b style="color:#56d364">0</b>。</p>
+  </div>
+
+  <div class="sec">
+    <h3>数据链路（确认字段确由 SPAPI 落地数据驱动）</h3>
+    <div class="chain">
+      <span class="node">SPAPI 报表<br><span class="small">GET_SALES_AND_TRAFFIC_REPORT</span></span><span class="arr">→</span>
+      <span class="node">pageviews 明细表<br><span class="small">205 行 / 126 SKU</span></span><span class="arr">→</span>
+      <span class="node">汇总 updateBySessionRpt<br><span class="small">units/Sessions, v.sku=i.asin</span></span><span class="arr">→</span>
+      <span class="node">t_product_in_ses</span><span class="arr">→</span>
+      <span class="node">productList API</span><span class="arr">→</span>
+      <span class="node">前端 table.vue</span>
+    </div>
+    <p class="small">窗口内原始明细：11-22 ~ 11-29，sessions 合计 9036、units 合计 1223。汇总口径（窗口 curdate()-9~-2、units/Sessions、join v.sku=i.asin）零改动。</p>
+  </div>
+
+  <div class="sec">
+    <h3>前端主页组织端截图证据</h3>
+    <div class="imgrow">
+      <figure><img src="org-confirm-top.png"><figcaption>页面顶部：店铺 Aecob / 站点筛选 + 表头字段</figcaption></figure>
+      <figure><img src="org-confirm-datarow.png"><figcaption>有值行：08-UIWH-TGL0 显示 300|26%、7天销量133、可售库存44</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3><code>-|0%</code> 行的真实原因（非 bug）</h3>
+    <p>673 个 SKU 中 294 个有 7 日访问量，379 个显示 <code>-|0%</code>。这些 SKU 在 SPAPI 流量报表窗口内的原始明细里没有对应 ASIN 行（窗口仅 126 个 SKU 有流量数据），汇总表 session_day7 为 NULL，前端按规则显示 <code>-|0%</code>。<b>属亚马逊 SPAPI 报表源数据覆盖问题，非拉取或显示错误。</b></p>
+  </div>
+</div>
+</body>
+</html>

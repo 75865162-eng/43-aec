@@ -1,0 +1,2203 @@
+{
+  "code": 200,
+  "data": [
+    {
+      "alwaysShow": true,
+      "name": "16",
+      "hidden": false,
+      "meta": {
+        "title": "产品",
+        "icon": "Commodity",
+        "permissions": [
+          "erp:po:ass:update",
+          "amz:ship:shipdone",
+          "erp:customer:download",
+          "amz:ship:delete",
+          "erp:po:ass:in",
+          "amz:ship:localdone",
+          "erp:po:ass:stop",
+          "erp:pi:supplier:link",
+          "erp:wh:shelf:add",
+          "erp:purchase:open1688:delete",
+          "erp:material:download",
+          "erp:po:ass:add",
+          "erp:pi:list:item",
+          "amz:ship:conship"
+        ]
+      },
+      "sort": 1,
+      "children": [
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "126",
+          "hidden": false,
+          "meta": {
+            "title": "基础产品",
+            "icon": "",
+            "permissions": null
+          },
+          "sort": 71,
+          "children": [
+            {
+              "path": "/erp/product/localproduct",
+              "component": "erp/baseinfo/material/index",
+              "redirect": "/pages/inventory/material/material_list.jsp",
+              "name": "98",
+              "hidden": false,
+              "meta": {
+                "title": "产品管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 51
+            },
+            {
+              "path": "/sys/tags",
+              "component": "sys/tag/index",
+              "name": "17",
+              "hidden": false,
+              "meta": {
+                "title": "标签管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 52
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "127",
+          "hidden": false,
+          "meta": {
+            "title": "产品属性",
+            "icon": "",
+            "permissions": null
+          },
+          "sort": 72,
+          "children": [
+            {
+              "path": "/erp/baseinfo/brand",
+              "component": "erp/baseinfo/brand/index",
+              "name": "18",
+              "hidden": false,
+              "meta": {
+                "title": "品牌管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 53
+            },
+            {
+              "path": "/erp/baseinfo/category",
+              "component": "erp/baseinfo/category/index",
+              "name": "19",
+              "hidden": false,
+              "meta": {
+                "title": "品类管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 54
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "128",
+          "hidden": false,
+          "meta": {
+            "title": "辅料包材",
+            "icon": "",
+            "permissions": null
+          },
+          "sort": 73,
+          "children": [
+            {
+              "path": "/erp/material/consumable",
+              "component": "erp/baseinfo/material/consumable",
+              "name": "125",
+              "hidden": false,
+              "meta": {
+                "title": "辅料管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 56
+            },
+            {
+              "path": "/erp/material/package",
+              "component": "erp/baseinfo/material/package",
+              "name": "1251",
+              "hidden": false,
+              "meta": {
+                "title": "箱子管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 57
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "129",
+          "hidden": false,
+          "meta": {
+            "title": "平台配对",
+            "icon": "",
+            "permissions": null
+          },
+          "sort": 74,
+          "children": [
+            {
+              "path": "/amazon/listing/relation",
+              "component": "amazon/listing/relation_msku/index",
+              "redirect": "/productInfo/viewMsku.do",
+              "name": "110",
+              "hidden": false,
+              "meta": {
+                "title": "SKU配对",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 323
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "1012171",
+          "hidden": false,
+          "meta": {
+            "title": "工具",
+            "icon": "calculator",
+            "permissions": null
+          },
+          "sort": 75,
+          "children": [
+            {
+              "path": "/sys/fileuser",
+              "component": "sys/fileuser/index",
+              "name": "1012197",
+              "hidden": false,
+              "meta": {
+                "title": "文件资源",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 1
+            },
+            {
+              "path": "/sys/deepseek",
+              "component": "sys/deepseek/index",
+              "name": "1012172",
+              "hidden": false,
+              "meta": {
+                "title": "AI问答",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 11
+            },
+            {
+              "path": "/sys/notepad",
+              "component": "sys/notepad/index",
+              "name": "1012173",
+              "hidden": false,
+              "meta": {
+                "title": "团队公告",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 11
+            },
+            {
+              "path": "/sys/ai/skills",
+              "component": "sys/ai/skills/index",
+              "name": "1012206",
+              "hidden": false,
+              "meta": {
+                "title": "AI技能中心",
+                "icon": "Tools",
+                "permissions": null
+              },
+              "sort": 12
+            },
+            {
+              "path": "/sys/ai/research",
+              "component": "sys/ai/research/index",
+              "name": "1012207",
+              "hidden": false,
+              "meta": {
+                "title": "选品研究",
+                "icon": "Search",
+                "permissions": null
+              },
+              "sort": 13
+            },
+            {
+              "path": "/sys/ai/history",
+              "component": "sys/ai/history/index",
+              "name": "1012208",
+              "hidden": false,
+              "meta": {
+                "title": "AI运行历史",
+                "icon": "Clock",
+                "permissions": null
+              },
+              "sort": 14
+            },
+            {
+              "path": "/sys/ai/sellfox",
+              "component": "sys/ai/sellfox/index",
+              "name": "1012209",
+              "hidden": false,
+              "meta": {
+                "title": "销量统计",
+                "icon": "TrendCharts",
+                "permissions": null
+              },
+              "sort": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "121",
+      "hidden": false,
+      "meta": {
+        "title": "销售",
+        "icon": "SalesReport",
+        "permissions": null
+      },
+      "sort": 2,
+      "children": [
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "2",
+          "hidden": false,
+          "meta": {
+            "title": "listing",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 33,
+          "children": [
+            {
+              "path": "/amazon/sale/listing",
+              "component": "amazon/listing/products/index",
+              "redirect": "/product/showproduct.do",
+              "name": "43",
+              "hidden": false,
+              "meta": {
+                "title": "商品分析",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 312
+            },
+            {
+              "path": "/amazon/listing/analysis",
+              "component": "amazon/listing/analysis/index",
+              "redirect": "/product/showSaleItem.do",
+              "name": "24",
+              "hidden": false,
+              "meta": {
+                "title": "趋势分析",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 314
+            },
+            {
+              "path": "/amazon/sales/report",
+              "component": "amazon/sales/report/index",
+              "redirect": "/osum/showordersum.do",
+              "name": "39",
+              "hidden": false,
+              "meta": {
+                "title": "销售报表",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 315
+            },
+            {
+              "path": "/amazon/sales/details",
+              "component": "amazon/sales/details/index",
+              "redirect": "/product/showOrderSummary.do",
+              "name": "114",
+              "hidden": false,
+              "meta": {
+                "title": "销量详情",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 316
+            },
+            {
+              "path": "/amazon/sales/forecast",
+              "component": "amazon/sales/forecast/index",
+              "redirect": "/salepreform/view.do",
+              "name": "106",
+              "hidden": false,
+              "meta": {
+                "title": "销售计划",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 317
+            },
+            {
+              "path": "/amazon/listing/catalog",
+              "component": "amazon/listing/catalog/index",
+              "redirect": "/salepreform/view.do",
+              "name": "1061",
+              "hidden": false,
+              "meta": {
+                "title": "商品搜索",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 318
+            },
+            {
+              "path": "/amazon/report/performance",
+              "component": "amazon/report/performance/index",
+              "name": "2001",
+              "hidden": false,
+              "meta": {
+                "title": "促销报告",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 319
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "8",
+          "hidden": false,
+          "meta": {
+            "title": "订单管理",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 34,
+          "children": [
+            {
+              "path": "/amazon/sale/order/list",
+              "component": "amazon/order/order_manager/index",
+              "name": "92",
+              "hidden": false,
+              "meta": {
+                "title": "订单列表",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 315
+            },
+            {
+              "path": "/amazon/sale/order/refund",
+              "component": "amazon/order/refund/index",
+              "name": "131",
+              "hidden": false,
+              "meta": {
+                "title": "退货订单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 316
+            },
+            {
+              "path": "/amazon/sale/order/today",
+              "component": "amazon/order/today/index",
+              "name": "66",
+              "hidden": false,
+              "meta": {
+                "title": "今日订单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 317
+            },
+            {
+              "path": "/amazon/sale/order/remove",
+              "component": "amazon/order/remove/index",
+              "name": "134",
+              "hidden": false,
+              "meta": {
+                "title": "移除订单",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 4005
+            },
+            {
+              "path": "/amazon/sale/order/fulfillment",
+              "component": "amazon/order/fulfillment/index",
+              "name": "101216",
+              "hidden": false,
+              "meta": {
+                "title": "手动订单",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 4006
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "9",
+          "hidden": false,
+          "meta": {
+            "title": "FBA报表",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 34,
+          "children": [
+            {
+              "path": "/amazon/report/fbafee",
+              "component": "amazon/report/fba_fee/index",
+              "name": "97",
+              "hidden": false,
+              "meta": {
+                "title": "FBA费用",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 318
+            },
+            {
+              "path": "/amazon/report/pageview",
+              "component": "amazon/report/pageview/index",
+              "name": "101",
+              "hidden": false,
+              "meta": {
+                "title": "流量报表",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 325
+            },
+            {
+              "path": "/amazon/inventory/planning",
+              "component": "amazon/inventory/planning/index",
+              "name": "74",
+              "hidden": false,
+              "meta": {
+                "title": "FBA滞销",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 355
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "132",
+          "hidden": false,
+          "meta": {
+            "title": "评论&绩效",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 35,
+          "children": [
+            {
+              "path": "/report/seller",
+              "component": "amazon/report/performance/seller/index",
+              "name": "1012155",
+              "hidden": false,
+              "meta": {
+                "title": "店铺绩效",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 22
+            },
+            {
+              "path": "/report/feedback",
+              "component": "amazon/report/performance/orderfeedback/index",
+              "redirect": "/reviewManager/view.do",
+              "name": "75",
+              "hidden": false,
+              "meta": {
+                "title": "差评管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 319
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "199",
+      "hidden": false,
+      "meta": {
+        "title": "采购",
+        "icon": "ShoppingBag",
+        "permissions": null
+      },
+      "sort": 3,
+      "children": [
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "306",
+          "hidden": false,
+          "meta": {
+            "title": "采购管理",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 45,
+          "children": [
+            {
+              "path": "/erp/purchase/plan",
+              "component": "erp/purchase/plan_amz/index",
+              "redirect": "/purchase_plan/listpage.do",
+              "name": "31",
+              "hidden": false,
+              "meta": {
+                "title": "采购规划",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 232
+            },
+            {
+              "path": "/erp/purchase/orders",
+              "component": "erp/purchase/orders/index",
+              "name": "34",
+              "hidden": false,
+              "meta": {
+                "title": "采购单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 233
+            },
+            {
+              "path": "/erp/purchase/process",
+              "component": "erp/purchase/process/index",
+              "redirect": "/assemblyCon/listpage.do",
+              "name": "70",
+              "hidden": false,
+              "meta": {
+                "title": "加工单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 234
+            },
+            {
+              "path": "/finance/paymentRequest",
+              "component": "erp/finance/paymentRequest/index",
+              "name": "236",
+              "hidden": false,
+              "meta": {
+                "title": "请款单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 345
+            },
+            {
+              "path": "/erp/purchase/change",
+              "component": "erp/purchase/change/index",
+              "name": "237",
+              "hidden": false,
+              "meta": {
+                "title": "采购换货单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 346
+            },
+            {
+              "path": "/erp/purchase/consumable",
+              "component": "erp/purchase/consumable/index",
+              "name": "238",
+              "hidden": false,
+              "meta": {
+                "title": "发货准备",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 347
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "307",
+          "hidden": false,
+          "meta": {
+            "title": "供应协同",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 45,
+          "children": [
+            {
+              "path": "/erp/baseinfo/supplier",
+              "component": "erp/baseinfo/supplier/index",
+              "redirect": "/customer/listpage.do",
+              "name": "44",
+              "hidden": false,
+              "meta": {
+                "title": "供应商",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 212
+            },
+            {
+              "path": "/erp/baseinfo/quote/price",
+              "component": "erp/baseinfo/quote/index",
+              "name": "44307",
+              "hidden": false,
+              "meta": {
+                "title": "采购报价单",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 213
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "299",
+          "hidden": false,
+          "meta": {
+            "title": "采购报表",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 46,
+          "children": [
+            {
+              "path": "/erp/purchase/storageDetail",
+              "component": "erp/purchase/report/receive/index",
+              "name": "202",
+              "hidden": false,
+              "meta": {
+                "title": "采购入库明细",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 332
+            },
+            {
+              "path": "/erp/purchase/summary",
+              "component": "erp/purchase/report/summary/index",
+              "redirect": "/pages/inventory_report/purchase_form_report.jsp",
+              "name": "52",
+              "hidden": false,
+              "meta": {
+                "title": "采购统计",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 3132
+            },
+            {
+              "path": "/erp/purchase/paymentDetail",
+              "component": "erp/purchase/report/payment/index",
+              "redirect": "/pages/inventory_report/purchase_pay_detail.jsp",
+              "name": "32",
+              "hidden": false,
+              "meta": {
+                "title": "采购付款明细",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 3133
+            },
+            {
+              "path": "/erp/purchase/detailinfo",
+              "component": "erp/purchase/report/detail/index",
+              "redirect": "/pages/inventory_report/purchase_payrec_sum.jsp",
+              "name": "78",
+              "hidden": false,
+              "meta": {
+                "title": "采购详情",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 3135
+            },
+            {
+              "path": "/erp/purchase/time",
+              "component": "erp/purchase/report/time/index",
+              "redirect": "/pages/inventory_report/purchase_payrec_sum.jsp",
+              "name": "781",
+              "hidden": false,
+              "meta": {
+                "title": "采购时效",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 3136
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "63",
+      "hidden": false,
+      "meta": {
+        "title": "仓库",
+        "icon": "HomeTwo",
+        "permissions": null
+      },
+      "sort": 4,
+      "children": [
+        {
+          "alwaysShow": true,
+          "name": "30",
+          "hidden": false,
+          "meta": {
+            "title": "基础信息",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 21,
+          "children": [
+            {
+              "path": "/erp/warehouse/base",
+              "component": "erp/warehouse/base/index",
+              "redirect": "/warehouse/listpage.do",
+              "name": "89",
+              "hidden": false,
+              "meta": {
+                "title": "仓库列表",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 213
+            },
+            {
+              "path": "/erp/warehouse/address",
+              "component": "erp/warehouse/address/index",
+              "name": "3001",
+              "hidden": false,
+              "meta": {
+                "title": "仓库地址",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 214
+            },
+            {
+              "path": "/erp/warehouse/shelf/create",
+              "component": "erp/warehouse/shelf/create/index",
+              "name": "7",
+              "hidden": false,
+              "meta": {
+                "title": "库位列表",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 215
+            },
+            {
+              "path": "/erp/warehouse/shelf/inv",
+              "component": "erp/warehouse/shelf/inv/index",
+              "name": "215",
+              "hidden": false,
+              "meta": {
+                "title": "库位库存",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 216
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "50",
+          "hidden": false,
+          "meta": {
+            "title": "出入库",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 26,
+          "children": [
+            {
+              "path": "/erp/warehouse/transfer",
+              "component": "erp/warehouse/transfer/index",
+              "name": "76",
+              "hidden": false,
+              "meta": {
+                "title": "调库单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 222
+            },
+            {
+              "path": "/erp/warehouse/exchange",
+              "component": "erp/warehouse/exchange/index",
+              "redirect": "/dispatchForm/listpage.do",
+              "name": "73",
+              "hidden": false,
+              "meta": {
+                "title": "代料单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 223
+            },
+            {
+              "path": "/erp/warehouse/outbound",
+              "component": "erp/warehouse/outbound/index",
+              "name": "80",
+              "hidden": false,
+              "meta": {
+                "title": "出库单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 224
+            },
+            {
+              "path": "/erp/warehouse/inbound",
+              "component": "erp/warehouse/inbound/index",
+              "name": "91",
+              "hidden": false,
+              "meta": {
+                "title": "入库单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 225
+            },
+            {
+              "path": "/erp/warehouse/stocktake",
+              "component": "erp/warehouse/stocktake/index",
+              "redirect": "/pages/stockTaking/stockTaking.jsp",
+              "name": "46",
+              "hidden": false,
+              "meta": {
+                "title": "库存盘点",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 226
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "3003",
+          "hidden": false,
+          "meta": {
+            "title": "报表",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 28,
+          "children": [
+            {
+              "path": "/erp/inventory/report/base",
+              "component": "erp/warehouse/inventory/report/base/index",
+              "name": "53",
+              "hidden": false,
+              "meta": {
+                "title": "库存报表",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 215
+            },
+            {
+              "path": "/erp/inventory/daily",
+              "component": "erp/warehouse/inventory/daily/index",
+              "redirect": "/pages/inventory/inventoryByday.jsp",
+              "name": "107",
+              "hidden": false,
+              "meta": {
+                "title": "每日库存",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 352
+            },
+            {
+              "path": "/erp/inventory/record",
+              "component": "erp/warehouse/record/index",
+              "name": "96",
+              "hidden": false,
+              "meta": {
+                "title": "出入库明细",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 353
+            },
+            {
+              "path": "/erp/inventory/shelf/operator",
+              "component": "erp/warehouse/shelf/operator/index",
+              "name": "961",
+              "hidden": false,
+              "meta": {
+                "title": "上下架明细",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 354
+            },
+            {
+              "path": "/erp/inventory/report/turns",
+              "component": "erp/warehouse/inventory/report/turns/index",
+              "redirect": "/pages/inventory_report/inventory_turnover_rate.jsp",
+              "name": "33",
+              "hidden": false,
+              "meta": {
+                "title": "周转报告",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 355
+            },
+            {
+              "path": "/erp/inventory/report/unsalable",
+              "component": "erp/warehouse/inventory/report/unsalable/index",
+              "redirect": "/pages/inventory_report/inventory_turnover_rate.jsp",
+              "name": "6103",
+              "hidden": false,
+              "meta": {
+                "title": "本地滞销",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 356
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "10",
+      "hidden": false,
+      "meta": {
+        "title": "发货",
+        "icon": "Cruise",
+        "permissions": null
+      },
+      "sort": 5,
+      "children": [
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "12",
+          "hidden": false,
+          "meta": {
+            "title": "物流海关",
+            "icon": "Commodity",
+            "permissions": null
+          },
+          "sort": 3,
+          "children": [
+            {
+              "path": "/erp/transportation",
+              "component": "erp/ship/transportation/index",
+              "name": "93",
+              "hidden": false,
+              "meta": {
+                "title": "物流公司",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 217
+            },
+            {
+              "path": "/amazon/address",
+              "component": "amazon/address/index",
+              "name": "141",
+              "hidden": false,
+              "meta": {
+                "title": "发货地址",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 218
+            },
+            {
+              "path": "/amazon/product/label",
+              "component": "amazon/listing/product_label/index",
+              "name": "62",
+              "hidden": false,
+              "meta": {
+                "title": "标签打印",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 220
+            },
+            {
+              "path": "/amazon/product/customs",
+              "component": "amazon/listing/product_customs/index",
+              "name": "101215",
+              "hidden": false,
+              "meta": {
+                "title": "海关报价",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 221
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "1211",
+          "hidden": false,
+          "meta": {
+            "title": "物流报价",
+            "icon": "Commodity",
+            "permissions": null
+          },
+          "sort": 4,
+          "children": [
+            {
+              "path": "/erp/shipment/quote",
+              "component": "erp/shipv2/quote/quote",
+              "name": "1012151",
+              "hidden": false,
+              "meta": {
+                "title": "集中询价",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 221
+            },
+            {
+              "path": "/erp/shipment/quote_order",
+              "component": "erp/shipv2/quote/order",
+              "name": "1012152",
+              "hidden": false,
+              "meta": {
+                "title": "报价单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 222
+            },
+            {
+              "path": "/erp/shipment/channel",
+              "component": "erp/shipv2/quote/channel",
+              "name": "1012156",
+              "hidden": false,
+              "meta": {
+                "title": "渠道管理",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 223
+            },
+            {
+              "path": "/erp/shipment/quote_set",
+              "component": "erp/shipv2/quote/setting",
+              "name": "1012153",
+              "hidden": false,
+              "meta": {
+                "title": "关联设置",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 224
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "11",
+          "hidden": false,
+          "meta": {
+            "title": "发货管理",
+            "icon": "Commodity",
+            "permissions": null
+          },
+          "sort": 5,
+          "children": [
+            {
+              "path": "/erp/ship/ship_plan",
+              "component": "erp/ship/ship_plan/index",
+              "redirect": "/shipment_plan/listpage.do",
+              "name": "57",
+              "hidden": false,
+              "meta": {
+                "title": "FBA发货规划",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 241
+            },
+            {
+              "path": "/erp/shipv2/shipment_add/list",
+              "component": "erp/shipv2/shipment_add/list/index",
+              "redirect": "/shipForm/listpage.do",
+              "name": "361",
+              "hidden": false,
+              "meta": {
+                "title": "发货单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 246
+            },
+            {
+              "path": "/erp/shipv2/shipment_handing",
+              "component": "erp/shipv2/shipment_handing/list/index",
+              "redirect": "/shipFormtrace/listpage.do",
+              "name": "271",
+              "hidden": false,
+              "meta": {
+                "title": "货件处理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 247
+            },
+            {
+              "path": "/erp/ship/shipment_handing",
+              "component": "erp/ship/shipment_handing/list/index",
+              "redirect": "/shipFormtrace/listpage.do",
+              "name": "27",
+              "hidden": false,
+              "meta": {
+                "title": "货件跟踪",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 250
+            },
+            {
+              "path": "/sys/holiday",
+              "component": "sys/holiday/index",
+              "name": "6161",
+              "hidden": false,
+              "meta": {
+                "title": "发货日历",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 619
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "1113",
+          "hidden": false,
+          "meta": {
+            "title": "报表分析",
+            "icon": "Commodity",
+            "permissions": null
+          },
+          "sort": 7,
+          "children": [
+            {
+              "path": "/amazon/inventory/fba",
+              "component": "amazon/inventory/fba/detail",
+              "name": "142",
+              "hidden": false,
+              "meta": {
+                "title": "FBA库存",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 4001
+            },
+            {
+              "path": "/amazon/inventory/fba_today",
+              "component": "amazon/inventory/fba/daily",
+              "redirect": "pages/shipment/shipment_sumchart.jsp",
+              "name": "23",
+              "hidden": false,
+              "meta": {
+                "title": "FBA每日库存",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 4002
+            },
+            {
+              "path": "/amazon/shipdetail/new/report",
+              "component": "amazon/report/shipv2/detail/index",
+              "name": "40002",
+              "hidden": false,
+              "meta": {
+                "title": "发货详情(新)",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 4006
+            },
+            {
+              "path": "/amazon/ship/report_new",
+              "component": "amazon/report/shipv2/ship_summary/index",
+              "name": "40001",
+              "hidden": false,
+              "meta": {
+                "title": "发货统计(新)",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 4007
+            },
+            {
+              "path": "/amazon/shipfee/report_new",
+              "component": "amazon/report/ship/fee_summary_new/index",
+              "name": "40011",
+              "hidden": false,
+              "meta": {
+                "title": "费用分摊(新)",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 4008
+            },
+            {
+              "path": "/amazon/shipdetail/time",
+              "component": "amazon/report/ship/time/index",
+              "name": "4003",
+              "hidden": false,
+              "meta": {
+                "title": "发货时效",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 4009
+            },
+            {
+              "path": "/amazon/customs/rpt",
+              "component": "erp/shipv2/shipment_handing/shipstep/components/customs_summary",
+              "name": "1421",
+              "hidden": false,
+              "meta": {
+                "title": "海关申报统计",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 400512
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "61",
+      "hidden": false,
+      "meta": {
+        "title": "广告",
+        "icon": "Ad",
+        "permissions": null
+      },
+      "sort": 6,
+      "children": [
+        {
+          "alwaysShow": true,
+          "name": "133",
+          "hidden": false,
+          "meta": {
+            "title": " 分类广告",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 40,
+          "children": [
+            {
+              "path": "/amazon/manager",
+              "component": "amazon/advertisement/manager/index",
+              "redirect": "/advManager/view.do",
+              "name": "241",
+              "hidden": false,
+              "meta": {
+                "title": "广告管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 412
+            },
+            {
+              "path": "/amazon/a/record",
+              "component": "amazon/advertisement/operation_record/index",
+              "name": "242",
+              "hidden": false,
+              "meta": {
+                "title": "广告操作记录",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 413
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "3",
+          "hidden": false,
+          "meta": {
+            "title": "广告报表",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 41,
+          "children": [
+            {
+              "path": "/amazon/a/summary",
+              "component": "amazon/advertisement/overview/index",
+              "name": "79",
+              "hidden": false,
+              "meta": {
+                "title": "广告统计",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 412
+            },
+            {
+              "path": "/amazon/a/rules",
+              "component": "amazon/advertisement/rules/index",
+              "name": "38",
+              "hidden": false,
+              "meta": {
+                "title": "广告规则",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 413
+            },
+            {
+              "path": "/amazon/a/download",
+              "component": "amazon/advertisement/download/index",
+              "redirect": "/advReport/downloadview.do",
+              "name": "115",
+              "hidden": false,
+              "meta": {
+                "title": "广告报表下载",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 414
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "84",
+      "hidden": false,
+      "meta": {
+        "title": "账目",
+        "icon": "Finance",
+        "permissions": null
+      },
+      "sort": 10,
+      "children": [
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "4",
+          "hidden": false,
+          "meta": {
+            "title": "平台账目",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 51,
+          "children": [
+            {
+              "path": "/amazon/payment/record",
+              "component": "amazon/payment/record/index",
+              "name": "14",
+              "hidden": false,
+              "meta": {
+                "title": "结算记录",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 509
+            },
+            {
+              "path": "/finance/profitGroup",
+              "component": "amazon/payment/profitReport/profitGroup/index",
+              "name": "401",
+              "hidden": false,
+              "meta": {
+                "title": "店铺利润",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 510
+            },
+            {
+              "path": "/amazon/payment/transaction",
+              "component": "amazon/payment/transaction/index",
+              "name": "1012205",
+              "hidden": false,
+              "meta": {
+                "title": "交易报告",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 510
+            },
+            {
+              "path": "/finance/profitReport",
+              "component": "amazon/payment/profitReport/index",
+              "redirect": "/amzfinconfig/getCommPage.do",
+              "name": "20",
+              "hidden": false,
+              "meta": {
+                "title": "利润报表",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 512
+            },
+            {
+              "path": "/finance/settlementsku",
+              "component": "amazon/payment/settlement_sku/index",
+              "name": "403",
+              "hidden": false,
+              "meta": {
+                "title": "账期SKU",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 513
+            },
+            {
+              "path": "/finance/performanpce",
+              "component": "amazon/payment/performanpce/index",
+              "redirect": "pages/profit/user_sales_rank_report.jsp",
+              "name": "116",
+              "hidden": false,
+              "meta": {
+                "title": "业绩报告",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 515
+            },
+            {
+              "path": "/amazon/report/reimbursements",
+              "component": "amazon/report/reimbursements_fee/index",
+              "name": "971",
+              "hidden": false,
+              "meta": {
+                "title": "赔偿费用",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 620
+            },
+            {
+              "path": "/amazon/report/storage",
+              "component": "amazon/report/storage_fee/index",
+              "name": "972",
+              "hidden": false,
+              "meta": {
+                "title": "FBA仓储费",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 621
+            },
+            {
+              "path": "/amazon/report/open",
+              "component": "amazon/report/open/index",
+              "name": "973",
+              "hidden": false,
+              "meta": {
+                "title": "账期未结算",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 623
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "216",
+          "hidden": false,
+          "meta": {
+            "title": "本地账目",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 51,
+          "children": [
+            {
+              "path": "/finance/costSharing",
+              "component": "amazon/payment/costSharing/index",
+              "name": "217",
+              "hidden": false,
+              "meta": {
+                "title": "其它费用",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 1
+            },
+            {
+              "path": "/finance/jobCosting",
+              "component": "amazon/payment/jobCosting/index",
+              "name": "218",
+              "hidden": false,
+              "meta": {
+                "title": "批次成本",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 2
+            },
+            {
+              "path": "/finance/inventoryValue",
+              "component": "erp/finance/inventoryValue/index",
+              "redirect": "/pages/financeInv/inventoryCost.jsp",
+              "name": "88",
+              "hidden": false,
+              "meta": {
+                "title": "库存货值",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 512
+            },
+            {
+              "path": "/finance/account",
+              "component": "erp/finance/account/index",
+              "redirect": "/pages/finance/faccount.jsp",
+              "name": "28",
+              "hidden": false,
+              "meta": {
+                "title": "采购记账",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 513
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "1012188",
+      "hidden": false,
+      "meta": {
+        "title": "财务",
+        "icon": "Finance",
+        "permissions": null
+      },
+      "sort": 11,
+      "children": [
+        {
+          "alwaysShow": true,
+          "name": "1012174",
+          "hidden": false,
+          "meta": {
+            "title": "凭证管理",
+            "icon": "",
+            "permissions": null
+          },
+          "sort": 1,
+          "children": [
+            {
+              "path": "/fin/voucher/create",
+              "component": "finance/vouchers/create/index",
+              "name": "1012175",
+              "hidden": false,
+              "meta": {
+                "title": "凭证录入",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 1
+            },
+            {
+              "path": "/fin/voucher/list",
+              "component": "finance/vouchers/list/index",
+              "name": "1012176",
+              "hidden": false,
+              "meta": {
+                "title": "查凭证",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 2
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "1012179",
+          "hidden": false,
+          "meta": {
+            "title": "账簿管理",
+            "icon": "",
+            "permissions": null
+          },
+          "sort": 2,
+          "children": [
+            {
+              "path": "/fin/ledger/general",
+              "component": "finance/ledger/general/index",
+              "name": "1012180",
+              "hidden": false,
+              "meta": {
+                "title": "总账目",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 1
+            },
+            {
+              "path": "/fin/ledger/detail",
+              "component": "finance/ledger/detail/index",
+              "name": "1012181",
+              "hidden": false,
+              "meta": {
+                "title": "明细账",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 2
+            },
+            {
+              "path": "/fin/ledger/balance",
+              "component": "finance/ledger/balance/index",
+              "name": "1012190",
+              "hidden": false,
+              "meta": {
+                "title": "科目余额表",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 3
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "1012182",
+          "hidden": false,
+          "meta": {
+            "title": "财务报表",
+            "icon": "",
+            "permissions": null
+          },
+          "sort": 3,
+          "children": [
+            {
+              "path": "/fin/report/items",
+              "component": "finance/report/items/index",
+              "name": "1012183",
+              "hidden": false,
+              "meta": {
+                "title": "报表项目",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 1
+            },
+            {
+              "path": "/fin/report/templates",
+              "component": "finance/report/templates/index",
+              "name": "1012184",
+              "hidden": false,
+              "meta": {
+                "title": "报表模板",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 1
+            }
+          ]
+        },
+        {
+          "path": " ",
+          "alwaysShow": true,
+          "name": "214",
+          "hidden": false,
+          "meta": {
+            "title": "配置",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 53,
+          "children": [
+            {
+              "path": "/fin/subjects",
+              "component": "finance/subjects/index",
+              "name": "1012177",
+              "hidden": false,
+              "meta": {
+                "title": "科目管理",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 1
+            },
+            {
+              "path": "/fin/vouchertype",
+              "component": "finance/vouchertype/index",
+              "name": "1012196",
+              "hidden": false,
+              "meta": {
+                "title": "凭证字管理",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 2
+            },
+            {
+              "path": "/fin/auxiliary/item",
+              "component": "finance/auxiliary/items/index",
+              "name": "1012178",
+              "hidden": false,
+              "meta": {
+                "title": "辅助核算",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 3
+            },
+            {
+              "path": "/fin/periods",
+              "component": "finance/periods/index",
+              "name": "1012185",
+              "hidden": false,
+              "meta": {
+                "title": "结账",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 4
+            },
+            {
+              "path": "/fin/currency",
+              "component": "finance/currency/index",
+              "name": "1012186",
+              "hidden": false,
+              "meta": {
+                "title": "财务币别",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 5
+            },
+            {
+              "path": "/finance/exchangeRate",
+              "component": "erp/finance/exchangeRate/index",
+              "name": "219",
+              "hidden": false,
+              "meta": {
+                "title": "汇率管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "87",
+      "hidden": false,
+      "meta": {
+        "title": "设置",
+        "icon": "Config",
+        "permissions": null
+      },
+      "sort": 12,
+      "children": [
+        {
+          "alwaysShow": true,
+          "name": "5",
+          "hidden": false,
+          "meta": {
+            "title": "授权管理",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 61,
+          "children": [
+            {
+              "path": "/erp/open1688/bind",
+              "component": "erp/purchase/open1688/bind/index",
+              "name": "26",
+              "hidden": false,
+              "meta": {
+                "title": "1688绑定",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 611
+            },
+            {
+              "path": "/amazon/storeAuth",
+              "component": "amazon/storeAuth/index",
+              "redirect": "/pages/shop/shop.jsp",
+              "name": "100",
+              "hidden": false,
+              "meta": {
+                "title": "店铺管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 612
+            },
+            {
+              "path": "/erp/thirdparty",
+              "component": "erp/thirdparty/index",
+              "name": "261",
+              "hidden": false,
+              "meta": {
+                "title": "物流绑定",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 613
+            },
+            {
+              "path": "/sys/feishu",
+              "component": "sys/feishu/index",
+              "name": "2611",
+              "hidden": false,
+              "meta": {
+                "title": "飞书绑定",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 614
+            },
+            {
+              "path": "/amazon/transparency/auth",
+              "component": "amazon/transparency/auth/index",
+              "redirect": "/pages/shop/shop.jsp",
+              "name": "10612",
+              "hidden": false,
+              "meta": {
+                "title": "透明计划授权",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 614
+            },
+            {
+              "path": "/sys/subuser",
+              "component": "sys/subUser/index",
+              "name": "122",
+              "hidden": false,
+              "meta": {
+                "title": "账号管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 615
+            },
+            {
+              "path": "/sys/ruleAuth",
+              "component": "sys/ruleAuth/index",
+              "redirect": "/pages/config/role_list.jsp",
+              "name": "317",
+              "hidden": false,
+              "meta": {
+                "title": "角色权限",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 616
+            },
+            {
+              "path": "/sys/dept",
+              "component": "sys/dept/index",
+              "name": "6101",
+              "hidden": false,
+              "meta": {
+                "title": "部门管理",
+                "icon": "",
+                "permissions": null
+              },
+              "sort": 618
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alwaysShow": true,
+      "name": "1010",
+      "hidden": false,
+      "meta": {
+        "title": "系统",
+        "icon": "Config",
+        "permissions": null
+      },
+      "sort": 40,
+      "children": [
+        {
+          "alwaysShow": true,
+          "name": "22",
+          "hidden": false,
+          "meta": {
+            "title": "系统管理",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 618,
+          "children": [
+            {
+              "path": "/sys/menu",
+              "component": "sys/menu/index",
+              "name": "72",
+              "hidden": false,
+              "meta": {
+                "title": "管理菜单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 12
+            },
+            {
+              "path": "/sys/dict",
+              "component": "sys/dict/index",
+              "name": "2201",
+              "hidden": false,
+              "meta": {
+                "title": "数据字典",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 14
+            },
+            {
+              "path": "/fbafee/detail",
+              "component": "amazon/profit/fbafee/index",
+              "name": "99",
+              "hidden": false,
+              "meta": {
+                "title": "FBA费设置",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 16
+            },
+            {
+              "path": "/amazon/inbound/fbacenter",
+              "component": "amazon/inbound/fbacenter",
+              "name": "113",
+              "hidden": false,
+              "meta": {
+                "title": "FBA中心配置",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 17
+            },
+            {
+              "path": "/sys/task",
+              "component": "sys/task/index",
+              "name": "90",
+              "hidden": false,
+              "meta": {
+                "title": "系统任务",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 23
+            },
+            {
+              "path": "/sys/notify",
+              "component": "sys/notify/index",
+              "name": "104",
+              "hidden": false,
+              "meta": {
+                "title": "公告发布",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 89
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "1012193",
+          "hidden": false,
+          "meta": {
+            "title": "用户管理",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 618,
+          "children": [
+            {
+              "path": "/sys/online",
+              "component": "sys/online/index",
+              "name": "54",
+              "hidden": false,
+              "meta": {
+                "title": "在线客户",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 91
+            },
+            {
+              "path": "/sys/customer/order",
+              "component": "sys/customer/order/index",
+              "name": "1012195",
+              "hidden": false,
+              "meta": {
+                "title": "客户订单",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 92
+            },
+            {
+              "path": "/sys/customer",
+              "component": "sys/customer/index",
+              "name": "86",
+              "hidden": false,
+              "meta": {
+                "title": "客户管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 615
+            },
+            {
+              "path": "/sys/subuser",
+              "component": "sys/subUser/index",
+              "name": "1012191",
+              "hidden": false,
+              "meta": {
+                "title": "管理员号",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 615
+            },
+            {
+              "path": "/sys/tariffpackages",
+              "component": "sys/tariffpackages/index",
+              "name": "40",
+              "hidden": false,
+              "meta": {
+                "title": "套餐管理",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 616
+            },
+            {
+              "path": "/sys/ruleAuth",
+              "component": "sys/ruleAuth/index",
+              "redirect": "/pages/config/role_list.jsp",
+              "name": "1012192",
+              "hidden": false,
+              "meta": {
+                "title": "系统角色",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 616
+            }
+          ]
+        },
+        {
+          "alwaysShow": true,
+          "name": "1012194",
+          "hidden": false,
+          "meta": {
+            "title": "开发管理",
+            "icon": null,
+            "permissions": null
+          },
+          "sort": 618,
+          "children": [
+            {
+              "path": "/doc/api/index",
+              "component": "sys/swagger/index",
+              "name": "51",
+              "hidden": false,
+              "meta": {
+                "title": "文档API",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 15
+            },
+            {
+              "path": "/sys/gen",
+              "component": "sys/gen/index",
+              "name": "105",
+              "hidden": false,
+              "meta": {
+                "title": "代码生成",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 90
+            },
+            {
+              "path": "/sys/movedata",
+              "component": "sys/movedata/index",
+              "name": "118",
+              "hidden": false,
+              "meta": {
+                "title": "数据迁移",
+                "icon": null,
+                "permissions": null
+              },
+              "sort": 619
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "msg": "一切ok"
+}

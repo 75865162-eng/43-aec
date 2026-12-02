@@ -1,0 +1,68 @@
+[
+  {
+    "url": "/api/admin/api/v1/menus/route",
+    "status": 200,
+    "len": 29798,
+    "body": "{\"code\":200,\"data\":[{\"alwaysShow\":true,\"name\":\"16\",\"hidden\":false,\"meta\":{\"title\":\"产品\",\"icon\":\"Commodity\",\"permissions\":[\"erp:po:ass:update\",\"amz:ship:shipdone\",\"erp:customer:download\",\"amz:ship:delete\",\"erp:po:ass:in\",\"amz:ship:localdone\",\"erp:po:ass:stop\",\"erp:pi:supplier:link\",\"erp:wh:shelf:add\",\"erp:purchase:open1688:delete\",\"erp:material:download\",\"erp:po:ass:add\",\"erp:pi:list:item\",\"amz:ship:conship\"]},\"sort\":1,\"children\":[{\"path\":\" \",\"alwaysShow\":true,\"name\":\"126\",\"hidden\":false,\"meta\":{\"title\":\"基础产品\",\"icon\":\"\",\"permissions\":null},\"sort\":71,\"children\":[{\"path\":\"/erp/product/localproduct\",\"component\":\"erp/baseinfo/material/index\",\"redirect\":\"/pages/inventory/material/material_list.jsp\",\"name\":\"98\",\"hidden\":false,\"meta\":{\"title\":\"产品管理\",\"icon\":null,\"permissions\":null},\"sort\":51},{\"path\":\"/sys/tags\",\"component\":\"sys/tag/index\",\"name\":\"17\",\"hidden\":false,\"meta\":{\"title\":\"标签管理\",\"icon\":null,\"permissions\":null},\"sort\":52}]},{\"path\":\" \",\"alwaysShow\":true,\"name\":\"127\",\"hidden\":false,\"meta\":{\"title\":\"产品属性\",\"icon\":\"\",\"permissions\":null},\"sort\":72,\"children\":[{\"path\":\"/erp/baseinfo/brand\",\"component\":\"erp/baseinfo/brand/index\",\"name\":\"18\",\"hidden\":false,\"meta\":{\"title\":\"品牌管理\",\"icon\":null"
+  },
+  {
+    "url": "/admin/api/v1/users/info",
+    "status": 200,
+    "len": 649,
+    "body": "{\"code\":200,\"data\":{\"limit\":null,\"usertype\":\"admin\",\"company\":\"admin\",\"user\":{\"userinfo\":{\"companyname\":\"admin\"},\"id\":\"26138972975759242\",\"account\":\"1\",\"password\":\"***\",\"salt\":\"***\",\"leaderId\":\"26138972975759242\",\"createDate\":1477929600000,\"losingeffect\":4070793600000,\"logicDelete\":false,\"disable\":false,\"member\":0,\"passwordkey\":null,\"lastlogintime\":1796094478000,\"lastloginip\":\"119.91.122.128\",\"lastloginsession\":\"fbe5f44c-b49b-47aa-bd48-047290008ec2\",\"ftype\":\"email\",\"isActive\":true,\"hasEmail\":true,\"deptid\":null,\"googleAuthenticatorSecret\":null,\"opttime\":null,\"shopid\":\"26138972975530053\",\"contextmap\":{},\"credentialsSalt\":\"1***\"}},\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/amazon/api/v1/amzauthority/getAmazonGroup",
+    "status": 200,
+    "len": 373,
+    "body": "{\"code\":200,\"data\":[{\"id\":\"102184196314759643\",\"name\":\"Aecob\",\"shopid\":\"26138972975530053\",\"profitcfgid\":null,\"financeprofitid\":null,\"company\":null,\"isfinance\":false,\"taxNumber\":null,\"customNumber\":null,\"dxpid\":null,\"findex\":null,\"operator\":\"26138972975759242\",\"opttime\":1795877491000,\"creator\":\"26138972975759242\",\"createtime\":1795789215000,\"isdelete\":null}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/findbindlist",
+    "status": 200,
+    "len": 35,
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/amazon/api/v1/amzauthority/getMarketByGroup?groupid=102184196314759643",
+    "status": 200,
+    "len": 2003,
+    "body": "{\"code\":200,\"data\":[{\"marketplaceid\":\"ATVPDKIKX0DER\",\"market\":\"US\",\"name\":\"美国\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"https://mws.amazonservices.com\",\"pointName\":\"Amazon.com\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":\"in\",\"weightUnits\":\"lb\",\"currency\":\"USD\",\"findex\":1,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"en_US\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null},{\"marketplaceid\":\"A2EUQ1WTGCTBG2\",\"market\":\"CA\",\"name\":\"加拿大\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"https://mws.amazonservices.com\",\"pointName\":\"Amazon.ca\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":\"cm\",\"weightUnits\":\"kg\",\"currency\":\"CAD\",\"findex\":2,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"en_CA\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null},{\"marketplaceid\":\"A1AM78C64UM0Y8\",\"market\":\"MX\",\"name\":\"墨西哥\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"\\thttps://mws.amazonservices.com.mx\",\"pointName\":\"Amazon.com.mx\",\"accesskey\":null,\"secretkey\":null"
+  },
+  {
+    "url": "/admin/api/v1/managerLimit/getMyManagerLimitmeal",
+    "status": 200,
+    "len": 25,
+    "body": "{\"code\":200,\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/info",
+    "status": 200,
+    "len": 649,
+    "body": "{\"code\":200,\"data\":{\"limit\":null,\"usertype\":\"admin\",\"company\":\"admin\",\"user\":{\"userinfo\":{\"companyname\":\"admin\"},\"id\":\"26138972975759242\",\"account\":\"1\",\"password\":\"***\",\"salt\":\"***\",\"leaderId\":\"26138972975759242\",\"createDate\":1477929600000,\"losingeffect\":4070793600000,\"logicDelete\":false,\"disable\":false,\"member\":0,\"passwordkey\":null,\"lastlogintime\":1796094478000,\"lastloginip\":\"119.91.122.128\",\"lastloginsession\":\"fbe5f44c-b49b-47aa-bd48-047290008ec2\",\"ftype\":\"email\",\"isActive\":true,\"hasEmail\":true,\"deptid\":null,\"googleAuthenticatorSecret\":null,\"opttime\":null,\"shopid\":\"26138972975530053\",\"contextmap\":{},\"credentialsSalt\":\"1***\"}},\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/findNitofyNums",
+    "status": 200,
+    "len": 35,
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/getEnable",
+    "status": 200,
+    "len": 61,
+    "body": "{\"code\":200,\"data\":[{\"id\":\"26138972975759242\"}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/pullMessage",
+    "status": 200,
+    "len": 25,
+    "body": "{\"code\":200,\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/findNoReadByUserAll",
+    "status": 200,
+    "len": 35,
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  }
+]

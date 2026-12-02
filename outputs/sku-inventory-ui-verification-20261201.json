@@ -1,0 +1,5394 @@
+[
+ {
+  "sku": "00-UGZA-U9VA",
+  "asin": "B0HN32XKGC",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "00-ZPYQ-KJMM",
+  "asin": "B0BXLHZZC6",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0BXLHZZC6",
+  "status": "MATCH"
+ },
+ {
+  "sku": "02-AJLI-7P2X",
+  "asin": "B07B626DTP",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "02E-DC0-UD1",
+  "asin": "B07BXRYQHV",
+  "frontend_afn": 21,
+  "db_afn": 21,
+  "db_asin": "B07BXRYQHV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "03-D3IL-3T0P",
+  "asin": "B0B18QTVRY",
+  "frontend_afn": 12,
+  "db_afn": 12,
+  "db_asin": "B0B18QTVRY",
+  "status": "MATCH"
+ },
+ {
+  "sku": "05-RKH5-EBHR",
+  "asin": "B0FB36RTY6",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "07-5LUL-XOWK",
+  "asin": "B09TTFCCX7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTFCCX7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "08-UIWH-TGL0",
+  "asin": "B0DW91WVR2",
+  "frontend_afn": 44,
+  "db_afn": 44,
+  "db_asin": "B0DW91WVR2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "0AZ-9WZ-RCS",
+  "asin": "B0745CH7JF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0745CH7JF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "0D9-T0Q-Q9M",
+  "asin": "B07B9SK1XR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9SK1XR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "0M-WH51-2QYA",
+  "asin": "B0DX1VX1ZR",
+  "frontend_afn": 31,
+  "db_afn": 31,
+  "db_asin": "B0DX1VX1ZR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "0O-RXJX-VK4G",
+  "asin": "B07B69ZNQK",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B69ZNQK",
+  "status": "MATCH"
+ },
+ {
+  "sku": "0P8-34A-QZD",
+  "asin": "B077CJ9L6G",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B077CJ9L6G",
+  "status": "MATCH"
+ },
+ {
+  "sku": "0W-OGZH-F1RH",
+  "asin": "B07QC2NKG7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07QC2NKG7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "0Y-NLXM-ERBA",
+  "asin": "B0B18XFRHG",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "16-JQQC-XIX7",
+  "asin": "B0B18XFRHG",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B18XFRHG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "16-WLBG-B8HK",
+  "asin": "B0B18RNXDF",
+  "frontend_afn": 34,
+  "db_afn": 34,
+  "db_asin": "B0B18RNXDF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "17-6AZ0-61W1",
+  "asin": "B0C89WL324",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0C89WL324",
+  "status": "MATCH"
+ },
+ {
+  "sku": "1A6-7W5-3CG",
+  "asin": "B073TJ6BQ7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073TJ6BQ7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "1BC-890-CKH",
+  "asin": "B07799SC9C",
+  "frontend_afn": 9,
+  "db_afn": 9,
+  "db_asin": "B07799SC9C",
+  "status": "MATCH"
+ },
+ {
+  "sku": "1E-HW4I-WF1Y",
+  "asin": "B07FNM2N7Q",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B07FNM2N7Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "1F-65ZZ-A86C",
+  "asin": "B085T5FFND",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B085T5FFND",
+  "status": "MATCH"
+ },
+ {
+  "sku": "1F-ZMD3-75Z4",
+  "asin": "B0D59PTV8Z",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "1M-NSTY-93E8",
+  "asin": "B07FNN7D9S",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07FNN7D9S",
+  "status": "MATCH"
+ },
+ {
+  "sku": "1MB-5S5-PN9",
+  "asin": "B01EWUIJZQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B01EWUIJZQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "1U-0DPF-HD9X",
+  "asin": "B09TTG388N",
+  "frontend_afn": 24,
+  "db_afn": 24,
+  "db_asin": "B09TTG388N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "1Y-YN1E-CYQK",
+  "asin": "B08FMTGWMF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08FMTGWMF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2018032518",
+  "asin": "B0786JN5Y4",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0786JN5Y4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2018032527",
+  "asin": "B0786G7V6C",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0786G7V6C",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2018032534",
+  "asin": "B07B9WQCMS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9WQCMS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2018032555",
+  "asin": "B07B9WSMNT",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9WSMNT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2018072601",
+  "asin": "B07FNM2N7Q",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "2018072602",
+  "asin": "B07FXVGWHC",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B07FXVGWHC",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2019102902",
+  "asin": "B07YWHVYR3",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YWHVYR3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2019102906",
+  "asin": "B07SFW9CHS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07SFW9CHS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2019102907",
+  "asin": "B07V2FPHQQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07V2FPHQQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "21-49D8-PRDK",
+  "asin": "B07B9RY181",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9RY181",
+  "status": "MATCH"
+ },
+ {
+  "sku": "22",
+  "asin": "B0CZ3SH8HK",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "24-COR1-SU4U",
+  "asin": "B07DPMFR2B",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07DPMFR2B",
+  "status": "MATCH"
+ },
+ {
+  "sku": "28-TENL-MRI6",
+  "asin": "B08QTNBDZM",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08QTNBDZM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2D-DN8D-58J4",
+  "asin": "B0B5ZVT9ZW",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B5ZVT9ZW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2E-4B6O-LDQX",
+  "asin": "B08TLZNN7W",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08TLZNN7W",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2Q-4FFN-DTB5",
+  "asin": "B07QC299HM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07QC299HM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2S-6QBX-IKWZ",
+  "asin": "B0DW949MYW",
+  "frontend_afn": 69,
+  "db_afn": 69,
+  "db_asin": "B0DW949MYW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2V-4UF3-L6LY",
+  "asin": "B085DNFVKV",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B085DNFVKV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "2X-8GW1-W7TY",
+  "asin": "B08NVS4LTM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08NVS4LTM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "33-CWY9-SZHY",
+  "asin": "B0881RG3WQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0881RG3WQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "34-EB65-WDVQ",
+  "asin": "B073VW1QLW",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "39-P5UB-Q2L9",
+  "asin": "B08PZG1MPK",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08PZG1MPK",
+  "status": "MATCH"
+ },
+ {
+  "sku": "3D-5CD6-IV9Z",
+  "asin": "B072HNK8LB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072HNK8LB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "3I-088V-7QM7",
+  "asin": "B08VJ1NPTZ",
+  "frontend_afn": 211,
+  "db_afn": 211,
+  "db_asin": "B08VJ1NPTZ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "3I-RXLU-GDU2",
+  "asin": "B07CQ7S23S",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CQ7S23S",
+  "status": "MATCH"
+ },
+ {
+  "sku": "3PX-JDE-4V5",
+  "asin": "B071LN2VVB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B071LN2VVB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "3ZX-KM8-958",
+  "asin": "B07B9TL9MF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9TL9MF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "44B-1SK-HB6",
+  "asin": "B07B65Q6ZF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B65Q6ZF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "45C-0FP-KQ",
+  "asin": "B07SFW9CHS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07SFW9CHS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "45C-0FP-KQW",
+  "asin": "B07174WX6W",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07174WX6W",
+  "status": "MATCH"
+ },
+ {
+  "sku": "47-9TE8-3KI0",
+  "asin": "B07V5SPDG3",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07V5SPDG3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "47-CAZS-PSMR",
+  "asin": "B0CDB3BBQT",
+  "frontend_afn": 27,
+  "db_afn": 27,
+  "db_asin": "B0CDB3BBQT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4A-9L5Z-TP72",
+  "asin": "B093HC4JBW",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B093HC4JBW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4A-BTFP-APHQ",
+  "asin": "B0DFFWBR1K",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "4CB-UW9-VDL",
+  "asin": "B072C2PFL2",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "4D-1XMG-UQIB",
+  "asin": "B0725NWQ3C",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0725NWQ3C",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4E-GVCI-UQOG",
+  "asin": "B0749FHVN1",
+  "frontend_afn": 67,
+  "db_afn": 67,
+  "db_asin": "B0749FHVN1",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4G-XQUN-M9J8",
+  "asin": "B07233XX5K",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07233XX5K",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4O-YQG4-UUIZ",
+  "asin": "B07V5SPDG3",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "4Q-K5IJ-JGVT",
+  "asin": "B08QDBZT81",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08QDBZT81",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4Q-YEJF-3S23",
+  "asin": "B08JCBT1HT",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08JCBT1HT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4R-5K3D-IW76",
+  "asin": "B083NP91VD",
+  "frontend_afn": 33,
+  "db_afn": 33,
+  "db_asin": "B083NP91VD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4T-ZVL2-QEPS",
+  "asin": "B0919F7FZH",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0919F7FZH",
+  "status": "MATCH"
+ },
+ {
+  "sku": "4Z-D7J7-GHEN",
+  "asin": "B09TTLTBDY",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTLTBDY",
+  "status": "MATCH"
+ },
+ {
+  "sku": "51-4ZTC-I0Y8",
+  "asin": "B07DPLVF28",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07DPLVF28",
+  "status": "MATCH"
+ },
+ {
+  "sku": "5527080-02-15",
+  "asin": "B07B626DTP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B626DTP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "5527080-02-17",
+  "asin": "B07B69ZNQK",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B69ZNQK",
+  "status": "MATCH"
+ },
+ {
+  "sku": "5527080-02-19",
+  "asin": "B07B63N5MX",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "5C-Q5RO-99PE",
+  "asin": "B092W782SF",
+  "frontend_afn": 112,
+  "db_afn": 112,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "5L-N0KQ-R7HV",
+  "asin": "B07B626DTP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B626DTP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "5O-10T5-VG3E",
+  "asin": "B0D59QB2J2",
+  "frontend_afn": 41,
+  "db_afn": 41,
+  "db_asin": "B0D59QB2J2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "5P-Z4O3-Y6GR",
+  "asin": "B09TTD81GP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTD81GP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "5S-1K52-PBMQ",
+  "asin": "B09TTD35XF",
+  "frontend_afn": 48,
+  "db_afn": 48,
+  "db_asin": "B09TTD35XF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "5Y-91HR-2XA7",
+  "asin": "B0748CW4SN",
+  "frontend_afn": 26,
+  "db_afn": 26,
+  "db_asin": "B0748CW4SN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "62-N7I6-C43K",
+  "asin": "B088ZKN3FX",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B088ZKN3FX",
+  "status": "MATCH"
+ },
+ {
+  "sku": "67-61O2-53W5",
+  "asin": "B07CPQSKSM",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "69-1POQ-7P6Z",
+  "asin": "B09WJ5M1XV",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09WJ5M1XV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "6E-S9DO-CED3",
+  "asin": "B09TTD81GP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTD81GP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "6J-UTZJ-93Z0",
+  "asin": "B0D6YRWGQ9",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0D6YRWGQ9",
+  "status": "MATCH"
+ },
+ {
+  "sku": "6KX-RJZ-ZZP",
+  "asin": "B071RSQBC4",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B071RSQBC4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "6M-9QM1-WCR7",
+  "asin": "B0F3XDSMDY",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B0F3XDSMDY",
+  "status": "MATCH"
+ },
+ {
+  "sku": "6N-2EPY-7MEA",
+  "asin": "B08ZLN9V4W",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "6P3-CGA-RTP",
+  "asin": "B073VW1QLW",
+  "frontend_afn": 70,
+  "db_afn": 70,
+  "db_asin": "B073VW1QLW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "70-O5ZI-TA6D",
+  "asin": "B07CYX4G7Z",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "72-GMKE-3DX4",
+  "asin": "B07233XX5K",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07233XX5K",
+  "status": "MATCH"
+ },
+ {
+  "sku": "77-7R4M-PVC0",
+  "asin": "B0748CW4SN",
+  "frontend_afn": 26,
+  "db_afn": 26,
+  "db_asin": "B0748CW4SN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "77I-94I-C7Y",
+  "asin": "B0786JN5Y4",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "78-L2WR-YZX7",
+  "asin": "B07V2L3CTM",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B07V2L3CTM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "7C-9OM5-J5DD",
+  "asin": "B096NRY92G",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B096NRY92G",
+  "status": "MATCH"
+ },
+ {
+  "sku": "7K-X52V-LPO1",
+  "asin": "B07B65Q6ZF",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "7SQ-SKD-5BM",
+  "asin": "B0741G7Z4P",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0741G7Z4P",
+  "status": "MATCH"
+ },
+ {
+  "sku": "7T-30LJ-XK16",
+  "asin": "B0FB37V8G7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FB37V8G7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "7W-V0ZN-G2LT",
+  "asin": "B0746HQVGJ",
+  "frontend_afn": 88,
+  "db_afn": 88,
+  "db_asin": "B0746HQVGJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "7ZS-R99-YP9",
+  "asin": "B07CQ7S23S",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CQ7S23S",
+  "status": "MATCH"
+ },
+ {
+  "sku": "88-KWWL-G1Y9",
+  "asin": "B0741H264J",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "8A-ZHS6-T4Q1",
+  "asin": "B07M59L7MT",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07M59L7MT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "8B-1RRW-BMKQ",
+  "asin": "B07CPQW14Q",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "8B-QBNQ-OYJZ",
+  "asin": "B08JCJPDMG",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08JCJPDMG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "8F-OQ93-DGB8",
+  "asin": "B0B5ZSMN3N",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B5ZSMN3N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "8M-4LT3-YSF8",
+  "asin": "B0745CH7JF",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "8P-DJWF-THJY",
+  "asin": "B07M59KBTW",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07M59KBTW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "8R-892F-DCIN",
+  "asin": "B073Z2KDKM",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "8W-MK5B-DQAV",
+  "asin": "B07CYR4ZP7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CYR4ZP7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "8X-0DQ9-8OJV",
+  "asin": "B08TM9X4SQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08TM9X4SQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "8X-3Z27-8K25",
+  "asin": "B0DX1RRR8L",
+  "frontend_afn": 33,
+  "db_afn": 33,
+  "db_asin": "B0DX1RRR8L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "8XC-PAS-6DU",
+  "asin": "B072C2NMGC",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072C2NMGC",
+  "status": "MATCH"
+ },
+ {
+  "sku": "97-T83J-YR7I",
+  "asin": "B07DPLVF28",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "98-JIOP-LON5",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 24,
+  "db_afn": 24,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "9C-1CD9-KY4N",
+  "asin": "B08XPJX21Y",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08XPJX21Y",
+  "status": "MATCH"
+ },
+ {
+  "sku": "9K-P61X-5GPK",
+  "asin": "B08ZLQR2G5",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08ZLQR2G5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "9P-SRI9-DVW0",
+  "asin": "B08TLVBM5C",
+  "frontend_afn": 14,
+  "db_afn": 14,
+  "db_asin": "B08TLVBM5C",
+  "status": "MATCH"
+ },
+ {
+  "sku": "9Q-A3PX-ICXW",
+  "asin": "B07BPFRWZP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07BPFRWZP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "9S-HZWS-8T3L",
+  "asin": "B09WV764RK",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09WV764RK",
+  "status": "MATCH"
+ },
+ {
+  "sku": "9X-HU7Q-C005",
+  "asin": "B07CYXTH74",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "9Y-9RFE-OGAM",
+  "asin": "B08TLYS7NT",
+  "frontend_afn": 8,
+  "db_afn": 8,
+  "db_asin": "B08TLYS7NT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "A1-9YS9-9W2Y",
+  "asin": "B083NJHGRV",
+  "frontend_afn": 18,
+  "db_afn": 18,
+  "db_asin": "B083NJHGRV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "A5G-ZTX-7OG",
+  "asin": "B074MBK51B",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B074MBK51B",
+  "status": "MATCH"
+ },
+ {
+  "sku": "A95-MA9-ACM",
+  "asin": "B07B5YV83J",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B5YV83J",
+  "status": "MATCH"
+ },
+ {
+  "sku": "AD-RH5N-M4FS",
+  "asin": "B08VJ2B6MS",
+  "frontend_afn": 8,
+  "db_afn": 8,
+  "db_asin": "B08VJ2B6MS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "AE4-9A2-EOI",
+  "asin": "B07CPPWWVQ",
+  "frontend_afn": 8,
+  "db_afn": 8,
+  "db_asin": "B07CPPWWVQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "AH-LJDI-P5FW",
+  "asin": "B09TTFNKWL",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTFNKWL",
+  "status": "MATCH"
+ },
+ {
+  "sku": "AO-OT64-G08C",
+  "asin": "B07B9SPY54",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9SPY54",
+  "status": "MATCH"
+ },
+ {
+  "sku": "AO-Y1XY-MNR8",
+  "asin": "B07CZ2JNXB",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "AP-JPMK-SLID",
+  "asin": "B0919F7FZH",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0919F7FZH",
+  "status": "MATCH"
+ },
+ {
+  "sku": "AS-SDES-DJTO",
+  "asin": "B08VJ1FX4T",
+  "frontend_afn": 7,
+  "db_afn": 7,
+  "db_asin": "B08VJ1FX4T",
+  "status": "MATCH"
+ },
+ {
+  "sku": "AV-ERTU-TJX3",
+  "asin": "B07B63N5MX",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B63N5MX",
+  "status": "MATCH"
+ },
+ {
+  "sku": "AX-GB5U-IW69",
+  "asin": "B07V4M42V6",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "AY6-Q8W-SMM",
+  "asin": "B073VXRV9T",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073VXRV9T",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Amazon.Found.B083NP91VD",
+  "asin": "B083NP91VD",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B083NP91VD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "B0-HKIA-ET3I",
+  "asin": "B0C89YM1JR",
+  "frontend_afn": 65,
+  "db_afn": 65,
+  "db_asin": "B0C89YM1JR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "B4-ZUX8-EL7D",
+  "asin": "B08NVS4LTM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08NVS4LTM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "B8-R2KJ-DIAR",
+  "asin": "B0786G7V6C",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B0786G7V6C",
+  "status": "MATCH"
+ },
+ {
+  "sku": "BA-1JKE-YY17",
+  "asin": "B0DWZY132L",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "BFR-YLT-HRJ",
+  "asin": "B0786J5VWS",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "BJ-WGNN-LCUE",
+  "asin": "B096NRY92G",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B096NRY92G",
+  "status": "MATCH"
+ },
+ {
+  "sku": "BKE-9WQ-TW6",
+  "asin": "B07B5YV83J",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B5YV83J",
+  "status": "MATCH"
+ },
+ {
+  "sku": "BM-KDEF-J0AC",
+  "asin": "B077GXBGDV",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B077GXBGDV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "BP-52PO-ZC18",
+  "asin": "B07M5C5SSM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07M5C5SSM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "BP-5J3I-CZJY",
+  "asin": "B0BXLHTGGQ",
+  "frontend_afn": 12,
+  "db_afn": 12,
+  "db_asin": "B0BXLHTGGQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Black",
+  "asin": "B0C4GJT812",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "C1-DYJS-LJHN",
+  "asin": "B0DWZV4H75",
+  "frontend_afn": 51,
+  "db_afn": 51,
+  "db_asin": "B0DWZV4H75",
+  "status": "MATCH"
+ },
+ {
+  "sku": "C1-HKD9-ZLXV",
+  "asin": "B0748C9PX5",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0748C9PX5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "C3-H9FA-4LPI",
+  "asin": "B07QLLCF4X",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07QLLCF4X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "C3-QRCC-SFDO",
+  "asin": "B08ZYWS74S",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08ZYWS74S",
+  "status": "MATCH"
+ },
+ {
+  "sku": "C6-OKAY-W9SC",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "CGZ-RNR-GJ9",
+  "asin": "B07CPQSKSM",
+  "frontend_afn": 9,
+  "db_afn": 9,
+  "db_asin": "B07CPQSKSM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "CJ-8EMM-7CPX",
+  "asin": "B0786JN5Y4",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B0786JN5Y4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "CL-HHX2-CLAT",
+  "asin": "B07YWNVPLM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YWNVPLM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "CL-IE0P-YI7O",
+  "asin": "B08ZLNQTD5",
+  "frontend_afn": 13,
+  "db_afn": 13,
+  "db_asin": "B08ZLNQTD5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "CM-428T-5M6H",
+  "asin": "B08ZLMX2JJ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08ZLMX2JJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "CN-3M5Q-5ZXB",
+  "asin": "B08VHZSX9L",
+  "frontend_afn": 42,
+  "db_afn": 42,
+  "db_asin": "B08VHZSX9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "CS-6RUW-LRBF",
+  "asin": "B073VY95LF",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "CWK-JCL-GW4",
+  "asin": "B0725NWQ3C",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "CX-LIYS-0XOM",
+  "asin": "B0BXLJYRWJ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0BXLJYRWJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "CXG-TRE-7VI",
+  "asin": "B073VY95LF",
+  "frontend_afn": 95,
+  "db_afn": 95,
+  "db_asin": "B073VY95LF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "CY-9C98-0Z8E",
+  "asin": "B08TLW5KXH",
+  "frontend_afn": 13,
+  "db_afn": 13,
+  "db_asin": "B08TLW5KXH",
+  "status": "MATCH"
+ },
+ {
+  "sku": "D6-TZPM-PX87",
+  "asin": "B0B18S657J",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "DE-NGDU-UN7D",
+  "asin": "B09QQHW4TG",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09QQHW4TG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "DR-4UPO-K7Z5",
+  "asin": "B09SKYCNV3",
+  "frontend_afn": 37,
+  "db_afn": 37,
+  "db_asin": "B09SKYCNV3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "DY-DZPY-FPMU",
+  "asin": "B0916DDV19",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B0916DDV19",
+  "status": "MATCH"
+ },
+ {
+  "sku": "EAO-YIC-1D8",
+  "asin": "B071S66K66",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "EB-VTGB-CCYQ",
+  "asin": "B0BXLKBP7N",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B0BXLKBP7N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "EK-LS1I-DANJ",
+  "asin": "B07B9WQCMS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9WQCMS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "ET-7BVR-5ILK",
+  "asin": "B07CPPWWVQ",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "EV-TS9Y-ALKJ",
+  "asin": "B08ZYYLNY5",
+  "frontend_afn": 12,
+  "db_afn": 12,
+  "db_asin": "B08ZYYLNY5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "EW-3YTS-5158",
+  "asin": "B0D6VKS51F",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0D6VKS51F",
+  "status": "MATCH"
+ },
+ {
+  "sku": "EWA-0GP-2KL",
+  "asin": "B07CPRQDGF",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07CPRQDGF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "EX-QSGB-MX0I",
+  "asin": "B0B4T61QL8",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "F0-OM8D-0A2K",
+  "asin": "B08GX2G6LW",
+  "frontend_afn": 32,
+  "db_afn": 32,
+  "db_asin": "B08GX2G6LW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "F5-BNWP-YE81",
+  "asin": "B08VJ1ZP9F",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "FC-I2F8-8X78",
+  "asin": "B09SL5DW2B",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09SL5DW2B",
+  "status": "MATCH"
+ },
+ {
+  "sku": "FE-XBLB-992A",
+  "asin": "B08TLPMBRS",
+  "frontend_afn": 7,
+  "db_afn": 7,
+  "db_asin": "B08TLPMBRS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "FI4-88B-CQG",
+  "asin": "B076QCWQGX",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B076QCWQGX",
+  "status": "MATCH"
+ },
+ {
+  "sku": "FJF-6J9-NOP",
+  "asin": "B074MB5DTM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B074MB5DTM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "FQ-MRIL-RRRQ",
+  "asin": "B08VJ26F2Q",
+  "frontend_afn": 24,
+  "db_afn": 24,
+  "db_asin": "B08VJ26F2Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "FU-IWL0-OR3Q",
+  "asin": "B0F3XJ5M9F",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "FU5-1KY-FJC",
+  "asin": "B073F7XVQV",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073F7XVQV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "FVS-8A8-WHC",
+  "asin": "B07B626DTP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B626DTP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "G2-3WZD-9ECU",
+  "asin": "B07F9XMVJV",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07F9XMVJV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "G8-HLJ3-M7KX",
+  "asin": "B07V2FPHQQ",
+  "frontend_afn": 39,
+  "db_afn": 39,
+  "db_asin": "B07V2FPHQQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "G8-YYNV-D4TE",
+  "asin": "B0FB352GPS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FB352GPS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "GB-GKD7-SR8S",
+  "asin": "B071SF4JGZ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B071SF4JGZ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "GC-QSPR-L421",
+  "asin": "B08DM656T3",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "GD-N5JU-EZBT",
+  "asin": "B07B5Y4N9Q",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B5Y4N9Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "GEM-RRD-M6N",
+  "asin": "B07BPFRWZP",
+  "frontend_afn": 12,
+  "db_afn": 12,
+  "db_asin": "B07BPFRWZP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "GOI-98N-3ZY",
+  "asin": "B077BN1KRJ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B077BN1KRJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "GV-D6VF-B9BT",
+  "asin": "B08FQZXW61",
+  "frontend_afn": 9,
+  "db_afn": 9,
+  "db_asin": "B08FQZXW61",
+  "status": "MATCH"
+ },
+ {
+  "sku": "GW-0OZQ-2H6T",
+  "asin": "B09TTFCCX7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTFCCX7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "GYO-V45-N0R",
+  "asin": "B07174WX6W",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07174WX6W",
+  "status": "MATCH"
+ },
+ {
+  "sku": "H8-HD5B-3CGD",
+  "asin": "B07CYR4ZP7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CYR4ZP7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "HJJ-3WF-Y4Q",
+  "asin": "B0741FT3Z6",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0741FT3Z6",
+  "status": "MATCH"
+ },
+ {
+  "sku": "HO-5YCG-FILE",
+  "asin": "B07R5M9DDG",
+  "frontend_afn": 36,
+  "db_afn": 36,
+  "db_asin": "B07R5M9DDG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "HO-UI8N-8CRT",
+  "asin": "B09WJ4Z59L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09WJ4Z59L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "HS-4VWA-R24L",
+  "asin": "B07B9SK1XR",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "HS-U2MF-80Q3",
+  "asin": "B0GQBZTJDG",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0GQBZTJDG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "HX-0EAE-CMPJ",
+  "asin": "B09TTFB5T4",
+  "frontend_afn": 23,
+  "db_afn": 23,
+  "db_asin": "B09TTFB5T4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "HZ9-59W-6MO",
+  "asin": "B0748DGXD7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0748DGXD7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "I0-LAF8-SR6R",
+  "asin": "B08ZLNVGK9",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "I8-W5W0-GCBJ",
+  "asin": "B07YWNVPLM",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "I8R-1HC-HG7",
+  "asin": "B07CPTVX2X",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CPTVX2X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "IG-Y7EP-PLEL",
+  "asin": "B07233XX5K",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07233XX5K",
+  "status": "MATCH"
+ },
+ {
+  "sku": "IH-XH5D-II5Z",
+  "asin": "B07V6TZ9RL",
+  "frontend_afn": 12,
+  "db_afn": 12,
+  "db_asin": "B07V6TZ9RL",
+  "status": "MATCH"
+ },
+ {
+  "sku": "IS-N8KC-P4KU",
+  "asin": "B07SR56DLD",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07SR56DLD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "IV-B1FE-G22D",
+  "asin": "B085HH5BNJ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B085HH5BNJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "IV-VQAX-I4CC",
+  "asin": "B08ZLMLXSH",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08ZLMLXSH",
+  "status": "MATCH"
+ },
+ {
+  "sku": "IZ-89HG-K0WB",
+  "asin": "B08TLQ1Y69",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "J2-M9MA-YZ6W",
+  "asin": "B0BXLL3NY4",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "J4J-5VG-0ZO",
+  "asin": "B07B9SMR2R",
+  "frontend_afn": 59,
+  "db_afn": 59,
+  "db_asin": "B07B9SMR2R",
+  "status": "MATCH"
+ },
+ {
+  "sku": "J89-RB7-5AH",
+  "asin": "B073TJ6BQ7",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073TJ6BQ7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "JE-I55Y-ITF1",
+  "asin": "B072C2NMGC",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072C2NMGC",
+  "status": "MATCH"
+ },
+ {
+  "sku": "JF-20LY-KKP5",
+  "asin": "B071DVJHHL",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B071DVJHHL",
+  "status": "MATCH"
+ },
+ {
+  "sku": "JN5-EOC-W2Z",
+  "asin": "B0741H264J",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0741H264J",
+  "status": "MATCH"
+ },
+ {
+  "sku": "JP-5VUQ-8BM5",
+  "asin": "B07YWHVYR3",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YWHVYR3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "JU-XGKD-YXQB",
+  "asin": "B0DX1SFFHH",
+  "frontend_afn": 35,
+  "db_afn": 35,
+  "db_asin": "B0DX1SFFHH",
+  "status": "MATCH"
+ },
+ {
+  "sku": "K0H-J4I-DRC",
+  "asin": "B073VTWLY2",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073VTWLY2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "K1-89Z7-W7OQ",
+  "asin": "B07B5Y4N9Q",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "K3-QVGE-JHPA",
+  "asin": "B093HC4JBW",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B093HC4JBW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "K8-FJGH-3Z28",
+  "asin": "B0C1CNXW1R",
+  "frontend_afn": 17,
+  "db_afn": 17,
+  "db_asin": "B0C1CNXW1R",
+  "status": "MATCH"
+ },
+ {
+  "sku": "KAJ-4JB-AG3",
+  "asin": "B0751LNGB8",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0751LNGB8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "KC-CBAL-RUEO",
+  "asin": "B07CYX4G7Z",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CYX4G7Z",
+  "status": "MATCH"
+ },
+ {
+  "sku": "KC-TIGG-ZJNP",
+  "asin": "B07JK67NCL",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07JK67NCL",
+  "status": "MATCH"
+ },
+ {
+  "sku": "KE3-Q7R-XVM",
+  "asin": "B073VY8M19",
+  "frontend_afn": 44,
+  "db_afn": 44,
+  "db_asin": "B073VY8M19",
+  "status": "MATCH"
+ },
+ {
+  "sku": "KO-LISE-IFDT",
+  "asin": "B0B61RX8CK",
+  "frontend_afn": 9,
+  "db_afn": 9,
+  "db_asin": "B0B61RX8CK",
+  "status": "MATCH"
+ },
+ {
+  "sku": "KO-RVEL-YC9X",
+  "asin": "B0728GTZLN",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0728GTZLN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "KO-VVN2-KWJQ",
+  "asin": "B0B18QYX1D",
+  "frontend_afn": 46,
+  "db_afn": 46,
+  "db_asin": "B0B18QYX1D",
+  "status": "MATCH"
+ },
+ {
+  "sku": "KS-ZM0W-A1HK",
+  "asin": "B09SL1P5XD",
+  "frontend_afn": 32,
+  "db_afn": 32,
+  "db_asin": "B09SL1P5XD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "L1-2M0X-WQKL",
+  "asin": "B093HC4JBW",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B093HC4JBW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "L2-5EZ1-XRN5",
+  "asin": "B0F3XD9H1X",
+  "frontend_afn": 20,
+  "db_afn": 20,
+  "db_asin": "B0F3XD9H1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "L4-AYLZ-YTP3",
+  "asin": "B0B5ZVT9ZW",
+  "frontend_afn": 32,
+  "db_afn": 32,
+  "db_asin": "B0B5ZVT9ZW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "L8-C131-R0VZ",
+  "asin": "B09WJFR65M",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09WJFR65M",
+  "status": "MATCH"
+ },
+ {
+  "sku": "LC1-LD2-32P",
+  "asin": "B073Z2KDKM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073Z2KDKM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "LH-A4G7-UUH5",
+  "asin": "B07B9SV824",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9SV824",
+  "status": "MATCH"
+ },
+ {
+  "sku": "LH-CX64-5E3T",
+  "asin": "B083NN5R4F",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B083NN5R4F",
+  "status": "MATCH"
+ },
+ {
+  "sku": "LW-QW58-IKHQ",
+  "asin": "B0CDB488YG",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0CDB488YG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "M0-DOLU-OHIX",
+  "asin": "B0CGXF8Z48",
+  "frontend_afn": 49,
+  "db_afn": 49,
+  "db_asin": "B0CGXF8Z48",
+  "status": "MATCH"
+ },
+ {
+  "sku": "M0-PMN7-WINB",
+  "asin": "B08ZYYRVNC",
+  "frontend_afn": 14,
+  "db_afn": 14,
+  "db_asin": "B08ZYYRVNC",
+  "status": "MATCH"
+ },
+ {
+  "sku": "M13-CBL-UN2",
+  "asin": "B072HNK8LB",
+  "frontend_afn": 90,
+  "db_afn": 90,
+  "db_asin": "B072HNK8LB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "M4-HYKI-X431",
+  "asin": "B07DPMQQGD",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07DPMQQGD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "MB-70KY-QQJK",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 257,
+  "db_afn": 257,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "MH-7Q92-V65C",
+  "asin": "B07V5SQDCF",
+  "frontend_afn": 29,
+  "db_afn": 29,
+  "db_asin": "B07V5SQDCF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "MI-A2S1-OK9F",
+  "asin": "B0F9XYGNJ2",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "MO201",
+  "asin": "B071S66K66",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B071S66K66",
+  "status": "MATCH"
+ },
+ {
+  "sku": "MOO1",
+  "asin": "B072LH2ZB5",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072LH2ZB5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "MOO2",
+  "asin": "B0714D86CB",
+  "frontend_afn": 108,
+  "db_afn": 108,
+  "db_asin": "B0714D86CB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "MOOCY11",
+  "asin": "B0B7RBY877",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "MS102",
+  "asin": "B071S2LB49",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B071S2LB49",
+  "status": "MATCH"
+ },
+ {
+  "sku": "N0-UDV6-FZ29",
+  "asin": "B071LN2VVB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B071LN2VVB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "N1V-KYQ-R34",
+  "asin": "B0786G7V6C",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "N2-2TWW-16DC",
+  "asin": "B07B9SMR2R",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "NG-EMCH-P1AM",
+  "asin": "B0881RG3WQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0881RG3WQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "NG-SWX6-3OUX",
+  "asin": "B07CYQ1WWH",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "NM-VO43-6F7F",
+  "asin": "B08VJ1LWSN",
+  "frontend_afn": 31,
+  "db_afn": 31,
+  "db_asin": "B08VJ1LWSN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "NN-7FWF-7WC3",
+  "asin": "B072C2PFL2",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072C2PFL2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "NNQ-W55-OZM",
+  "asin": "B071DVJHHL",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "NR-O9KG-KPFR",
+  "asin": "B0C89WR8F6",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "NS7-TQ3-4GK",
+  "asin": "B072HNK8LB",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "NVZ-VS9-SXT",
+  "asin": "B07B9SV824",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9SV824",
+  "status": "MATCH"
+ },
+ {
+  "sku": "NX-AU0Y-ZX1T",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 111,
+  "db_afn": 111,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "NX-SXVD-R5UN",
+  "asin": "B08GN9LTK9",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08GN9LTK9",
+  "status": "MATCH"
+ },
+ {
+  "sku": "O1-N5YZ-HO1W",
+  "asin": "B0F3XHBYCY",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0F3XHBYCY",
+  "status": "MATCH"
+ },
+ {
+  "sku": "O4-315Q-DS2F",
+  "asin": "B09SKMZ62P",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B09SKMZ62P",
+  "status": "MATCH"
+ },
+ {
+  "sku": "O5-6MA6-DO83",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "O5P-2XE-ZXB",
+  "asin": "B0727WGMR4",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0727WGMR4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "O6-SJJ8-F304",
+  "asin": "B0CDB3D86Q",
+  "frontend_afn": 17,
+  "db_afn": 17,
+  "db_asin": "B0CDB3D86Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "O6-Y83V-ZBE6",
+  "asin": "B083BM1PLK",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B083BM1PLK",
+  "status": "MATCH"
+ },
+ {
+  "sku": "OB6-WXS-RB1",
+  "asin": "B07CPQW14Q",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B07CPQW14Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "OK-P1SQ-UUU5",
+  "asin": "B08TLMHKGP",
+  "frontend_afn": 19,
+  "db_afn": 19,
+  "db_asin": "B08TLMHKGP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "ON-K5EC-FZZE",
+  "asin": "B0BXLHZ5SP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0BXLHZ5SP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "OQ-DQES-R66I",
+  "asin": "B0CPSQ9ZGP",
+  "frontend_afn": 27,
+  "db_afn": 27,
+  "db_asin": "B0CPSQ9ZGP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "OQ-HDVP-0O12",
+  "asin": "B0C8B2BMJ8",
+  "frontend_afn": 41,
+  "db_afn": 41,
+  "db_asin": "B0C8B2BMJ8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "OQ9-KHY-FEU",
+  "asin": "B07B9WSMNT",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9WSMNT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "OV-QGK9-V1JX",
+  "asin": "B09NRKWQ6R",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09NRKWQ6R",
+  "status": "MATCH"
+ },
+ {
+  "sku": "OW-M60Y-02AX",
+  "asin": "B07D7DLHM1",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07D7DLHM1",
+  "status": "MATCH"
+ },
+ {
+  "sku": "P2-Y86O-2WHK",
+  "asin": "B08ZYYWK74",
+  "frontend_afn": 50,
+  "db_afn": 50,
+  "db_asin": "B08ZYYWK74",
+  "status": "MATCH"
+ },
+ {
+  "sku": "P7-O5OM-JD19",
+  "asin": "B08TLJXDFP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08TLJXDFP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "PB-VSY4-6EXM",
+  "asin": "B0749L86NP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0749L86NP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "PD-B7X4-GX0I",
+  "asin": "B07M59SSHQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07M59SSHQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "PE-5O0C-VZ4F",
+  "asin": "B099FCXSZ7",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B099FCXSZ7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "PH-5O60-3V6Z",
+  "asin": "B071DVKYNT",
+  "frontend_afn": 9,
+  "db_afn": 9,
+  "db_asin": "B071DVKYNT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "PK-S130-62Y3",
+  "asin": "B083NN5R4F",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B083NN5R4F",
+  "status": "MATCH"
+ },
+ {
+  "sku": "PR-IPRH-YN2R",
+  "asin": "B08PZG1MPK",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08PZG1MPK",
+  "status": "MATCH"
+ },
+ {
+  "sku": "PX-WYRT-8MOS",
+  "asin": "B07CZ2JNXB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CZ2JNXB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "PZ-UEUD-C7YE",
+  "asin": "B09SKXP4PP",
+  "frontend_afn": 14,
+  "db_afn": 14,
+  "db_asin": "B09SKXP4PP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Q",
+  "asin": "B0C3GJL67P",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "Q4-BLP6-WO5T",
+  "asin": "B08TM8XYR2",
+  "frontend_afn": 123,
+  "db_afn": 123,
+  "db_asin": "B08TM8XYR2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Q9-GP5B-GMX7",
+  "asin": "B0DW934MNV",
+  "frontend_afn": 113,
+  "db_afn": 113,
+  "db_asin": "B0DW934MNV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "QB-XPGD-Y9U0",
+  "asin": "B0881RG3WQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0881RG3WQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "QN-3K0N-BOCB",
+  "asin": "B09WV7L5Q5",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09WV7L5Q5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "QS-0GFT-WQG8",
+  "asin": "B08VHZGK3Q",
+  "frontend_afn": 37,
+  "db_afn": 37,
+  "db_asin": "B08VHZGK3Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "QZ-DN1C-IRT3",
+  "asin": "B07CPXLCRM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CPXLCRM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "R3-H3QL-G5A3",
+  "asin": "B083NP7HJN",
+  "frontend_afn": 7,
+  "db_afn": 7,
+  "db_asin": "B083NP7HJN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "R5Q-JWX-HAN",
+  "asin": "B07B9SPY54",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9SPY54",
+  "status": "MATCH"
+ },
+ {
+  "sku": "R6-OXJS-HNQ3",
+  "asin": "B073X42K1W",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "R6-PJ3D-O070",
+  "asin": "B07Q9ZSYM5",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07Q9ZSYM5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "R8-1O4W-VGF2",
+  "asin": "B08ZLNVG7H",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08ZLNVG7H",
+  "status": "MATCH"
+ },
+ {
+  "sku": "RB-1DFT-V8XB",
+  "asin": "B07CPTVX2X",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "RC-4BNR-6XZF",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "RJ-3EX0-D5ZM",
+  "asin": "B07QC387GL",
+  "frontend_afn": 18,
+  "db_afn": 18,
+  "db_asin": "B07QC387GL",
+  "status": "MATCH"
+ },
+ {
+  "sku": "RL-TGI3-8KET",
+  "asin": "B07FXVGWHC",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B07FXVGWHC",
+  "status": "MATCH"
+ },
+ {
+  "sku": "RO-WWRK-FEDI",
+  "asin": "B07B9WSMNT",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9WSMNT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "RV4-A7F-IFG",
+  "asin": "B07B63N5MX",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B63N5MX",
+  "status": "MATCH"
+ },
+ {
+  "sku": "RY3-XDQ-1N0",
+  "asin": "B07B63N5MX",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B63N5MX",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Rack1",
+  "asin": "B0BBGP6G3N",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "Rope",
+  "asin": "B0BBFWY8FB",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "S2-QMBE-4BPQ",
+  "asin": "B0CGXCHYQ3",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B0CGXCHYQ3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "S2X-VMP-PARENT-5v.F1V5WT32c5KQpnZD5tQ",
+  "asin": "B0H97M68T8",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "S2X-VMP-PARENT-DvMuix0CQs2oJ5W8zXCs.Q",
+  "asin": "B0H97CGKG2",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "S2X-VMP-PARENT-oHqzC1XlRo2y5ZdgIiFdkA",
+  "asin": "B0H96X4YQW",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "SC-BXC3-QJ0D",
+  "asin": "B07799SC9C",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07799SC9C",
+  "status": "MATCH"
+ },
+ {
+  "sku": "SC-T821-U07S",
+  "asin": "B08ZYW5QWF",
+  "frontend_afn": 45,
+  "db_afn": 45,
+  "db_asin": "B08ZYW5QWF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "SDFG",
+  "asin": "B096NT7KKZ",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B096NT7KKZ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "SE-YOQ1-AJBH",
+  "asin": "B0CGXG5ZRN",
+  "frontend_afn": 33,
+  "db_afn": 33,
+  "db_asin": "B0CGXG5ZRN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "SF-Y1US-IP0I",
+  "asin": "B08VJ24R4H",
+  "frontend_afn": 59,
+  "db_afn": 59,
+  "db_asin": "B08VJ24R4H",
+  "status": "MATCH"
+ },
+ {
+  "sku": "SM-D4QS-L3MT",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 32,
+  "db_afn": 32,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "SO-P9HL-Y7L2",
+  "asin": "B08QDBZT81",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08QDBZT81",
+  "status": "MATCH"
+ },
+ {
+  "sku": "SS-ZYJ1-PW06",
+  "asin": "B08VJ27DNN",
+  "frontend_afn": 25,
+  "db_afn": 25,
+  "db_asin": "B08VJ27DNN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "STY-TJO-CGM",
+  "asin": "B071DVKYNT",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B071DVKYNT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "SX-E6H7-VRHP",
+  "asin": "B07DPMFR2B",
+  "frontend_afn": 41,
+  "db_afn": 41,
+  "db_asin": "B07DPMFR2B",
+  "status": "MATCH"
+ },
+ {
+  "sku": "T3-MCIB-YVJV",
+  "asin": "B099FCNQCT",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B099FCNQCT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "T4-BXH8-SBW1",
+  "asin": "B07BXRYQHV",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "T6-8825-1AVI",
+  "asin": "B092W782SF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "T9-EZXK-60UR",
+  "asin": "B0D5CXP5NQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0D5CXP5NQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "TD-I2DK-L4E0",
+  "asin": "B0F99JGR6N",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "TF-5PZF-XOHZ",
+  "asin": "B0751LNGB8",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0751LNGB8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "TI-5QWY-4W4Y",
+  "asin": "B0B5ZS476Y",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "TME-4PJ-61Q",
+  "asin": "B07CPN5JTV",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CPN5JTV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "TQ-321E-WXA8",
+  "asin": "B07BPFRWZP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07BPFRWZP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "TQ-AL9F-9RE5",
+  "asin": "B08NVS4LTM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08NVS4LTM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "TU8-VNH-0AL",
+  "asin": "B071LN2VVB",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "TV-63XX-JNC7",
+  "asin": "B08TLTW3LT",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "TZ-HYPS-SVBV",
+  "asin": "B07CYXTH74",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CYXTH74",
+  "status": "MATCH"
+ },
+ {
+  "sku": "U0-C6F4-BPHP",
+  "asin": "B07CPRQDGF",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "U2-HMRC-7YTM",
+  "asin": "B077CJ9L6G",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "U7U-4AU-6YR",
+  "asin": "B074MBDK71",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B074MBDK71",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UE4-PIK-WYV",
+  "asin": "B071RSQBC4",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B071RSQBC4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UF-3MTD-K5I4",
+  "asin": "B07V2FRTZT",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07V2FRTZT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UF-KTKP-LBEN",
+  "asin": "B0B5ZSMN3N",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B5ZSMN3N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UH-9HAB-JH1A",
+  "asin": "B0DWZRZVZB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DWZRZVZB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UP-B9R2-6MLS",
+  "asin": "B0B18SK4H3",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B0B18SK4H3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UVK-12Y-G51",
+  "asin": "B07CPXLCRM",
+  "frontend_afn": 23,
+  "db_afn": 23,
+  "db_asin": "B07CPXLCRM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UWX-CPZ-P94",
+  "asin": "B0728GTZLN",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0728GTZLN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UX-I7PF-E390",
+  "asin": "B0BXLKG4Z3",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B0BXLKG4Z3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UZ-9XHM-72R5",
+  "asin": "B0D6TTQV34",
+  "frontend_afn": 28,
+  "db_afn": 28,
+  "db_asin": "B0D6TTQV34",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UZ-LS4P-V7G4",
+  "asin": "B07D7FXTD4",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07D7FXTD4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "UZ-LZ9W-FPUG",
+  "asin": "B0FQPB9F7B",
+  "frontend_afn": 45,
+  "db_afn": 45,
+  "db_asin": "B0FQPB9F7B",
+  "status": "MATCH"
+ },
+ {
+  "sku": "V3-PLG8-83A2",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 759,
+  "db_afn": 759,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "VA-09J6-7VIG",
+  "asin": "B085FWK2LR",
+  "frontend_afn": 46,
+  "db_afn": 46,
+  "db_asin": "B085FWK2LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "VC-CAOR-O87M",
+  "asin": "B07174WX6W",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07174WX6W",
+  "status": "MATCH"
+ },
+ {
+  "sku": "VE-MDR5-894Z",
+  "asin": "B0B61S8PXM",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "VF-ERN2-B44M",
+  "asin": "B0BXLHR47P",
+  "frontend_afn": 80,
+  "db_afn": 80,
+  "db_asin": "B0BXLHR47P",
+  "status": "MATCH"
+ },
+ {
+  "sku": "VHO-BMC-VFH",
+  "asin": "B071S2LB49",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "VJ-VYTR-BJ7P",
+  "asin": "B0746HQVGJ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0746HQVGJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "VMP_3I-088V-7QM7_2_PK",
+  "asin": "B0H96G9NMZ",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "VMP_77-7R4M-PVC0_2_PK",
+  "asin": "B0HN91W24W",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "VMP_YPG-58J-7FE_2_PK",
+  "asin": "B0H96L52CR",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "VMP_lasdfgjia-M_2_PK",
+  "asin": "B0HN9FGMGB",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "VZ-IK54-0FYS",
+  "asin": "B0F3XGBSG6",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "W1-PQ7U-Z6HO",
+  "asin": "B0DW924GX9",
+  "frontend_afn": 193,
+  "db_afn": 193,
+  "db_asin": "B0DW924GX9",
+  "status": "MATCH"
+ },
+ {
+  "sku": "W9-S8WI-L73T",
+  "asin": "B083NMNW86",
+  "frontend_afn": 7,
+  "db_afn": 7,
+  "db_asin": "B083NMNW86",
+  "status": "MATCH"
+ },
+ {
+  "sku": "WP-B1OM-MI6Q",
+  "asin": "B0786J5VWS",
+  "frontend_afn": 8,
+  "db_afn": 8,
+  "db_asin": "B0786J5VWS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "WP-GEN1-D7EP",
+  "asin": "B08VJ19D1D",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "WP-NT1J-KS7K",
+  "asin": "B09WJ5X3BN",
+  "frontend_afn": 239,
+  "db_afn": 239,
+  "db_asin": "B09WJ5X3BN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "WQ-JMDC-RMMN",
+  "asin": "B08TLP87QK",
+  "frontend_afn": 23,
+  "db_afn": 23,
+  "db_asin": "B08TLP87QK",
+  "status": "MATCH"
+ },
+ {
+  "sku": "WX-ZZO6-VGS2",
+  "asin": "B0748C9PX5",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0748C9PX5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "XD-P92X-MPPJ",
+  "asin": "B0DW8Z76XD",
+  "frontend_afn": 71,
+  "db_afn": 71,
+  "db_asin": "B0DW8Z76XD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "XJ-6JB5-MOT2",
+  "asin": "B07FNM2N7Q",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B07FNM2N7Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "XM-77NU-15UG",
+  "asin": "B0B188ZWTF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B188ZWTF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "XW-9PCZ-8NJ0",
+  "asin": "B0714D86CB",
+  "frontend_afn": 108,
+  "db_afn": 108,
+  "db_asin": "B0714D86CB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Y2H-W8P-U99",
+  "asin": "B0714D86CB",
+  "frontend_afn": 108,
+  "db_afn": 108,
+  "db_asin": "B0714D86CB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Y5-OHM6-F7W5",
+  "asin": "B08QCSFV7L",
+  "frontend_afn": 53,
+  "db_afn": 53,
+  "db_asin": "B08QCSFV7L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YF-UNH6-T6VB",
+  "asin": "B07FNN7D9S",
+  "frontend_afn": 22,
+  "db_afn": 22,
+  "db_asin": "B07FNN7D9S",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YG-3K3K-ZMKE",
+  "asin": "B092W782SF",
+  "frontend_afn": 112,
+  "db_afn": 112,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YH-5CYG-I9AI",
+  "asin": "B09TTFB5T4",
+  "frontend_afn": 23,
+  "db_afn": 23,
+  "db_asin": "B09TTFB5T4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YI8-MJP-T1A",
+  "asin": "B0741FT2RM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0741FT2RM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YM-FVXO-CTWE",
+  "asin": "B07CYQ1WWH",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07CYQ1WWH",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YN-0ZY8-49FZ",
+  "asin": "B07JKQ66L2",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07JKQ66L2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YO-USC4-CSQT",
+  "asin": "B0B18XZ8YV",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B0B18XZ8YV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YO-YAV6-H1L0",
+  "asin": "B0CDB4D484",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B0CDB4D484",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YPG-58J-7FE",
+  "asin": "B07B9WQCMS",
+  "frontend_afn": 257,
+  "db_afn": 257,
+  "db_asin": "B07B9WQCMS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YUP-3UZ-ATP",
+  "asin": "B07B9RY181",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9RY181",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YX-7MEH-9S9D",
+  "asin": "B073VY8M19",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "YX-EX9D-QUO7",
+  "asin": "B0749LBZ47",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0749LBZ47",
+  "status": "MATCH"
+ },
+ {
+  "sku": "YY-JI58-N5GR",
+  "asin": "B09XVLSF42",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09XVLSF42",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Z2-TUS4-W0PG",
+  "asin": "B08ZLNP8WM",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B08ZLNP8WM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Z5-ZK20-B9SQ",
+  "asin": "B0727WGMR4",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0727WGMR4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Z8-MPOS-NVSF",
+  "asin": "B08TLMDP97",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B08TLMDP97",
+  "status": "MATCH"
+ },
+ {
+  "sku": "Z8-TJ8K-QMXY",
+  "asin": "B0DW8YYS25",
+  "frontend_afn": 142,
+  "db_afn": 142,
+  "db_asin": "B0DW8YYS25",
+  "status": "MATCH"
+ },
+ {
+  "sku": "ZIK-03U-9RL",
+  "asin": "B073X42K1W",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073X42K1W",
+  "status": "MATCH"
+ },
+ {
+  "sku": "ZL-4H71-XEZO",
+  "asin": "B07CPN5JTV",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "ZN-0G7E-GPP9",
+  "asin": "B099FBRBQK",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "ZP-YRP3-GS93",
+  "asin": "B09SL43TWB",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "ZT-MH2Z-P8N9",
+  "asin": "B0BXLHCQVV",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B0BXLHCQVV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "ZV-AZJH-9RNC",
+  "asin": "B09TTFNKWL",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTFNKWL",
+  "status": "MATCH"
+ },
+ {
+  "sku": "ZX-440B-7RHL",
+  "asin": "B0HS7YLR32",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "ZZZ-R94-T2C",
+  "asin": "B073VXRV9T",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073VXRV9T",
+  "status": "MATCH"
+ },
+ {
+  "sku": "afacai",
+  "asin": "B0CFLTQDFS",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "amzn.gr.0M-WH51-2QYA-3IhkuLBn2jMUKCMV-PO",
+  "asin": "B0DX1VX1ZR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DX1VX1ZR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.1U-0DPF-HD9X-7-cLVw3cTcia1o6s-VG",
+  "asin": "B09TTG388N",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B09TTG388N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.1U-0DPF-HD9X-AtF9W-c-ATaJTh85-PO",
+  "asin": "B09TTG388N",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTG388N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.1U-0DPF-HD9X-Cxy9a_rg9GzxroGz-LN",
+  "asin": "B09TTG388N",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B09TTG388N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.1U-0DPF-HD9X-WuvnvGqaX3N2Q4Us-LN",
+  "asin": "B09TTG388N",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B09TTG388N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.1U-0DPF-HD9X-q77I6EWt3VC2az6U-LN",
+  "asin": "B09TTG388N",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B09TTG388N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.47-CAZS-PSMR-3JsaccL0nmU6NDuf-PO",
+  "asin": "B0CDB3BBQT",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0CDB3BBQT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.47-CAZS-PSMR-3WxqNWaRzZ7rnQ5O-VG",
+  "asin": "B0CDB3BBQT",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0CDB3BBQT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.47-CAZS-PSMR-b1MueOQ0D2Jnrog_-LN",
+  "asin": "B0CDB3BBQT",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0CDB3BBQT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.47-CAZS-PSMR-bXe2Nxi8YAGjSEqw-LN",
+  "asin": "B0CDB3BBQT",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0CDB3BBQT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.47-CAZS-PSMR-gO1aywciy3wEysBN-LN",
+  "asin": "B0CDB3BBQT",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0CDB3BBQT",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.4E-GVCI-UQOG-8kGME9OEOB1W3ohm-LN",
+  "asin": "B0749FHVN1",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0749FHVN1",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.4E-GVCI-UQOG-TOs1FhKXwfKmVaaB-LN",
+  "asin": "B0749FHVN1",
+  "frontend_afn": 10,
+  "db_afn": 10,
+  "db_asin": "B0749FHVN1",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.4E-GVCI-UQOG-lDwpng7FgVZbUlME-LN",
+  "asin": "B0749FHVN1",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0749FHVN1",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.4E-GVCI-UQOG-u4--Q44XSGcgBLAv-VG",
+  "asin": "B0749FHVN1",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B0749FHVN1",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.4E-GVCI-UQOG-vnylitZDKFWt2gKA-VG",
+  "asin": "B0749FHVN1",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0749FHVN1",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.4R-5K3D-IW76-MKN5e3I9hcmDtYN3-LN",
+  "asin": "B083NP91VD",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B083NP91VD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.4R-5K3D-IW76-TX6qjmFEUQ0RmQBa-VG",
+  "asin": "B083NP91VD",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B083NP91VD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.4R-5K3D-IW76-iZNiFxPuVHrHtulS-VG",
+  "asin": "B083NP91VD",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B083NP91VD",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.5O-10T5-VG3E-0LVZhNjYeLfDcbAE-VG",
+  "asin": "B0D59QB2J2",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0D59QB2J2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.5O-10T5-VG3E-KwXFLiA5NvAxFG74-LN",
+  "asin": "B0D59QB2J2",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0D59QB2J2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.5O-10T5-VG3E-PihG_kTk1qoKuMFr-LN",
+  "asin": "B0D59QB2J2",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0D59QB2J2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.5O-10T5-VG3E-nTy2h7PQbLHKG8G7-VG",
+  "asin": "B0D59QB2J2",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0D59QB2J2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.5O-10T5-VG3E-qdOu7huB3HGhhnfS-PO",
+  "asin": "B0D59QB2J2",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0D59QB2J2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.6P3-CGA-RTP-3wPBKrGRxkfMwSUy8-LN",
+  "asin": "B073VW1QLW",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B073VW1QLW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.6P3-CGA-RTP-MZqzEop2_fnE-zBwq-VG",
+  "asin": "B073VW1QLW",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B073VW1QLW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.6P3-CGA-RTP-PEIdm3Tz0C5hVcYot-LN",
+  "asin": "B073VW1QLW",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B073VW1QLW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.6P3-CGA-RTP-z3Hgve97zCkvAJrdy-PO",
+  "asin": "B073VW1QLW",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073VW1QLW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.77-7R4M-PVC0-ABS7C3xteqUAHrHn-LN",
+  "asin": "B0748CW4SN",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0748CW4SN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.77-7R4M-PVC0-_uHRga3GLIYbaII4-LN",
+  "asin": "B0748CW4SN",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0748CW4SN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.77-7R4M-PVC0-w-kQ34oDisMOKdcN-VG",
+  "asin": "B0748CW4SN",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B0748CW4SN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.7C-9OM5-J5DD-z6M0NXXwvBUCsskT-PO",
+  "asin": "B096NRY92G",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B096NRY92G",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.7W-V0ZN-G2LT-7G_IJtVkDtdyNCap-LN",
+  "asin": "B0746HQVGJ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0746HQVGJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.7W-V0ZN-G2LT-r5NBHittLW_NxJaI-LN",
+  "asin": "B0746HQVGJ",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0746HQVGJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8F-OQ93-DGB8-NdmNqXGMh7Eir22H-VG",
+  "asin": "B0B5ZSMN3N",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B5ZSMN3N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8F-OQ93-DGB8-RNL9zHAmAMjqyl7n-LN",
+  "asin": "B0B5ZSMN3N",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B5ZSMN3N",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8X-0DQ9-8OJV-7vwl2uMINbNiiflh-LN",
+  "asin": "B08TM9X4SQ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08TM9X4SQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8X-3Z27-8K25-344j4jUkY8rgd5ON-VG",
+  "asin": "B0DX1RRR8L",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0DX1RRR8L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8X-3Z27-8K25-SUK_SaS6AbEETqrj-VG",
+  "asin": "B0DX1RRR8L",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0DX1RRR8L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8X-3Z27-8K25-Tzllj00dSacKnoAc-LN",
+  "asin": "B0DX1RRR8L",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0DX1RRR8L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8X-3Z27-8K25-cLLlgSbHC3eFRro_-PO",
+  "asin": "B0DX1RRR8L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DX1RRR8L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8X-3Z27-8K25-f2aXunzjK-zyu6VS-LN",
+  "asin": "B0DX1RRR8L",
+  "frontend_afn": 10,
+  "db_afn": 10,
+  "db_asin": "B0DX1RRR8L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.8X-3Z27-8K25-o-4-UxUoTruoSErQ-LN",
+  "asin": "B0DX1RRR8L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DX1RRR8L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-0JkeQSNDPvYKfVYK-VG",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-D0ppS5isCjMcs4so-VG",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-GKL1jcMzPY2GotQt-LN",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-IGTo9SMapk4_wbvj-PO",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-Q5Jm08e98yB8Rqsj-LN",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-Q5Jm08e98yB8Rqsj-VG",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-U8hCUaIEgY7Gz2-4-LN",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-U8hCUaIEgY7Gz2-4-VG",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-_sfxL705ztyRDe2f-LN",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-a41OwR9JnVSRs2Q9-LN",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-nplChBu-cNjB529p-VG",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.98-JIOP-LON5-s17EHOigxG_qrY9O-LN",
+  "asin": "B0B2PBHN1X",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0B2PBHN1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.AD-RH5N-M4FS-AN9Raei6PwClFM9v-VG",
+  "asin": "B08VJ2B6MS",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08VJ2B6MS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.AD-RH5N-M4FS-NQ74vqmqoP2d-fi2-PO",
+  "asin": "B08VJ2B6MS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08VJ2B6MS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.AD-RH5N-M4FS-es3-1I7IlEvzzDMt-VG",
+  "asin": "B08VJ2B6MS",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08VJ2B6MS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.AD-RH5N-M4FS-vyLQ-eGWIiA_Felo-VG",
+  "asin": "B08VJ2B6MS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08VJ2B6MS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.AD-RH5N-M4FS-wZo4kJBR05p94oIL-LN",
+  "asin": "B08VJ2B6MS",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08VJ2B6MS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.AS-SDES-DJTO-tX32oMtS7Ch7Lfd5-PO",
+  "asin": "B08VJ1FX4T",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08VJ1FX4T",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.B0-HKIA-ET3I-ScQm3yPG0K4Z1T5t-LN",
+  "asin": "B0C89YM1JR",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0C89YM1JR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.C1-DYJS-LJHN-AAuvQhzetjokBoEn-PO",
+  "asin": "B0DWZV4H75",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DWZV4H75",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.C1-DYJS-LJHN-J_65OZcSD_VDBhL9-LN",
+  "asin": "B0DWZV4H75",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0DWZV4H75",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.C1-DYJS-LJHN-xWxila4KHdaiT50N-VG",
+  "asin": "B0DWZV4H75",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DWZV4H75",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.CN-3M5Q-5ZXB-geS_-VSh0i_cSiPZ-PO",
+  "asin": "B08VHZSX9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08VHZSX9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.CXG-TRE-7VI-9p5ok76y-Mfb9c8e3-LN",
+  "asin": "B073VY95LF",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B073VY95LF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.CXG-TRE-7VI-vzkTMjkeAnZQ_t7UT-VG",
+  "asin": "B073VY95LF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073VY95LF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.EV-TS9Y-ALKJ-3J9rL1-jvb4BS9vT-LN",
+  "asin": "B08ZYYLNY5",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08ZYYLNY5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.EV-TS9Y-ALKJ-E2UhFngDzP0GG8Rm-VG",
+  "asin": "B08ZYYLNY5",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08ZYYLNY5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.EV-TS9Y-ALKJ-JAvSD3qTdqvUH36D-LN",
+  "asin": "B08ZYYLNY5",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08ZYYLNY5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.EV-TS9Y-ALKJ-QzGa0AnwvgCQ-sKy-VG",
+  "asin": "B08ZYYLNY5",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08ZYYLNY5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.EV-TS9Y-ALKJ-_k4p3kz6nmoAG37K-LN",
+  "asin": "B08ZYYLNY5",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08ZYYLNY5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.EV-TS9Y-ALKJ-jl6UORfva5-u4ltF-LN",
+  "asin": "B08ZYYLNY5",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08ZYYLNY5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.EV-TS9Y-ALKJ-psR13Rg5nO7VZvn2-PO",
+  "asin": "B08ZYYLNY5",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08ZYYLNY5",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.F0-OM8D-0A2K--GHMeyzdg517QS4a-LN",
+  "asin": "B08GX2G6LW",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B08GX2G6LW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.F0-OM8D-0A2K-2qFCQ9RUWHnn-k2i-LN",
+  "asin": "B08GX2G6LW",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B08GX2G6LW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.F0-OM8D-0A2K-ECuuM-XyI1VKfNCi-PO",
+  "asin": "B08GX2G6LW",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08GX2G6LW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.F0-OM8D-0A2K-WMGrVvs4RV0fT8Be-LN",
+  "asin": "B08GX2G6LW",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08GX2G6LW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.F0-OM8D-0A2K-hops6_PM_iMciGHM-VG",
+  "asin": "B08GX2G6LW",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B08GX2G6LW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.F0-OM8D-0A2K-od0xtjDgnScHs5vw-VG",
+  "asin": "B08GX2G6LW",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08GX2G6LW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.G8-HLJ3-M7KX-40AF4zVPL-XxXN11-VG",
+  "asin": "B07V2FPHQQ",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07V2FPHQQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.G8-HLJ3-M7KX-VVB5WPPybTaOuj6l-LN",
+  "asin": "B07V2FPHQQ",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B07V2FPHQQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.G8-HLJ3-M7KX-YYIM6ngJFyWps6Ro-LN",
+  "asin": "B07V2FPHQQ",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07V2FPHQQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.G8-HLJ3-M7KX-bv5zkp1N9-4XnbnZ-VG",
+  "asin": "B07V2FPHQQ",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B07V2FPHQQ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.GEM-RRD-M6N-OYstB6UEJO833ZZuO-PO",
+  "asin": "B07BPFRWZP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07BPFRWZP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.HO-5YCG-FILE-1MHc1SonqXwiwxvm-LN",
+  "asin": "B07R5M9DDG",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07R5M9DDG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.HO-5YCG-FILE-6APT9RSXYw2q5CZs-LN",
+  "asin": "B07R5M9DDG",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07R5M9DDG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.HO-5YCG-FILE-Ae_H20Y-zSsZiKoH-VG",
+  "asin": "B07R5M9DDG",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07R5M9DDG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.HO-5YCG-FILE-HVPIxPbUS4FtPv65-LN",
+  "asin": "B07R5M9DDG",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B07R5M9DDG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.HO-5YCG-FILE-QlThP-RxFWp08ezr-LN",
+  "asin": "B07R5M9DDG",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07R5M9DDG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.HO-5YCG-FILE-bzG9GzSkofpPsT-y-PO",
+  "asin": "B07R5M9DDG",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07R5M9DDG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.J4J-5VG-0ZO-XKSnYguc4vsW8XD7s-LN",
+  "asin": "B07B9SMR2R",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07B9SMR2R",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.J4J-5VG-0ZO-smszrX04m7J6o2TmF-VG",
+  "asin": "B07B9SMR2R",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07B9SMR2R",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.JU-XGKD-YXQB-PH5ojTX3uMkTHYcT-VG",
+  "asin": "B0DX1SFFHH",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DX1SFFHH",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.JU-XGKD-YXQB-aH2RkppnPv5npAj1-PO",
+  "asin": "B0DX1SFFHH",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DX1SFFHH",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.K8-FJGH-3Z28-pCKz5hitv_r-Xjv2-VG",
+  "asin": "B0C1CNXW1R",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0C1CNXW1R",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.KE3-Q7R-XVM--o4vGqBtlmqYe9s_j-VG",
+  "asin": "B073VY8M19",
+  "frontend_afn": 14,
+  "db_afn": 14,
+  "db_asin": "B073VY8M19",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.KE3-Q7R-XVM-7LLdV_wLiGKjmlGj4-PO",
+  "asin": "B073VY8M19",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B073VY8M19",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.KE3-Q7R-XVM-D3LQhuOsqy78D3cAX-LN",
+  "asin": "B073VY8M19",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B073VY8M19",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.KE3-Q7R-XVM-GnQ_om1aVIRFO6s2q-VG",
+  "asin": "B073VY8M19",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B073VY8M19",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.KE3-Q7R-XVM-SWtn_L7cdarAtjYj1-VG",
+  "asin": "B073VY8M19",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B073VY8M19",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.L2-5EZ1-XRN5-aFQTsiaBq_dna0bJ-PO",
+  "asin": "B0F3XD9H1X",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0F3XD9H1X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.L4-AYLZ-YTP3-CFPUaVPc6ifOJxSw-LN",
+  "asin": "B0B5ZVT9ZW",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0B5ZVT9ZW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.L4-AYLZ-YTP3-kFmzyLH1DFT38rBj-PO",
+  "asin": "B0B5ZVT9ZW",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B5ZVT9ZW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.M0-PMN7-WINB-q9QrRaWlShF90pFp-LN",
+  "asin": "B08ZYYRVNC",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08ZYYRVNC",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.M13-CBL-UN2-1-mDz10XybGZcj6rT-VG",
+  "asin": "B072HNK8LB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072HNK8LB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.M13-CBL-UN2-9-TqntM3YyCWISh8P-LN",
+  "asin": "B072HNK8LB",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B072HNK8LB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.M13-CBL-UN2-AV3PfN0N1NvOaQzdh-VG",
+  "asin": "B072HNK8LB",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B072HNK8LB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.M13-CBL-UN2-Kvb9urkKep0Zkp3N8-LN",
+  "asin": "B072HNK8LB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072HNK8LB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.M13-CBL-UN2-PM-8NJiY53MIHi9a6-LN",
+  "asin": "B072HNK8LB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072HNK8LB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.M13-CBL-UN2-if9wCv8uSnoiiqiUW-PO",
+  "asin": "B072HNK8LB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B072HNK8LB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-105itwhs_-_Jgc8h-LN",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-2EOjH5q756FQZpvo-PO",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-GabTaYRc7Qj8Z199-LN",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 6,
+  "db_afn": 6,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-HGONwopzoqlDuXHE-VG",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-dEdSQeHnMP0qC1Te-VG",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-fnljC44UhZVF6Zq7-LN",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-kgqtiF8bwNx2nHly-VG",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-o2Nw_B_U0Rr6EOYL-LN",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-sFZsr679ekh7HsjU-VG",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-wkcBvye776yeWSdE-LN",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MB-70KY-QQJK-y4duDZj4J9Z_KPIR-LN",
+  "asin": "B07Q83Y8LR",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07Q83Y8LR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MOO2-2bA-wNjfQoz1_N8qfNQS_2Lv-PO",
+  "asin": "B0714D86CB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0714D86CB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.MOO2-KZs91UXmFF-x9gBc75VOT9sl-VG",
+  "asin": "B0714D86CB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0714D86CB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.NX-AU0Y-ZX1T-8lsp3OgQMuFc9RBU-LN",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.NX-AU0Y-ZX1T-NhAU58HU3D8M3Qkj-VG",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.NX-AU0Y-ZX1T-OXOdFJkhOLC87qIO-VG",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.NX-AU0Y-ZX1T-P8Rl6BIghBpjmAro-LN",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.NX-AU0Y-ZX1T-SBe5MQgf_W7K84qd-LN",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.NX-AU0Y-ZX1T-UtdZ76PUPXs6gdNI-PO",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.NX-AU0Y-ZX1T-qV26yryQF7aXAcGX-AC",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.NX-AU0Y-ZX1T-v_91AQ6yjkUTatbo-VG",
+  "asin": "B0749LR2R8",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0749LR2R8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.O1-N5YZ-HO1W-z6KZ1OdFsTGG3sa6-LN",
+  "asin": "B0F3XHBYCY",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0F3XHBYCY",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.O4-315Q-DS2F-Mts2W9-W1jQnH4gv-LN",
+  "asin": "B09SKMZ62P",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09SKMZ62P",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.O6-SJJ8-F304-1fOjMhRQfpVVH42s-VG",
+  "asin": "B0CDB3D86Q",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0CDB3D86Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.O6-SJJ8-F304-5Lh0apFyqi0N3rVh-LN",
+  "asin": "B0CDB3D86Q",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0CDB3D86Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.O6-SJJ8-F304-8UqIOcSe8QO15tJP-LN",
+  "asin": "B0CDB3D86Q",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0CDB3D86Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.O6-SJJ8-F304-GAYbI_lHuO3nixk3-VG",
+  "asin": "B0CDB3D86Q",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0CDB3D86Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.O6-SJJ8-F304-OMNJEg18sU_mv5SV-PO",
+  "asin": "B0CDB3D86Q",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0CDB3D86Q",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.OQ-DQES-R66I-yEzE0jipWgpd9j0D-PO",
+  "asin": "B0CPSQ9ZGP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0CPSQ9ZGP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.P2-Y86O-2WHK-RXYmf-UuBsTrZZ50-VG",
+  "asin": "B08ZYYWK74",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08ZYYWK74",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.P2-Y86O-2WHK-T6vswj2ccvNsC2Bn-LN",
+  "asin": "B08ZYYWK74",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08ZYYWK74",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.P2-Y86O-2WHK-qUP9rqm9F32jmny_-LN",
+  "asin": "B08ZYYWK74",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B08ZYYWK74",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.PZ-UEUD-C7YE-9cD8QxXGscbA31hE-VG",
+  "asin": "B09SKXP4PP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09SKXP4PP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.Q9-GP5B-GMX7-B9akNHmC8mTFpShk-VG",
+  "asin": "B0DW934MNV",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0DW934MNV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SF-Y1US-IP0I-sun6r0j84zK1BGG6-LN",
+  "asin": "B08VJ24R4H",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B08VJ24R4H",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SF-Y1US-IP0I-uLia3EmACmF12D_t-VG",
+  "asin": "B08VJ24R4H",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B08VJ24R4H",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SM-D4QS-L3MT-4Pc5aa2VdN3yI4BZ-VG",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SM-D4QS-L3MT-R3wKIbiM7jF1L236-VG",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SM-D4QS-L3MT-ZXgqVUOdDvTJNDt5-LN",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 5,
+  "db_afn": 5,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SM-D4QS-L3MT-jh13dpsk0dhSid_a-VG",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SM-D4QS-L3MT-o9Q9a1hEw3iUt_nC-PO",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SM-D4QS-L3MT-ptuq8Jpw1Io7HJdT-VG",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SM-D4QS-L3MT-xtVjCppkKPL0T1CX-LN",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SM-D4QS-L3MT-xtVjCppkKPL0T1CX-VG",
+  "asin": "B07YVHPRCB",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YVHPRCB",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SS-ZYJ1-PW06-CAgFPvmyXOpMuQuL-PO",
+  "asin": "B08VJ27DNN",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08VJ27DNN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SX-E6H7-VRHP-8QXvfuahnDtg6kYK-VG",
+  "asin": "B07DPMFR2B",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07DPMFR2B",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.SX-E6H7-VRHP-KBOE8XkHqXKQRiBo-PO",
+  "asin": "B07DPMFR2B",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07DPMFR2B",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.UZ-9XHM-72R5-jN0rmCxaG_0mnzCz-VG",
+  "asin": "B0D6TTQV34",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0D6TTQV34",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.UZ-9XHM-72R5-odqia6uz9lH8ttEZ-VG",
+  "asin": "B0D6TTQV34",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0D6TTQV34",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.UZ-9XHM-72R5-ofYRjQ0jddgapvGI-LN",
+  "asin": "B0D6TTQV34",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0D6TTQV34",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.UZ-9XHM-72R5-t_SPqQShGKSPAnmv-VG",
+  "asin": "B0D6TTQV34",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0D6TTQV34",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-4NLACrcz933ro_me-VG",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-5imRr7w_mUmTKNey-LN",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 4,
+  "db_afn": 4,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-5imRr7w_mUmTKNey-VG",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-JqdV6KX4pIq6kPdJ-LN",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-JqdV6KX4pIq6kPdJ-VG",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-K5flhIuK8t_3Ypcg-LN",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 19,
+  "db_afn": 19,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-chMoj3uEst5Lkarl-LN",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-jW8rbTjWxtzuEXvw-VG",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-tF6tM8u4PTBHXDmc-LN",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-tF6tM8u4PTBHXDmc-VG",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.V3-PLG8-83A2-u9Ggc9Z9by8seNWA-PO",
+  "asin": "B07YWM7CDS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07YWM7CDS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.WP-NT1J-KS7K-2rugjAhqZlmVvE7Y-LN",
+  "asin": "B09WJ5X3BN",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09WJ5X3BN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.WP-NT1J-KS7K-TWYHAyeU8ZgkxXO1-PO",
+  "asin": "B09WJ5X3BN",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09WJ5X3BN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-3fWCbB_eZn6h-E_c-VG",
+  "asin": "B092W782SF",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-A54P0zte9FAWdLkW-PO",
+  "asin": "B092W782SF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-KYgBQKMIxEUhpYNL-LN",
+  "asin": "B092W782SF",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-MymlEihFpY_9-MIE-LN",
+  "asin": "B092W782SF",
+  "frontend_afn": 7,
+  "db_afn": 7,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-POrAm_lwB7dvB2lA-LN",
+  "asin": "B092W782SF",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-POrAm_lwB7dvB2lA-VG",
+  "asin": "B092W782SF",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-Q9Ee0T75F0got9cm-VG",
+  "asin": "B092W782SF",
+  "frontend_afn": 7,
+  "db_afn": 7,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-Xxiie5mh-iMtSyoZ-LN",
+  "asin": "B092W782SF",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-uxU5XGyTAfvE8ezw-LN",
+  "asin": "B092W782SF",
+  "frontend_afn": 12,
+  "db_afn": 12,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-wt1oQrzb_M7jraQg-LN",
+  "asin": "B092W782SF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YG-3K3K-ZMKE-wt1oQrzb_M7jraQg-VG",
+  "asin": "B092W782SF",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B092W782SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YH-5CYG-I9AI---A0l2ZqppExRL0u-LN",
+  "asin": "B09TTFB5T4",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B09TTFB5T4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YH-5CYG-I9AI-dYAb9RiJuc6CPoiQ-PO",
+  "asin": "B09TTFB5T4",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B09TTFB5T4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YH-5CYG-I9AI-wiO-asbIkyf0rGVI-LN",
+  "asin": "B09TTFB5T4",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B09TTFB5T4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YO-YAV6-H1L0-70odomwa1Xqlr4bY-PO",
+  "asin": "B0CDB4D484",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0CDB4D484",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YO-YAV6-H1L0-YGFgfbBpUD1kKZZC-LN",
+  "asin": "B0CDB4D484",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0CDB4D484",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YO-YAV6-H1L0-uWBTCYanj4EBQC3D-LN",
+  "asin": "B0CDB4D484",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0CDB4D484",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YPG-58J-7FE-329DsGkShdTlxhMEc-PO",
+  "asin": "B07B9WQCMS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9WQCMS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YPG-58J-7FE-AMg0N_czeRO6mReih-VG",
+  "asin": "B07B9WQCMS",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B07B9WQCMS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YPG-58J-7FE-tEow_mDhRPIDivBck-VG",
+  "asin": "B07B9WQCMS",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B07B9WQCMS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.YPG-58J-7FE-zLC9OJkxin6W2tjqM-LN",
+  "asin": "B07B9WQCMS",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B07B9WQCMS",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.ZT-MH2Z-P8N9-0eztH0uibiIpsxlP-LN",
+  "asin": "B0BXLHCQVV",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0BXLHCQVV",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.bbq_blanket_L-Ac1klde9Tv9R1KB-VG",
+  "asin": "B0G2BDLDGC",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0G2BDLDGC",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase2e-1zNT-HnONi22ytE8-PO",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase2e-Z3zCUyBN4R_-zq1h-VG",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase2e-b78Bzo3JJYGYh18y-VG",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase2e-f41n3rSbXZyjXuqj-VG",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase2e-hRL-yrmFRL3BXth5-LN",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase2e-iE75PnJjmHnMv81Z-LN",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase2e-rO7UcBKK8Wi87p4n-VG",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase2e-sPjEtHVtYg025BQi-VG",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase3d-ERDX4vrtSq_psgw2-VG",
+  "asin": "B0FKSYV6W8",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSYV6W8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase3d-fSGW_2tUnKZJ96PE-VG",
+  "asin": "B0FKSYV6W8",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSYV6W8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase3d-fkuU4wAcF9YfYGkX-LN",
+  "asin": "B0FKSYV6W8",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSYV6W8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase3d-q4qUL1FCFiGQl26e-VG",
+  "asin": "B0FKSYV6W8",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0FKSYV6W8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase4s-2hVrnx4YAdtpL6FP-VG",
+  "asin": "B0FKT7JK49",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKT7JK49",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase4s-ZbKKha1WeRYToJne-VG",
+  "asin": "B0FKT7JK49",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKT7JK49",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase4s-aZJcU0iDhDpyaAd2-LN",
+  "asin": "B0FKT7JK49",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKT7JK49",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase4s-tma75PU2F6YEmzuz-VG",
+  "asin": "B0FKT7JK49",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKT7JK49",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase4s-xz732ekG33eQNF99-VG",
+  "asin": "B0FKT7JK49",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKT7JK49",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase55-7NKOmYQZc4L8wLwb-LN",
+  "asin": "B0FKSBMLMR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSBMLMR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase55-SIj-b1lYOwXkwdAN-PO",
+  "asin": "B0FKSBMLMR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSBMLMR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "amzn.gr.tripodcase55-e57z9O10cMeGIDyk-VG",
+  "asin": "B0FKSBMLMR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKSBMLMR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "bbq blanket L",
+  "asin": "B0G2BDLDGC",
+  "frontend_afn": 3,
+  "db_afn": 3,
+  "db_asin": "B0G2BDLDGC",
+  "status": "MATCH"
+ },
+ {
+  "sku": "bbq blanket M",
+  "asin": "B0G2BBW5JM",
+  "frontend_afn": 7,
+  "db_afn": 7,
+  "db_asin": "B0G2BBW5JM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "bbq blanket S",
+  "asin": "B0G2BBKN56",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0G2BBKN56",
+  "status": "MATCH"
+ },
+ {
+  "sku": "bbq blanket1",
+  "asin": "B0G29PGFF6",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "case1",
+  "asin": "B0B4T5QYZY",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "case2",
+  "asin": "B0FKGQ2MYJ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKGQ2MYJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "case3",
+  "asin": "B0FKGJMYBN",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKGJMYBN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "case4",
+  "asin": "B0FKG6T7SF",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKG6T7SF",
+  "status": "MATCH"
+ },
+ {
+  "sku": "case5",
+  "asin": "B0FKG1B4FR",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKG1B4FR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "fadacai6",
+  "asin": "B0B38KB3GW",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "fishing pvc",
+  "asin": "B0F99TD6JF",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "gaoyixia",
+  "asin": "B08TLJXDFP",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B08TLJXDFP",
+  "status": "MATCH"
+ },
+ {
+  "sku": "goodone1",
+  "asin": "B0DCFFPJKN",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "goodone12",
+  "asin": "B0DCJ7XBY5",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "hi",
+  "asin": "B09WVJFNZ2",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "ht",
+  "asin": "B09WTZYYWL",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "kayak leash",
+  "asin": "B0D59ZPR55",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "kayak leash1",
+  "asin": "B0D59ZQDW4",
+  "frontend_afn": 21,
+  "db_afn": 21,
+  "db_asin": "B0D59ZQDW4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash10",
+  "asin": "B0D5B1M1H3",
+  "frontend_afn": 10,
+  "db_afn": 10,
+  "db_asin": "B0D5B1M1H3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash11",
+  "asin": "B0D5B3MDP7",
+  "frontend_afn": 13,
+  "db_afn": 13,
+  "db_asin": "B0D5B3MDP7",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash12",
+  "asin": "B0D5B2BBTR",
+  "frontend_afn": 2,
+  "db_afn": 2,
+  "db_asin": "B0D5B2BBTR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash2",
+  "asin": "B0D5B1218R",
+  "frontend_afn": 11,
+  "db_afn": 11,
+  "db_asin": "B0D5B1218R",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash3",
+  "asin": "B0D59ZSD3D",
+  "frontend_afn": 18,
+  "db_afn": 18,
+  "db_asin": "B0D59ZSD3D",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash4",
+  "asin": "B0D5B1STNG",
+  "frontend_afn": 34,
+  "db_afn": 34,
+  "db_asin": "B0D5B1STNG",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash5",
+  "asin": "B0D5B12RN9",
+  "frontend_afn": 21,
+  "db_afn": 21,
+  "db_asin": "B0D5B12RN9",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash6",
+  "asin": "B0D5B3GWGN",
+  "frontend_afn": 7,
+  "db_afn": 7,
+  "db_asin": "B0D5B3GWGN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash7",
+  "asin": "B0D5B3DWZ1",
+  "frontend_afn": 11,
+  "db_afn": 11,
+  "db_asin": "B0D5B3DWZ1",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash8",
+  "asin": "B0D5B32S9X",
+  "frontend_afn": 12,
+  "db_afn": 12,
+  "db_asin": "B0D5B32S9X",
+  "status": "MATCH"
+ },
+ {
+  "sku": "kayak leash9",
+  "asin": "B0D5B3HJSW",
+  "frontend_afn": 20,
+  "db_afn": 20,
+  "db_asin": "B0D5B3HJSW",
+  "status": "MATCH"
+ },
+ {
+  "sku": "lasdfgjia-L",
+  "asin": "B0D3DWDYB3",
+  "frontend_afn": 76,
+  "db_afn": 76,
+  "db_asin": "B0D3DWDYB3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "lasdfgjia-M",
+  "asin": "B0D3DWDYV4",
+  "frontend_afn": 181,
+  "db_afn": 181,
+  "db_asin": "B0D3DWDYV4",
+  "status": "MATCH"
+ },
+ {
+  "sku": "lasdfgjia-S",
+  "asin": "B0D3DVJMCM",
+  "frontend_afn": 1,
+  "db_afn": 1,
+  "db_asin": "B0D3DVJMCM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "lasdfgjia-XL",
+  "asin": "B0D3DWLDMN",
+  "frontend_afn": 318,
+  "db_afn": 318,
+  "db_asin": "B0D3DWLDMN",
+  "status": "MATCH"
+ },
+ {
+  "sku": "lasdfgjia-XXL",
+  "asin": "B0D3DWBVPZ",
+  "frontend_afn": 260,
+  "db_afn": 260,
+  "db_asin": "B0D3DWBVPZ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "listing11",
+  "asin": "B085SW2T3R",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "listing12",
+  "asin": "B08GCWSW8S",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "listing5",
+  "asin": "B07G6PT9SP",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "orange",
+  "asin": "B0C4H2LMVJ",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "pad1",
+  "asin": "B0HN2T4QN6",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0HN2T4QN6",
+  "status": "MATCH"
+ },
+ {
+  "sku": "pad2",
+  "asin": "B0HN2VMPGM",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0HN2VMPGM",
+  "status": "MATCH"
+ },
+ {
+  "sku": "safe1",
+  "asin": "B0B187Z97P",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ },
+ {
+  "sku": "safe2",
+  "asin": "B0B187YB1W",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B187YB1W",
+  "status": "MATCH"
+ },
+ {
+  "sku": "safe3",
+  "asin": "B0B1876XNJ",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B1876XNJ",
+  "status": "MATCH"
+ },
+ {
+  "sku": "safe4",
+  "asin": "B0B187KF94",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0B187KF94",
+  "status": "MATCH"
+ },
+ {
+  "sku": "tripodcase2",
+  "asin": "B0H5RC3VN2",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0H5RC3VN2",
+  "status": "MATCH"
+ },
+ {
+  "sku": "tripodcase2e",
+  "asin": "B0FKSPGL9L",
+  "frontend_afn": 33,
+  "db_afn": 33,
+  "db_asin": "B0FKSPGL9L",
+  "status": "MATCH"
+ },
+ {
+  "sku": "tripodcase3",
+  "asin": "B0H5NFV4K3",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0H5NFV4K3",
+  "status": "MATCH"
+ },
+ {
+  "sku": "tripodcase3d",
+  "asin": "B0FKSYV6W8",
+  "frontend_afn": 86,
+  "db_afn": 86,
+  "db_asin": "B0FKSYV6W8",
+  "status": "MATCH"
+ },
+ {
+  "sku": "tripodcase4s",
+  "asin": "B0FKT7JK49",
+  "frontend_afn": 19,
+  "db_afn": 19,
+  "db_asin": "B0FKT7JK49",
+  "status": "MATCH"
+ },
+ {
+  "sku": "tripodcase5",
+  "asin": "B0FKH56W6D",
+  "frontend_afn": 0,
+  "db_afn": 0,
+  "db_asin": "B0FKH56W6D",
+  "status": "MATCH"
+ },
+ {
+  "sku": "tripodcase55",
+  "asin": "B0FKSBMLMR",
+  "frontend_afn": 33,
+  "db_afn": 33,
+  "db_asin": "B0FKSBMLMR",
+  "status": "MATCH"
+ },
+ {
+  "sku": "tripodcaselol",
+  "asin": "B0FKSPCYRJ",
+  "frontend_afn": null,
+  "db_afn": null,
+  "db_asin": null,
+  "status": "NO_INVENTORY_RECORD"
+ }
+]

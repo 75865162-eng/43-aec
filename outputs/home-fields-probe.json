@@ -1,0 +1,313 @@
+{
+  "home": {
+    "title": "首页",
+    "bodyText": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 欢迎使用 AEC 系统管理员控制台 系统管理 管理系统配置、菜单权限和定时任务 菜单管理 字典管理 系统任务 公告发布 字段管理 用户管理 管理用户账号、角色权限和客户信息 用户管理 角色管理 客户管理 客户订单 套餐管理 在线客户 开发管理 管理代码生成、API文档和数据迁移 代码生成 文档API 数据迁移",
+    "headers": [],
+    "menu": [
+      "产品",
+      "产品",
+      "销售",
+      "销售",
+      "采购",
+      "采购",
+      "仓库",
+      "仓库",
+      "发货",
+      "发货",
+      "广告",
+      "广告",
+      "账目",
+      "账目",
+      "财务",
+      "财务",
+      "设置",
+      "设置",
+      "系统",
+      "系统",
+      "admin",
+      "个人中心",
+      "添加账号",
+      "常用地址",
+      "问题反馈",
+      "帮助文档",
+      "黑夜模式",
+      "退出",
+      "清缓存"
+    ],
+    "apis": [
+      {
+        "url": "/admin/api/v1/auth/ssologinisrun",
+        "status": 200
+      },
+      {
+        "url": "/api/admin/api/v1/menus/route",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/info",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/info",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/findbindlist",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/managerLimit/getMyManagerLimitmeal",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/info",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/notify/findNitofyNums",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/getEnable",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/notify/pullMessage",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/notify/findNoReadByUserAll",
+        "status": 200
+      }
+    ]
+  },
+  "listing": {
+    "title": "undefined",
+    "bodyText": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 店铺 不限 Aecob 站点 不限 美国 加拿大 墨西哥 巴西 欧洲(不含UK) 产品销售状态 产品负责人 未隐藏 ASIN 父ASIN SKU 指数过滤 重置 同步商品 批量同步FBA库存 批量修改负责人 批量修改商品价格 批量修改销售状态 批量同步商品 批量下载本地SKU信息 图片 产品信息 售价 销售数据 近七天广告数据 近七天成本利润 备注 操作 Aecob Heavy Duty Knee Pads for Work, Comfort Gel Foam Knee Protection with Strong Stretchable Straps and Tough Shell, for Construction Flooring Gardening Cleaning and Roofing 00-UGZA-U9VA ASIN: B0HN32XKGC 评论分析 上架日期：2026-10-14 站点：Aecob - 美国 0 利润率 日均销量 - 销量排名 - 7天销量 - 30日销量|退货 - 7日访问量|转化率 - | 0% 购物车比例 -% 可售库存 0 FBM 可售天数 0 Marine-Grade Heavy Duty Float Rope - High Visibility Rope with 316 Stainless Steel Hooks for Kayak Tow Line, Anchor Marker Buoy, Drift Sock Harness, Jet-Ski & PWC Boat Accessories 00-ZPYQ-KJMM ASIN: B0BXLHZZC6 ParentASIN:B0BXLL3NY4 评论分析 上架日期：2023-03-06 站点：Aecob - 美国 $18.74 利润率 日均销量 - 销量排名 - 7天销量 - 30日销量|退货 - 7日访问量|转化率 - | 0% 购物车比例 -% 可售库存 - 可售天数 0 MOOCY 3 in 1 Bowtie -Shape Pool Billiard Cue Stick Shaper Scuffer Tapper Tip Prick Billiard Tool for Shaping Scuff Pokes Cue Tips 02-AJLI-7P2X ASIN: B07B626DTP 评论分析 上架日期：2022-03-30 站点：Aecob - 美国 $13.99 利润率 日均销量 - 销量排名 - 7天销量 - 30日销量|退货 - 7日访问量|转化率 - | 0% 购物车比例 -% 可售库存 0 FBM 可售天数 0 MOOCY 32-Inch Drift Sock Sea Anchor Drogue with 30ft Kayak Tow Rope Line Buoy Ball Float Leash Sea Brake System for Marine Boat/Yacht/Jet Ski/Inflatable/Power Boat/Sail Boat 02E-DC0-UD1 ASIN: B07BXRYQHV ParentASIN:B0C4GJT812 评论分析 上架日期：2018-07-24 站点：Aecob - 美国 $14.99 利润率 日均销量 - 销量排名 - 7天销量 2 30日销量|退货 2 (1) 7日访问量|转化率 - | 0% 购物车比例 -% 可",
+    "headers": [
+      "图片",
+      "产品信息",
+      "售价",
+      "销售数据 近七天广告数据 近七天成本利润",
+      "备注",
+      "操作",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库",
+      "类型",
+      "价格 更新",
+      "listing价格",
+      "运费",
+      "仓库名称",
+      "可用",
+      "待出库",
+      "待入库"
+    ],
+    "menu": [
+      "产品",
+      "产品",
+      "销售",
+      "销售",
+      "采购",
+      "采购",
+      "仓库",
+      "仓库",
+      "发货",
+      "发货",
+      "广告",
+      "广告",
+      "账目",
+      "账目",
+      "财务",
+      "财务",
+      "设置",
+      "设置",
+      "系统",
+      "系统",
+      "admin",
+      "个人中心",
+      "添加账号",
+      "常用地址",
+      "问题反馈",
+      "帮助文档",
+      "黑夜模式",
+      "退出",
+      "清缓存"
+    ],
+    "apis": [
+      {
+        "url": "/amazon/sale/listing",
+        "status": 200
+      },
+      {
+        "url": "/api/admin/api/v1/menus/route",
+        "status": 200
+      },
+      {
+        "url": "/amazon/api/v1/report/product/productInfo/getProStatusList",
+        "status": 200
+      },
+      {
+        "url": "/amazon/api/v1/report/product/productInfoStatus/getProStatusByShop",
+        "status": 200
+      },
+      {
+        "url": "/amazon/api/v1/amzauthority/getAmazonGroup",
+        "status": 200
+      },
+      {
+        "url": "/erp/api/v1/material/getOwnerList",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/sysTagsGroups/getAllTags",
+        "status": 200
+      },
+      {
+        "url": "/erp/api/v1/material/getCategory",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/info",
+        "status": 200
+      },
+      {
+        "url": "/amazon/api/v1/amzauthority/getMarketByGroup?groupid=102184196314759643",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/findbindlist",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/managerLimit/getMyManagerLimitmeal",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/info",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/notify/findNitofyNums",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/users/getEnable",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/notify/pullMessage",
+        "status": 200
+      },
+      {
+        "url": "/admin/api/v1/notify/findNoReadByUserAll",
+        "status": 200
+      },
+      {
+        "url": "/amazon/api/v1/report/product/productInfo/productList",
+        "status": 200
+      }
+    ]
+  }
+}

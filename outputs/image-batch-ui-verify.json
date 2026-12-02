@@ -1,0 +1,47 @@
+[
+  {
+    "sku": "1A6-7W5-3CG",
+    "mkt": "A1AM78C64UM0Y8",
+    "asin": "B073TJ6BQ7",
+    "apiImage": "https://aecob.com/photo/amz/photos/productImg/26138972975530053/2126376047930757122/A2EUQ1WTGCTBG2/1796098097299825.jpg",
+    "domSrc": "https://aecob.com/photo/amz/photos/productImg/26138972975530053/2126376047930757122/A2EUQ1WTGCTBG2/1796098097299825.jpg",
+    "naturalW": 500,
+    "ok": true
+  },
+  {
+    "sku": "1MB-5S5-PN9",
+    "mkt": "A1AM78C64UM0Y8",
+    "asin": "B01EWUIJZQ",
+    "apiImage": "https://aecob.com/photo/amz/photos/productImg/26138972975530053/2126376047930757122/A2EUQ1WTGCTBG2/179609791631299.jpg",
+    "domSrc": "https://aecob.com/photo/amz/photos/productImg/26138972975530053/2126376047930757122/A2EUQ1WTGCTBG2/179609791631299.jpg",
+    "naturalW": 500,
+    "ok": true
+  },
+  {
+    "sku": "20-DK0X-IDA8",
+    "mkt": "A1AM78C64UM0Y8",
+    "asin": "B071RSQBC4",
+    "apiImage": null,
+    "domSrc": null,
+    "naturalW": 0,
+    "ok": false
+  },
+  {
+    "sku": "2V-4UF3-L6LY",
+    "mkt": "A1AM78C64UM0Y8",
+    "asin": "B085DNFVKV",
+    "apiImage": "https://aecob.com/photo/amz/photos/productImg/26138972975530053/2126376047930757122/A2EUQ1WTGCTBG2/1796101205373911.jpg",
+    "domSrc": "https://aecob.com/photo/amz/photos/productImg/26138972975530053/2126376047930757122/A2EUQ1WTGCTBG2/1796101205373911.jpg",
+    "naturalW": 500,
+    "ok": true
+  },
+  {
+    "sku": "3I-RXLU-GDU2",
+    "mkt": "A1AM78C64UM0Y8",
+    "asin": "B07CQ7S23S",
+    "apiImage": "https://aecob.com/photo/amz/photos/productImg/26138972975530053/2126376047930757122/A2EUQ1WTGCTBG2/1796101201700427.jpg",
+    "domSrc": "https://aecob.com/photo/amz/photos/productImg/26138972975530053/2126376047930757122/A2EUQ1WTGCTBG2/1796101201700427.jpg",
+    "naturalW": 500,
+    "ok": true
+  }
+]
