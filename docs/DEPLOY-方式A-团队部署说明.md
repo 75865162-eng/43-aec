@@ -49,13 +49,15 @@
 
 1. 打开仓库 `43-aec` → **Actions** → 左侧 **Build Wimoor Java+MySQL Stack**。
 2. 点 **Run workflow**，分支选 `main`，**勾选 `deploy_production`**，确认运行。
-3. CI 会跑 `change-plan` → `build-backend` → `build-frontend` → `package-release`，最后 `deploy-production`：
-   - 只在云端编译前端 dist 并推送（不传 1.5GB bundle）；
-   - SSH 触发服务器 `scripts/build-on-server.sh`，本地编译 jar + 部署；
+3. CI 只跑 `build-frontend` → `deploy-production`：
+   - 云端编译前端 dist 并推送（约 26M，不传 1.5GB bundle）；
+   - SSH 触发服务器 `scripts/build-on-server.sh`，本地编译 10 个 jar + 原子部署；
    - 拉取 `logs/report-last.json` 写入 Job Summary。
 4. 在 Job Summary 看部署报告；到生产页面做前端可查验证（见第四节）。
 
-> 注意：只有 `workflow_dispatch` 且勾选 `deploy_production` 才会真正部署；普通 `push`/`PR` 只构建不部署。`package-release` 产出的完整 bundle 仍可作为离线分发/回滚备选。
+> 注意：只有 `workflow_dispatch` 且勾选 `deploy_production` 才会真正部署；普通 `push`/`PR` 只跑前端构建做校验、不部署。
+>
+> 已移除 `build-backend` / `package-release` / `change-plan` 三个 job：方式A用不上它们产出的 1.5G jar/bundle，但每次 push 都会在 GitHub artifact 上中转 1.5G×3，国内慢链路阻塞导致构建 1-2 小时。后端编译校验改由服务器本地 `mvn package` 承担，编译失败即中止、不切换生产版本。若确需离线 bundle，可在本地/CI 单独跑打包脚本，不再随每次 push 生成。
 
 ### 方式二：服务器上手动触发（CI 不可用时）
 
