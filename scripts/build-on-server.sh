@@ -29,10 +29,40 @@ log "=== 方式A：服务器本地编译部署 ==="
 
 # ---- 1) 源码增量更新 ----
 cd "$SRC" || fail "源码目录不存在: $SRC"
-log "[git] 拉取最新源码"
-git fetch origin main --depth 1 2>&1 | tail -3
+# 服务器到 GitHub 的 HTTPS 链路不稳，git fetch 可能无限期挂起（实测卡死）。
+# 加 timeout + 有限重试；全部失败时：若已指定 commit 且本地存在该对象则用本地代码
+# （兼容 bundle 注入/离线场景），否则明确失败，绝不带过期代码进入编译部署。
+FETCH_TIMEOUT="${FETCH_TIMEOUT:-45}"
+FETCH_RETRY="${FETCH_RETRY:-3}"
+fetch_ok=0
+for attempt in $(seq 1 "$FETCH_RETRY"); do
+  log "[git] 拉取最新源码（第 $attempt/$FETCH_RETRY 次，超时 ${FETCH_TIMEOUT}s）"
+  # 日志写文件，直接判断 timeout+git 的退出码（避免管道 tail 吞掉退出码）
+  if timeout "$FETCH_TIMEOUT" git fetch origin main --depth 1 > /tmp/build-on-server-fetch.log 2>&1; then
+    tail -3 /tmp/build-on-server-fetch.log
+    fetch_ok=1; break
+  else
+    tail -3 /tmp/build-on-server-fetch.log
+  fi
+done
+if [ "$fetch_ok" -ne 1 ]; then
+  if [ -n "$TARGET_COMMIT" ] && git cat-file -e "${TARGET_COMMIT}^{commit}" 2>/dev/null; then
+    log "[git][warn] fetch 全部失败，但本地已有目标 commit $TARGET_COMMIT，沿用本地代码继续"
+  else
+    fail "git fetch 失败 $FETCH_RETRY 次且本地无可用目标 commit；拒绝用过期代码部署（可检查网络或传 TARGET_COMMIT）"
+  fi
+fi
 if [ -n "$TARGET_COMMIT" ]; then
-  git checkout -f "$TARGET_COMMIT" 2>&1 | tail -2
+  # 直接判断 git checkout 退出码（管道 tail 会吞掉退出码）
+  if git checkout -f "$TARGET_COMMIT" > /tmp/build-on-server-co.log 2>&1; then
+    tail -2 /tmp/build-on-server-co.log
+  else
+    tail -5 /tmp/build-on-server-co.log
+    fail "checkout $TARGET_COMMIT 失败（本地无此 commit 对象？）"
+  fi
+  # 校验 HEAD 确实落到目标 commit，防止静默失败导致用旧代码部署
+  [ "$(git rev-parse HEAD)" = "$(git rev-parse "$TARGET_COMMIT^{commit}")" ] \
+    || fail "checkout 后 HEAD 与目标 commit $TARGET_COMMIT 不一致"
 else
   git reset --hard origin/main 2>&1 | tail -2
 fi
