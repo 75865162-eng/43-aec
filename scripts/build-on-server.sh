@@ -10,8 +10,9 @@
 set -uo pipefail
 
 TARGET_COMMIT="${1:-}"
-SRC="/home/ubuntu/aec-src"
-ROOT="/opt/wimoor"
+# 目录支持环境变量覆盖（默认沿用已验证路径，向后兼容）；CI 通过 SOURCE_DIR 透传。
+SRC="${SOURCE_DIR:-/home/ubuntu/aec-src}"
+ROOT="${ROOT_DIR:-/opt/wimoor}"
 BUNDLE="$ROOT/.build-bundle"
 
 log() { echo "[$(date '+%H:%M:%S')] $*"; }

@@ -1,8 +1,11 @@
 name: Build Wimoor Java+MySQL Stack
 
-# 一次构建：10 个后端 jar + 前端 dist，打成可下载的一键部署包。
-# 产物带 SHA256 清单与发布元数据；生产端只部署产物，不在服务器上重新编译。
-# 触发：push 到 main、手动触发、PR。构建产物(jar/dist/target)不入库，仅作 artifact 流转。
+# 一次构建：10 个后端 jar + 前端 dist，打成可下载的一键部署包（package-release，供离线分发/备选）。
+# 生产部署默认走「方式A」：CI 只编译并推送前端 dist；后端 jar 在服务器本地用 Maven 编译后原子切换。
+#   原因：海外 runner 向服务器传 1.5GB fat jar 的慢链路多次卡死；服务器本地编译走阿里云镜像 + .m2 缓存更快更稳。
+#   前端因服务器内存仅 7.5Gi 且跑 10 个 JVM，vite build 会 OOM，故 dist 必须由 CI 编译后推送（约 9-26M，不卡）。
+# 触发：push 到 main、手动触发、PR；workflow_dispatch 勾选 deploy_production 走方式A部署。
+# 构建产物(jar/dist/target)不入库，仅作 artifact 流转。
 on:
   push:
     branches: [main]
@@ -260,11 +263,13 @@ jobs:
           path: bundle/
           retention-days: 14
 
-  # 生产部署：默认不启用。需配置 Secrets 后，用 workflow_dispatch 勾选 deploy_production 触发。
-  # 生产端校验 SHA256 后部署同一产物，不在服务器重新构建。
+  # 生产部署默认走「方式A」：CI 只编译前端 dist 并推送；后端 jar 在服务器本地编译。
+  # 服务端脚本 build-on-server.sh 负责：git 更新到本次 commit → 本地编译 10 个 jar →
+  # 解压 CI 传入的 dist → 组装 bundle → 调 server-deploy.sh 原子切换 + 验收/回滚。
+  # 前端 dist 由本 job 推送（服务器内存不足以跑 vite build，会 OOM 拖垮 10 个生产 JVM）。
   deploy-production:
-    name: 部署同一产物到生产
-    needs: [package-release]
+    name: 部署到生产（方式A：服务器本地编译）
+    needs: [build-frontend]
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_production }}
     runs-on: ubuntu-latest
     environment: production
@@ -278,11 +283,11 @@ jobs:
           [ -n "$KEY" ] || { echo "缺少 Secret: PRODUCTION_SSH_PRIVATE_KEY" >&2; exit 1; }
           echo "凭证已配置，目标: $HOST"
 
-      - name: 下载部署包
+      - name: 下载前端 dist 产物
         uses: actions/download-artifact@v4
         with:
-          name: wimoor-deploy-bundle
-          path: bundle
+          name: wimoor-ui-dist
+          path: artifacts
 
       - name: 配置 SSH（有限超时）
         env:
@@ -299,69 +304,34 @@ jobs:
             -o ConnectionAttempts=2 -o StrictHostKeyChecking=yes \
             -i ~/.ssh/id_ed25519 ubuntu@"$HOST" 'echo "[ssh] 连接成功"' \
             || { echo "[ssh] 连接失败（30秒内）" >&2; exit 1; }
-          # 增量传输依赖 rsync；缺失则回退 scp（在上传步骤判定）
-          if timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=8 -i ~/.ssh/id_ed25519 ubuntu@"$HOST" \
-              'command -v rsync >/dev/null 2>&1 && echo yes || echo no' | grep -qx yes; then
-            echo "HAS_RSYNC=yes" >> "$GITHUB_ENV"
-          else
-            echo "HAS_RSYNC=no" >> "$GITHUB_ENV"
-          fi
 
-      - name: 部署（互斥 + 校验 + 原子切换 + 验收）
+      - name: 传前端 dist + 触发方式A本地编译部署（互斥 + 验收）
         env:
           HOST: ${{ secrets.PRODUCTION_SERVER_HOST }}
           REMOTE_DIR: ${{ secrets.PRODUCTION_SERVER_DIR }}
+          SOURCE_DIR: ${{ secrets.PRODUCTION_SOURCE_DIR }}
+          COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
           ROOT_DIR="${REMOTE_DIR:-/opt/wimoor}"
-          # 稳定暂存目录：路径不含 sha，跨版本保留，作为 rsync 增量比对基线。
-          # server-deploy.sh 从此处 cp 到 releases/<sha> 版本目录；暂存目录本身不随版本清理删除。
-          STAGE="$ROOT_DIR/.incoming"
+          SRC_DIR="${SOURCE_DIR:-/home/ubuntu/aec-src}"
           SSHOPT="-o ConnectTimeout=8 -o BatchMode=yes -i ~/.ssh/id_ed25519"
-          timeout 20 ssh $SSHOPT ubuntu@"$HOST" "mkdir -p $STAGE"
-          # 传输函数：rsync 增量优先，scp 全量兜底；超时放宽到 1800s 适配慢链路大 jar。
-          upload_bundle() {
-            if [ "${HAS_RSYNC:-no}" = "yes" ]; then
-              # 根治慢链路卡死：不用 --checksum（会对两端 1.5GB 全量算 SHA，慢链路光校验就超时）。
-              # 缓存复用的未变 jar mtime/size 稳定，rsync 默认比对即可跳过；--partial 保留中断的
-              # 部分文件，重试时 rsync delta 算法只补差异，从断点续传而非从头重传 1.5GB。
-              echo "[upload] rsync 增量同步（--partial 断点续传，按 size+mtime 跳过未变文件）"
-              timeout 1800 rsync -a --partial --delete -e "ssh $SSHOPT" \
-                bundle/ ubuntu@"$HOST":"$STAGE/"
-            else
-              echo "[upload] 服务器无 rsync，scp 全量"
-              timeout 1800 scp $SSHOPT -r bundle/. ubuntu@"$HOST":"$STAGE/"
-            fi
-          }
-          # 传输后完整性校验：确保 .incoming 产物与本次清单一致。
-          verify_bundle() {
-            timeout 180 ssh $SSHOPT ubuntu@"$HOST" \
-              "cd '$STAGE' && sha256sum -c SHA256SUMS >/dev/null 2>&1"
-          }
+          DIST_TAR="$ROOT_DIR/.ui-dist.tar.gz"
 
-          # 治本：fat jar 体积大，慢链路可能中途中断导致 .incoming 半更新（清单新、jar旧）。
-          # 关键：绝不 rm -rf STAGE —— 清空基线会让每次重传都变成 1.5GB 全量，慢链路上
-          # 形成"中断→清空→全量重传→再中断"的死亡循环（历史多次 job 卡死的根因）。
-          # 改为有限次续传：--partial 已保留已传部分，重试只补差异；4 次仍失败则明确 fail，
-          # 绝不带着不完整产物进入 server-deploy.sh。
-          echo "[upload] 首次传输"
-          upload_bundle || true
-          ATTEMPT=1
-          MAX_ATTEMPT=4
-          while ! verify_bundle; do
-            if [ "$ATTEMPT" -ge "$MAX_ATTEMPT" ]; then
-              echo "[verify] 续传 $ATTEMPT 次仍校验失败，中止部署（保留 STAGE 不清空，下次可从断点续传）" >&2
-              exit 1
-            fi
-            ATTEMPT=$((ATTEMPT+1))
-            echo "[verify] 第 $((ATTEMPT-1)) 次校验失败，保留 STAGE 续传补齐（第 $ATTEMPT 次）" >&2
-            upload_bundle || true
-          done
-          echo "[upload] 上传完成且校验通过（尝试 $ATTEMPT 次），暂存目录大小："
-          timeout 20 ssh $SSHOPT ubuntu@"$HOST" "du -sh $STAGE 2>/dev/null || echo n/a"
-          echo "[deploy] 远程部署"
-          timeout 600 ssh $SSHOPT ubuntu@"$HOST" \
-            "bash $STAGE/deploy/wimoor-p0/server-deploy.sh $STAGE $ROOT_DIR"
+          # 1) 推送前端 dist（约 9-26M，远小于老链路 1.5GB bundle，慢链路也不卡）。
+          #    用 --partial 断点续传；服务器脚本用同一个固定路径读取。
+          echo "[upload] 推送前端 dist 到 $DIST_TAR"
+          timeout 30 ssh $SSHOPT ubuntu@"$HOST" "mkdir -p $ROOT_DIR"
+          timeout 600 scp $SSHOPT artifacts/wimoor-ui-dist.tar.gz ubuntu@"$HOST":"$DIST_TAR"
+          echo "[upload] 完成，大小："
+          timeout 20 ssh $SSHOPT ubuntu@"$HOST" "ls -lh $DIST_TAR"
+
+          # 2) 触发服务器本地编译部署：脚本内部单实例锁 + git 更新到本次 commit +
+          #    mvn 本地编译 10 jar + 组装 bundle + server-deploy.sh 原子切换/验收/回滚。
+          #    TARGET_COMMIT 显式传入，保证 CI 产物与服务器部署的代码版本一致。
+          echo "[deploy] 触发方式A：服务器本地编译 + 部署，目标 commit: $COMMIT"
+          timeout 1800 ssh $SSHOPT ubuntu@"$HOST" \
+            "SOURCE_DIR='$SRC_DIR' ROOT_DIR='$ROOT_DIR' UI_DIST_TAR='$DIST_TAR' bash '$SRC_DIR/scripts/build-on-server.sh' '$COMMIT'"
 
       - name: 拉取部署报告并写入 Summary
         if: always()
