@@ -13,8 +13,8 @@ import com.aec.amazon.auth.service.IRunAmazonService;
 import com.aec.amazon.feed.pojo.entity.AmazonFeedStatus;
 import com.aec.amazon.feed.pojo.entity.AmzSubmitFeedQueue;
 import com.aec.amazon.feed.pojo.entity.Submitfeed;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 
  
 public interface ISubmitfeedService extends IRunAmazonService {

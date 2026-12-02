@@ -9,7 +9,7 @@ import com.github.miemiedev.mybatis.paginator.domain.PageBounds;
 import com.github.miemiedev.mybatis.paginator.domain.PageList;
 import com.aec.amazon.adv.common.service.IService;
 import com.aec.amazon.adv.sd.pojo.AmzAdvAdgroupsSD;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 
 public interface IAmzAdvAdgroupsSDService extends IService<AmzAdvAdgroupsSD>{

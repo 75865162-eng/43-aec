@@ -1,6 +1,6 @@
 package com.aec.finance.voucher.service.impl;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import com.aec.finance.api.AmazonClientOneFeignManager;
 import com.aec.finance.setting.domain.FinAccountingSubjects;
 import com.aec.finance.setting.service.IFinAccountingSubjectsService;

@@ -12,7 +12,7 @@ import com.aec.amazon.inboundV2.mapper.ShipInboundShipmentBoxMapper;
 import com.aec.amazon.inboundV2.mapper.ShipInboundShipmentV2Mapper;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipment;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipmentBox;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;

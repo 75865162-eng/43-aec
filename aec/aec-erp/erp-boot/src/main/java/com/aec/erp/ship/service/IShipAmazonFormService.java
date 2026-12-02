@@ -6,7 +6,7 @@ import java.util.Map;
 
 import com.itextpdf.text.Document;
 import com.itextpdf.text.pdf.PdfWriter;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.ship.pojo.dto.ShipAmazonShipmentDTO;
 import com.aec.erp.ship.pojo.dto.ShipInboundShipmenSummarytVo;
 import com.aec.erp.ship.pojo.dto.ShipInboundShipmentDTO;

@@ -1,4 +1,4 @@
-package com.aecob.common;
+package com.aec.common;
 
 import java.util.Date;
 
@@ -9,7 +9,7 @@ import com.auth0.jwt.exceptions.JWTDecodeException;
 import com.auth0.jwt.exceptions.SignatureVerificationException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import com.aecob.common.result.ResultCode;
+import com.aec.common.result.ResultCode;
 
 public class JWTUtil {
      public static final long TOKEN_EXPIRE_TIME = 7200 * 1000;

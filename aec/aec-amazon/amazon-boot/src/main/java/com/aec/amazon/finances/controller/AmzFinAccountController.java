@@ -14,7 +14,7 @@ import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.finances.service.IAmazonSettlementOpenService;
 import com.aec.amazon.finances.service.IAmzFinAccountService;
 import com.aec.amazon.finances.service.IAmzFinEmailService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

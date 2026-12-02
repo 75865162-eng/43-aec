@@ -2,9 +2,9 @@ package com.aec.gen.util;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
-import com.aecob.common.core.constant.GenConstants;
-import com.aecob.common.core.utils.DateUtils;
-import com.aecob.common.core.utils.StringUtils;
+import com.aec.common.core.constant.GenConstants;
+import com.aec.common.core.utils.DateUtils;
+import com.aec.common.core.utils.StringUtils;
 import com.aec.gen.domain.GenTable;
 import com.aec.gen.domain.GenTableColumn;
 import org.apache.velocity.VelocityContext;

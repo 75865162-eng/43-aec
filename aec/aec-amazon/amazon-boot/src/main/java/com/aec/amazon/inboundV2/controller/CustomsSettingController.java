@@ -3,9 +3,9 @@ package com.aec.amazon.inboundV2.controller;
 
 import com.aec.amazon.inboundV2.pojo.entity.ProductCustomsSetting;
 import com.aec.amazon.inboundV2.service.IProductCustomsSettingService;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;

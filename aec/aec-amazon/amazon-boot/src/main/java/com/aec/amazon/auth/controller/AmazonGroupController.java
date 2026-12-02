@@ -22,12 +22,12 @@ import com.aec.amazon.auth.pojo.entity.AmazonGroupInfo;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.auth.service.IAmazonGroupInfoService;
 import com.aec.amazon.auth.service.IAmazonGroupService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
-import com.aecob.common.user.UserType;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
+import com.aec.common.user.UserType;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

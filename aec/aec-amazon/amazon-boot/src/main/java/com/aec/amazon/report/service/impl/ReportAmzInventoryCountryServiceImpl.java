@@ -24,7 +24,7 @@ import com.aec.amazon.inventory.pojo.entity.AmzInventoryCountryReport;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.report.service.IAmzInventoryCountryReportService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import lombok.extern.slf4j.Slf4j;
  

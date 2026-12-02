@@ -18,7 +18,7 @@ import com.aec.amazon.adv.sp.dao.AmzAdvBiddingRulesMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvBiddingRules;
 import com.aec.amazon.adv.sp.service.IAmzAdvBiddingRulesService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import tk.mybatis.mapper.util.StringUtil;
 

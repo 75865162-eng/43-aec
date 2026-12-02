@@ -14,7 +14,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.aec.amazon.inbound.pojo.entity.AmzShipFulfillmentCenter;
 import com.aec.amazon.inbound.service.IAmzShipFulfillmentCenterService;
 import com.aec.amazon.profit.pojo.dto.ProfitSettingDTO;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

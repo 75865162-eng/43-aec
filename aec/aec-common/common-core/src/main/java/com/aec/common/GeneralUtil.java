@@ -1,4 +1,4 @@
-package com.aecob.common;
+package com.aec.common;
 
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;

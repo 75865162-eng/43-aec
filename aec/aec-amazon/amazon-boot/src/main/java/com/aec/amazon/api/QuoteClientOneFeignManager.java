@@ -1,6 +1,6 @@
 package com.aec.amazon.api;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.quote.api.QuoteClientOneFeign;
 import com.aec.quote.api.dto.QuoteDTO;
 import org.springframework.beans.factory.annotation.Autowired;

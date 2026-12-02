@@ -9,7 +9,7 @@ import com.itextpdf.text.Document;
 import com.itextpdf.text.pdf.PdfWriter;
 import com.aec.amazon.inboundV2.pojo.dto.ShipLabelDto;
 import com.aec.amazon.inboundV2.pojo.vo.ShipPlanVo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.ship.pojo.dto.QuotaInfoDTO;
 
 public interface IShipInboundPlanQuotaV2Service {

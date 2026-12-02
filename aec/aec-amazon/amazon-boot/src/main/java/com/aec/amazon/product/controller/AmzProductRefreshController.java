@@ -24,7 +24,7 @@ import com.amazon.spapi.model.productpricing.GetPricingResponse;
 import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.product.pojo.dto.ProductCatalogItemsDTO;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

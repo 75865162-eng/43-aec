@@ -1,4 +1,4 @@
-package com.aecob.common.service.util;
+package com.aec.common.service.util;
 
 import java.io.InputStream;
 import java.util.Map;
@@ -12,7 +12,7 @@ import com.aliyun.oss.OSS;
 import com.aliyun.oss.OSSClientBuilder;
 import com.aliyun.oss.OSSException;
 import com.aliyun.oss.model.OSSObject;
-import com.aecob.common.service.ObjectHandler;
+import com.aec.common.service.ObjectHandler;
 
 import cn.hutool.core.util.StrUtil;
 import lombok.Setter;

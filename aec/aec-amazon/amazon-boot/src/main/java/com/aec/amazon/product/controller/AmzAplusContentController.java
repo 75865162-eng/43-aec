@@ -1,7 +1,7 @@
 package com.aec.amazon.product.controller;
 
 import com.aec.amazon.product.service.IAmzAplusContentService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import io.seata.common.util.StringUtils;
 import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;

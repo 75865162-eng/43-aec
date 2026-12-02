@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.aecob.common.mapper.SerialNumMapper" >
-  <resultMap id="BaseResultMap" type="com.aecob.common.pojo.entity.SerialNum" >
+<mapper namespace="com.aec.common.mapper.SerialNumMapper" >
+  <resultMap id="BaseResultMap" type="com.aec.common.pojo.entity.SerialNum" >
     <result column="id" property="id" jdbcType="CHAR" />
     <result column="ftype" property="ftype" jdbcType="CHAR" />
     <result column="shopid" property="shopid" jdbcType="CHAR" />

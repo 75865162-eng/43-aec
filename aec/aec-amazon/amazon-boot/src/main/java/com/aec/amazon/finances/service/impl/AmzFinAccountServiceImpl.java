@@ -40,8 +40,8 @@ import com.aec.amazon.finances.service.IAmazonSettlementOpenService;
 import com.aec.amazon.finances.service.IAmzFinAccountService;
 import com.aec.amazon.util.AmzDateUtils;
 import com.aec.amazon.util.AmzUtil;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
 
 import cn.hutool.core.util.StrUtil;
 

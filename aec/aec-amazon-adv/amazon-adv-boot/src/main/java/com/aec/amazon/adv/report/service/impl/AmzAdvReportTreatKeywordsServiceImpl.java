@@ -18,7 +18,7 @@ import com.aec.amazon.adv.sp.dao.AmzAdvReportKeywordsMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportKeywords;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportKeywordsAttributed;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportKeywordsAttributedSame;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatKeywordsService")
 public class AmzAdvReportTreatKeywordsServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

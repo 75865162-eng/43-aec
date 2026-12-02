@@ -23,7 +23,7 @@ import com.aec.amazon.auth.mapper.AmazonSellerMarketMapper;
 import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.auth.pojo.entity.AmazonSellerMarket;
 import com.aec.amazon.auth.service.IAmazonSellerMarketService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 import cn.hutool.core.util.StrUtil;
 

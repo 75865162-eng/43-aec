@@ -35,7 +35,7 @@ import com.aec.amazon.report.pojo.entity.ReportRequestRecord;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.report.service.IReportAmzOrderInvoiceService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 @Service("reportAmzOrderInvoiceService")
 public class ReportAmzOrderInvoiceServiceImpl extends ReportServiceImpl implements IReportAmzOrderInvoiceService{

@@ -8,7 +8,7 @@ import com.aec.amazon.common.pojo.dto.SummaryMutilParameterQueryDTO;
 import com.aec.amazon.common.pojo.entity.SummaryData;
 import com.aec.amazon.common.pojo.vo.ChartLine;
 import com.aec.amazon.orders.pojo.vo.ProductSalesRankVo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 
 public interface ISummaryDataService  extends IService<SummaryData>{

@@ -1,4 +1,4 @@
-package com.aecob.common.mvc.config.feign;
+package com.aec.common.mvc.config.feign;
 
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;

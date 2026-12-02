@@ -2,8 +2,8 @@ package com.aec.amazon.api;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.aec.amazon.product.pojo.dto.PlanDTO;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 import com.aec.erp.api.ErpClientOneFeign;
 import com.aec.erp.inventory.pojo.dto.InventoryParameter;
 import com.aec.erp.ship.pojo.dto.QuotaInfoDTO;

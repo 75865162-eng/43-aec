@@ -1,4 +1,4 @@
-package com.aecob.common.mybatis;
+package com.aec.common.mybatis;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;

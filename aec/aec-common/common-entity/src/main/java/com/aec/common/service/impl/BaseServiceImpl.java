@@ -1,4 +1,4 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;

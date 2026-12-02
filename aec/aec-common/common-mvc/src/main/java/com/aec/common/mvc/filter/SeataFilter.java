@@ -1,4 +1,4 @@
-package com.aecob.common.mvc.filter;
+package com.aec.common.mvc.filter;
 
 import java.io.IOException;
 

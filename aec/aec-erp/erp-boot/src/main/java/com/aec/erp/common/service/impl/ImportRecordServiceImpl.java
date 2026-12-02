@@ -10,11 +10,11 @@ import org.apache.commons.collections4.map.HashedMap;
 import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.pojo.entity.Picture;
-import com.aecob.common.service.IPictureService;
-import com.aecob.common.service.impl.StorageService;
-import com.aecob.common.service.impl.PictureServiceImpl;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.pojo.entity.Picture;
+import com.aec.common.service.IPictureService;
+import com.aec.common.service.impl.StorageService;
+import com.aec.common.service.impl.PictureServiceImpl;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.common.mapper.ImportRecordMapper;
 import com.aec.erp.common.pojo.entity.ImportRecord;
 import com.aec.erp.common.service.IImportRecordService;

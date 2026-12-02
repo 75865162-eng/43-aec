@@ -1,4 +1,4 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 import java.lang.reflect.Method;
 import java.util.Date;
@@ -15,10 +15,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-import com.aecob.common.pojo.entity.OperationLog;
-import com.aecob.common.service.IOperationLogService;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.pojo.entity.OperationLog;
+import com.aec.common.service.IOperationLogService;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.util.SpringUtil;    
     
 /**  
@@ -40,7 +40,7 @@ public  class SystemLogAspect {
     //Controller层切点    
 
      
-     @Pointcut("@annotation(com.aecob.common.service.impl.SystemControllerLog)")
+     @Pointcut("@annotation(com.aec.common.service.impl.SystemControllerLog)")
      public  void controllerAspect() {    }    
     
     /**  

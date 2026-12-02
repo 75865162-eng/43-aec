@@ -8,7 +8,7 @@ import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 
 import com.github.miemiedev.mybatis.paginator.domain.PageBounds;
 import com.github.miemiedev.mybatis.paginator.domain.PageList;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzAdvReportService{
 	

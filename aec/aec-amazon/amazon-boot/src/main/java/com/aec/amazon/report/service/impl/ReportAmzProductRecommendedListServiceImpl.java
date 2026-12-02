@@ -25,7 +25,7 @@ import com.aec.amazon.report.mapper.ProductRecommendedMapper;
 import com.aec.amazon.report.pojo.entity.ProductRecommended;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.report.service.IReportAmzProductRecommendedListService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
 

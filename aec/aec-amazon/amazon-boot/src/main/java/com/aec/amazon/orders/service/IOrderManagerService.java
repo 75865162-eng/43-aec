@@ -17,7 +17,7 @@ import com.aec.amazon.orders.pojo.vo.AmazonOrdersDetailVo;
 import com.aec.amazon.orders.pojo.vo.AmazonOrdersShipVo;
 import com.aec.amazon.orders.pojo.vo.AmazonOrdersVo;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IOrderManagerService{
 

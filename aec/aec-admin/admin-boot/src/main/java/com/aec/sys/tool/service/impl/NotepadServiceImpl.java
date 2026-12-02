@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import com.aec.sys.tool.pojo.dto.SysNotepadQueryDTO;
 import com.aec.sys.tool.pojo.entity.Notepad;
 import com.aec.sys.tool.service.INotepadService;

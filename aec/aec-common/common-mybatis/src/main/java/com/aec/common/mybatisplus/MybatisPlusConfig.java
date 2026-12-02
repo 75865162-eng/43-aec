@@ -1,4 +1,4 @@
-package com.aecob.common.mybatisplus;
+package com.aec.common.mybatisplus;
 
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.TypeHandlerRegistry;

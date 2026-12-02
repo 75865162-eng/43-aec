@@ -12,7 +12,7 @@ import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.StringWriter;
 import java.text.SimpleDateFormat;
-import com.aecob.common.ThreadSafeSimpleDateFormat;
+import com.aec.common.ThreadSafeSimpleDateFormat;
 import java.util.Date;
 import java.util.UUID;
 

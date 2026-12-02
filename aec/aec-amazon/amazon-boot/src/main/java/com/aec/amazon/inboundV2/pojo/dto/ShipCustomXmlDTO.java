@@ -3,7 +3,7 @@ package com.aec.amazon.inboundV2.pojo.dto;
 import com.aec.amazon.inboundV2.XmlPojo.CustomsDeclaration;
 import com.aec.amazon.inboundV2.XmlPojo.InventoryData;
 import com.aec.amazon.inboundV2.XmlPojo.OrderData;
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

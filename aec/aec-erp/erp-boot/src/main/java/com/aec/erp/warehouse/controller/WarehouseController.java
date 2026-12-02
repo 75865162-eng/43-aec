@@ -22,12 +22,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.ISerialNumService;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.service.ISerialNumService;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.warehouse.pojo.dto.WarehouseDTO;
 import com.aec.erp.warehouse.pojo.entity.Warehouse;
 import com.aec.erp.warehouse.service.IWarehouseService;

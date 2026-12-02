@@ -20,10 +20,10 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.aec.amazon.orders.pojo.dto.AmazonOrdersReturnDTO;
 import com.aec.amazon.orders.pojo.vo.AmazonOrdersReturnVo;
 import com.aec.amazon.orders.service.IOrderReturnService;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
-import com.aecob.common.user.UserLimitDataType;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
+import com.aec.common.user.UserLimitDataType;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

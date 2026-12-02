@@ -5,7 +5,7 @@ import com.aec.amazon.inboundV2.pojo.dto.BoxAnalysisDTO;
 import com.aec.amazon.inboundV2.pojo.dto.BoxInfo;
 import com.aec.amazon.inboundV2.pojo.dto.SKUItemDTO;
 import com.aec.amazon.inboundV2.service.IShipInboundBoxAnalysisService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

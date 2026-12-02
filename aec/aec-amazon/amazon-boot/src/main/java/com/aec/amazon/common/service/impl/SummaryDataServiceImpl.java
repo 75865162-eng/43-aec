@@ -20,8 +20,8 @@ import com.aec.amazon.orders.mapper.SummaryAllMapper;
 import com.aec.amazon.orders.pojo.entity.OrdersSummary;
 import com.aec.amazon.orders.pojo.vo.ProductSalesRankVo;
 import com.aec.amazon.util.ChartPoint;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

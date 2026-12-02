@@ -1,7 +1,7 @@
 package com.aec.manager.pojo.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.pojo.entity.BaseEntity;
+import com.aec.common.pojo.entity.BaseEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

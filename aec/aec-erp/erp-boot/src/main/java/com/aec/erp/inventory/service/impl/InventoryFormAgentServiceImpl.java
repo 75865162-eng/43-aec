@@ -3,14 +3,14 @@ package com.aec.erp.inventory.service.impl;
  
 import java.util.List;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.inventory.pojo.entity.Inventory;
 import com.aec.erp.material.service.IAssemblyFormService;
 import com.aec.erp.purchase.service.IPurchaseFormReceiveService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import com.aec.erp.common.pojo.entity.Operate;
 import com.aec.erp.common.pojo.entity.Status;
 import com.aec.erp.inventory.pojo.entity.InventoryParameter;

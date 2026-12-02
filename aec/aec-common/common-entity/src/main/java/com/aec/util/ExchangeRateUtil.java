@@ -5,8 +5,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.client.RestTemplate;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.extra.spring.SpringUtil;
 

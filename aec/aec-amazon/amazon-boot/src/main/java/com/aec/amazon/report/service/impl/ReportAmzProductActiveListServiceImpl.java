@@ -26,7 +26,7 @@ import com.aec.amazon.report.mapper.AmzProductActiveMapper;
 import com.aec.amazon.report.pojo.entity.AmzProductActive;
 import com.aec.amazon.report.pojo.entity.AmzProductActiveDayNum;
 import com.aec.amazon.report.pojo.entity.ReportType;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
  

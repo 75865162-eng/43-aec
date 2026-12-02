@@ -13,7 +13,7 @@ import com.aec.amazon.adv.common.pojo.AmzAdvProfile;
 import com.aec.amazon.adv.common.service.IService;
 import com.aec.amazon.adv.controller.pojo.dto.QueryForList;
 import com.aec.amazon.adv.sb.pojo.AmzAdvCampaignsHsa;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import tk.mybatis.mapper.entity.Example;
 

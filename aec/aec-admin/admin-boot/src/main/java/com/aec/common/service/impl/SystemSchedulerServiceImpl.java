@@ -1,4 +1,4 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 
 import java.util.ArrayList;
@@ -23,10 +23,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.aecob.common.mapper.QuartzTaskMapper;
-import com.aecob.common.pojo.entity.QuartzJobsVO;
-import com.aecob.common.pojo.entity.QuartzTask;
-import com.aecob.common.service.SystemSchedulerService;
+import com.aec.common.mapper.QuartzTaskMapper;
+import com.aec.common.pojo.entity.QuartzJobsVO;
+import com.aec.common.pojo.entity.QuartzTask;
+import com.aec.common.service.SystemSchedulerService;
 
 import cn.hutool.core.util.StrUtil;
 

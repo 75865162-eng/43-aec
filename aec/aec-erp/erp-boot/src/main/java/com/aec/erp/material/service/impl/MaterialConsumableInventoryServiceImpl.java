@@ -1,7 +1,7 @@
 package com.aec.erp.material.service.impl;
 
 import com.aec.erp.material.pojo.entity.MaterialConsumableInventory;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.mapper.MaterialConsumableInventoryMapper;
 import com.aec.erp.material.service.IMaterialConsumableInventoryService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;

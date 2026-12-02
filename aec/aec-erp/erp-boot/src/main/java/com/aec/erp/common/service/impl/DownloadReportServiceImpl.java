@@ -1,8 +1,8 @@
 package com.aec.erp.common.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.common.mapper.DownloadReportMapper;
 import com.aec.erp.common.pojo.entity.DownloadReport;
 import com.aec.erp.common.service.IDownloadReportService;

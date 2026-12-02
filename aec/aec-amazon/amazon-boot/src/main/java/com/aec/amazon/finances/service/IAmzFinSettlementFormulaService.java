@@ -4,7 +4,7 @@ import java.util.Map;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.finances.pojo.entity.AmzFinSettlementFormula;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzFinSettlementFormulaService  extends IService<AmzFinSettlementFormula>{
 	public Map<String,Object> getAmzFinSettlementFormulaConvert(String shopid);

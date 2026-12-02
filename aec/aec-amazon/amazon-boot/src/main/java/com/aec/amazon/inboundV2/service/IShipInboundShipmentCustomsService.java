@@ -2,7 +2,7 @@ package com.aec.amazon.inboundV2.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipmentCustoms;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 

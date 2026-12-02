@@ -1,7 +1,7 @@
 package com.aec.erp.warehouse.pojo.dto;
 
 
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

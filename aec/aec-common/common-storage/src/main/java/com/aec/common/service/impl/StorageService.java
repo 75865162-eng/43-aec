@@ -1,4 +1,4 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -8,14 +8,14 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
-import com.aecob.common.pojo.entity.StorageType;
-import com.aecob.common.service.ObjectHandler;
+import com.aec.common.pojo.entity.StorageType;
+import com.aec.common.service.ObjectHandler;
 import org.springframework.stereotype.Component;
 
-import com.aecob.common.service.util.FTPServerUtil;
-import com.aecob.common.service.util.LocalDiskApiUtil;
-import com.aecob.common.service.util.MinIOApiUtil;
-import com.aecob.common.service.util.OSSApiUtil;
+import com.aec.common.service.util.FTPServerUtil;
+import com.aec.common.service.util.LocalDiskApiUtil;
+import com.aec.common.service.util.MinIOApiUtil;
+import com.aec.common.service.util.OSSApiUtil;
 
 @Component
 public class StorageService {

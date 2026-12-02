@@ -7,7 +7,7 @@ import com.aec.amazon.orders.mapper.AmzOrderReturnsMapper;
 import com.aec.amazon.orders.pojo.entity.AmzOrderReturns;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.util.EmojiFilterUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

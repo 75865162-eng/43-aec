@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.aecob.common.pojo.entity.BaseEntity;
+import com.aec.common.pojo.entity.BaseEntity;
 import com.aec.erp.assembly.pojo.vo.AssemblyVO;
 import com.aec.erp.warehouse.pojo.vo.WarehouseShelfInventoryOptRecordVo;
 import com.aec.erp.warehouse.pojo.vo.WarehouseShelfInventoryVo;

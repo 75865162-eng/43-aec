@@ -5,7 +5,7 @@ import com.aec.amazon.product.pojo.entity.ProductInOpt;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
 import com.aec.amazon.product.pojo.entity.ProductPrice;
 import com.aec.amazon.product.pojo.vo.ProductPriceVo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import java.io.InputStream;
 import java.io.Serializable;

@@ -1,8 +1,8 @@
 package com.aec.finance.setting.controller;
 
-import com.aecob.common.core.utils.poi.ExcelUtil;
-import com.aecob.common.core.web.controller.BaseController;
-import com.aecob.common.core.web.domain.Result;
+import com.aec.common.core.utils.poi.ExcelUtil;
+import com.aec.common.core.web.controller.BaseController;
+import com.aec.common.core.web.domain.Result;
 import com.aec.finance.api.RemoteERPService;
 import com.aec.finance.setting.domain.FinAccountingSubjects;
 import com.aec.finance.setting.domain.FinMappingErpAccount;
@@ -117,7 +117,7 @@ public class FinMappingErpAccountController extends BaseController
         }
 
         // 获取费用类型列表（通过feign）
-        com.aecob.common.result.Result<List<Map<String, Object>>> projectResult = remoteERPService.getProject();
+        com.aec.common.result.Result<List<Map<String, Object>>> projectResult = remoteERPService.getProject();
         Map<String, String> projectMap = new HashMap<>();
         if (projectResult.getData() != null) {
             for (Map<String, Object> item : projectResult.getData()) {

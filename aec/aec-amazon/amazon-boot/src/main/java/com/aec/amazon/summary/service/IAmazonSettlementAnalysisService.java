@@ -2,7 +2,7 @@ package com.aec.amazon.summary.service;
 
 import com.aec.amazon.finances.pojo.dto.FinDataMonthDTO;
 import com.aec.amazon.finances.pojo.entity.AmzSettlementAccReport;
-import com.aecob.common.mvc.ProgressHelper;
+import com.aec.common.mvc.ProgressHelper;
 
 import java.util.List;
 import java.util.Map;

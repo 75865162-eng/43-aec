@@ -30,7 +30,7 @@ import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipment;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipmentBox;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipmentBoxItem;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipmentItem;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
  
  
 

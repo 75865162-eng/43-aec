@@ -1,7 +1,7 @@
 package com.aec.amazon.finances.service;
 
 import com.aec.amazon.finances.pojo.entity.AmzFinUserItemData;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import java.io.InputStream;
 import java.util.List;

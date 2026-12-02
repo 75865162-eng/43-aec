@@ -11,7 +11,7 @@ import com.aec.amazon.adv.sd.pojo.AmzAdvCampaignsSD;
 import com.aec.amazon.adv.sp.dao.AmzAdvCampaignsMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvCampaigns;
 import com.aec.amazon.adv.utils.CompareBean;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

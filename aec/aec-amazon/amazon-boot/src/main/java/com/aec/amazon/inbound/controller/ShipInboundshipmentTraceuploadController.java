@@ -29,10 +29,10 @@ import com.aec.amazon.api.AdminClientOneFeignManager;
 import com.aec.amazon.inbound.pojo.dto.ShipInboundshipmentTraceuploadDTO;
 import com.aec.amazon.inbound.pojo.entity.ShipInboundshipmentTraceupload;
 import com.aec.amazon.inbound.service.IShipInboundshipmentTraceuploadService;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

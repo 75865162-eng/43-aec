@@ -1,7 +1,7 @@
 package com.aec.manager.pojo.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.pojo.entity.BaseEntity;
+import com.aec.common.pojo.entity.BaseEntity;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

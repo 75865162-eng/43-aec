@@ -2,7 +2,7 @@ package com.aec.erp.order.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.order.pojo.dto.PresaleListDTO;
 import com.aec.erp.order.pojo.entity.OrderSkuPresale;
 import org.apache.poi.ss.usermodel.Sheet;

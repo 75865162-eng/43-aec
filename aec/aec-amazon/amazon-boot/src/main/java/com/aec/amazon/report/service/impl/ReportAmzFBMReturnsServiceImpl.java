@@ -14,7 +14,7 @@ import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.orders.mapper.AmzOrderFBMReturnsMapper;
 import com.aec.amazon.orders.pojo.entity.AmzOrderFBMReturns;
 import com.aec.amazon.report.pojo.entity.ReportType;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
  

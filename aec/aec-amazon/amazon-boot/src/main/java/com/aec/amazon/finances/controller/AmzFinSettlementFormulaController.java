@@ -3,10 +3,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.aec.amazon.finances.service.IAmzFinSettlementFormulaService;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;
 

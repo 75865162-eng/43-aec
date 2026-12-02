@@ -1,6 +1,6 @@
 package com.aec.finance.voucher.domain;
 
-import com.aecob.common.core.web.domain.BaseEntity;
+import com.aec.common.core.web.domain.BaseEntity;
 
 /**
  * 凭证模版分录辅助核算对象 fin_voucher_template_entries_auxiliary

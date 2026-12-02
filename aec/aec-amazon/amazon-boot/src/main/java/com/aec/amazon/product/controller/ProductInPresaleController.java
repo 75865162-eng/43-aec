@@ -12,7 +12,7 @@ import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.aecob.common.service.impl.SystemControllerLog;
+import com.aec.common.service.impl.SystemControllerLog;
 import org.apache.poi.EncryptedDocumentException;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.DataValidation;
@@ -44,11 +44,11 @@ import com.aec.amazon.product.pojo.dto.ProductPresaleListDTO;
 import com.aec.amazon.product.pojo.entity.ProductInPresale;
 import com.aec.amazon.product.service.IAmzProductSalesPlanService;
 import com.aec.amazon.product.service.IProductInPresaleService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
-import com.aecob.common.user.UserLimitDataType;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
+import com.aec.common.user.UserLimitDataType;
 
 import lombok.RequiredArgsConstructor;
 

@@ -1,8 +1,8 @@
-package com.aecob.common.service.util;
+package com.aec.common.service.util;
 
 import cn.hutool.core.util.StrUtil;
 import com.aliyun.oss.OSSException;
-import com.aecob.common.service.ObjectHandler;
+import com.aec.common.service.ObjectHandler;
 import io.minio.*;
 import io.minio.errors.*;
 import lombok.Setter;

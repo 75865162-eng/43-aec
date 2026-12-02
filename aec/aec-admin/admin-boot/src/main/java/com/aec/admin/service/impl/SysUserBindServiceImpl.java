@@ -14,7 +14,7 @@ import com.aec.admin.pojo.entity.SysUserBind;
 import com.aec.admin.pojo.entity.SysUserWechatMP;
 import com.aec.admin.service.ISysUserBindService;
 import com.aec.admin.service.ISysUserWechatMPService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 import cn.hutool.core.util.StrUtil;
 

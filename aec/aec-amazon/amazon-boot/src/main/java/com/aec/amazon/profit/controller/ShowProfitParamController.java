@@ -46,10 +46,10 @@ import com.aec.amazon.profit.service.IProfitParameterService;
 import com.aec.amazon.profit.service.IProfitService;
 import com.aec.amazon.profit.service.IReferralFeeService;
 import com.aec.amazon.profit.service.impl.ProfitServiceImpl;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

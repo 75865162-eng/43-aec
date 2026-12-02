@@ -1,6 +1,6 @@
 package com.aec.amazon.common.service;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 import java.math.BigDecimal;
 import java.util.Date;

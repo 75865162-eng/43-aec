@@ -20,9 +20,9 @@ import com.aec.amazon.adv.common.service.IAmzAdvAuthService;
 import com.aec.amazon.adv.controller.pojo.dto.QueryForList;
 import com.aec.amazon.adv.sb.service.IAmzAdvAdsHsaService;
 import com.aec.amazon.adv.sp.service.IAmzAdvCampaignService;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

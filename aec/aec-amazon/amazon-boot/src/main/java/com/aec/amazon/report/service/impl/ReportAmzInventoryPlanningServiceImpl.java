@@ -7,7 +7,7 @@ import com.aec.amazon.auth.pojo.entity.Marketplace;
 import com.aec.amazon.inventory.mapper.AmzInventoryPlanningMapper;
 import com.aec.amazon.inventory.pojo.entity.AmzInventoryPlanning;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

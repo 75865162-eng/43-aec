@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.aec.amazon.product.service.IProductRankService;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
 
 import io.swagger.annotations.Api;
  

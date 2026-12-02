@@ -22,7 +22,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.erp.inventory.mapper.InventoryMonthSummaryMapper;
 import com.aec.erp.inventory.pojo.entity.InventoryMonthSummary;
 import com.aec.erp.inventory.service.IInventoryMonthSummaryService;

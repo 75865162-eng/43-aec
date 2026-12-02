@@ -23,7 +23,7 @@ import com.aec.amazon.product.service.IProductInfoService;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.report.pojo.vo.PerformanceVo;
 import com.aec.amazon.report.service.IReportAmzPerformanceService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
 

@@ -3,7 +3,7 @@ package com.aec.amazon.adv.sb.service;
 import java.math.BigInteger;
 
 import com.alibaba.fastjson.JSONObject;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzAdvRecommendationsHsaService{
 	public String amzKeywordRecommendations(UserInfo user, BigInteger profileId, JSONObject param );

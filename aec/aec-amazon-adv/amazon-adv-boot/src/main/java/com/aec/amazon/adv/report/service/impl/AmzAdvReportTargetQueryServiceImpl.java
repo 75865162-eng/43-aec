@@ -19,7 +19,7 @@ import com.aec.amazon.adv.sp.dao.AmzAdvReportTargetQueryMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportTargetQuery;
 import com.aec.amazon.adv.utils.AdvUtils;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 @Service("amzAdvReportTargetQueryService")
 public class AmzAdvReportTargetQueryServiceImpl extends BaseService<AmzAdvReportTargetQuery> implements IAmzAdvReportTargetQueryService{

@@ -1,4 +1,4 @@
-package com.aecob.common.mvc;
+package com.aec.common.mvc;
 
 import java.io.IOException;
 import java.util.List;
@@ -15,7 +15,7 @@ import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.ser.ContextualSerializer;
 import com.fasterxml.jackson.databind.ser.std.StdSerializer;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;

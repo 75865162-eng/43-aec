@@ -6,7 +6,7 @@ import java.util.Map;
 
 import com.alibaba.fastjson.JSONObject;
 import com.aec.amazon.adv.common.pojo.AmzAdvAssets;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzAdvAssetsService extends IService<AmzAdvAssets>{
 	

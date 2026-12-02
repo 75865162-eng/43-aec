@@ -1,4 +1,4 @@
-package com.aecob.common.mvc;
+package com.aec.common.mvc;
 
 import java.util.concurrent.CompletionException;
 import java.util.regex.Matcher;
@@ -20,8 +20,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.NoHandlerFoundException;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.aecob.common.result.Result;
-import com.aecob.common.result.ResultCode;
+import com.aec.common.result.Result;
+import com.aec.common.result.ResultCode;
 
 import cn.hutool.core.exceptions.ValidateException;
 import cn.hutool.json.JSONObject;

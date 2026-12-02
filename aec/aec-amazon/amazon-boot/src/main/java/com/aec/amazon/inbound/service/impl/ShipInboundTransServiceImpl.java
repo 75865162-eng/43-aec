@@ -26,7 +26,7 @@ import com.aec.amazon.auth.service.IMarketplaceService;
 import com.aec.amazon.inbound.mapper.ShipInboundTransMapper;
 import com.aec.amazon.inbound.pojo.entity.ShipInboundTrans;
 import com.aec.amazon.inbound.service.IShipInboundTransService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
  
 
 @Service("shipInboundTransService")

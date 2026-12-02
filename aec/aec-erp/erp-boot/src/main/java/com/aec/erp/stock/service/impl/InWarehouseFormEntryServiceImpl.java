@@ -6,7 +6,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.FileUpload;
+import com.aec.common.mvc.FileUpload;
 import com.aec.erp.stock.mapper.InWarehouseFormEntryMapper;
 import com.aec.erp.stock.pojo.entity.InWarehouseFormEntry;
 import com.aec.erp.stock.service.IInWarehouseFormEntryService;

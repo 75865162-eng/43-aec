@@ -1,4 +1,4 @@
-package com.aecob.common.result;
+package com.aec.common.result;
 
 /**
  * 返回状态码

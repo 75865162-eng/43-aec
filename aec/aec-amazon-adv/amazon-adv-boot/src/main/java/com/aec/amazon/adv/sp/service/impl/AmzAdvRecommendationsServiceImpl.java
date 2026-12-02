@@ -15,8 +15,8 @@ import com.aec.amazon.adv.common.pojo.AmzAdvProfile;
 import com.aec.amazon.adv.common.service.ApiBuildService;
 import com.aec.amazon.adv.common.service.IAmzAdvAuthService;
 import com.aec.amazon.adv.sp.service.IAmzAdvRecommendationsService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 
 import tk.mybatis.mapper.util.StringUtil;
 @Service("amzAdvRecommendationsService")

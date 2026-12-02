@@ -1,7 +1,7 @@
 package com.aec.erp.common.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.common.pojo.entity.DownloadReport;
 
 public interface IDownloadReportService  extends IService<DownloadReport> {

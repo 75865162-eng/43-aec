@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.FileUpload;
+import com.aec.common.mvc.FileUpload;
 import com.aec.erp.stock.mapper.DispatchFormEntryMapper;
 import com.aec.erp.stock.pojo.entity.DispatchFormEntry;
 import com.aec.erp.stock.service.IDispatchFormEntryService;

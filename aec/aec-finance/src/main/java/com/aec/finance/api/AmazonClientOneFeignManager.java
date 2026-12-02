@@ -1,6 +1,6 @@
 package com.aec.finance.api;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

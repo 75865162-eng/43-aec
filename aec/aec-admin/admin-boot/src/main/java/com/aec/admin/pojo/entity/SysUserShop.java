@@ -11,7 +11,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @EqualsAndHashCode(callSuper = true)
 @TableName("t_user_shop")
-public class SysUserShop extends com.aecob.common.pojo.entity.BaseEntity {
+public class SysUserShop extends com.aec.common.pojo.entity.BaseEntity {
 	private static final long serialVersionUID = 8619486384248070391L;
 	@TableField(value= "user_id")
 	private String userId;

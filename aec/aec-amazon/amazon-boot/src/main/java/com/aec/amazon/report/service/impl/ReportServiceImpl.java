@@ -20,7 +20,7 @@ import com.aec.amazon.report.service.IReportRequestRecordService;
 import com.aec.amazon.report.service.IReportRequestTypeService;
 import com.aec.amazon.report.service.IReportService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import okhttp3.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

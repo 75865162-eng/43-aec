@@ -1,7 +1,7 @@
 package com.aec.sys.tool.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.sys.tool.pojo.entity.SysTemplateFile;
 
 import javax.servlet.ServletOutputStream;

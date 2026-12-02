@@ -23,7 +23,7 @@ import com.aec.amazon.report.pojo.entity.ReportRequestRecord;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.summary.service.IAmazonSettlementAnalysisService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.util.UUIDUtil;
 import okhttp3.*;
 import org.springframework.stereotype.Service;

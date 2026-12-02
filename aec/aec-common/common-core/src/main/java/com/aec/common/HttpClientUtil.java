@@ -1,4 +1,4 @@
-package com.aecob.common;
+package com.aec.common;
 
 import java.io.BufferedReader;
 import java.io.File;

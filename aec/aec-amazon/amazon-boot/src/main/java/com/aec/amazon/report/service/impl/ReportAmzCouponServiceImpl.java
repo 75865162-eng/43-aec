@@ -10,7 +10,7 @@ import com.aec.amazon.performance.mapper.AmzCouponPerformanceReportMapper;
 import com.aec.amazon.performance.pojo.entity.AmzCouponAsin;
 import com.aec.amazon.performance.pojo.entity.AmzCouponPerformanceReport;
 import com.aec.amazon.util.EmojiFilterUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

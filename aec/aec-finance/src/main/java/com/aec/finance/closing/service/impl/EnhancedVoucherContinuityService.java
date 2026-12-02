@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static com.aecob.common.GeneralUtil.formatDate;
+import static com.aec.common.GeneralUtil.formatDate;
 
 @Service
 @Slf4j

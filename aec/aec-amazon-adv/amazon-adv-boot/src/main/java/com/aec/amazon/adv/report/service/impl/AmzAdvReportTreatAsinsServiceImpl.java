@@ -16,7 +16,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvRequest;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
 import com.aec.amazon.adv.sp.dao.AmzAdvReportAsinsMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportAsins;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatAsinsService")
 public class AmzAdvReportTreatAsinsServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

@@ -5,7 +5,7 @@ import java.math.BigInteger;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.aec.amazon.adv.common.pojo.AmzAdvProfile;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 /**
  * 对应API文档 Product Targeting
  * @author admin

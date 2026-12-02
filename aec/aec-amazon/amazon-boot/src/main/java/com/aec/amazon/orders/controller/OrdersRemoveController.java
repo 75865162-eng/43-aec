@@ -15,10 +15,10 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.aec.amazon.orders.pojo.dto.AmazonOrdersRemoveDTO;
 import com.aec.amazon.orders.pojo.vo.AmazonOrdersRemoveVo;
 import com.aec.amazon.orders.service.IAmzOrderRemovesService;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
-import com.aecob.common.user.UserLimitDataType;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
+import com.aec.common.user.UserLimitDataType;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

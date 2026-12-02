@@ -1,7 +1,7 @@
 package com.aec.amazon.common.service.impl;
 
 import com.aec.amazon.common.pojo.entity.ExchangeRate;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

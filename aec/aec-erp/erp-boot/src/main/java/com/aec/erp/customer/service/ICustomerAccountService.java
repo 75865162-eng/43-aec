@@ -6,7 +6,7 @@ import java.util.Map;
 import org.apache.poi.ss.usermodel.Sheet;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.customer.pojo.entity.CustomerAccount;
 
 public interface ICustomerAccountService extends IService<CustomerAccount> {

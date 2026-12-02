@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.product.pojo.entity.ProductInfoStatusDefine;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IProductInfoStatusService extends IService<ProductInfoStatusDefine>{
 

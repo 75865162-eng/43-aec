@@ -6,7 +6,7 @@ import java.util.Map;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.purchase.pojo.dto.FinanceFormPayMethDTO;
 import com.aec.erp.purchase.pojo.dto.ManualPaymentSaveDTO;
 import com.aec.erp.purchase.pojo.dto.PaymentSaveDTO;

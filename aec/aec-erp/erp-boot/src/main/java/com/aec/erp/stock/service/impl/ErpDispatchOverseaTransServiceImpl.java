@@ -2,7 +2,7 @@ package com.aec.erp.stock.service.impl;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.erp.stock.pojo.entity.ErpDispatchOverseaTrans;
 import com.aec.erp.stock.mapper.ErpDispatchOverseaTransMapper;
 import com.aec.erp.stock.service.IErpDispatchOverseaTransService;

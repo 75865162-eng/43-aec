@@ -6,7 +6,7 @@ import com.aec.amazon.inbound.pojo.entity.ShipAddress;
 import com.aec.amazon.inbound.pojo.entity.ShipAddressTo;
 import com.aec.amazon.inboundV2.service.IShipCustomsService;
 import com.aec.amazon.product.service.IProductInfoService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.*;

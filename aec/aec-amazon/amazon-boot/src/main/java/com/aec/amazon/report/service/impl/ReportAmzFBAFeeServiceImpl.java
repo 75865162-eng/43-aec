@@ -20,7 +20,7 @@ import com.aec.amazon.auth.service.IMarketplaceService;
 import com.aec.amazon.finances.pojo.entity.FBAEstimatedFee;
 import com.aec.amazon.finances.service.IFBAEstimatedFeeService;
 import com.aec.amazon.report.pojo.entity.ReportType;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
  
 

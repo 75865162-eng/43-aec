@@ -10,7 +10,7 @@ import java.util.Map;
 
 import org.apache.commons.collections4.map.HashedMap;
 
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 
 public class ChartPoint {

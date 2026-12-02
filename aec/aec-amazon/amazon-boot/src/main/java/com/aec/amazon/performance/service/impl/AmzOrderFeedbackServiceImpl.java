@@ -11,7 +11,7 @@ import com.aec.amazon.performance.pojo.entity.AmzCouponAsin;
 import com.aec.amazon.performance.pojo.entity.AmzOrderFeedback;
 import com.aec.amazon.performance.service.IAmzOrderFeedbackService;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
-import com.aecob.common.pojo.entity.Picture;
+import com.aec.common.pojo.entity.Picture;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

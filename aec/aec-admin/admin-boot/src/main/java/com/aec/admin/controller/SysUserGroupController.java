@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.aec.admin.pojo.entity.SysUserGroup;
 import com.aec.admin.service.ISysUserGroupService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;

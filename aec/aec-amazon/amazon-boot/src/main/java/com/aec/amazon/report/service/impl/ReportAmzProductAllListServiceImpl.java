@@ -23,7 +23,7 @@ import com.aec.amazon.product.mapper.ProductInfoMapper;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
 import com.aec.amazon.product.service.IProductInfoService;
 import com.aec.amazon.report.pojo.entity.ReportType;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
  

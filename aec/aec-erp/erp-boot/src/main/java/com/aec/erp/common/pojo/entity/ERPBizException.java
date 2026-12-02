@@ -1,7 +1,7 @@
 package com.aec.erp.common.pojo.entity;
 
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.IResultCode;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.IResultCode;
 
 public class ERPBizException extends BizException{
 

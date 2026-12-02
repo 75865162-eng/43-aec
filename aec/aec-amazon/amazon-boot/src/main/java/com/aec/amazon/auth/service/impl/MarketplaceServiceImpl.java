@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.aec.amazon.auth.mapper.MarketplaceMapper;
 import com.aec.amazon.auth.pojo.entity.Marketplace;
 import com.aec.amazon.auth.service.IMarketplaceService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;

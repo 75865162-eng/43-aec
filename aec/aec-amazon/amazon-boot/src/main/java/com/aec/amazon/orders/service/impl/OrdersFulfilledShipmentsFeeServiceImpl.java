@@ -8,7 +8,7 @@ import com.aec.amazon.orders.service.IOrdersFulfilledShipmentsFeeService;
 import com.aec.amazon.profit.pojo.entity.ProfitConfig;
 import com.aec.amazon.profit.pojo.entity.ProfitConfigCountry;
 import com.aec.amazon.profit.service.IProfitCfgService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.auth.pojo.entity.AmazonGroup;
 import com.aec.amazon.auth.pojo.entity.Marketplace;

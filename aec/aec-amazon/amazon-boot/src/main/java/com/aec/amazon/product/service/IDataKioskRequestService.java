@@ -3,7 +3,7 @@ package com.aec.amazon.product.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.auth.service.IRunAmazonService;
 import com.aec.amazon.product.pojo.entity.DataKioskRequest;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 /**
 * @author liufei

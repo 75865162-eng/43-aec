@@ -1,6 +1,6 @@
 package com.aec.admin.common.exception;
  
-import com.aecob.common.result.IResultCode;
+import com.aec.common.result.IResultCode;
 
 import lombok.Getter;
 

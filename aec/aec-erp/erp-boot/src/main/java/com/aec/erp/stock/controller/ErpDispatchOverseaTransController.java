@@ -14,7 +14,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.erp.stock.pojo.dto.OverseaReportDTO;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,9 +24,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.stock.pojo.entity.ErpDispatchOverseaTrans;
 import com.aec.erp.stock.service.IErpDispatchOverseaTransService;
 

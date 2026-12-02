@@ -3,7 +3,7 @@ package com.aec.erp.ship.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.aecob.common.service.impl.SystemControllerLog;
+import com.aec.common.service.impl.SystemControllerLog;
 
 import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;

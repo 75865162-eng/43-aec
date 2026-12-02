@@ -1,7 +1,7 @@
-package com.aecob.common.service;
+package com.aec.common.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.pojo.entity.Picture;
+import com.aec.common.pojo.entity.Picture;
 
 import java.io.IOException;
 import java.io.InputStream;

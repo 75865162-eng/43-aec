@@ -19,10 +19,10 @@ import com.aec.amazon.orders.service.IAmzOrderMainService;
 import com.aec.amazon.orders.service.IAmzOrderSolicitationsService;
 import com.aec.amazon.orders.service.IOrderManagerService;
 import com.aec.amazon.summary.service.ISummaryOrderReportService;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.IPictureService;
-import com.aecob.common.service.ISerialNumService;
-import com.aecob.common.service.impl.StorageService;
+import com.aec.common.result.Result;
+import com.aec.common.service.IPictureService;
+import com.aec.common.service.ISerialNumService;
+import com.aec.common.service.impl.StorageService;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

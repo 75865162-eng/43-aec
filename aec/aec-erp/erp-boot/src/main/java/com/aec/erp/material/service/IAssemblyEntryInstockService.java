@@ -6,8 +6,8 @@ import java.util.Map;
 
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.pojo.entity.AssemblyEntryInstock;
 import com.aec.erp.material.pojo.entity.AssemblyForm;
 import com.baomidou.mybatisplus.extension.service.IService;

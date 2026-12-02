@@ -1,14 +1,14 @@
 package com.aec.sys.tool.controller;
 
 import com.aec.admin.common.exception.BizException;
-import com.aecob.common.pojo.entity.QuartzJobsVO;
-import com.aecob.common.pojo.entity.QuartzTask;
+import com.aec.common.pojo.entity.QuartzJobsVO;
+import com.aec.common.pojo.entity.QuartzTask;
 import com.aec.util.SpringUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import com.aecob.common.result.Result;
-import com.aecob.common.service.SystemSchedulerService;
+import com.aec.common.result.Result;
+import com.aec.common.service.SystemSchedulerService;
 
 import java.util.Date;
 import java.util.List;
@@ -97,7 +97,7 @@ public class SysTaskController {
             // 记录任务执行开始相关描述信息。
             message = message + (description + ":rundate=================>" + new Date() + "============>" + parameter);
             // 统一走带登录态的调用：后台拉取端点都在网关鉴权之后，裸调必然 403
-            com.aecob.common.service.impl.SchedulerApiUtil api = SpringUtil.getBean(com.aecob.common.service.impl.SchedulerApiUtil.class);
+            com.aec.common.service.impl.SchedulerApiUtil api = SpringUtil.getBean(com.aec.common.service.impl.SchedulerApiUtil.class);
             Result<?> result = api.get(jobPath.toString());
             // 如果调用结果不为空，记录结果码到信息中。
             if (result != null) {

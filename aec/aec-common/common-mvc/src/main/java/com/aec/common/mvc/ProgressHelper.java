@@ -1,11 +1,11 @@
-package com.aecob.common.mvc;
+package com.aec.common.mvc;
 
 
 import java.time.Duration;
 
 import org.springframework.data.redis.core.RedisTemplate;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.extra.spring.SpringUtil;
 

@@ -8,8 +8,8 @@ import cn.hutool.core.util.StrUtil;
 import com.aec.amazon.inbound.pojo.dto.ShipTimeDTO;
 import com.aec.amazon.inbound.pojo.entity.ShipInboundTrans;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipmentItem;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -30,7 +30,7 @@ import com.aec.amazon.inbound.pojo.vo.ShipInboundShipmenSummarytVo;
 import com.aec.amazon.inbound.service.IShipInboundItemService;
 import com.aec.amazon.inbound.service.IShipInboundTransService;
 import com.aec.amazon.orders.mapper.OrdersFulfilledShipmentsFeeMapper;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import lombok.RequiredArgsConstructor;
 

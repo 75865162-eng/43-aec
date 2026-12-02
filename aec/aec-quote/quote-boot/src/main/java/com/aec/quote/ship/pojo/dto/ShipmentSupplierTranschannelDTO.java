@@ -2,7 +2,7 @@ package com.aec.quote.ship.pojo.dto;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 import lombok.Data;
 
 import java.util.Date;

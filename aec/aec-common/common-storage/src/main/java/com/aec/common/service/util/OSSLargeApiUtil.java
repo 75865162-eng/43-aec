@@ -1,9 +1,9 @@
-package com.aecob.common.service.util;
+package com.aec.common.service.util;
 
 import cn.hutool.core.util.StrUtil;
 import com.aliyun.oss.*;
 import com.aliyun.oss.model.OSSObject;
-import com.aecob.common.service.ObjectHandler;
+import com.aec.common.service.ObjectHandler;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;

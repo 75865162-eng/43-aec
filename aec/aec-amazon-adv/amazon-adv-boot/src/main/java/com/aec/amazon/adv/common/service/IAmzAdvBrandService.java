@@ -7,7 +7,7 @@ import java.util.Map;
 import com.alibaba.fastjson.JSONObject;
 import com.aec.amazon.adv.common.pojo.AmzAdvBrand;
 import com.aec.amazon.adv.sb.pojo.AmzAdvSBMedia;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzAdvBrandService extends IService<AmzAdvBrand>{
 	

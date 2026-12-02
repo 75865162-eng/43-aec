@@ -1,6 +1,6 @@
 package com.aec.finance.setting.service;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.finance.setting.domain.FinAccountingPeriods;
 
 import java.util.Date;

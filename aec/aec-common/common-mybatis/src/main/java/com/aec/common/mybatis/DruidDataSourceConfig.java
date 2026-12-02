@@ -1,4 +1,4 @@
-package com.aecob.common.mybatis;
+package com.aec.common.mybatis;
 
 import java.sql.SQLException;
 import javax.sql.DataSource;

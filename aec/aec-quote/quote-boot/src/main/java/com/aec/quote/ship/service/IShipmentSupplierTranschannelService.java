@@ -1,7 +1,7 @@
 package com.aec.quote.ship.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.quote.ship.pojo.dto.ShipmentSupplierTranschannelDTO;
 import com.aec.quote.ship.pojo.entity.ShipmentSupplierTranschannel;
 import com.baomidou.mybatisplus.extension.service.IService;

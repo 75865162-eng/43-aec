@@ -27,7 +27,7 @@ import com.aec.amazon.finances.mapper.FBAReimbursementsFeeReportMapper;
 import com.aec.amazon.finances.pojo.entity.FBAReimbursementsFeeReport;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
  

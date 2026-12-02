@@ -3,7 +3,7 @@ package com.aec.amazon.product.controller;
 import java.util.Map;
 
 import com.aec.amazon.product.service.impl.ProductImageFillService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.slf4j.Logger;

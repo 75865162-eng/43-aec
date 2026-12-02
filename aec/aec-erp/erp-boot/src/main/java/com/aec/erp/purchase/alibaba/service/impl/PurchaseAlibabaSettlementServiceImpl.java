@@ -3,7 +3,7 @@ package com.aec.erp.purchase.alibaba.service.impl;
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaSettlement;
 import com.aec.erp.purchase.alibaba.pojo.vo.SettlementSummaryVO;
 import com.aec.erp.purchase.pojo.dto.PurchaseSettlementDTO;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.erp.purchase.alibaba.mapper.PurchaseAlibabaSettlementMapper;
 import com.aec.erp.purchase.alibaba.mapper.PurchaseAlibabaSettlementOrderMapper;
 import com.aec.erp.finance.pojo.entity.FinAccountPeriodRollover;

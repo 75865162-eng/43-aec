@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.aec.admin.api.AdminClientOneFeign;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.mapper.MaterialAttachmentMapper;
 import com.aec.erp.material.pojo.entity.MaterialAttachment;
 import com.aec.erp.material.service.IMaterialAttachmentService;

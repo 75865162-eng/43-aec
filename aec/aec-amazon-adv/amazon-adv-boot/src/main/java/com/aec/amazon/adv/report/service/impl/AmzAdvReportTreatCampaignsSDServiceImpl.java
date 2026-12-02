@@ -20,7 +20,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvRequest;
 import com.aec.amazon.adv.report.pojo.AmzAdvSumProductAds;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
 import com.aec.amazon.adv.sd.dao.AmzAdvReportCampaignsSDMapper;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import tk.mybatis.mapper.util.StringUtil;
 @Service("amzAdvReportTreatCampaignsSDService")

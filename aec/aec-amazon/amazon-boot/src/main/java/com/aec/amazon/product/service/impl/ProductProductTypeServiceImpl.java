@@ -22,7 +22,7 @@ import com.aec.amazon.auth.service.impl.ApiBuildService;
 import com.aec.amazon.product.mapper.ProductTypeMapper;
 import com.aec.amazon.product.pojo.entity.ProductTypes;
 import com.aec.amazon.product.service.IProductProductTypeService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 @Service
 public class ProductProductTypeServiceImpl implements IProductProductTypeService {

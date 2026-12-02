@@ -1,4 +1,4 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -6,7 +6,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Configuration;
 
-import com.aecob.common.service.SystemSchedulerService;
+import com.aec.common.service.SystemSchedulerService;
 
  
 

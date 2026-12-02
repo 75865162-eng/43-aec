@@ -30,8 +30,8 @@ import com.aec.amazon.orders.pojo.entity.AmzOrdersInvoice;
 import com.aec.amazon.orders.pojo.entity.AmzOrdersInvoiceVat;
 import com.aec.amazon.orders.pojo.vo.AmazonOrdersDetailVo;
 import com.aec.amazon.orders.service.IOrderManagerService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.service.ISerialNumService;
+import com.aec.common.GeneralUtil;
+import com.aec.common.service.ISerialNumService;
 
 import cn.hutool.core.util.StrUtil;
 import lombok.Data;

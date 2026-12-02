@@ -21,7 +21,7 @@ import com.aec.amazon.inboundV2.service.IShipInboundCustomsXmlService;
 import com.aec.amazon.inboundV2.service.IShipInboundPlanService;
 import com.aec.amazon.inboundV2.service.IShipInboundShipmentService;
 import com.aec.amazon.util.ExcelRowCopyUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;

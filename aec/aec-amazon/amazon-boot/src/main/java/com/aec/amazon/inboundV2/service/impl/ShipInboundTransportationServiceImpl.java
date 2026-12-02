@@ -16,7 +16,7 @@ import com.aec.amazon.api.ErpClientOneFeignManager;
 import com.aec.amazon.inboundV2.mapper.*;
 import com.aec.amazon.inboundV2.pojo.entity.*;
 import com.aec.amazon.inboundV2.service.*;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
@@ -37,7 +37,7 @@ import com.aec.amazon.inbound.service.IShipInboundTransService;
 import com.aec.amazon.inbound.service.IShipInboundshipmentTraceuploadService;
 import com.aec.amazon.inboundV2.pojo.dto.TransportationDTO;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.util.StrUtil;
 import lombok.RequiredArgsConstructor;

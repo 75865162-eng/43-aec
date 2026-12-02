@@ -8,13 +8,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.common.pojo.entity.ERPBizException;
 import com.aec.erp.material.mapper.MaterialMapper;
 import com.aec.erp.material.mapper.MaterialSupplierMapper;

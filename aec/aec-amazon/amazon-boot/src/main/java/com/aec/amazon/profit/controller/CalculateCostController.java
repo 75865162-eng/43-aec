@@ -23,8 +23,8 @@ import com.aec.amazon.profit.pojo.vo.InputDimensions;
 import com.aec.amazon.profit.service.IProfitCfgService;
 import com.aec.amazon.profit.service.IProfitService;
 import com.aec.amazon.profit.service.impl.ProfitServiceImpl;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

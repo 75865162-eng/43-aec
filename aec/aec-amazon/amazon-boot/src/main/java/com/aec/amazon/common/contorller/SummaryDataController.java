@@ -28,9 +28,9 @@ import com.aec.amazon.common.service.IUserSalesRankService;
 import com.aec.amazon.orders.pojo.vo.ProductSalesRankVo;
 import com.aec.amazon.report.pojo.vo.PerformanceVo;
 import com.aec.amazon.report.service.IReportAmzPerformanceService;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

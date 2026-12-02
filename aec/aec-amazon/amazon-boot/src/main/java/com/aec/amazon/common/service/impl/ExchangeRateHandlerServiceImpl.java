@@ -7,7 +7,7 @@ import com.aec.amazon.common.mapper.ExchangeRateHisMapper;
 import com.aec.amazon.common.pojo.entity.ExchangeRate;
 import com.aec.amazon.common.service.IExchangeRateHandlerService;
 import com.aec.amazon.common.service.IExchangeRateService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

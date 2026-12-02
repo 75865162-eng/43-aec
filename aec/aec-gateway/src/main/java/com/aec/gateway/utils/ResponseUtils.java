@@ -9,8 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.server.reactive.ServerHttpResponse;
 
-import com.aecob.common.result.Result;
-import com.aecob.common.result.ResultCode;
+import com.aec.common.result.Result;
+import com.aec.common.result.ResultCode;
 
 import reactor.core.publisher.Mono;
 

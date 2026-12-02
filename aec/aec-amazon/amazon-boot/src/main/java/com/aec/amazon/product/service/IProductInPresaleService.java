@@ -15,7 +15,7 @@ import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.common.pojo.vo.Chart;
 import com.aec.amazon.product.pojo.dto.ProductPresaleListDTO;
 import com.aec.amazon.product.pojo.entity.ProductInPresale;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IProductInPresaleService extends IService<ProductInPresale>{
 

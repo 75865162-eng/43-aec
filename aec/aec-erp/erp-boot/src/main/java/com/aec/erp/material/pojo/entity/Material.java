@@ -2,7 +2,7 @@ package com.aec.erp.material.pojo.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.pojo.entity.Picture;
+import com.aec.common.pojo.entity.Picture;
 import com.aec.erp.common.pojo.entity.ErpBaseEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

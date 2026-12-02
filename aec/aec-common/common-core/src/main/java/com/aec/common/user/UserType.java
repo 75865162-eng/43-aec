@@ -1,4 +1,4 @@
-package com.aecob.common.user;
+package com.aec.common.user;
 
 public enum UserType {
     admin("admin"),manager("manager"),actor("actor"), support("support");

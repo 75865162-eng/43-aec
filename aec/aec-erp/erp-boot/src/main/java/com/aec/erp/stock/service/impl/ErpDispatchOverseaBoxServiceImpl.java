@@ -7,9 +7,9 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.stock.mapper.ErpDispatchOverseaBoxMapper;
 import com.aec.erp.stock.pojo.dto.PackingDTO;
 import com.aec.erp.stock.pojo.dto.ShipCartDTO;

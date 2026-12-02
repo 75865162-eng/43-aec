@@ -7,7 +7,7 @@ import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.product.mapper.MerchantShippingGroupMapper;
 import com.aec.amazon.product.service.IMerchantShippingGroupService;
 import com.aec.amazon.product.service.IProductProductTypeService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.amazon.spapi.model.definitions.ProductTypeDefinition;

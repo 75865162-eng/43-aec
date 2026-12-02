@@ -1,6 +1,6 @@
 package com.aec.sys.tool.service;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.sys.tool.pojo.entity.SysQueryField;
 import com.aec.sys.tool.pojo.entity.SysQueryUserVersion;
 import com.aec.sys.tool.pojo.entity.SysQueryVersionFeild;

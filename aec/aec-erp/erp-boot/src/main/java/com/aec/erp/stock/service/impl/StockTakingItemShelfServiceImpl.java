@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.stock.mapper.StockTakingItemShelfMapper;
 import com.aec.erp.stock.pojo.entity.StockTaking;
 import com.aec.erp.stock.pojo.entity.StockTakingItemShelf;

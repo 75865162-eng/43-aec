@@ -25,7 +25,7 @@ import com.aec.amazon.profit.pojo.entity.InventoryStorageFee;
 import com.aec.amazon.profit.pojo.entity.ManualProcessingFee;
 import com.aec.amazon.profit.service.IProfitCfgService;
 import com.aec.amazon.profit.service.IProfitParameterService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 @Service("profitParameterService")
 public class ProfitParameterServiceImpl implements IProfitParameterService {

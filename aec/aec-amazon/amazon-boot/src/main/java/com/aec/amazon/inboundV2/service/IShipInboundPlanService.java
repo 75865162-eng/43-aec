@@ -13,7 +13,7 @@ import com.aec.amazon.inboundV2.pojo.entity.ShipInboundOperation;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundPlan;
 import com.aec.amazon.inboundV2.pojo.vo.ShipPlanVo;
 import com.aec.amazon.inboundV2.pojo.vo.SummaryPlanVo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 
 import java.util.List;

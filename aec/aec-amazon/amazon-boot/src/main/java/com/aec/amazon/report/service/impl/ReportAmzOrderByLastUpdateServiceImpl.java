@@ -14,7 +14,7 @@ import com.aec.amazon.report.service.IReportRequestTypeService;
 import com.aec.amazon.summary.service.ISummaryOrderReportService;
 import com.aec.amazon.util.AmzDateUtils;
 import com.aec.amazon.util.EmojiFilterUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

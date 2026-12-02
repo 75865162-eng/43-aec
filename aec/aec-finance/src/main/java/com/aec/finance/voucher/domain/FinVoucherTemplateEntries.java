@@ -1,7 +1,7 @@
 package com.aec.finance.voucher.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.aecob.common.core.web.domain.BaseEntity;
+import com.aec.common.core.web.domain.BaseEntity;
 
 import java.math.BigDecimal;
 import java.util.Date;

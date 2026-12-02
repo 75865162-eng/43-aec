@@ -1,4 +1,4 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 import java.util.Date;
 import java.util.List;
@@ -9,11 +9,11 @@ import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mapper.OperationLogMapper;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.pojo.entity.OperationLog;
-import com.aecob.common.service.IOperationLogService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mapper.OperationLogMapper;
+import com.aec.common.mvc.BizException;
+import com.aec.common.pojo.entity.OperationLog;
+import com.aec.common.service.IOperationLogService;
+import com.aec.common.user.UserInfo;
 
 @Service("operationLogService")
 public class OperationLogServiceImpl  extends ServiceImpl<OperationLogMapper,OperationLog> implements IOperationLogService {

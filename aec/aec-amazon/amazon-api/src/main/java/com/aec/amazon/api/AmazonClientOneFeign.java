@@ -4,7 +4,7 @@ import com.aec.amazon.inbound.pojo.dto.ShipInboundPlanDTO;
 import com.aec.amazon.inbound.pojo.dto.ShipInboundShipmentDTO;
 import com.aec.amazon.inbound.pojo.vo.ShipInboundShipmenSummarytVo;
 import com.aec.amazon.product.pojo.dto.ProductListingItemDTO;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.cloud.openfeign.FeignClient;

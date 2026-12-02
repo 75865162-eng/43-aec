@@ -2,7 +2,7 @@ package com.aec.erp.purchase.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.purchase.pojo.dto.PurchaseTimeDTO;
 import com.aec.erp.purchase.pojo.entity.PurchaseFormEntry;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;

@@ -14,9 +14,9 @@ import com.aec.amazon.profit.pojo.entity.ProductTier;
 import com.aec.amazon.profit.pojo.entity.ProfitConfigCountry;
 import com.aec.amazon.profit.pojo.vo.InputDimensions;
 import com.aec.amazon.profit.pojo.vo.ItemMeasure;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.StringFormat;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.GeneralUtil;
+import com.aec.common.StringFormat;
+import com.aec.common.mvc.BizException;
 
 import cn.hutool.core.math.Calculator;
  

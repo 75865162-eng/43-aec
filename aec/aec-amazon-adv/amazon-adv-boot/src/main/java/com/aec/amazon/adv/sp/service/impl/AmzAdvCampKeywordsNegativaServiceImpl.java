@@ -24,11 +24,11 @@ import com.aec.amazon.adv.sp.dao.AmzAdvCampKeywordsNegativaMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvCampKeywordsNegativa;
 import com.aec.amazon.adv.sp.service.IAmzAdvCampKeywordsNegativaService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.util.StrUtil;
 
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import tk.mybatis.mapper.entity.Example;
 import tk.mybatis.mapper.entity.Example.Criteria;

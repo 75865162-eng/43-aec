@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.aec.amazon.inbound.mapper.FBAShipCycleMapper;
 import com.aec.amazon.inbound.pojo.entity.FBAShipCycle;
 import com.aec.amazon.inbound.service.IFBAShipCycleService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;

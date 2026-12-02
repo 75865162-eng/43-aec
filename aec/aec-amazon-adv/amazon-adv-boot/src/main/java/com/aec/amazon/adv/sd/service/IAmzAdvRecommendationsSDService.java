@@ -3,7 +3,7 @@ package com.aec.amazon.adv.sd.service;
 import java.math.BigInteger;
 
 import com.alibaba.fastjson.JSONObject;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzAdvRecommendationsSDService {
 	

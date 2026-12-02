@@ -9,7 +9,7 @@ import com.aec.amazon.auth.pojo.entity.Marketplace;
 import com.aec.amazon.product.pojo.entity.AmzProductPageviews;
 import com.aec.amazon.product.service.IAmzProductPageviewsService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

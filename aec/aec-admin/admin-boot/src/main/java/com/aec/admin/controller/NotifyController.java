@@ -22,10 +22,10 @@ import com.aec.admin.pojo.entity.SystemSubscription;
 import com.aec.admin.pojo.entity.SystemTarget;
 import com.aec.admin.service.INotifyHandlerService;
 import com.aec.admin.service.ISysUserService;
-import com.aecob.common.pojo.entity.BasePageQuery;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.pojo.entity.BasePageQuery;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

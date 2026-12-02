@@ -1,4 +1,4 @@
-package com.aecob.common;
+package com.aec.common;
 
 /**
  * 服务名称

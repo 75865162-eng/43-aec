@@ -17,7 +17,7 @@ import com.aec.amazon.adv.common.service.IAmazonReportAdvSummaryService;
 import com.aec.amazon.adv.report.pojo.AmzAdvRequest;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
 import com.aec.amazon.adv.sd.dao.AmzAdvReportProductAdsSDMapper;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatProductSDService")
 public class AmzAdvReportTreatProductSDServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

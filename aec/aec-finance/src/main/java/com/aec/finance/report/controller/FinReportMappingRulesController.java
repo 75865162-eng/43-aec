@@ -5,9 +5,9 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import com.aecob.common.core.web.controller.BaseController;
-import com.aecob.common.core.web.domain.Result;
-import com.aecob.common.core.web.page.TableDataInfo;
+import com.aec.common.core.web.controller.BaseController;
+import com.aec.common.core.web.domain.Result;
+import com.aec.common.core.web.page.TableDataInfo;
 import com.aec.finance.report.domain.FinReportMappingRules;
 import com.aec.finance.report.service.IFinReportMappingRulesService;
 import com.aec.finance.report.service.impl.FinReportAutoSyncService;

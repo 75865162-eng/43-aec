@@ -62,8 +62,8 @@ import com.aec.amazon.adv.common.pojo.AmzAdvProfile;
 import com.aec.amazon.adv.common.pojo.BaseException;
 import com.aec.amazon.adv.common.service.IAmzAdvHttpClientResponseHandler;
 import com.aec.amazon.adv.report.pojo.AmzAdvRequest;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
 
 import cn.hutool.core.util.StrUtil;
 import tk.mybatis.mapper.util.StringUtil;

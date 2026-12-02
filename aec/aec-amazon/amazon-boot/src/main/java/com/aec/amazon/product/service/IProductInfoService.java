@@ -14,7 +14,7 @@ import com.aec.amazon.product.pojo.entity.ProductInfo;
 import com.aec.amazon.product.pojo.entity.ProductInfoStatusDefine;
 import com.aec.amazon.product.pojo.vo.AmzProductListVo;
 import com.aec.amazon.product.pojo.vo.ProductInfoListVo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 /**
  * <p>

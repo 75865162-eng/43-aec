@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.aec.amazon.profit.pojo.entity.ProfitConfigCountry;
 import com.aec.amazon.profit.pojo.vo.InputDimensions;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
  
 
 @Service("EUProfitService")  

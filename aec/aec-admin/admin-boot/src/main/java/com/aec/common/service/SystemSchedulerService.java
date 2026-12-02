@@ -1,10 +1,10 @@
-package com.aecob.common.service;
+package com.aec.common.service;
 
 
 import java.util.List;
 
-import com.aecob.common.pojo.entity.QuartzJobsVO;
-import com.aecob.common.pojo.entity.QuartzTask;
+import com.aec.common.pojo.entity.QuartzJobsVO;
+import com.aec.common.pojo.entity.QuartzTask;
 
 
 public interface SystemSchedulerService {

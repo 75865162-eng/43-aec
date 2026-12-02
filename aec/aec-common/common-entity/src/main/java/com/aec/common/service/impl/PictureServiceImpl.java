@@ -1,13 +1,13 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mapper.PictureMapper;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.pojo.entity.Picture;
-import com.aecob.common.service.IPictureService;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mapper.PictureMapper;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.pojo.entity.Picture;
+import com.aec.common.service.IPictureService;
 import lombok.RequiredArgsConstructor;
 import net.coobird.thumbnailator.Thumbnails;
 import org.springframework.stereotype.Service;

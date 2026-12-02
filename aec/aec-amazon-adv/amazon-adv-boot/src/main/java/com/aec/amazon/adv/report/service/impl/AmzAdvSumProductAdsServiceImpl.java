@@ -25,7 +25,7 @@ import com.aec.amazon.adv.report.dao.AmzAdvSumProductAdsMapper;
 import com.aec.amazon.adv.report.service.IAmzAdvSumAllTypeService;
 import com.aec.amazon.adv.report.service.IAmzAdvSumProductAdsService;
 import com.aec.amazon.adv.utils.ChartPoint;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 @Service("amzAdvSumProductAdsService")
 public class AmzAdvSumProductAdsServiceImpl implements IAmzAdvSumProductAdsService {

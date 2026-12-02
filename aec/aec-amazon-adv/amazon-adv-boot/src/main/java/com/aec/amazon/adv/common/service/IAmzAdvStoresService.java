@@ -4,7 +4,7 @@ import java.math.BigInteger;
 import java.util.List;
 
 import com.aec.amazon.adv.common.pojo.AmzAdvStores;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzAdvStoresService extends IService<AmzAdvStores>{
 	

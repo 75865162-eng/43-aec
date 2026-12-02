@@ -1,6 +1,6 @@
 package com.aec.erp.common.pojo.entity;
 
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import lombok.Data;
 import org.apache.commons.collections4.map.HashedMap;
 

@@ -35,8 +35,8 @@ import com.aec.amazon.inbound.service.IShipInboundBoxService;
 import com.aec.amazon.inbound.service.IShipInboundShipmentRecordService;
 import com.aec.amazon.inbound.service.IShipInboundTransService;
 import com.aec.amazon.product.service.IProductInfoService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
 @Service
 public class InboundApiHandlerServiceImpl implements IInboundApiHandlerService {
 	@Autowired

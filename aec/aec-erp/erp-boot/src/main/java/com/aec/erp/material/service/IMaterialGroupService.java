@@ -3,8 +3,8 @@ package com.aec.erp.material.service;
 import java.util.List;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.pojo.entity.ERPGroup;
 import com.aec.erp.material.pojo.entity.MaterialGroup;
 

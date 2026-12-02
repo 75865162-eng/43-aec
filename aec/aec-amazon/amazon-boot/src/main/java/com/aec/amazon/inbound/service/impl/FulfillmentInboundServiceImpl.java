@@ -100,9 +100,9 @@ import com.aec.amazon.product.pojo.entity.ProductInfo;
 import com.aec.amazon.product.service.IProductInfoService;
 import com.aec.amazon.util.AmzDateUtils;
 import com.aec.amazon.util.AmzUtil;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;

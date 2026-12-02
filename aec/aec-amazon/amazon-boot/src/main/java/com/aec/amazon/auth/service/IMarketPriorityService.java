@@ -6,7 +6,7 @@ import java.util.List;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.auth.pojo.entity.MarketPriority;
 import com.aec.amazon.auth.pojo.entity.Marketplace;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IMarketPriorityService extends IService<MarketPriority> {
 

@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.amazon.spapi.model.catalogitems.Dimensions;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
  
  
 public 	class InputDimensions {

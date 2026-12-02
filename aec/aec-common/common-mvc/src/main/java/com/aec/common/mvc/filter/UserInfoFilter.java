@@ -1,4 +1,4 @@
-package com.aecob.common.mvc.filter;
+package com.aec.common.mvc.filter;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -10,8 +10,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import com.alibaba.fastjson.JSON;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.net.URLDecoder;
 import cn.hutool.core.util.StrUtil;

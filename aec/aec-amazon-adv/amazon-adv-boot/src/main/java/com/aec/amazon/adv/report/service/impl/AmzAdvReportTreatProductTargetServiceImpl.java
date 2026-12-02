@@ -17,7 +17,7 @@ import com.aec.amazon.adv.sp.dao.AmzAdvReportProductTargeMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportProductTargets;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportProductTargetsAttributed;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportProductTargetsAttributedSame;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatProductTargetService")
 public class AmzAdvReportTreatProductTargetServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

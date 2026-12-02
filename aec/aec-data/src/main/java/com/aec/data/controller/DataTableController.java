@@ -1,7 +1,7 @@
 package com.aec.data.controller;
 
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.data.service.IDataService;
 import com.aec.data.service.IDataTableMoveService;
 import org.springframework.beans.factory.annotation.Autowired;

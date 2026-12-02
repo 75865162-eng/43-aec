@@ -14,7 +14,7 @@ import com.aec.amazon.finances.pojo.entity.TransactionReportValidation;
 import com.aec.amazon.finances.pojo.entity.AmzTransactionReportColumnMapping;
 import com.aec.amazon.finances.service.TransactionReportValidationService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.stereotype.Service;
 import org.threeten.bp.OffsetDateTime;
 

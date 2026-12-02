@@ -9,7 +9,7 @@ import com.aec.amazon.orders.mapper.SummaryAllMapper;
 import com.aec.amazon.orders.pojo.entity.SummaryAll;
 import com.aec.amazon.orders.service.ISummaryAllService;
 import com.aec.amazon.util.ChartPoint;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

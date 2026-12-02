@@ -2,7 +2,7 @@ package com.aec.gen.util;
 
 import java.util.Properties;
 import org.apache.velocity.app.Velocity;
-import com.aecob.common.core.constant.Constants;
+import com.aec.common.core.constant.Constants;
 
 /**
  * VelocityEngine工厂

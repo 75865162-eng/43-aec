@@ -20,7 +20,7 @@ import com.aec.admin.pojo.entity.SysMenu;
 import com.aec.admin.pojo.entity.SysMenuFavorite;
 import com.aec.admin.service.ISysMenuFavoriteService;
 import com.aec.admin.service.ISysMenuService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

@@ -1,6 +1,6 @@
 package com.aec.finance.setting.strategy;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import java.util.Map;
 

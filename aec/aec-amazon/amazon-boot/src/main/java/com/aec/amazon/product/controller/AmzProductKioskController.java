@@ -4,7 +4,7 @@ package com.aec.amazon.product.controller;
 import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.product.service.IDataKioskRequestService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

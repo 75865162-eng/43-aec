@@ -99,10 +99,10 @@ import com.aec.amazon.inventory.mapper.InventoryReportMapper;
 import com.aec.amazon.inventory.pojo.entity.InventoryReport;
 import com.aec.amazon.inventory.service.IInventorySupplyService;
 import com.aec.amazon.product.service.IProductInfoService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.inventory.pojo.dto.EnumByInventory;
 import com.aec.erp.inventory.pojo.dto.InventoryParameter;
 
@@ -693,9 +693,8 @@ public ShipInboundShipmenSummarytVo getUnSyncShipment(String groupid, String mar
 	@SuppressWarnings("deprecation")
 	public static String formatterName(String title) {
 		char[] array = title.toCharArray();
-		// 原实现把字体文件路径当字体名传给 new Font(name,...)，Java 根本加载不了该字体，
-		// 实际一直 fallback 到默认字体量宽度。直接用逻辑字体 Dialog，行为等价且不再依赖 simsun.ttc。
-		Font f = new Font(Font.DIALOG, Font.PLAIN, 12);
+		String path = new ClassPathResource("font/simsun.ttc").getPath();
+		Font f = new Font(path, Font.PLAIN, 12);
 		FontMetrics fm =Toolkit.getDefaultToolkit().getFontMetrics (f) ;
 		String pre = "";
 		int begin = 0;

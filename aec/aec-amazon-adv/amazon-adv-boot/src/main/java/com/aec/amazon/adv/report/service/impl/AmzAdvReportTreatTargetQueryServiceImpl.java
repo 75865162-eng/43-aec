@@ -20,7 +20,7 @@ import com.aec.amazon.adv.sp.pojo.AmzAdvReportTargetQuery;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportTargetQueryAttributed;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportTargetQueryAttributedSame;
 import com.aec.amazon.adv.utils.EmojiFilterUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatTargetQueryService")
 public class AmzAdvReportTreatTargetQueryServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

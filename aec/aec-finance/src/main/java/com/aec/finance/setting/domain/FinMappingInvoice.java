@@ -2,8 +2,8 @@ package com.aec.finance.setting.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.aecob.common.core.annotation.Excel;
-import com.aecob.common.core.web.domain.BaseEntity;
+import com.aec.common.core.annotation.Excel;
+import com.aec.common.core.web.domain.BaseEntity;
 
 import java.util.Date;
 

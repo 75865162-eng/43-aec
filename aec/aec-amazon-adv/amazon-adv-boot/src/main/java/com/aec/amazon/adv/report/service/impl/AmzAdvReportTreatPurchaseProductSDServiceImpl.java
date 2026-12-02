@@ -7,7 +7,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvRequest;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
 import com.aec.amazon.adv.sd.dao.AmzAdvReportProductAdsSDMapper;
 import com.aec.amazon.adv.sd.pojo.AmzAdvReportSDPurchaseProduct;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

@@ -1,6 +1,6 @@
 package com.aec.erp.purchase.service.impl;
 
-import com.aecob.common.mvc.FileUpload;
+import com.aec.common.mvc.FileUpload;
 import com.aec.erp.material.service.IMaterialConsumableService;
 import com.aec.erp.purchase.mapper.PreprocessFormMapper;
 import com.aec.erp.purchase.mapper.PurchaseFormEntryMapper;
@@ -14,7 +14,7 @@ import com.aec.erp.warehouse.service.IWarehouseShelfInventoryOptRecordService;
 import lombok.RequiredArgsConstructor;
 
 import com.aec.erp.assembly.pojo.vo.AssemblyVO;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.erp.material.service.IAssemblyFormService;
 import com.aec.erp.material.service.IAssemblyService;
 import com.aec.erp.inventory.service.IInventoryService;

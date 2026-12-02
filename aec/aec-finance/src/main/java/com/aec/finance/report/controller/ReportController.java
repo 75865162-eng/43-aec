@@ -1,7 +1,7 @@
 package com.aec.finance.report.controller;
 
-import com.aecob.common.core.web.controller.BaseController;
-import com.aecob.common.result.Result;
+import com.aec.common.core.web.controller.BaseController;
+import com.aec.common.result.Result;
 import com.aec.finance.report.domain.dto.ReportGenerateRequest;
 import com.aec.finance.report.domain.dto.ReportGenerateResponse;
 import com.aec.finance.report.service.IFinReportTemplatesService;

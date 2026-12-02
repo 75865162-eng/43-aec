@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import com.alibaba.fastjson.JSONObject;
 import com.aec.amazon.notifications.service.IAwsSQSMessageAdaperService;
 import com.aec.amazon.notifications.service.IAwsSQSMessageHandlerService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 @Service
 public class AwsSQSMessageAdaperServiceImpl implements IAwsSQSMessageAdaperService{

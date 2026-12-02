@@ -1,8 +1,8 @@
 package com.aec.feishu.controller;
 
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.feishu.pojo.entity.Auth;
 import com.aec.feishu.service.IAuthService;
 import io.swagger.annotations.Api;

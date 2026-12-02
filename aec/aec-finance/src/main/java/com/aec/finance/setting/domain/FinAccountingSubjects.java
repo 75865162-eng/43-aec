@@ -2,8 +2,8 @@ package com.aec.finance.setting.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.aecob.common.core.annotation.Excel;
-import com.aecob.common.core.web.domain.TreeEntity;
+import com.aec.common.core.annotation.Excel;
+import com.aec.common.core.web.domain.TreeEntity;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 

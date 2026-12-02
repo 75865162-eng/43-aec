@@ -17,7 +17,7 @@ import com.alibaba.tuna.client.websocket.WebSocketMessage;
 import com.alibaba.tuna.client.websocket.WebSocketMessageHandler;
 import com.alibaba.tuna.client.websocket.WebSocketMessageType;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.erp.purchase.alibaba.mapper.PurchaseFormEntryLogisticsMapper;
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaAuth;
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseFormEntryAlibabaInfo;

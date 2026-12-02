@@ -2,7 +2,7 @@ package com.aec.data.controller;
 
 
 import cn.hutool.core.util.StrUtil;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.data.service.IDataMoveService;
 import com.aec.data.service.IDataService;
 import org.springframework.beans.factory.annotation.Autowired;

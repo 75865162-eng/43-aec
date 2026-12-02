@@ -22,7 +22,7 @@ import com.aec.amazon.adv.common.pojo.SummaryObject;
 import com.aec.amazon.adv.common.service.IAmazonReportAdvSummaryService;
 import com.aec.amazon.adv.common.service.IAmzAdvAuthService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
 import tk.mybatis.mapper.entity.Example;

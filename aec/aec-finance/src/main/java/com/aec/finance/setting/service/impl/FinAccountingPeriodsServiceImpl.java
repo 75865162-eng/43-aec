@@ -1,7 +1,7 @@
 package com.aec.finance.setting.service.impl;
 
-import com.aecob.common.core.utils.DateUtils;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.core.utils.DateUtils;
+import com.aec.common.user.UserInfo;
 import com.aec.finance.api.AmazonClientOneFeignManager;
 import com.aec.finance.setting.domain.FinAccountingPeriods;
 import com.aec.finance.setting.domain.PeriodStatus;

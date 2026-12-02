@@ -25,7 +25,7 @@ import com.aec.amazon.product.pojo.entity.ProductInfo;
 import com.aec.amazon.product.service.IProductInOptService;
 import com.aec.amazon.product.service.IProductInfoService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

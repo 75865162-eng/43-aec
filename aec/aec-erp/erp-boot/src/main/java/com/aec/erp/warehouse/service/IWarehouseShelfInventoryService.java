@@ -8,7 +8,7 @@ import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.pojo.vo.MaterialVO;
 import com.aec.erp.ship.pojo.dto.QuotaInfoDTO;
 import com.aec.erp.ship.pojo.dto.ShipInboundShipmenSummarytVo;

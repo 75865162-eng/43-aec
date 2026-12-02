@@ -9,7 +9,7 @@ import com.lark.oapi.core.utils.Jsons;
 import com.lark.oapi.service.im.ImService;
 import com.lark.oapi.service.im.v1.model.P2MessageReceiveV1;
 import com.lark.oapi.service.im.v1.model.P2MessageReceiveV1Data;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.admin.mapper.SysUserShopMapper;
 import com.aec.admin.pojo.entity.SysUser;
 import com.aec.admin.service.ISysUserService;

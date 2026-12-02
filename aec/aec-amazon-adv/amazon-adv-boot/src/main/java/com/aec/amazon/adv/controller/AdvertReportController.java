@@ -33,11 +33,11 @@ import com.aec.amazon.adv.controller.pojo.dto.QueryForDownload;
 import com.aec.amazon.adv.controller.pojo.dto.QueryForSumProductDTO;
 import com.aec.amazon.adv.report.service.IAmzAdvReportService;
 import com.aec.amazon.adv.report.service.IAmzAdvSumProductAdsService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;

@@ -1,4 +1,4 @@
-package com.aecob.common.service;
+package com.aec.common.service;
 
 import java.io.InputStream;
 import java.util.Map;

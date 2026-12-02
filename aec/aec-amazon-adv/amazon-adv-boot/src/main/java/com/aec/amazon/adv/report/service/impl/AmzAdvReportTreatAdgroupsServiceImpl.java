@@ -18,7 +18,7 @@ import com.aec.amazon.adv.sp.dao.AmzAdvReportAdgroupsMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportAdgroups;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportAdgroupsAttributed;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportAdgroupsAttributedSame;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatAdgroupsService")
 public class AmzAdvReportTreatAdgroupsServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

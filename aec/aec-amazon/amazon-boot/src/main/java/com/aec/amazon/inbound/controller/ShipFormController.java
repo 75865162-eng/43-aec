@@ -94,12 +94,12 @@ import com.aec.amazon.profit.pojo.vo.ItemMeasure;
 import com.aec.amazon.util.ChartPoint;
 import com.aec.amazon.util.HttpDownloadUtil;
 import com.aec.amazon.util.LockCheckUtils;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.ISerialNumService;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.service.ISerialNumService;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;

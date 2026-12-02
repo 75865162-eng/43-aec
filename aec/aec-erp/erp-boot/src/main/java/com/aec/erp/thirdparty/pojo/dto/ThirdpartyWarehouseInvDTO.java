@@ -1,6 +1,6 @@
 package com.aec.erp.thirdparty.pojo.dto;
 
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 import lombok.Data;
 
 @Data

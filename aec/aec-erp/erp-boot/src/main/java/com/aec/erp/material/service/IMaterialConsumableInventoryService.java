@@ -1,6 +1,6 @@
 package com.aec.erp.material.service;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.pojo.entity.MaterialConsumableInventory;
 
 import java.math.BigDecimal;

@@ -1,13 +1,13 @@
 package com.aec.erp.purchase.controller;
 
 import cn.hutool.core.util.StrUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.pojo.entity.Picture;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.IPictureService;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.BizException;
+import com.aec.common.pojo.entity.Picture;
+import com.aec.common.result.Result;
+import com.aec.common.service.IPictureService;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.api.AdminClientOneFeignManager;
 import com.aec.erp.material.service.IAssemblyFormEntryService;
 import com.aec.erp.material.service.IAssemblyService;

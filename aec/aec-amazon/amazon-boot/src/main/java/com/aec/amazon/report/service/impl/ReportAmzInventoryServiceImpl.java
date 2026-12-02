@@ -10,7 +10,7 @@ import com.aec.amazon.inventory.pojo.entity.InventoryReport;
 import com.aec.amazon.product.service.IProductInOptService;
 import com.aec.amazon.product.service.IProductInfoService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

@@ -7,7 +7,7 @@ import com.aec.amazon.transparency.pojo.dto.TransparencyDTO;
 import com.aec.amazon.transparency.pojo.entity.TransparencySkuinfo;
 import com.aec.amazon.transparency.service.ITransparencySkuinfoService;
 import com.aec.amazon.transparency.mapper.TransparencySkuinfoMapper;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;

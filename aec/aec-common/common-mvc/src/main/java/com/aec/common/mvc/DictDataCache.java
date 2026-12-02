@@ -1,4 +1,4 @@
-package com.aecob.common.mvc;
+package com.aec.common.mvc;
 
 public class DictDataCache {
 

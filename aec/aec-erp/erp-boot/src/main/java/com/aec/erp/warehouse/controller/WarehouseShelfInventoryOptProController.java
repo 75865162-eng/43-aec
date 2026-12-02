@@ -21,9 +21,9 @@ import com.aec.erp.warehouse.service.IWarehouseService;
 import com.aec.erp.warehouse.service.IWarehouseShelfService;
 import org.springframework.web.bind.annotation.*;
 
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.warehouse.pojo.vo.WarehouseShelfInventoryOptRecordVo;
 import com.aec.erp.warehouse.service.IWarehouseShelfInventoryOptRecordService;
 

@@ -10,7 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.auth.service.IAmzAuthApiTimelimitService;
 import com.aec.amazon.auth.service.impl.AmazonAuthorityServiceImpl;
-import com.aecob.common.pojo.entity.BaseEntity;
+import com.aec.common.pojo.entity.BaseEntity;
 import com.aec.util.SpringUtil;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

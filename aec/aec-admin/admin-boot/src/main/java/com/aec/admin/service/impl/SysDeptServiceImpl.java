@@ -9,8 +9,8 @@ import com.aec.admin.mapper.SysDeptMapper;
 import com.aec.admin.pojo.entity.SysDept;
 import com.aec.admin.pojo.vo.DeptVO;
 import com.aec.admin.service.ISysDeptService;
-import com.aecob.common.SelectVO;
-import com.aecob.common.TreeSelectVO;
+import com.aec.common.SelectVO;
+import com.aec.common.TreeSelectVO;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;

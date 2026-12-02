@@ -1,7 +1,7 @@
 package com.aec.amazon.transparency.pojo.dto;
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 import lombok.Data;
 
 import java.util.List;

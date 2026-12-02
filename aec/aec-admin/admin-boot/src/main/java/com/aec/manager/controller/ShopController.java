@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.manager.pojo.entity.Shop;
 import com.aec.manager.service.IShopService;
 

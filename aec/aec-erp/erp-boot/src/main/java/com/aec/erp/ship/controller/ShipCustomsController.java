@@ -1,7 +1,7 @@
 package com.aec.erp.ship.controller;
 
 
-import com.aecob.common.service.impl.SystemControllerLog;
+import com.aec.common.service.impl.SystemControllerLog;
 import com.aec.erp.ship.service.IShipCustomsService;
 import com.aec.erp.ship.service.IShipTransChannelService;
 import io.swagger.annotations.Api;

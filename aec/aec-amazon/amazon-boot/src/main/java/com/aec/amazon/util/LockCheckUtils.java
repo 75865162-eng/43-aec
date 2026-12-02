@@ -2,7 +2,7 @@ package com.aec.amazon.util;
 
 import org.springframework.data.redis.core.StringRedisTemplate;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 public class LockCheckUtils {
 	StringRedisTemplate stringRedisTemplate;

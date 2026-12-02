@@ -3,7 +3,7 @@ package com.aec.sys.tool.pojo.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.pojo.entity.BaseEntity;
+import com.aec.common.pojo.entity.BaseEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

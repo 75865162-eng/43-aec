@@ -10,7 +10,7 @@ import com.aec.amazon.finances.mapper.FBAStorageFeeReportMapper;
 import com.aec.amazon.finances.pojo.entity.FBAStorageFeeReport;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

@@ -13,7 +13,7 @@ import com.aec.amazon.adv.common.pojo.AmzAdvProfile;
 import com.aec.amazon.adv.common.service.ApiBuildService;
 import com.aec.amazon.adv.common.service.IAmzAdvAuthService;
 import com.aec.amazon.adv.sd.service.IAmzAdvRecommendationsSDService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 
 

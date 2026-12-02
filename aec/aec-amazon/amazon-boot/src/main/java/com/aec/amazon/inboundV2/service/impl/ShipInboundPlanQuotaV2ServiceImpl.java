@@ -48,10 +48,10 @@ import com.aec.amazon.inboundV2.pojo.vo.ShipPlanVo;
 import com.aec.amazon.inboundV2.service.IShipInboundPlanQuotaV2Service;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
 import com.aec.amazon.product.service.IProductInfoService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.assembly.pojo.vo.AssemblyVO;
 import com.aec.erp.material.pojo.vo.DimensionsInfoVo;
 import com.aec.erp.material.pojo.vo.MaterialConsumableVO;
@@ -766,9 +766,8 @@ public class ShipInboundPlanQuotaV2ServiceImpl implements IShipInboundPlanQuotaV
 	@SuppressWarnings("deprecation")
 	public static String formatterName(String title) {
 		char[] array = title.toCharArray();
-		// 原实现把字体文件路径当字体名传给 new Font(name,...)，Java 根本加载不了该字体，
-		// 实际一直 fallback 到默认字体量宽度。直接用逻辑字体 Dialog，行为等价且不再依赖 simsun.ttc。
-		Font f = new Font(Font.DIALOG, Font.PLAIN, 12);
+		String path = new ClassPathResource("font/simsun.ttc").getPath();
+		Font f = new Font(path, Font.PLAIN, 12);
 		FontMetrics fm =Toolkit.getDefaultToolkit().getFontMetrics (f) ;
 		String pre = "";
 		int begin = 0;

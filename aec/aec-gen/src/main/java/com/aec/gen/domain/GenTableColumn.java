@@ -1,8 +1,8 @@
 package com.aec.gen.domain;
 
 import javax.validation.constraints.NotBlank;
-import com.aecob.common.core.utils.StringUtils;
-import com.aecob.common.core.web.domain.BaseEntity;
+import com.aec.common.core.utils.StringUtils;
+import com.aec.common.core.web.domain.BaseEntity;
 
 /**
  * 代码生成业务字段表 gen_table_column

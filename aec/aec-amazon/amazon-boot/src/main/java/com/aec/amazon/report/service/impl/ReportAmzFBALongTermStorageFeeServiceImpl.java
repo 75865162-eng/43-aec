@@ -26,7 +26,7 @@ import com.aec.amazon.finances.mapper.FBALongTermStorageFeeReportMapper;
 import com.aec.amazon.finances.pojo.entity.FBALongTermStorageFeeReport;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
  
 

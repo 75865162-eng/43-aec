@@ -2,7 +2,7 @@ package com.aec.erp.material.service;
 
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.pojo.entity.MaterialMark;
 
 public interface IMaterialMarkService extends IService<MaterialMark>{

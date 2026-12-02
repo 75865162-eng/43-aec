@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.pojo.entity.Material;
 import com.aec.erp.material.pojo.entity.MaterialSupplier;
 import com.aec.erp.material.pojo.entity.MaterialSupplierStepwise;

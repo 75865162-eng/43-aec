@@ -1,4 +1,4 @@
-package com.aecob.common.service.util;
+package com.aec.common.service.util;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -12,7 +12,7 @@ import java.util.Map;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-import com.aecob.common.service.ObjectHandler;
+import com.aec.common.service.ObjectHandler;
 
 import cn.hutool.core.util.StrUtil;
 import lombok.Setter;

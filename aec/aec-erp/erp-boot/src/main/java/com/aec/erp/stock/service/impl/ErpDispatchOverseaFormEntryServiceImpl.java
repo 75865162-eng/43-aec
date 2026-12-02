@@ -6,14 +6,14 @@ import java.util.Map;
 
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.material.mapper.MaterialCustomsMapper;
 import com.aec.erp.material.pojo.entity.MaterialCustoms;
 import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.FileUpload;
+import com.aec.common.mvc.FileUpload;
 import com.aec.erp.stock.mapper.ErpDispatchOverseaFormEntryMapper;
 import com.aec.erp.stock.pojo.entity.ErpDispatchOverseaFormEntry;
 import com.aec.erp.stock.service.IErpDispatchOverseaFormEntryService;

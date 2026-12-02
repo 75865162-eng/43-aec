@@ -7,7 +7,7 @@ import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.inbound.pojo.entity.ShipInboundshipmentTraceupload;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 /**
  * <p>

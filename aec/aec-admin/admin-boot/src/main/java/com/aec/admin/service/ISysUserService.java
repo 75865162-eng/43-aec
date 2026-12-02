@@ -13,7 +13,7 @@ import com.aec.admin.pojo.dto.UserInsertDTO;
 import com.aec.admin.pojo.dto.UserRegisterInfoDTO;
 import com.aec.admin.pojo.entity.SysUser;
 import com.aec.admin.pojo.vo.UserVO;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface ISysUserService  extends IService<SysUser> {
 	public SysUser getUserAllByAccount(String account);

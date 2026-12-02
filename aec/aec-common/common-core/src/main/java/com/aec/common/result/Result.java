@@ -1,4 +1,4 @@
-package com.aecob.common.result;
+package com.aec.common.result;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;

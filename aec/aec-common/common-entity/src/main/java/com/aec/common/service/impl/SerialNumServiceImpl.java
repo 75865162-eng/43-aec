@@ -1,4 +1,4 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -8,10 +8,10 @@ import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mapper.SerialNumMapper;
-import com.aecob.common.pojo.entity.SerialNum;
-import com.aecob.common.service.ISerialNumService;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mapper.SerialNumMapper;
+import com.aec.common.pojo.entity.SerialNum;
+import com.aec.common.service.ISerialNumService;
  
 
 @Service("serialNumService")

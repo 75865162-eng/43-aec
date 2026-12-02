@@ -2,7 +2,7 @@ package com.aec.amazon.product.controller;
 
 
 import com.aec.amazon.product.pojo.dto.DefinitionsProductTypesDTO;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.apache.commons.compress.utils.CharsetNames;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,7 +10,7 @@ import com.amazon.spapi.model.definitions.ProductTypeDefinition;
 import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.product.service.IProductProductTypeService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

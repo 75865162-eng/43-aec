@@ -1,8 +1,8 @@
 package com.aec.sys.tool.controller;
 
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.sys.tool.pojo.dto.SysChartCompletionRequestDTO;
 import com.aec.sys.tool.service.ISysDeepSeekService;
 import io.swagger.annotations.Api;

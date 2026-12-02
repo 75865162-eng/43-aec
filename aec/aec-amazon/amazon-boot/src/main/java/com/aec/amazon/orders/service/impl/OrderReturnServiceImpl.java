@@ -7,7 +7,7 @@ import java.util.*;
 import javax.annotation.Resource;
 
 import com.aec.amazon.util.ChartPoint;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -31,8 +31,8 @@ import com.aec.amazon.orders.pojo.vo.AmazonOrdersReturnVo;
 import com.aec.amazon.orders.service.IOrderReturnService;
 import com.aec.amazon.product.mapper.ProductInfoMapper;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
-import com.aecob.common.pojo.entity.Picture;
-import com.aecob.common.service.IPictureService;
+import com.aec.common.pojo.entity.Picture;
+import com.aec.common.service.IPictureService;
 
 import cn.hutool.core.util.StrUtil;
 

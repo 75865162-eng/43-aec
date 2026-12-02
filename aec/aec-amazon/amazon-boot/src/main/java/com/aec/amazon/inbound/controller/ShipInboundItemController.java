@@ -10,7 +10,7 @@ import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletResponse;
 
 import com.aec.amazon.inbound.pojo.dto.ShipTimeDTO;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,10 +25,10 @@ import com.aec.amazon.inbound.pojo.entity.ShipInboundItem;
 import com.aec.amazon.inbound.pojo.entity.ShipInboundShipment;
 import com.aec.amazon.inbound.service.IShipInboundItemService;
 import com.aec.amazon.inbound.service.IShipInboundShipmentService;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

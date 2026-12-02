@@ -11,7 +11,7 @@ import com.github.miemiedev.mybatis.paginator.domain.PageList;
 import com.aec.amazon.adv.common.pojo.AmzAdvProfile;
 import com.aec.amazon.adv.common.service.IService;
 import com.aec.amazon.adv.sb.pojo.AmzAdvProductTargeHsa;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzAdvProductTargeHsaService extends IService<AmzAdvProductTargeHsa>{
 	

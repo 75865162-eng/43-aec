@@ -21,14 +21,14 @@ import com.aec.amazon.inboundV2.service.*;
 import com.aec.amazon.inboundV2.mapper.ShipInboundShipmentCustomsMapper;
 import com.aec.amazon.product.mapper.ProductInfoMapper;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.IPictureService;
-import com.aecob.common.service.ObjectHandler;
-import com.aecob.common.service.impl.StorageService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.result.Result;
+import com.aec.common.service.IPictureService;
+import com.aec.common.service.ObjectHandler;
+import com.aec.common.service.impl.StorageService;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.stereotype.Service;
@@ -82,7 +82,7 @@ public class ShipInboundShipmentCustomsServiceImpl extends ServiceImpl<ShipInbou
                     return;
                 }
                 ShipInboundShipmentTemplateFile shipfile = shipInboundShipmentTemplateFileMapper.selectById(templateid);
-                com.aecob.common.pojo.entity.Picture picture = pictureService.getById(shipfile.getFilepath());
+                com.aec.common.pojo.entity.Picture picture = pictureService.getById(shipfile.getFilepath());
                 if(picture!=null && picture.getLocation()!=null) {
                     String location = picture.getLocation().replace("aec-file/","");
                     storageService.getObject(storageService.getBucketName(), location, new ObjectHandler() {

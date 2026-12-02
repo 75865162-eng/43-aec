@@ -27,11 +27,11 @@ import com.aec.amazon.auth.service.IAmazonGroupService;
 import com.aec.amazon.auth.service.IMarketplaceService;
 import com.aec.amazon.orders.pojo.dto.AmazonTodayProductOrdersDTO;
 import com.aec.amazon.orders.service.IOrdersTodaySalesService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
-import com.aecob.common.user.UserLimitDataType;
+import com.aec.common.GeneralUtil;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
+import com.aec.common.user.UserLimitDataType;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

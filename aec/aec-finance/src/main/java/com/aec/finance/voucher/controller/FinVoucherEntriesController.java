@@ -1,9 +1,9 @@
 package com.aec.finance.voucher.controller;
 
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.core.web.controller.BaseController;
-import com.aecob.common.core.web.domain.Result;
-import com.aecob.common.core.web.page.TableDataInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.core.web.controller.BaseController;
+import com.aec.common.core.web.domain.Result;
+import com.aec.common.core.web.page.TableDataInfo;
 import com.aec.finance.api.AmazonClientOneFeignManager;
 import com.aec.finance.setting.domain.FinAccountingSubjects;
 import com.aec.finance.setting.service.IFinAccountingSubjectsService;

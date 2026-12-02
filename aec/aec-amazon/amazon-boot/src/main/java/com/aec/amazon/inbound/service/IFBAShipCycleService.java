@@ -6,7 +6,7 @@ import java.util.Set;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.inbound.pojo.entity.FBAShipCycle;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IFBAShipCycleService extends IService<FBAShipCycle>{
 

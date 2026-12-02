@@ -28,7 +28,7 @@ import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.report.service.IReportAmzInventoryAgeService;
 import com.aec.amazon.util.AmzDateUtils;
 import com.aec.amazon.util.ReportFieldUtil;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
 import lombok.extern.slf4j.Slf4j;

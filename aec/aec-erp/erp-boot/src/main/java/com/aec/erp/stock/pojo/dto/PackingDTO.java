@@ -1,6 +1,6 @@
 package com.aec.erp.stock.pojo.dto;
 
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 @Data

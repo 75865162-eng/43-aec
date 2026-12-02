@@ -3,7 +3,7 @@ package com.aec.gen.service;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.aecob.common.core.text.Convert;
+import com.aec.common.core.text.Convert;
 import com.aec.gen.domain.GenTableColumn;
 import com.aec.gen.mapper.GenTableColumnMapper;
 

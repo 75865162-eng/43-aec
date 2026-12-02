@@ -1,7 +1,7 @@
 package com.aec.amazon.product.service;
 
 import com.aec.amazon.product.pojo.entity.ProductInOrder;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import java.util.List;
 import java.util.Map;

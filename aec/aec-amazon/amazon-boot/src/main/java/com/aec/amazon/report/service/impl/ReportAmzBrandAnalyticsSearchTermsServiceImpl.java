@@ -20,7 +20,7 @@ import com.aec.amazon.auth.pojo.entity.Marketplace;
 import com.aec.amazon.auth.service.IMarketplaceService;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
  
 

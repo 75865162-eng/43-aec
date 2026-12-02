@@ -1,6 +1,6 @@
 package com.aec.sys.tool.service;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.sys.tool.pojo.dto.SysChartCompletionRequestDTO;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 

@@ -16,11 +16,11 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.aec.amazon.inbound.pojo.dto.AddressListDTO;
 import com.aec.amazon.inbound.pojo.entity.ShipAddress;
 import com.aec.amazon.inbound.service.IShipAddressService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

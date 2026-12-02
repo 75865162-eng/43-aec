@@ -19,7 +19,7 @@ import com.aec.amazon.adv.sp.pojo.AmzAdvReportCompaignsPlace;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportCompaignsPlaceAttributed;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportCompaignsPlaceAttributedSame;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportPlacement;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatCampaignsPlaceService")
 public class AmzAdvReportTreatCampaignsPlaceServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

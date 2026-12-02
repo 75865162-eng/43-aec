@@ -1,4 +1,4 @@
-package com.aecob.common.mapper;
+package com.aec.common.mapper;
 
 import java.util.List;
 import java.util.Map;
@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.aecob.common.pojo.entity.OperationLog;
+import com.aec.common.pojo.entity.OperationLog;
 
 @Mapper
 public interface OperationLogMapper  extends BaseMapper<OperationLog> {

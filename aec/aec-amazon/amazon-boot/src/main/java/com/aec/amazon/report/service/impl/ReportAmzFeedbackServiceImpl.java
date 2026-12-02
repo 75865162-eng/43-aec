@@ -12,7 +12,7 @@ import com.aec.amazon.performance.mapper.AmzPromotionsPerformanceReportMapper;
 import com.aec.amazon.performance.pojo.entity.AmzOrderFeedback;
 import com.aec.amazon.performance.pojo.entity.AmzPromotionsAsin;
 import com.aec.amazon.performance.pojo.entity.AmzPromotionsPerformanceReport;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

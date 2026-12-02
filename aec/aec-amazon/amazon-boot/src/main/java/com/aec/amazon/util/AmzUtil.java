@@ -7,8 +7,8 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.amazon.spapi.client.ApiException;
 import com.amazon.spapi.model.orders.Money;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
 
 public class AmzUtil {
 

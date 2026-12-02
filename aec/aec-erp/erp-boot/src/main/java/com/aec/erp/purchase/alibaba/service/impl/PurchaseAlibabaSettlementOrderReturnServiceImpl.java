@@ -2,7 +2,7 @@ package com.aec.erp.purchase.alibaba.service.impl;
 
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaSettlement;
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaSettlementOrderReturn;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.erp.purchase.alibaba.mapper.PurchaseAlibabaSettlementOrderReturnMapper;
 import com.aec.erp.purchase.alibaba.service.IPurchaseAlibabaSettlementOrderReturnService;
 import com.aec.erp.purchase.alibaba.service.IPurchaseFormEntryAlibabaInfoService;

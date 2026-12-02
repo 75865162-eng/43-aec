@@ -1,4 +1,4 @@
-package com.aecob.common.user;
+package com.aec.common.user;
 
 import java.io.Serializable;
 import java.util.Date;

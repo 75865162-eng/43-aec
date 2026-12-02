@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.aec.admin.common.exception.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.StorageService;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.StorageService;
 
 import cn.hutool.core.util.IdUtil;
 import io.swagger.annotations.Api;

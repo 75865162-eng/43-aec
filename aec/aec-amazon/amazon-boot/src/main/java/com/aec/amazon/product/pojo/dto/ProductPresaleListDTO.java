@@ -3,7 +3,7 @@ package com.aec.amazon.product.pojo.dto;
 
 import java.util.Date;
 
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 
 import io.swagger.annotations.ApiModel;
 import lombok.Data;

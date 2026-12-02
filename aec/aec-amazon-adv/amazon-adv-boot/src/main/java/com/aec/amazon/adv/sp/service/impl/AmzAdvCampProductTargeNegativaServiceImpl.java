@@ -29,8 +29,8 @@ import com.aec.amazon.adv.sp.pojo.AmzAdvCampProductTargeNegativa;
 import com.aec.amazon.adv.sp.pojo.AmzAdvProductTargeNegativa;
 import com.aec.amazon.adv.sp.service.IAmzAdvCampProductTargeNegativaService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.util.StrUtil;
 import tk.mybatis.mapper.entity.Example;

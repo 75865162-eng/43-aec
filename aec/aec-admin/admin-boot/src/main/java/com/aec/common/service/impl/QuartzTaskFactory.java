@@ -1,4 +1,4 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
 import java.util.Date;
 
@@ -7,7 +7,7 @@ import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 import org.springframework.scheduling.quartz.QuartzJobBean;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.util.SpringUtil;
 
 import lombok.extern.slf4j.Slf4j;

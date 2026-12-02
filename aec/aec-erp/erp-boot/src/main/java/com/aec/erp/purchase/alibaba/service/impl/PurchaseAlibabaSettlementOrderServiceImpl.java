@@ -2,8 +2,8 @@ package com.aec.erp.purchase.alibaba.service.impl;
 
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaSettlement;
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaSettlementOrder;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
 import com.aec.erp.purchase.alibaba.mapper.PurchaseAlibabaSettlementOrderMapper;
 import com.aec.erp.purchase.alibaba.service.IPurchaseAlibabaSettlementOrderService;
 import com.aec.erp.purchase.alibaba.service.IPurchaseFormEntryAlibabaInfoService;

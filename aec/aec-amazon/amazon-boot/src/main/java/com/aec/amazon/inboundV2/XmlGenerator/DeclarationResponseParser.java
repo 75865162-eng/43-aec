@@ -10,7 +10,7 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.StringReader;
 import org.xml.sax.InputSource;
 import java.text.SimpleDateFormat;
-import com.aecob.common.ThreadSafeSimpleDateFormat;
+import com.aec.common.ThreadSafeSimpleDateFormat;
 
 /**
  * 报关单回执解析器

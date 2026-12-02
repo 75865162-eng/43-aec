@@ -32,8 +32,8 @@ import com.aec.amazon.adv.sd.service.IAmzAdvAdgroupsSDService;
 import com.aec.amazon.adv.sd.service.IAmzAdvCampaignsSDService;
 import com.aec.amazon.adv.sp.pojo.AmzAdvAdgroups;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 
 import tk.mybatis.mapper.entity.Example;
 import tk.mybatis.mapper.entity.Example.Criteria;

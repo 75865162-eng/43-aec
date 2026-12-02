@@ -1,4 +1,4 @@
-package com.aecob.common.mvc;
+package com.aec.common.mvc;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

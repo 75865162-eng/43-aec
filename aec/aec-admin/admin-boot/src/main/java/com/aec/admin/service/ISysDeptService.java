@@ -3,8 +3,8 @@ package com.aec.admin.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.admin.pojo.entity.SysDept;
 import com.aec.admin.pojo.vo.DeptVO;
-import com.aecob.common.SelectVO;
-import com.aecob.common.TreeSelectVO;
+import com.aec.common.SelectVO;
+import com.aec.common.TreeSelectVO;
 
 import java.util.List;
 

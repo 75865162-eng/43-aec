@@ -1,7 +1,7 @@
 package com.aec.finance.setting.strategy.impl;
 
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import com.aec.finance.ledger.domain.FinInvoice;
 import com.aec.finance.ledger.service.IFinInvoiceLedgerService;
 import com.aec.finance.setting.domain.FinAccountingPeriods;

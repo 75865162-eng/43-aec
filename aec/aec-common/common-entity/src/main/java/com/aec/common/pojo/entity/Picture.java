@@ -1,4 +1,4 @@
-package com.aecob.common.pojo.entity;
+package com.aec.common.pojo.entity;
 
 import java.math.BigDecimal;
 import java.util.Date;

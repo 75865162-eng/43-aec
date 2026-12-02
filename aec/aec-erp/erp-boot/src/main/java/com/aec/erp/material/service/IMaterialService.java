@@ -6,7 +6,7 @@ package com.aec.erp.material.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.common.pojo.entity.ERPBizException;
 import com.aec.erp.material.pojo.dto.MaterialDTO;
 import com.aec.erp.material.pojo.dto.PlanDTO;

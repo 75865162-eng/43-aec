@@ -20,7 +20,7 @@ import com.aec.amazon.finances.mapper.AmzSettlementReportSummaryMonthMapper;
 import com.aec.amazon.finances.mapper.AmzSettlementSummarySkuMapper;
 import com.aec.amazon.finances.pojo.entity.AmzSettlementAccReport;
 import com.aec.amazon.inventory.mapper.InventoryReportMapper;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amazonMoveDataService")
 public class AmazonMoveDataServiceImpl implements IAmazonMoveDataService{
 	@Resource

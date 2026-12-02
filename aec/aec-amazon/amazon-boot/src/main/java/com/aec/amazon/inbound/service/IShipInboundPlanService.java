@@ -20,7 +20,7 @@ import com.aec.amazon.inbound.pojo.entity.ShipInboundPlan;
 import com.aec.amazon.inbound.pojo.entity.ShipInboundShipment;
 import com.aec.amazon.inbound.pojo.vo.ShipPlanVo;
 import com.aec.amazon.inbound.pojo.vo.SummaryShipmentVo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IShipInboundPlanService extends IService<ShipInboundPlan> {
 

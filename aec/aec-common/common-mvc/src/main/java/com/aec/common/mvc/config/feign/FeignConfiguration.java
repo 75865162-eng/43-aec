@@ -1,11 +1,11 @@
-package com.aecob.common.mvc.config.feign;
+package com.aec.common.mvc.config.feign;
 
 
 import org.springframework.context.annotation.Configuration;
 
 import com.alibaba.fastjson.JSONObject;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.net.URLEncodeUtil;
 import feign.RequestInterceptor;

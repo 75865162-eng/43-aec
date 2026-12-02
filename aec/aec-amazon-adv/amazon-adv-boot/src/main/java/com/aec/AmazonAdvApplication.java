@@ -20,7 +20,7 @@ import org.mybatis.spring.annotation.MapperScan;
 @EnableDiscoveryClient
 @EnableScheduling
 @MapperScan({"com.aec.amazon.adv.*.dao"})
-@ComponentScan(value = {"com.aec.amazon.adv.*", "com.aecob.common.service.util"})
+@ComponentScan(value = {"com.aec.amazon.adv.*", "com.aec.common.service.util"})
 public class AmazonAdvApplication {
 
     public static void main(String[] args) {

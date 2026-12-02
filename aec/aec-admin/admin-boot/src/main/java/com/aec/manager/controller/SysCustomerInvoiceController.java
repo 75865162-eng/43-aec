@@ -1,10 +1,10 @@
 package com.aec.manager.controller;
 
 import cn.hutool.core.util.StrUtil;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.manager.pojo.entity.SysCustomerInvoice;
 import com.aec.manager.pojo.entity.SysCustomerOrder;
 import com.aec.manager.service.ISysCustomerInvoiceService;

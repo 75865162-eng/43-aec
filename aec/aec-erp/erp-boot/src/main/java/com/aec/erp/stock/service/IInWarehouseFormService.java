@@ -7,8 +7,8 @@ import org.apache.poi.ss.usermodel.Sheet;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.stock.pojo.entity.InWarehouseForm;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 

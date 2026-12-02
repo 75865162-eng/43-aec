@@ -8,7 +8,7 @@ import org.apache.commons.net.ftp.FTPClient;
 import org.apache.commons.net.ftp.FTPFile;
 import org.apache.commons.net.ftp.FTPReply;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
  
 public class FTPServerUtil {
 	 public FTPClient ftpClient = null;

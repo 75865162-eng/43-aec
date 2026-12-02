@@ -11,8 +11,8 @@ import com.aec.amazon.common.service.IExchangeRateHandlerService;
 import com.aec.amazon.finances.mapper.AmzFinAccountMapper;
 import com.aec.amazon.finances.service.IAmzFinEmailService;
 import com.aec.amazon.inventory.mapper.InventoryReportMapper;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.FileUpload;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.FileUpload;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

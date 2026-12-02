@@ -19,8 +19,8 @@ import com.aec.amazon.orders.mapper.AmzOrdersRemarkMapper;
 import com.aec.amazon.orders.pojo.entity.AmzOrdersRemark;
 import com.aec.amazon.orders.service.IAmzOrderSolicitationsService;
 import com.aec.amazon.util.AmzUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.util.StrUtil;
 @Service

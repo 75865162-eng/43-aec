@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.aec.finance.closing.domain.FinClosingTemplateVouchers;
 import com.aec.finance.closing.service.IFinClosingTemplateVouchersService;
-import com.aecob.common.core.web.controller.BaseController;
-import com.aecob.common.core.web.domain.Result;
-import com.aecob.common.core.utils.poi.ExcelUtil;
-import com.aecob.common.core.web.page.TableDataInfo;
+import com.aec.common.core.web.controller.BaseController;
+import com.aec.common.core.web.domain.Result;
+import com.aec.common.core.utils.poi.ExcelUtil;
+import com.aec.common.core.web.page.TableDataInfo;
 
 /**
  * 结账模板凭证Controller

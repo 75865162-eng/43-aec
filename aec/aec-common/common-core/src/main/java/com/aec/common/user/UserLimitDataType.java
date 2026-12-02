@@ -1,4 +1,4 @@
-package com.aecob.common.user;
+package com.aec.common.user;
 
 public enum UserLimitDataType {
     owner("onwer"),operations("operations"),home("home");

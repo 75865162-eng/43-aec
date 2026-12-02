@@ -24,8 +24,8 @@ import com.aec.amazon.product.pojo.dto.PlanDTO;
 import com.aec.amazon.product.pojo.dto.PlanDetailDTO;
 import com.aec.amazon.product.pojo.entity.AmzProductSalesPlanShipItem;
 import com.aec.amazon.product.service.IAmzProductSalesPlanShipItemService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;

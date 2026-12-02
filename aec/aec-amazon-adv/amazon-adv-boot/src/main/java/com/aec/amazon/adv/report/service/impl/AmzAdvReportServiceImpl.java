@@ -46,8 +46,8 @@ import com.aec.amazon.adv.sp.dao.AmzAdvReportKeywordsQueryMapper;
 import com.aec.amazon.adv.sp.dao.AmzAdvReportProductAdsMapper;
 import com.aec.amazon.adv.sp.dao.AmzAdvReportTargetQueryMapper;
 import com.aec.amazon.adv.utils.AdvUtils;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
 
 import tk.mybatis.mapper.util.StringUtil;
 

@@ -7,8 +7,8 @@ import com.aec.amazon.inboundV2.pojo.dto.SKUItemDTO;
 import com.aec.amazon.inboundV2.pojo.vo.ShipInboundItemVo;
 import com.aec.amazon.inboundV2.service.IShipInboundBoxAnalysisService;
 import com.aec.amazon.inboundV2.service.IShipInboundItemService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

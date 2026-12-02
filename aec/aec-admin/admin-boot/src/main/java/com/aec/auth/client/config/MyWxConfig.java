@@ -9,7 +9,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import org.apache.http.HttpException;
 import org.apache.http.client.ClientProtocolException;
 import org.springframework.beans.factory.annotation.Value;
@@ -18,8 +18,8 @@ import org.springframework.stereotype.Component;
 import com.alibaba.fastjson.JSONObject;
 import com.github.wxpay.sdk.WXPayConfig;
 import com.aec.auth.client.pojo.AppUserInfo;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.HttpClientUtil;
+import com.aec.common.GeneralUtil;
+import com.aec.common.HttpClientUtil;
 
 import cn.hutool.core.util.StrUtil;
 

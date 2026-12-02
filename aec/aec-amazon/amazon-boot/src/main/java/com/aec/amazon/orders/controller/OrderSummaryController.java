@@ -4,10 +4,10 @@ import com.aec.amazon.common.service.ISummaryDataService;
 import com.aec.amazon.orders.pojo.dto.AmazonOrderSummaryDTO;
 import com.aec.amazon.orders.service.ISummaryAllService;
 import com.aec.amazon.summary.service.IOrdersSumService;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import io.swagger.annotations.Api;
 import org.springframework.web.bind.annotation.*;
 

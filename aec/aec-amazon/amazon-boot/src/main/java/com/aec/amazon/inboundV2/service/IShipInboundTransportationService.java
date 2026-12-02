@@ -11,7 +11,7 @@ import com.aec.amazon.inbound.pojo.dto.ShipTransDTO;
 import com.aec.amazon.inbound.pojo.entity.ShipInboundTrans;
 import com.aec.amazon.inboundV2.pojo.dto.TransportationDTO;
 import com.aec.amazon.inboundV2.pojo.entity.*;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.springframework.transaction.annotation.Transactional;
 
 public interface IShipInboundTransportationService {

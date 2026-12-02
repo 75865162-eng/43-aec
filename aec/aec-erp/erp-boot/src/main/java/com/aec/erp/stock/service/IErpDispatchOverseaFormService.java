@@ -1,6 +1,6 @@
 package com.aec.erp.stock.service;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.common.pojo.entity.ChartLine;
 import com.aec.erp.stock.pojo.entity.ErpDispatchOverseaForm;
 

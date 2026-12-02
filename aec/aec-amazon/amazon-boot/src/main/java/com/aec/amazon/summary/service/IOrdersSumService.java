@@ -2,7 +2,7 @@ package com.aec.amazon.summary.service;
 
 import com.aec.amazon.orders.pojo.dto.AmazonOrderSummaryDTO;
 import com.aec.amazon.orders.pojo.entity.OrdersSummary;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 
 import java.util.List;

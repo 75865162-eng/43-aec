@@ -2,7 +2,7 @@ package com.aec.erp.util;
 
 import org.springframework.data.redis.core.StringRedisTemplate;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import com.aec.util.SpringUtil;
 
 public class LockCheckUtils {

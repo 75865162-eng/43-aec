@@ -35,7 +35,7 @@ import com.aec.amazon.adv.sp.pojo.AmzAdvProductTarge;
 import com.aec.amazon.adv.sp.pojo.AmzAdvProductTargeNegativa;
 import com.aec.amazon.adv.sp.pojo.AmzAdvProductads;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 @Service("amzAdvOperateLogService")
 public class AmzAdvOperateLogServiceImpl extends BaseService<AmzAdvOperateLog> implements IAmzAdvOperateLogService{

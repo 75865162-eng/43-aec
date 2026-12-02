@@ -1,13 +1,13 @@
 package com.aec.erp.order.controller;
 
 import cn.hutool.core.util.StrUtil;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.pojo.entity.Picture;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.IPictureService;
-import com.aecob.common.service.impl.PictureServiceImpl;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.pojo.entity.Picture;
+import com.aec.common.result.Result;
+import com.aec.common.service.IPictureService;
+import com.aec.common.service.impl.PictureServiceImpl;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.order.service.IOrderInvoiceService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

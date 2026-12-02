@@ -11,7 +11,7 @@ import com.lark.oapi.core.response.RawResponse;
 import com.lark.oapi.core.token.AccessTokenType;
 import com.lark.oapi.core.utils.Jsons;
 import com.lark.oapi.service.bitable.v1.model.*;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import com.aec.feishu.config.FeiShuClientBuilder;
 import com.aec.feishu.pojo.entity.*;
 import com.aec.feishu.service.IAndTablesService;

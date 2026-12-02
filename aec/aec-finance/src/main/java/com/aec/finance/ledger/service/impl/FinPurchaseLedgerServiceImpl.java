@@ -1,6 +1,6 @@
 package com.aec.finance.ledger.service.impl;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.finance.api.RemoteERPService;
 import com.aec.finance.ledger.domain.dto.FinPurchaseLedgerQuery;
 import com.aec.finance.ledger.service.IFinPurchaseLedgerService;

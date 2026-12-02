@@ -20,11 +20,11 @@ import com.aec.admin.pojo.vo.MenuVO;
 import com.aec.admin.pojo.vo.RouteVO;
 import com.aec.admin.service.ISysMenuService;
 import com.aec.admin.service.ISysPermissionService;
-import com.aecob.common.SelectVO;
-import com.aecob.common.TreeSelectVO;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.SelectVO;
+import com.aec.common.TreeSelectVO;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;

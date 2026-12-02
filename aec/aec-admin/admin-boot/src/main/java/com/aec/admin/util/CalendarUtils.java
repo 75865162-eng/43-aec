@@ -2,7 +2,7 @@ package com.aec.admin.util;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import com.aecob.common.ThreadSafeSimpleDateFormat;
+import com.aec.common.ThreadSafeSimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 /**

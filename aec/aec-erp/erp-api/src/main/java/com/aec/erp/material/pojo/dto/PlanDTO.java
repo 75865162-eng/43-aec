@@ -3,7 +3,7 @@ package com.aec.erp.material.pojo.dto;
 import java.util.List;
 import java.util.Map;
 
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 
 import io.swagger.annotations.ApiModel;
 import lombok.Data;

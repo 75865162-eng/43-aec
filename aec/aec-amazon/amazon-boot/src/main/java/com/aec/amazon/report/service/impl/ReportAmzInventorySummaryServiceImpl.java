@@ -27,7 +27,7 @@ import com.aec.amazon.inventory.service.IInventorySummaryReportService;
 import com.aec.amazon.orders.service.IOrdersFulfilledShipmentsFeeService;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.util.UUIDUtil;
 
 import lombok.extern.slf4j.Slf4j;

@@ -15,9 +15,9 @@ import com.aec.amazon.common.mapper.EstimatedSalesMapper;
 import com.aec.amazon.common.pojo.entity.EstimatedSales;
 import com.aec.amazon.common.service.IEstimatedSalesService;
 import com.aec.amazon.product.mapper.ProductInOrderMapper;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 
 import lombok.RequiredArgsConstructor;
  

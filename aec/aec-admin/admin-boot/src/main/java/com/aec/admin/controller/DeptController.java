@@ -15,9 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.aec.admin.pojo.entity.SysDept;
 import com.aec.admin.pojo.vo.DeptVO;
 import com.aec.admin.service.ISysDeptService;
-import com.aecob.common.SelectVO;
-import com.aecob.common.TreeSelectVO;
-import com.aecob.common.result.Result;
+import com.aec.common.SelectVO;
+import com.aec.common.TreeSelectVO;
+import com.aec.common.result.Result;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;

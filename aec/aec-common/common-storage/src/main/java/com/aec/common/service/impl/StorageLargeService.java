@@ -1,8 +1,8 @@
-package com.aecob.common.service.impl;
+package com.aec.common.service.impl;
 
-import com.aecob.common.pojo.entity.StorageType;
-import com.aecob.common.service.ObjectHandler;
-import com.aecob.common.service.util.*;
+import com.aec.common.pojo.entity.StorageType;
+import com.aec.common.service.ObjectHandler;
+import com.aec.common.service.util.*;
 import io.minio.messages.Part;
 import org.springframework.stereotype.Component;
 

@@ -2,7 +2,7 @@ package com.aec.admin.service.impl;
 
 import com.aec.admin.pojo.vo.SysUserOnline;
 import com.aec.admin.service.ISysUserOnlineService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.springframework.stereotype.Service;
 
 /**

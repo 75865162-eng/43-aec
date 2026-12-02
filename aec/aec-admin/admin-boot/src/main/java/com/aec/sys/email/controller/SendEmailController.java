@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.aec.admin.pojo.dto.SysEmailDTO;
 import com.aec.admin.pojo.entity.SysCompany;
 import com.aec.admin.service.ISysCompanyService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.sys.email.service.impl.MailService;
 
 import io.swagger.annotations.Api;

@@ -10,8 +10,8 @@ import org.springframework.stereotype.Component;
 import com.aec.admin.api.AdminClientOneFeign;
 import com.aec.admin.pojo.dto.SysEmailDTO;
 import com.aec.admin.pojo.dto.SysUserRoleDTO;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
 
 
  

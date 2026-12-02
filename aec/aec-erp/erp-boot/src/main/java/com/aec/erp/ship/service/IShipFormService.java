@@ -1,7 +1,7 @@
 package com.aec.erp.ship.service;
 
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.ship.pojo.dto.ShipFormDTO;
 
 import java.util.Map;

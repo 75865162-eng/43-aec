@@ -22,7 +22,7 @@ import com.aec.amazon.product.service.IProductFollowHandlerService;
 import com.aec.amazon.product.service.IProductInAutopriceService;
 import com.aec.amazon.product.service.IProductRankService;
 import com.aec.amazon.util.HttpUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.jsoup.nodes.Element;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

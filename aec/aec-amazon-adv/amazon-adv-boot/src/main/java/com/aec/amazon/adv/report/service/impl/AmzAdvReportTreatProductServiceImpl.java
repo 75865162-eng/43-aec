@@ -19,7 +19,7 @@ import com.aec.amazon.adv.sp.dao.AmzAdvReportProductAdsMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportProductAds;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportProductAdsAttributed;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportProductAdsAttributedSame;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 @Service("amzAdvReportTreatProductService")
 public class AmzAdvReportTreatProductServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{

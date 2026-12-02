@@ -16,7 +16,7 @@ import com.aec.amazon.adv.common.dao.MarketplaceMapper;
 import com.aec.amazon.adv.common.pojo.Marketplace;
 import com.aec.amazon.adv.common.service.IMarketplaceService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 import tk.mybatis.mapper.entity.Example;
 import tk.mybatis.mapper.entity.Example.Criteria;

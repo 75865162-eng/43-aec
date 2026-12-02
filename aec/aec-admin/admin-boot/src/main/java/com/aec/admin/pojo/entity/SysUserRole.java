@@ -13,7 +13,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @EqualsAndHashCode(callSuper = true)
 @TableName("t_user_role")
-public class SysUserRole extends com.aecob.common.pojo.entity.BaseEntity {
+public class SysUserRole extends com.aec.common.pojo.entity.BaseEntity {
 	
 	/**
 	 * 

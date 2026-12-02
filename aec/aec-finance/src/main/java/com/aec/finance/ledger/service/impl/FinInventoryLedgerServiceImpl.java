@@ -1,8 +1,8 @@
 package com.aec.finance.ledger.service.impl;
 
 import cn.hutool.core.util.StrUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 import com.aec.finance.api.RemoteERPService;
 import com.aec.finance.ledger.domain.dto.FinInventoryLedgerDTO;
 import com.aec.finance.ledger.service.IFinInventoryLedgerService;

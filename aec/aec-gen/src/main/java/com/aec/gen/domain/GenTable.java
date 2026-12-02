@@ -1,8 +1,8 @@
 package com.aec.gen.domain;
 
-import com.aecob.common.core.constant.GenConstants;
-import com.aecob.common.core.utils.StringUtils;
-import com.aecob.common.core.web.domain.BaseEntity;
+import com.aec.common.core.constant.GenConstants;
+import com.aec.common.core.utils.StringUtils;
+import com.aec.common.core.web.domain.BaseEntity;
 import org.apache.commons.lang3.ArrayUtils;
 
 import javax.validation.Valid;

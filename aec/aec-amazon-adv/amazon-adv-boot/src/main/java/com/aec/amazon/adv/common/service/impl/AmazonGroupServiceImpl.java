@@ -15,7 +15,7 @@ import com.aec.amazon.adv.common.dao.AmazonGroupMapper;
 import com.aec.amazon.adv.common.pojo.AmazonGroup;
 import com.aec.amazon.adv.common.service.IAmazonGroupService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 import tk.mybatis.mapper.entity.Example;
 import tk.mybatis.mapper.entity.Example.Criteria;

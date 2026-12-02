@@ -1,4 +1,4 @@
-package com.aecob.common.mybatisplus;
+package com.aec.common.mybatisplus;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import org.apache.ibatis.reflection.MetaObject;

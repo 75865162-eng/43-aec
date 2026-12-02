@@ -2,7 +2,7 @@ package com.aec.manager.pojo.entity;
 
 import java.math.BigDecimal;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.pojo.entity.BaseEntity;
+import com.aec.common.pojo.entity.BaseEntity;
 
 import java.time.LocalDateTime;
 import java.io.Serializable;

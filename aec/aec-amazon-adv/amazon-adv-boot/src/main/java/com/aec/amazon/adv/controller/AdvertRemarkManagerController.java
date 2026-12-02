@@ -17,9 +17,9 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.aec.amazon.adv.common.pojo.AmzAdvRemark;
 import com.aec.amazon.adv.common.service.IAmzAdvRemarkService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 @Controller 
 @RequestMapping("/advRemarkManager") 

@@ -8,7 +8,7 @@ import com.aec.amazon.inventory.pojo.entity.InventoryReport;
 import com.aec.amazon.inventory.pojo.vo.AmzInventoryPlanningVo;
 import com.aec.amazon.inventory.pojo.vo.ProductInventoryVo;
 import com.aec.amazon.report.pojo.dto.InvDayDetailDTO;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 

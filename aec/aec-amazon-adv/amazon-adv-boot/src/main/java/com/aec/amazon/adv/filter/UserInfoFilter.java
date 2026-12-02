@@ -10,8 +10,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import com.alibaba.fastjson.JSON;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import javax.servlet.*;
 import javax.servlet.http.HttpServletRequest;

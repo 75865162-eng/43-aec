@@ -1,12 +1,12 @@
 package com.aec.finance.closing.controller;
 
 
-import com.aecob.common.core.utils.poi.ExcelUtil;
-import com.aecob.common.core.web.controller.BaseController;
-import com.aecob.common.core.web.domain.Result;
-import com.aecob.common.core.web.page.TableDataInfo;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.core.utils.poi.ExcelUtil;
+import com.aec.common.core.web.controller.BaseController;
+import com.aec.common.core.web.domain.Result;
+import com.aec.common.core.web.page.TableDataInfo;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.finance.closing.domain.*;
 import com.aec.finance.closing.service.*;
 import com.aec.finance.closing.service.strategy.FinClosingTemplateStrategyFactory;
@@ -577,7 +577,7 @@ public class FinClosingTemplateController extends BaseController
             return "";
         }
         try {
-            com.aecob.common.result.Result<?> result = remoteAdminService.getFeishuTableById(tableId);
+            com.aec.common.result.Result<?> result = remoteAdminService.getFeishuTableById(tableId);
             if (result != null && result.getCode() == 200 && result.getData() != null) {
                 Map<String, Object> data = (Map<String, Object>) result.getData();
                 return data.get("name") != null ? data.get("name").toString() : "";
@@ -597,7 +597,7 @@ public class FinClosingTemplateController extends BaseController
         }
         try {
             // 通过feign调用获取所有表格列表
-            com.aecob.common.result.Result<?> result = financeRemoteAdminService.getFeishuTableList();
+            com.aec.common.result.Result<?> result = financeRemoteAdminService.getFeishuTableList();
             if (result != null && result.getCode() == 200 && result.getData() != null) {
                 java.util.List<?> list = (java.util.List<?>) result.getData();
                 for (Object obj : list) {

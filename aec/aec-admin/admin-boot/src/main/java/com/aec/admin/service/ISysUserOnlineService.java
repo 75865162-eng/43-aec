@@ -2,7 +2,7 @@ package com.aec.admin.service;
 
 
 import com.aec.admin.pojo.vo.SysUserOnline;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 /**
  * 在线用户 服务层

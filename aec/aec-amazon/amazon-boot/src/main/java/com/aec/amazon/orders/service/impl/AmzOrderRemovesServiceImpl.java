@@ -29,7 +29,7 @@ import com.aec.amazon.orders.pojo.entity.AmzOrderRemoves;
 import com.aec.amazon.orders.pojo.vo.AmazonOrdersRemoveVo;
 import com.aec.amazon.orders.service.IAmzOrderRemovesService;
 import com.aec.amazon.product.mapper.ProductInfoMapper;
-import com.aecob.common.service.IPictureService;
+import com.aec.common.service.IPictureService;
 
 @Service
 public class AmzOrderRemovesServiceImpl extends ServiceImpl<AmzOrderRemovesMapper,AmzOrderRemoves> implements IAmzOrderRemovesService{

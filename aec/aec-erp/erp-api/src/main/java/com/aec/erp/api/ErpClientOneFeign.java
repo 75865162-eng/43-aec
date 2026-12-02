@@ -17,7 +17,7 @@ import com.aec.erp.inventory.pojo.dto.InventoryParameter;
 import com.aec.erp.material.pojo.dto.PlanDTO;
 import com.aec.erp.ship.pojo.dto.QuotaInfoDTO;
 import com.aec.erp.ship.pojo.dto.ShipFormDTO;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import io.swagger.annotations.ApiParam;
 

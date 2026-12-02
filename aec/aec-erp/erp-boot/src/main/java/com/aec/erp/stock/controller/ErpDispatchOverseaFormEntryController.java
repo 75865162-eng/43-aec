@@ -2,9 +2,9 @@ package com.aec.erp.stock.controller;
 
 
 import cn.hutool.core.util.StrUtil;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.stock.service.IErpDispatchOverseaFormEntryService;
 import io.swagger.annotations.ApiOperation;
 import org.apache.commons.collections4.map.LinkedMap;
@@ -100,9 +100,8 @@ public class ErpDispatchOverseaFormEntryController {
     @SuppressWarnings("deprecation")
     public static String formatterName(String title) {
         char[] array = title.toCharArray();
-        // 原实现引用 font/simsun.ttc，但 erp 模块从未打包该文件；且把路径当字体名传给
-        // new Font(name,...) 本就加载不了。改用逻辑字体 Dialog，行为等价且修复缺文件隐患。
-        Font f = new Font(Font.DIALOG, Font.PLAIN, 12);
+        String path = new ClassPathResource("font/simsun.ttc").getPath();
+        Font f = new Font(path, Font.PLAIN, 12);
         FontMetrics fm =Toolkit.getDefaultToolkit().getFontMetrics (f) ;
         String pre = "";
         int begin = 0;

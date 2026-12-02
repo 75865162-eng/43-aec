@@ -1,8 +1,8 @@
 package com.aec.finance.setting.controller;
 
-import com.aecob.common.core.utils.poi.ExcelUtil;
-import com.aecob.common.core.web.controller.BaseController;
-import com.aecob.common.core.web.domain.Result;
+import com.aec.common.core.utils.poi.ExcelUtil;
+import com.aec.common.core.web.controller.BaseController;
+import com.aec.common.core.web.domain.Result;
 import com.aec.finance.api.RemoteERPService;
 import com.aec.finance.setting.domain.FinAccountingSubjects;
 import com.aec.finance.setting.domain.FinMappingErpFeetype;
@@ -117,7 +117,7 @@ public class FinMappingErpFeetypeController extends BaseController
         }
 
         // 获取采购账户列表（通过feign）
-        com.aecob.common.result.Result<List<Map<String, Object>>> accountResult = remoteERPService.getAccountAll();
+        com.aec.common.result.Result<List<Map<String, Object>>> accountResult = remoteERPService.getAccountAll();
         Map<String, String> accountMap = new HashMap<>();
         if (accountResult.getData() != null) {
             for (Map<String, Object> item : accountResult.getData()) {

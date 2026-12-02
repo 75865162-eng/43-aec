@@ -3,7 +3,7 @@ package com.aec.amazon.adv.sb.service;
 import java.math.BigInteger;
 
 import com.alibaba.fastjson.JSONObject;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 /**
  * 对应API文档 Product Targeting

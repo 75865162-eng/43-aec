@@ -25,12 +25,12 @@ import com.aec.amazon.inbound.service.IFulfillmentInboundService;
 import com.aec.amazon.inboundV2.pojo.dto.PackingDTO;
 import com.aec.amazon.inboundV2.pojo.dto.ShipCartDTO;
 import com.aec.amazon.product.service.IAmzProductSalesPlanShipItemService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.ISerialNumService;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.service.ISerialNumService;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import feign.FeignException;
 import io.swagger.annotations.Api;

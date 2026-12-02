@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import com.aec.erp.stock.mapper.StocktakingWarehouseMapper;
 import com.aec.erp.stock.pojo.entity.StocktakingWarehouse;
 import com.aec.erp.stock.service.IStocktakingWarehouseService;

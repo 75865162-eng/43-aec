@@ -40,10 +40,10 @@ import com.aec.amazon.product.service.IProductInAutopriceService;
 import com.aec.amazon.product.service.IProductInfoService;
 import com.aec.amazon.product.service.IProductListingsItemService;
 import com.aec.amazon.product.service.IProductProductPriceService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

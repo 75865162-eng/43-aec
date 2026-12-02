@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.service.ISerialNumService;
+import com.aec.common.service.ISerialNumService;
 import com.aec.erp.customer.mapper.CustomerMapper;
 import com.aec.erp.customer.pojo.entity.Customer;
 import com.aec.erp.customer.service.ICustomerService;

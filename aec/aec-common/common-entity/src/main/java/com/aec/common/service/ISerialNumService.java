@@ -1,7 +1,7 @@
-package com.aecob.common.service;
+package com.aec.common.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.pojo.entity.SerialNum;
+import com.aec.common.pojo.entity.SerialNum;
 
 public interface ISerialNumService extends IService<SerialNum> {
 	/**

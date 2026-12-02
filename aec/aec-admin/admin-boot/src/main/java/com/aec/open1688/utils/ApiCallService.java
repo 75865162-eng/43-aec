@@ -5,7 +5,7 @@ import java.util.Map;
 import org.apache.commons.httpclient.HttpClient;
 import org.apache.commons.httpclient.methods.PostMethod;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
  
  

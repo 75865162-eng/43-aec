@@ -1,6 +1,6 @@
 package com.aec.quote.api;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.quote.api.dto.QuoteDTO;
 import io.swagger.annotations.ApiParam;
 import org.springframework.cloud.openfeign.FeignClient;

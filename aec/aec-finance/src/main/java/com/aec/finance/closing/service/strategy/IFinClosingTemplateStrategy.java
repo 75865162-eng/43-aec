@@ -1,6 +1,6 @@
 package com.aec.finance.closing.service.strategy;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.finance.closing.domain.FinClosingTemplate;
 
 import java.util.List;

@@ -17,7 +17,7 @@ import com.aec.amazon.common.service.IExchangeRateHandlerService;
 import com.aec.amazon.finances.mapper.AmzSettlementAccReportMapper;
 import com.aec.amazon.finances.pojo.entity.AmzSettlementAccReport;
 import com.aec.amazon.finances.service.IAmzSettlementAccReportService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 @Service
 public class AmzSettlementAccReportServiceImpl extends ServiceImpl<AmzSettlementAccReportMapper, AmzSettlementAccReport> implements IAmzSettlementAccReportService {

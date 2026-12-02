@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component;
 
 import com.alibaba.fastjson.JSONObject;
 import com.aec.auth.client.pojo.AppUserInfo;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.HttpClientUtil;
+import com.aec.common.GeneralUtil;
+import com.aec.common.HttpClientUtil;
 
 import cn.hutool.core.util.StrUtil;
 import lombok.Data;

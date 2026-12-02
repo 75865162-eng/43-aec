@@ -30,8 +30,8 @@ import com.aec.admin.pojo.entity.SystemSubscription;
 import com.aec.admin.pojo.entity.SystemTarget;
 import com.aec.admin.pojo.entity.SystemUserNotify;
 import com.aec.admin.service.INotifyHandlerService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.util.StrUtil;
  

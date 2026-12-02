@@ -33,8 +33,8 @@ import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalTimeSerializer;
 import com.github.miemiedev.mybatis.paginator.domain.PageList;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.mvc.MyStringJsonSerializer;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.mvc.MyStringJsonSerializer;
 
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {

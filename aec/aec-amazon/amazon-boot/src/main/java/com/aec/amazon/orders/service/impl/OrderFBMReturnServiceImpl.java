@@ -29,8 +29,8 @@ import com.aec.amazon.orders.pojo.vo.AmazonOrdersReturnVo;
 import com.aec.amazon.orders.service.IOrderFBMReturnService;
 import com.aec.amazon.product.mapper.ProductInfoMapper;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
-import com.aecob.common.pojo.entity.Picture;
-import com.aecob.common.service.IPictureService;
+import com.aec.common.pojo.entity.Picture;
+import com.aec.common.service.IPictureService;
 
 import cn.hutool.core.util.StrUtil;
 

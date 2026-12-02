@@ -27,10 +27,10 @@ import com.aec.admin.service.ISysRoleMenuService;
 import com.aec.admin.service.ISysRolePermissionService;
 import com.aec.admin.service.ISysRoleService;
 import com.aec.admin.service.ISysUserRoleService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.StrUtil;

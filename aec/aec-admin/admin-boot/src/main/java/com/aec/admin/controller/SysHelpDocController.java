@@ -3,7 +3,7 @@ package com.aec.admin.controller;
 import cn.hutool.core.util.StrUtil;
 import com.aec.admin.entity.SysHelpDoc;
 import com.aec.admin.service.ISysHelpDocService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;

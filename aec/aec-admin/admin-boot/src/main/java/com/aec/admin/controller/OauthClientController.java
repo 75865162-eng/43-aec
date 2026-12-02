@@ -18,7 +18,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.aec.admin.pojo.dto.OAuth2ClientDTO;
 import com.aec.admin.pojo.entity.SysOauthClient;
 import com.aec.admin.service.ISysOauthClientService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.lang.Assert;

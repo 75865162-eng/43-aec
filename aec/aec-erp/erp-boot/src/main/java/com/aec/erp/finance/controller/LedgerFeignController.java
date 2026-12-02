@@ -1,8 +1,8 @@
 package com.aec.erp.finance.controller;
 
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.finance.service.IFaccountService;
 import com.aec.erp.finance.service.IFinanceProjectService;
 import com.aec.erp.purchase.service.IPurchaseFormPaymentService;

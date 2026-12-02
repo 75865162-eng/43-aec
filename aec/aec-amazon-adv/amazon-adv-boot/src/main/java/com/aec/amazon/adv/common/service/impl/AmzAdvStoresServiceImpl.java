@@ -19,9 +19,9 @@ import com.aec.amazon.adv.common.service.ApiBuildService;
 import com.aec.amazon.adv.common.service.IAmzAdvAuthService;
 import com.aec.amazon.adv.common.service.IAmzAdvStoresService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
  
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import tk.mybatis.mapper.entity.Example;
 import tk.mybatis.mapper.entity.Example.Criteria;

@@ -20,7 +20,7 @@ import com.aec.amazon.adv.sp.pojo.AmzAdvReportKeywordsQuery;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportKeywordsQueryAttributed;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportKeywordsQueryAttributedSame;
 import com.aec.amazon.adv.utils.EmojiFilterUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatKeywordsQuryService")
 public class AmzAdvReportTreatKeywordsQuryServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

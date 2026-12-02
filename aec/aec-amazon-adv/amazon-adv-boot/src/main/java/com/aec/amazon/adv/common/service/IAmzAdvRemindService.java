@@ -7,7 +7,7 @@ import java.util.Map;
 import com.github.miemiedev.mybatis.paginator.domain.PageBounds;
 import com.github.miemiedev.mybatis.paginator.domain.PageList;
 import com.aec.amazon.adv.common.pojo.AmzAdvRemind;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
  
 
 public interface IAmzAdvRemindService extends IService<AmzAdvRemind>{

@@ -8,7 +8,7 @@ import com.aec.amazon.profit.pojo.entity.ProfitConfigCountry;
 import com.aec.amazon.profit.pojo.entity.ReferralFee;
 import com.aec.amazon.profit.pojo.vo.CostDetail;
 import com.aec.amazon.profit.pojo.vo.InputDimensions;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 import java.math.BigDecimal;
 import java.util.List;

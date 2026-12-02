@@ -16,7 +16,7 @@ import com.aec.amazon.inbound.pojo.dto.ShipCartShipmentDTO;
 import com.aec.amazon.inbound.pojo.dto.ShipInboundShipmenSummaryDTO;
 import com.aec.amazon.inbound.pojo.dto.ShipInboundShipmentDTO;
 import com.aec.amazon.inbound.pojo.vo.ShipInboundShipmenSummarytVo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
  
  
 

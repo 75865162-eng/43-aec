@@ -10,7 +10,7 @@ import com.github.miemiedev.mybatis.paginator.domain.PageBounds;
 import com.github.miemiedev.mybatis.paginator.domain.PageList;
 import com.aec.amazon.adv.common.service.IService;
 import com.aec.amazon.adv.sp.pojo.AmzAdvAdgroups;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import tk.mybatis.mapper.entity.Example;
 /**

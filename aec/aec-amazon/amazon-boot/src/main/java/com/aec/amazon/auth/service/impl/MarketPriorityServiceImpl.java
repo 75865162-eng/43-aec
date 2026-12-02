@@ -13,7 +13,7 @@ import com.aec.amazon.auth.mapper.MarketPriorityMapper;
 import com.aec.amazon.auth.pojo.entity.MarketPriority;
 import com.aec.amazon.auth.pojo.entity.Marketplace;
 import com.aec.amazon.auth.service.IMarketPriorityService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 @Service("marketPriorityService")
 public class MarketPriorityServiceImpl extends  ServiceImpl<MarketPriorityMapper,MarketPriority> implements IMarketPriorityService {

@@ -34,10 +34,10 @@ import com.aec.admin.service.ISysPermissionService;
 import com.aec.admin.service.ISysRoleMenuService;
 import com.aec.admin.service.ISysRolePermissionService;
 import com.aec.admin.service.ISysUserRoleService;
-import com.aecob.common.SelectVO;
-import com.aecob.common.TreeSelectVO;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserType;
+import com.aec.common.SelectVO;
+import com.aec.common.TreeSelectVO;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserType;
 import com.aec.manager.service.IManagerLimitService;
 
 import cn.hutool.core.bean.BeanUtil;

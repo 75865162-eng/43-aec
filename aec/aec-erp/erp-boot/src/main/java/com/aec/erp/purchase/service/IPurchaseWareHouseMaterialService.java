@@ -5,7 +5,7 @@ import java.util.List;
 import org.apache.poi.ss.usermodel.Row;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.purchase.pojo.entity.PurchaseWareHouseMaterial;
 
 public interface IPurchaseWareHouseMaterialService extends IService<PurchaseWareHouseMaterial>{

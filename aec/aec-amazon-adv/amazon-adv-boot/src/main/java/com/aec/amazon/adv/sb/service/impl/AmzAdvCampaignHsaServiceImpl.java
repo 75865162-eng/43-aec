@@ -37,9 +37,9 @@ import com.aec.amazon.adv.sp.service.IAmzAdvKeywordsService;
 import com.aec.amazon.adv.sp.service.IAmzAdvProductTargeNegativaService;
 import com.aec.amazon.adv.sp.service.IAmzAdvProductTargeService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.util.StrUtil;
 import tk.mybatis.mapper.entity.Example;

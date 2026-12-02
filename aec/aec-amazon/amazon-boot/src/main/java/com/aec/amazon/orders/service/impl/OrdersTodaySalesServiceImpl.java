@@ -28,7 +28,7 @@ import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.inventory.service.IInventorySupplyService;
 import com.aec.amazon.orders.mapper.OrdersReportMapper;
 import com.aec.amazon.orders.service.IOrdersTodaySalesService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service
 public class OrdersTodaySalesServiceImpl implements IOrdersTodaySalesService{
 	@Resource

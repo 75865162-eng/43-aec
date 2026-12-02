@@ -3,8 +3,8 @@ package com.aec.amazon.common.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.common.pojo.entity.ExchangeRate;
 import com.aec.amazon.common.pojo.entity.ExchangeRateCustomer;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 
 import java.util.Date;

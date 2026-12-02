@@ -14,8 +14,8 @@ import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.feed.pojo.entity.AmazonFeedStatus;
 import com.aec.amazon.feed.pojo.entity.Submitfeed;
 import com.aec.amazon.feed.service.ISubmitfeedService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

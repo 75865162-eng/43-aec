@@ -1,7 +1,7 @@
 package com.aec.finance.ledger.domain.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.aecob.common.core.web.domain.BaseEntity;
+import com.aec.common.core.web.domain.BaseEntity;
 
 import java.util.Date;
 import java.util.List;

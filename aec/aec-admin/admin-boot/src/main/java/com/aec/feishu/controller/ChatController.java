@@ -1,9 +1,9 @@
 package com.aec.feishu.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.feishu.pojo.entity.FeishuChatFile;
 import com.aec.feishu.pojo.entity.FeishuChatGroup;
 import com.aec.feishu.pojo.entity.FeishuChatMember;

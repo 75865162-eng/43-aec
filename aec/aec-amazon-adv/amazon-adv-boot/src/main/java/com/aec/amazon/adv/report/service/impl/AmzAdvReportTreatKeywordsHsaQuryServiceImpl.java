@@ -17,7 +17,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvRptQuery;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
 import com.aec.amazon.adv.sb.dao.AmzAdvReportKeywordsQueryHsaMapper;
 import com.aec.amazon.adv.sb.pojo.AmzAdvReportKeywordsQueryHsa;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatKeywordsHsaQuryService")
 public class AmzAdvReportTreatKeywordsHsaQuryServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

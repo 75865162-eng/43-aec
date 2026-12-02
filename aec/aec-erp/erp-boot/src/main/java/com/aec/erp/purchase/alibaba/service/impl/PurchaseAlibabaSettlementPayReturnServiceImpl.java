@@ -2,7 +2,7 @@ package com.aec.erp.purchase.alibaba.service.impl;
 
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaSettlement;
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaSettlementPayReturn;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import com.aec.erp.purchase.alibaba.mapper.PurchaseAlibabaSettlementPayReturnMapper;
 import com.aec.erp.purchase.alibaba.service.IPurchaseAlibabaSettlementPayReturnService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;

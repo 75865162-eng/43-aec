@@ -1,6 +1,6 @@
 package com.aec.finance.setting.service.impl;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.finance.api.RemoteERPService;
 import com.aec.finance.setting.domain.FinMappingErpFeetype;
 import com.aec.finance.setting.mapper.FinMappingErpFeetypeMapper;

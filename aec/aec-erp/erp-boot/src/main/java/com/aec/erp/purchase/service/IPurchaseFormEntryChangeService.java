@@ -1,5 +1,5 @@
 package com.aec.erp.purchase.service;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 
 import java.io.IOException;

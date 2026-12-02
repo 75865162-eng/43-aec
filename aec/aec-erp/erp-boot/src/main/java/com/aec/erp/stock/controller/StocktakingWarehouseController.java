@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.erp.stock.service.IStocktakingWarehouseService;
 import com.aec.erp.warehouse.pojo.entity.Warehouse;
 import com.aec.erp.warehouse.service.IWarehouseService;

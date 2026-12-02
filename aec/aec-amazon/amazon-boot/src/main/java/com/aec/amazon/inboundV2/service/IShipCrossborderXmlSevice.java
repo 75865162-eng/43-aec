@@ -4,7 +4,7 @@ import com.aec.amazon.inboundV2.XmlPojo.CustomsDeclaration;
 import com.aec.amazon.inboundV2.XmlPojo.InventoryData;
 import com.aec.amazon.inboundV2.XmlPojo.OrderData;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundCustomsXml;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IShipCrossborderXmlSevice {
 

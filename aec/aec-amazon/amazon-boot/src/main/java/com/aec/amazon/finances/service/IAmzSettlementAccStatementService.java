@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.finances.pojo.dto.AmzSettlementDTO;
 import com.aec.amazon.finances.pojo.entity.AmzSettlementAccStatement;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzSettlementAccStatementService  extends IService<AmzSettlementAccStatement>{
  	public Map<String, Object> saveFinStatement(UserInfo user,Map<String, Object> map, List<Map<String, Object>> list, Map<String, String> field);

@@ -6,7 +6,7 @@ import com.aec.amazon.auth.pojo.entity.AmazonSellerMarket;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.auth.service.IAmazonSellerMarketService;
 import com.aec.amazon.product.service.IDataKioskRequestService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;

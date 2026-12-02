@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import com.aecob.common.CacheConstants;
+import com.aec.common.CacheConstants;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
@@ -29,8 +29,8 @@ import org.springframework.util.PathMatcher;
 import org.springframework.web.server.ServerWebExchange;
 
 import com.alibaba.fastjson.JSONObject;
-import com.aecob.common.result.ResultCode;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.result.ResultCode;
+import com.aec.common.user.UserInfo;
 import com.aec.gateway.utils.ResponseUtils;
 
 import cn.hutool.core.collection.CollectionUtil;

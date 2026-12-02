@@ -2,12 +2,12 @@ package com.aec.sys.tool.service.impl;
 
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.service.IPictureService;
-import com.aecob.common.service.ObjectHandler;
-import com.aecob.common.service.impl.StorageLargeService;
-import com.aecob.common.service.impl.StorageService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.service.IPictureService;
+import com.aec.common.service.ObjectHandler;
+import com.aec.common.service.impl.StorageLargeService;
+import com.aec.common.service.impl.StorageService;
+import com.aec.common.user.UserInfo;
 import com.aec.sys.tool.mapper.SysTemplateFileMapper;
 import com.aec.sys.tool.pojo.entity.SysTemplateFile;
 import com.aec.sys.tool.service.ISysTemplateFileService;

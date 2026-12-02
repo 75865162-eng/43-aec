@@ -6,7 +6,7 @@ import com.itextpdf.text.pdf.PdfWriter;
 import com.aec.amazon.transparency.pojo.dto.TransparencyDTO;
 import com.aec.amazon.transparency.pojo.entity.TransparencyTcode;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 
 import java.util.Map;

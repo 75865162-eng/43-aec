@@ -1,4 +1,4 @@
-package com.aecob.common.mvc;
+package com.aec.common.mvc;
 
 import java.math.BigInteger;
 import java.time.LocalDate;

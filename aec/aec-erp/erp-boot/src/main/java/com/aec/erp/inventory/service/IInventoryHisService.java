@@ -1,6 +1,6 @@
 package com.aec.erp.inventory.service;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import com.aec.erp.inventory.pojo.dto.InvDayDetailDTO;
 import com.aec.erp.inventory.pojo.entity.InventoryHis;
 

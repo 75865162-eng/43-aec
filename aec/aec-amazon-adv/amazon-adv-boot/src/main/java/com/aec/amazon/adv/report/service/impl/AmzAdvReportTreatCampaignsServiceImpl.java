@@ -22,7 +22,7 @@ import com.aec.amazon.adv.sp.dao.AmzAdvReportCompaignsMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportCompaigns;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportCompaignsAttributed;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportCompaignsAttributedSame;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 
 @Service("amzAdvReportTreatCampaignsService")

@@ -9,7 +9,7 @@ import javax.validation.constraints.Size;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.pojo.entity.BizBaseEntity;
+import com.aec.common.pojo.entity.BizBaseEntity;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

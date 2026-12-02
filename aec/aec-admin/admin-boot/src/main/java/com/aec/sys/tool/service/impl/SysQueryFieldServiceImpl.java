@@ -13,8 +13,8 @@ import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 import com.aec.sys.tool.mapper.SysQueryFieldMapper;
 import com.aec.sys.tool.mapper.SysQueryVersionFeildMapper;
 import com.aec.sys.tool.pojo.entity.SysQueryField;

@@ -2,12 +2,12 @@ package com.aec.sys.tool.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.aec.admin.common.exception.BizException;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.ObjectHandler;
-import com.aecob.common.service.impl.StorageLargeService;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.result.Result;
+import com.aec.common.service.ObjectHandler;
+import com.aec.common.service.impl.StorageLargeService;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.sys.tool.pojo.entity.LargeFile;
 import com.aec.sys.tool.pojo.entity.LargeFileUser;
 import com.aec.sys.tool.service.ILargeFileService;

@@ -45,11 +45,11 @@ import com.aec.amazon.adv.sp.dao.AmzAdvKeywordsMapper;
 import com.aec.amazon.adv.sp.dao.AmzAdvProductTargeMapper;
 import com.aec.amazon.adv.sp.dao.AmzAdvProductadsMapper;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import com.aec.admin.pojo.dto.SysEmailDTO;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.BizException;
 
 import tk.mybatis.mapper.entity.Example;
 import tk.mybatis.mapper.entity.Example.Criteria;

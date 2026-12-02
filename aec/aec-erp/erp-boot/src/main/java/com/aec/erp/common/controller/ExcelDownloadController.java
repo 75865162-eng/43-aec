@@ -8,8 +8,8 @@ import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.common.pojo.entity.DownloadReport;
 import com.aec.erp.common.service.IDownloadReportService;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -19,8 +19,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.aecob.common.mybatisplus.MysqlGenerator;
-import com.aecob.common.result.Result;
+import com.aec.common.mybatisplus.MysqlGenerator;
+import com.aec.common.result.Result;
 
 import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;

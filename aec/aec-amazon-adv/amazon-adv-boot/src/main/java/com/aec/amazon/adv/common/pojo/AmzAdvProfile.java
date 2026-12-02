@@ -12,7 +12,7 @@ import javax.persistence.Table;
 import javax.persistence.Transient;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
  
 
 @Entity

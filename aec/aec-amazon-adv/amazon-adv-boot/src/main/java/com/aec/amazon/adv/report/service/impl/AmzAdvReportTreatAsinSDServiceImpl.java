@@ -15,7 +15,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvRequest;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
 import com.aec.amazon.adv.sd.dao.AmzAdvReportAsinsSDMapper;
 import com.aec.amazon.adv.sd.pojo.AmzAdvReportAsinsSD;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
 @Service("amzAdvReportTreatAsinSDService")

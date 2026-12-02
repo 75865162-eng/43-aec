@@ -30,8 +30,8 @@ import com.aec.amazon.adv.sb.pojo.AmzAdvAdgroupsHsa;
 import com.aec.amazon.adv.sb.pojo.AmzAdvCampaignsHsa;
 import com.aec.amazon.adv.sb.service.IAmzAdvAdgroupsHsaService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;

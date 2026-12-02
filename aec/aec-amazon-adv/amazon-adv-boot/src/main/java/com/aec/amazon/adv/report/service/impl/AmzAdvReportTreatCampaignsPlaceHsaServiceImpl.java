@@ -17,7 +17,7 @@ import com.aec.amazon.adv.report.service.IAmzAdvReportPlacementService;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
 import com.aec.amazon.adv.sb.dao.AmzAdvReportCampaignsPlaceHsaMapper;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportPlacement;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvReportTreatCampaignsPlaceHsaService")
 public class AmzAdvReportTreatCampaignsPlaceHsaServiceImpl extends AmzAdvReportTreatServiceImpl implements IAmzAdvReportTreatService{
 	@Resource

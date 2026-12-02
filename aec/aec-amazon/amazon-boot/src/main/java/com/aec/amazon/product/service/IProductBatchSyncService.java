@@ -1,7 +1,7 @@
 package com.aec.amazon.product.service;
 
 import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import java.util.Map;
 

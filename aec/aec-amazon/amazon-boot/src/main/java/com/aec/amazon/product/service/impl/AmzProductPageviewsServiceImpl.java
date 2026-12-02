@@ -17,8 +17,8 @@ import com.aec.amazon.product.pojo.vo.AmzProductPageviewsConditionVo;
 import com.aec.amazon.product.pojo.vo.AmzProductPageviewsVo;
 import com.aec.amazon.product.service.IAmzProductPageviewsService;
 import com.aec.amazon.report.service.IHandlerReportService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

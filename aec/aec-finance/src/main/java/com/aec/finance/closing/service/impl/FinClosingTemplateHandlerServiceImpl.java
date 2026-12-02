@@ -1,6 +1,6 @@
 package com.aec.finance.closing.service.impl;
 
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.user.UserInfoContext;
 import com.aec.finance.closing.service.IFinClosingTemplateHandlerService;
 import com.aec.finance.closing.service.strategy.FinClosingTemplateStrategyFactory;
 import com.aec.finance.closing.service.strategy.IFinClosingTemplateStrategy;

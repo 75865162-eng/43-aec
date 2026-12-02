@@ -28,7 +28,7 @@ import org.apache.ibatis.session.SqlSession;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.aec.amazon.adv.common.service.IService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
  
 

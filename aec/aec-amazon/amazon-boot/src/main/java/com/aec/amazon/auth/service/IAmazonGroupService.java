@@ -5,7 +5,7 @@ import java.util.Map;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.auth.pojo.entity.AmazonGroup;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmazonGroupService  extends IService<AmazonGroup> {
 	List<AmazonGroup> getGroupByUser(UserInfo user);

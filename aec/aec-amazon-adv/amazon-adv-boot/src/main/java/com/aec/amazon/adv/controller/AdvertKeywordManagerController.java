@@ -43,10 +43,10 @@ import com.aec.amazon.adv.sp.service.IAmzAdvCampKeywordsNegativaService;
 import com.aec.amazon.adv.sp.service.IAmzAdvKeywordsNegativaService;
 import com.aec.amazon.adv.sp.service.IAmzAdvKeywordsService;
 import com.aec.amazon.adv.sp.service.IAmzAdvRecommendationsService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.GeneralUtil;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

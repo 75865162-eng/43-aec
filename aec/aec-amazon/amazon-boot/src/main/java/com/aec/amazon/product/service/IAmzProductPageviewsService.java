@@ -4,7 +4,7 @@ package com.aec.amazon.product.service;
 import com.aec.amazon.product.pojo.dto.AmzProductPageviewsDTO;
 import com.aec.amazon.product.pojo.entity.AmzProductPageviews;
 import com.aec.amazon.product.pojo.vo.AmzProductPageviewsVo;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import java.util.Date;
 import java.util.List;

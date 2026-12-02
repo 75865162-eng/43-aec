@@ -11,7 +11,7 @@ import com.googlecode.aviator.AviatorEvaluator;
 import com.aec.amazon.profit.pojo.entity.FBAFormat;
 import com.aec.amazon.profit.pojo.entity.ProfitConfigCountry;
 import com.aec.amazon.profit.pojo.vo.InputDimensions;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
  
 
 @Service("SAProfitService") 

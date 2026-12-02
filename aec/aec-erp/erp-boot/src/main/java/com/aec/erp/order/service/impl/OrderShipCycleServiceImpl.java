@@ -2,7 +2,7 @@ package com.aec.erp.order.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.order.mapper.ErpOverseaCycleMapper;
 import com.aec.erp.order.mapper.OrderShipCycleMapper;
 import com.aec.erp.order.pojo.entity.ErpOverseaCycle;

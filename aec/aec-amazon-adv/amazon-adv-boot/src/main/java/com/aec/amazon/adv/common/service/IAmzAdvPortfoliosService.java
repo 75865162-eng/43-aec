@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.aec.amazon.adv.common.pojo.AmzAdvPortfolios;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
  
 
 public interface IAmzAdvPortfoliosService extends IService<AmzAdvPortfolios>{

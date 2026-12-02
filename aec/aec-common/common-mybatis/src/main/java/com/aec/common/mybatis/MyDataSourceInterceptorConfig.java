@@ -1,4 +1,4 @@
-package com.aecob.common.mybatis;
+package com.aec.common.mybatis;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationListener;

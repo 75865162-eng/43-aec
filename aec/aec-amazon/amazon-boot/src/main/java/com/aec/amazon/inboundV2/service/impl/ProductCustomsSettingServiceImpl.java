@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.aec.amazon.inboundV2.mapper.ProductCustomsSettingMapper;
 import com.aec.amazon.inboundV2.pojo.entity.ProductCustomsSetting;
 import com.aec.amazon.inboundV2.service.IProductCustomsSettingService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

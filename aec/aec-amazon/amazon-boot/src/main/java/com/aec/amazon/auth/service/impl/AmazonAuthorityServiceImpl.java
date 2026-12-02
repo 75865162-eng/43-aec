@@ -46,10 +46,10 @@ import com.aec.amazon.auth.service.IRunAmazonService;
 import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.report.service.IHandlerReportService;
 import com.aec.amazon.util.AmzDateUtils;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.HttpClientUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.HttpClientUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.util.StrUtil;
 import lombok.RequiredArgsConstructor;

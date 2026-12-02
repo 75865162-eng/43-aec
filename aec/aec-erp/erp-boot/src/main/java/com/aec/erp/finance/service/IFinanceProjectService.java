@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.finance.pojo.entity.FinanceProject;
 
 public interface IFinanceProjectService  extends IService<FinanceProject> {

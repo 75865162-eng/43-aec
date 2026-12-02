@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.common.pojo.entity.ERPBizException;
 import com.aec.erp.material.mapper.ERPGroupMapper;
 import com.aec.erp.material.mapper.MaterialGroupMapper;

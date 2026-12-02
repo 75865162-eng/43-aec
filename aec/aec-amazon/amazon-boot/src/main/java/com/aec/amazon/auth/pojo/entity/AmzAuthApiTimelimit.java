@@ -6,8 +6,8 @@ import java.util.Date;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.pojo.entity.BaseEntity;
+import com.aec.common.GeneralUtil;
+import com.aec.common.pojo.entity.BaseEntity;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

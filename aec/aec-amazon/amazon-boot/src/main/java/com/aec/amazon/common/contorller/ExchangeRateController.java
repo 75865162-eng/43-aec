@@ -19,10 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.aec.amazon.common.pojo.entity.ExchangeRateCustomer;
 import com.aec.amazon.common.service.IExchangeRateService;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.impl.SystemControllerLog;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.service.impl.SystemControllerLog;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;

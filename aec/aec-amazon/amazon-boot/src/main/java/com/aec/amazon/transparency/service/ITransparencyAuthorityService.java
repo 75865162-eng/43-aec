@@ -4,7 +4,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.aec.amazon.transparency.pojo.entity.TransparencyAuthority;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.transparency.pojo.entity.TransparencyTask;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 /**
 * @author liufei

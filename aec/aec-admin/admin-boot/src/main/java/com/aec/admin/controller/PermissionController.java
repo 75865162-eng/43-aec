@@ -19,7 +19,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.aec.admin.pojo.entity.SysPermission;
 import com.aec.admin.pojo.vo.PermissionVO;
 import com.aec.admin.service.ISysPermissionService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;

@@ -22,7 +22,7 @@ import com.aec.admin.pojo.entity.SysDict;
 import com.aec.admin.pojo.entity.SysDictItem;
 import com.aec.admin.service.ISysDictItemService;
 import com.aec.admin.service.ISysDictService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.lang.Assert;

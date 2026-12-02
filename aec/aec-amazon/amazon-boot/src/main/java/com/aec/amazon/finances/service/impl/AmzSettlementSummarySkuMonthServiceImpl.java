@@ -20,7 +20,7 @@ import com.aec.amazon.finances.service.IAmzSettlementSummarySkuMonthService;
 import com.aec.amazon.inbound.mapper.ShipInboundTransMapper;
 import com.aec.amazon.orders.mapper.AmzOrderRemovesMapper;
 import com.aec.amazon.orders.mapper.OrdersFulfilledShipmentsFeeMapper;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;

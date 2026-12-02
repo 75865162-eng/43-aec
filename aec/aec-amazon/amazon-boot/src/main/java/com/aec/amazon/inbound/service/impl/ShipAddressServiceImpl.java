@@ -12,7 +12,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.aec.amazon.inbound.mapper.ShipAddressMapper;
 import com.aec.amazon.inbound.pojo.entity.ShipAddress;
 import com.aec.amazon.inbound.service.IShipAddressService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 @Service("shipAddressService")
 public class ShipAddressServiceImpl extends  ServiceImpl<ShipAddressMapper,ShipAddress>  implements IShipAddressService {

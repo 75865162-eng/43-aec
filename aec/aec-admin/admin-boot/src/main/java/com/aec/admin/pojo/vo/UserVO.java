@@ -7,7 +7,7 @@ import java.math.BigInteger;
 import java.util.Date;
 import java.util.List;
 
-import com.aecob.common.mvc.Dict;
+import com.aec.common.mvc.Dict;
 
 @Data
 public class UserVO implements Serializable{

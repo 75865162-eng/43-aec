@@ -13,7 +13,7 @@ import com.aec.amazon.adv.sp.pojo.AmzAdvBudgetRules;
 import com.aec.amazon.adv.sp.pojo.AmzAdvCampProductTargeNegativa;
 import com.aec.amazon.adv.sp.service.IAmzAdvBudgetRulesService;
 import com.aec.amazon.adv.sp.service.IAmzAdvCampProductTargeNegativaService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;

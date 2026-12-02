@@ -1,6 +1,6 @@
 package com.aec.finance.api;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;

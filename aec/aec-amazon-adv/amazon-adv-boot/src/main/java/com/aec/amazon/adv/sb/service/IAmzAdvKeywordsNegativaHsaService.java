@@ -7,7 +7,7 @@ import java.util.Map;
 import com.alibaba.fastjson.JSONArray;
 import com.aec.amazon.adv.common.service.IService;
 import com.aec.amazon.adv.sb.pojo.AmzAdvKeywordsNegativaHsa;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
  
 
 import tk.mybatis.mapper.entity.Example;

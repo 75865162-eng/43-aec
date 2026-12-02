@@ -9,10 +9,10 @@ import java.util.Map;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.pojo.entity.Picture;
-import com.aecob.common.service.IPictureService;
-import com.aecob.common.service.impl.PictureServiceImpl;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.pojo.entity.Picture;
+import com.aec.common.service.IPictureService;
+import com.aec.common.service.impl.PictureServiceImpl;
 import com.aec.erp.material.pojo.entity.Assembly;
 import com.aec.erp.material.pojo.entity.AssemblyEntryInstock;
 import com.aec.erp.material.pojo.entity.AssemblyForm;
@@ -33,9 +33,9 @@ import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.service.ISerialNumService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.service.ISerialNumService;
+import com.aec.common.user.UserInfo;
 
 import com.aec.erp.common.pojo.entity.EnumByInventory;
 import com.aec.erp.common.pojo.entity.Operate;

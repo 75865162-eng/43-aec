@@ -1,14 +1,14 @@
-package com.aecob.common.mvc;
+package com.aec.common.mvc;
 
 
 import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-import com.aecob.common.service.impl.StorageLargeService;
+import com.aec.common.service.impl.StorageLargeService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import com.aecob.common.service.impl.StorageService;
+import com.aec.common.service.impl.StorageService;
 import lombok.RequiredArgsConstructor;
 
 @Component

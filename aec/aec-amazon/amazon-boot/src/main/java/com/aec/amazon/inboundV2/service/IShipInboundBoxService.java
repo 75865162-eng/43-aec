@@ -12,7 +12,7 @@ import com.aec.amazon.inboundV2.pojo.entity.ShipInboundBox;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundItem;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundOperation;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundPlan;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 import org.springframework.web.multipart.MultipartFile;
 

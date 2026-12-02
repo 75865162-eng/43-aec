@@ -1,6 +1,6 @@
 package com.aec.amazon.adv.common.pojo;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 public class BaseException extends BizException{
 	public BaseException(String message) {

@@ -1,4 +1,4 @@
-package com.aecob.common.redis.config;
+package com.aec.common.redis.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

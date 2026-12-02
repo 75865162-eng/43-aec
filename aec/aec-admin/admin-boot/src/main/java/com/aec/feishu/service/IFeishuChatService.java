@@ -2,7 +2,7 @@ package com.aec.feishu.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.feishu.pojo.entity.FeishuChatFile;
 import com.aec.feishu.pojo.entity.FeishuChatGroup;
 import com.aec.feishu.pojo.entity.FeishuChatMember;

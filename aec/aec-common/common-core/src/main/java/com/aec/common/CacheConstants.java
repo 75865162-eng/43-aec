@@ -1,4 +1,4 @@
-package com.aecob.common;
+package com.aec.common;
 
 /**
  * 缓存常量信息

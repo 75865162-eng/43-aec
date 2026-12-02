@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.github.jeffreyning.mybatisplus.anno.MppMultiId;
 import com.aec.amazon.util.UUIDUtil;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import lombok.Data;
 

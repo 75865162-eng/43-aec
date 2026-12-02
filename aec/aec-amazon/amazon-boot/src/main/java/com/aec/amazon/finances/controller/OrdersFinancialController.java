@@ -12,7 +12,7 @@ import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.finances.pojo.entity.OrdersFinancial;
 import com.aec.amazon.finances.service.IOrdersFinancialService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

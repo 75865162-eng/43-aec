@@ -18,7 +18,7 @@ import com.aec.amazon.inboundV2.service.IShipInboundPlanService;
 import com.aec.amazon.inboundV2.service.IShipInboundShipmentService;
 import com.aec.amazon.product.pojo.dto.PlanDTO;
 import com.aec.amazon.product.service.IProductInfoService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -38,7 +38,7 @@ import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipment;
 import com.aec.amazon.inboundV2.pojo.vo.ShipInboundItemVo;
 import com.aec.amazon.inboundV2.service.IShipInboundItemService;
 import com.aec.amazon.orders.mapper.OrdersFulfilledShipmentsFeeMapper;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import lombok.RequiredArgsConstructor;
 

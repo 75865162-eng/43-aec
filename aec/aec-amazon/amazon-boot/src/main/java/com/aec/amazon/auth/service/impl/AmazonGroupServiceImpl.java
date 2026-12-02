@@ -8,7 +8,7 @@ import com.aec.amazon.auth.mapper.AmazonGroupMapper;
 import com.aec.amazon.auth.pojo.entity.AmazonGroup;
 import com.aec.amazon.auth.service.IAmazonGroupService;
 import com.aec.amazon.report.mapper.ReportRequestRecordMapper;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

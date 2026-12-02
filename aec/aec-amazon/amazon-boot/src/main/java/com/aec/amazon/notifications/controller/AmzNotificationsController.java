@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.notifications.service.IAmzNotificationsDestinationService;
 import com.aec.amazon.notifications.service.IAmzNotificationsSubscriptionsService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

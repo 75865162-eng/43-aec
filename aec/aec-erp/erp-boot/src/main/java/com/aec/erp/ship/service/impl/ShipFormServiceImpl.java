@@ -2,10 +2,10 @@ package com.aec.erp.ship.service.impl;
 
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.qrcode.QrConfig;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.mvc.FileUpload;
-import com.aecob.common.service.impl.SystemLogAspect;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.mvc.BizException;
+import com.aec.common.mvc.FileUpload;
+import com.aec.common.service.impl.SystemLogAspect;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.api.AmazonClientOneFeignManager;
 import com.aec.erp.common.pojo.entity.EnumByInventory;
 import com.aec.erp.inventory.pojo.entity.InventoryParameter;

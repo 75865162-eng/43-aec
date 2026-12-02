@@ -1,7 +1,7 @@
 package com.aec.erp.order.service.impl;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.aecob.common.mvc.FileUpload;
+import com.aec.common.mvc.FileUpload;
 import com.aec.erp.order.mapper.OrderInvoiceMapper;
 import com.aec.erp.order.pojo.entity.OrderInvoice;
 import com.aec.erp.order.service.IOrderInvoiceService;

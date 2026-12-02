@@ -3,8 +3,8 @@ package com.aec.finance.report.domain;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
-import com.aecob.common.core.annotation.Excel;
-import com.aecob.common.core.web.domain.BaseEntity;
+import com.aec.common.core.annotation.Excel;
+import com.aec.common.core.web.domain.BaseEntity;
 
 /**
  * 报表映射规则对象 fin_report_mapping_rules

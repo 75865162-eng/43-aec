@@ -6,7 +6,7 @@ import com.aec.amazon.common.mapper.ExchangeRateHisMapper;
 import com.aec.amazon.common.pojo.entity.ExchangeRate;
 import com.aec.amazon.common.pojo.entity.ExchangeRateHis;
 import com.aec.amazon.util.CurrencyConverter;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.apache.http.NameValuePair;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.entity.UrlEncodedFormEntity;

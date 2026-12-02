@@ -25,12 +25,12 @@ import com.aec.amazon.orders.service.IAmzOrderItemService;
 import com.aec.amazon.orders.service.IAmzOrderMainService;
 import com.aec.amazon.orders.service.IAmzOrderSolicitationsService;
 import com.aec.amazon.orders.service.IOrderManagerService;
-import com.aecob.common.result.Result;
-import com.aecob.common.service.IPictureService;
-import com.aecob.common.service.ISerialNumService;
-import com.aecob.common.service.impl.StorageService;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.service.IPictureService;
+import com.aec.common.service.ISerialNumService;
+import com.aec.common.service.impl.StorageService;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

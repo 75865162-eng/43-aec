@@ -20,7 +20,7 @@ import com.github.miemiedev.mybatis.paginator.domain.PageBounds;
 import com.github.miemiedev.mybatis.paginator.domain.PageList;
 import com.github.miemiedev.mybatis.paginator.domain.Paginator;
 import com.aec.amazon.adv.common.service.IService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 import tk.mybatis.mapper.util.StringUtil;
 

@@ -3,7 +3,7 @@ package com.aec.amazon.util;
 import java.math.BigDecimal;
 import java.util.Map;
 
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 public class ReportFieldUtil {
 

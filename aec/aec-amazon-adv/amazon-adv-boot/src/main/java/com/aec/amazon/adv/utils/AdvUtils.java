@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;

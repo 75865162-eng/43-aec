@@ -21,7 +21,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvSumAllTypeKey;
 import com.aec.amazon.adv.report.service.IAmzAdvSumAllTypeService;
 import com.aec.amazon.adv.report.service.impl.AmzAdvReportHandlerServiceImpl.AdvResponseRecordType;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 @Service("amzAdvSumAllTypeService")
 public class AmzAdvSumAllTypeServiceImpl extends BaseService<AmzAdvSumAllType> implements IAmzAdvSumAllTypeService {
 @Resource

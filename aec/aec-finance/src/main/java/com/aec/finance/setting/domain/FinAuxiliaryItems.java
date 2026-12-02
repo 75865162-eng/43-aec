@@ -1,7 +1,7 @@
 package com.aec.finance.setting.domain;
 
-import com.aecob.common.core.annotation.Excel;
-import com.aecob.common.core.web.domain.BaseEntity;
+import com.aec.common.core.annotation.Excel;
+import com.aec.common.core.web.domain.BaseEntity;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 

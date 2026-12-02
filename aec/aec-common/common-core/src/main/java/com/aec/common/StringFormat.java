@@ -1,4 +1,4 @@
-package com.aecob.common;
+package com.aec.common;
 /**
  * 用于将给字符串进行插入
  * 主要可用于提示信息带参数，公式套用等地方

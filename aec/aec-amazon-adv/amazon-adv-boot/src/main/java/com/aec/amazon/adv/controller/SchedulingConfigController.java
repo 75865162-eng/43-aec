@@ -12,7 +12,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvReportRequestType;
 import com.aec.amazon.adv.report.service.IAmzAdvReportHandlerService;
 import com.aec.amazon.adv.report.service.IAmzAdvReportService;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import com.aec.util.SpringUtil;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.GetMapping;

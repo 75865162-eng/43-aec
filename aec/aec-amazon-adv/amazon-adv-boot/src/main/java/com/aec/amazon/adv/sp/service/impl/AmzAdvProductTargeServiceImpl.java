@@ -30,11 +30,11 @@ import com.aec.amazon.adv.sp.pojo.AmzAdvProductTarge;
 import com.aec.amazon.adv.sp.service.IAmzAdvCampaignService;
 import com.aec.amazon.adv.sp.service.IAmzAdvProductTargeService;
 import com.aec.amazon.base.BaseService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 import cn.hutool.core.util.StrUtil;
 
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import tk.mybatis.mapper.entity.Example;
 import tk.mybatis.mapper.entity.Example.Criteria;

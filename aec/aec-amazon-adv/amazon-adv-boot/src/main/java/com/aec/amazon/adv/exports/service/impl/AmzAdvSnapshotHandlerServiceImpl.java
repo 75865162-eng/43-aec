@@ -19,7 +19,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvSumAllTypeKey;
 import com.aec.amazon.adv.sp.dao.AmzAdvAdgroupsMapper;
 import com.aec.amazon.adv.utils.AdvUtils;
 import com.aec.amazon.adv.utils.HttpClientUtil;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;

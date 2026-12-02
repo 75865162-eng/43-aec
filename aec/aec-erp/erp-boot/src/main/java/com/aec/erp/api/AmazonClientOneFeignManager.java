@@ -1,7 +1,7 @@
 package com.aec.erp.api;
 
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 import com.aec.erp.ship.pojo.dto.ShipInboundPlanDTO;
 import com.aec.erp.ship.pojo.dto.ShipInboundShipmenSummarytVo;
 import com.aec.erp.ship.pojo.dto.ShipInboundShipmentDTO;

@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.itextpdf.text.Document;
 import com.itextpdf.text.pdf.PdfWriter;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.purchase.pojo.dto.PreprocessFormListDTO;
 import com.aec.erp.purchase.pojo.entity.PreprocessForm;
 import com.aec.erp.ship.pojo.dto.ShipInboundShipmenSummarytVo;

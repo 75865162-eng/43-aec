@@ -12,7 +12,7 @@ import com.aec.amazon.auth.service.IRunAmazonService;
 import com.aec.amazon.inbound.pojo.entity.ShipAddress;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundItem;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundPlan;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
 public interface IInboundApiHandlerService extends IRunAmazonService{
 	

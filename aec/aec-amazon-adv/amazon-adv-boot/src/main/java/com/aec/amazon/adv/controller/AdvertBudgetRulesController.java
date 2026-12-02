@@ -18,7 +18,7 @@ import com.aec.amazon.adv.controller.pojo.dto.QueryForList;
 import com.aec.amazon.adv.sp.pojo.AmzAdvBudgetRules;
 import com.aec.amazon.adv.sp.service.IAmzAdvBudgetRulesService;
 import com.aec.amazon.adv.sp.service.IAmzAdvRecommendationsService;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import io.swagger.annotations.Api;
 
 @Api(tags = "广告活动BudgetRule接口")

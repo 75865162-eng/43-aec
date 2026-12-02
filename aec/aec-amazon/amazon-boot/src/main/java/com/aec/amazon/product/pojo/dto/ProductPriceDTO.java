@@ -2,7 +2,7 @@ package com.aec.amazon.product.pojo.dto;
 
 import java.util.List;
 
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;

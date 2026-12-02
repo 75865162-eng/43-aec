@@ -3,7 +3,7 @@ package com.aec.amazon.adv.common.service;
 import java.util.List;
 import java.util.Map;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 
  
 public interface IService<T> {

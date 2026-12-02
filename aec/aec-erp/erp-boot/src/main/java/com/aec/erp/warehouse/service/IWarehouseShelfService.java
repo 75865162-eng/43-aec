@@ -1,7 +1,7 @@
 package com.aec.erp.warehouse.service;
 
  
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.warehouse.pojo.entity.ErpWarehouseAddress;
 import com.aec.erp.warehouse.pojo.entity.WarehouseShelf;
 import com.aec.erp.warehouse.pojo.vo.WarehouseShelfTreeVo;

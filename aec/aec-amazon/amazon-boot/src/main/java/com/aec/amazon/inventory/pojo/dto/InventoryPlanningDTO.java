@@ -1,7 +1,7 @@
 package com.aec.amazon.inventory.pojo.dto;
 
 
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;

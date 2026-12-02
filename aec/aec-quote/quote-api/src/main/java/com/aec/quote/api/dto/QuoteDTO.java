@@ -1,7 +1,7 @@
 package com.aec.quote.api.dto;
 
 
-import com.aecob.common.pojo.entity.BasePageQuery;
+import com.aec.common.pojo.entity.BasePageQuery;
 import lombok.Data;
 
 import java.math.BigDecimal;

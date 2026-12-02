@@ -2,8 +2,8 @@ package com.aec.feishu.config;
 
 
 import com.lark.oapi.Client;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.feishu.pojo.entity.Auth;
 import com.aec.feishu.service.IAuthService;
 import lombok.extern.slf4j.Slf4j;

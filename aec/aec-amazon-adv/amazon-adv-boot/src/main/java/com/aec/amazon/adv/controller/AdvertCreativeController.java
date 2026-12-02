@@ -17,10 +17,10 @@ import com.aec.amazon.adv.common.service.IAmzAdvAssetsService;
 import com.aec.amazon.adv.common.service.IAmzAdvAuthService;
 import com.aec.amazon.adv.sb.service.IAmzAdvCreativesHsaService;
 import com.aec.amazon.adv.sd.service.IAmzAdvCreativesSDService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

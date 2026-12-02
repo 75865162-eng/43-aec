@@ -12,7 +12,7 @@ import com.aec.amazon.inboundV2.mapper.ShipInboundOperationMapper;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundOperation;
 import com.aec.amazon.inboundV2.service.IInboundApiHandlerService;
 import com.aec.amazon.inboundV2.service.IShipInboundOperationService;
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;

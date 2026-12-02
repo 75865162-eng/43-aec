@@ -39,7 +39,7 @@ import org.w3c.dom.NodeList;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.utils.StringUtils;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
  
 

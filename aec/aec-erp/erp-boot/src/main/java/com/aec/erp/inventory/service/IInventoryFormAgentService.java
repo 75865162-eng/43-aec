@@ -2,7 +2,7 @@ package com.aec.erp.inventory.service;
 
 import java.util.List;
 
-import com.aecob.common.mvc.BizException;
+import com.aec.common.mvc.BizException;
 import com.aec.erp.inventory.pojo.entity.InventoryParameter;
 
 public interface IInventoryFormAgentService {

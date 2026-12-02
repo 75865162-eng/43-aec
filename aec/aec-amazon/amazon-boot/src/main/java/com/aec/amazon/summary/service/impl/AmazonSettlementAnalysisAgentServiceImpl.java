@@ -17,8 +17,8 @@ import com.aec.amazon.finances.service.IAmzSettlementSummarySkuMonthService;
 import com.aec.amazon.orders.mapper.AmzOrderReturnsMapper;
 import com.aec.amazon.orders.mapper.OrdersReportMapper;
 import com.aec.amazon.summary.service.IAmazonSettlementAnalysisService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.mvc.ProgressHelper;
+import com.aec.common.GeneralUtil;
+import com.aec.common.mvc.ProgressHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

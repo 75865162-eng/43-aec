@@ -1,9 +1,9 @@
 package com.aec.erp.thirdparty.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.aecob.common.result.Result;
-import com.aecob.common.user.UserInfo;
-import com.aecob.common.user.UserInfoContext;
+import com.aec.common.result.Result;
+import com.aec.common.user.UserInfo;
+import com.aec.common.user.UserInfoContext;
 import com.aec.erp.thirdparty.pojo.entity.ThirdPartyAPI;
 import com.aec.erp.thirdparty.pojo.entity.ThirdPartyQuoteBuyer;
 import com.aec.erp.thirdparty.pojo.entity.ThirdPartySystem;

@@ -5,7 +5,7 @@ import java.util.List;
 
 import org.springframework.web.multipart.MultipartFile;
 
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 
 public interface IZipRarUploadService {

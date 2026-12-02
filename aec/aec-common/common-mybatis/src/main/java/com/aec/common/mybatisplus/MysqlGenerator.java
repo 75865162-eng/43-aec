@@ -1,4 +1,4 @@
-package com.aecob.common.mybatisplus;
+package com.aec.common.mybatisplus;
 
 import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.generator.AutoGenerator;

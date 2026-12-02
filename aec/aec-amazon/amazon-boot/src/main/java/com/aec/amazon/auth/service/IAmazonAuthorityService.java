@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.auth.pojo.vo.AmazonGroupVO;
 import com.aec.amazon.performance.pojo.entity.AmazonAuthMarketPerformance;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
  
 public interface IAmazonAuthorityService  extends IService<AmazonAuthority> {
 

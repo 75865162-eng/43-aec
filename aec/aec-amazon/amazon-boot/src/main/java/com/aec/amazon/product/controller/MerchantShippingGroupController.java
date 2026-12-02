@@ -16,8 +16,8 @@ import com.aec.amazon.product.pojo.entity.MerchantShippingGroup;
 import com.aec.amazon.product.pojo.entity.ProductInfo;
 import com.aec.amazon.product.service.IMerchantShippingGroupService;
 import com.aec.amazon.product.service.IProductInfoService;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;

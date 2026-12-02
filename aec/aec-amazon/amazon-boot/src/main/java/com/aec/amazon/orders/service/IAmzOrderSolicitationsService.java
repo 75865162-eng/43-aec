@@ -1,7 +1,7 @@
 package com.aec.amazon.orders.service;
 
 import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 public interface IAmzOrderSolicitationsService {
 	/**

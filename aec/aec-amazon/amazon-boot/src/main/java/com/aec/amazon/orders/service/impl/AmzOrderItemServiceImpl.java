@@ -30,7 +30,7 @@ import com.aec.amazon.orders.pojo.entity.AmzOrderItem;
 import com.aec.amazon.orders.pojo.entity.AmzOrderMain;
 import com.aec.amazon.orders.service.IAmzOrderItemService;
 import com.aec.amazon.util.AmzUtil;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
 @Service("amzOrderItemService")

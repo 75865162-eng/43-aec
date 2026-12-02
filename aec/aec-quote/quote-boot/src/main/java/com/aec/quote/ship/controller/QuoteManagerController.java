@@ -2,8 +2,8 @@ package com.aec.quote.ship.controller;
 
 
 import cn.hutool.core.util.StrUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.result.Result;
+import com.aec.common.mvc.BizException;
+import com.aec.common.result.Result;
 import com.aec.quote.api.dto.QuoteDTO;
 import com.aec.quote.ship.pojo.entity.QuoteOrder;
 import com.aec.quote.ship.pojo.entity.QuoteOrderShipment;

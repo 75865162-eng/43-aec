@@ -1,6 +1,6 @@
 package com.aec.finance.setting.service;
 
-import com.aecob.common.core.web.page.TableDataInfo;
+import com.aec.common.core.web.page.TableDataInfo;
 import com.aec.finance.closing.domain.FinClosingTemplateAmazon;
 import com.aec.finance.closing.domain.FinClosingTemplateItem;
 import com.aec.finance.setting.domain.FinAccountingSubjects;

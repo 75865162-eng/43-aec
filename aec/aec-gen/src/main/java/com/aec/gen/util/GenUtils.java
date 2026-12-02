@@ -2,8 +2,8 @@ package com.aec.gen.util;
 
 import java.util.Arrays;
 import org.apache.commons.lang3.RegExUtils;
-import com.aecob.common.core.constant.GenConstants;
-import com.aecob.common.core.utils.StringUtils;
+import com.aec.common.core.constant.GenConstants;
+import com.aec.common.core.utils.StringUtils;
 import com.aec.gen.config.GenConfig;
 import com.aec.gen.domain.GenTable;
 import com.aec.gen.domain.GenTableColumn;

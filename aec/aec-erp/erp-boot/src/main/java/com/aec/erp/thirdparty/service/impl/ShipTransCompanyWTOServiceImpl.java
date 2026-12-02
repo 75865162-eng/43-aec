@@ -6,10 +6,10 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.HttpClientUtil;
-import com.aecob.common.mvc.BizException;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.HttpClientUtil;
+import com.aec.common.mvc.BizException;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.ship.pojo.entity.ShipTransCompany;
 import com.aec.erp.thirdparty.pojo.entity.ThirdPartyAPI;
 import com.aec.erp.thirdparty.service.IShipTransCompanyWTOService;

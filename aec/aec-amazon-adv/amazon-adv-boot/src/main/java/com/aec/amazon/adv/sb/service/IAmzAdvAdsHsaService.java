@@ -10,7 +10,7 @@ import com.aec.amazon.adv.common.pojo.AmzAdvProfile;
 import com.aec.amazon.adv.common.service.IService;
 import com.aec.amazon.adv.sb.pojo.AmzAdvAdsHsa;
 import com.aec.amazon.adv.sb.pojo.AmzAdvReportHsaPurchaseProduct;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 
 
 public interface IAmzAdvAdsHsaService extends IService<AmzAdvAdsHsa> {

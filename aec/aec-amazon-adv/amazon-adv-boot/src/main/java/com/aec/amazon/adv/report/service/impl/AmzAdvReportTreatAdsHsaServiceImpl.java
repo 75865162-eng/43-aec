@@ -15,7 +15,7 @@ import com.aec.amazon.adv.report.pojo.AmzAdvRequest;
 import com.aec.amazon.adv.report.service.IAmzAdvReportTreatService;
 import com.aec.amazon.adv.sb.dao.AmzAdvAdsHsaMapper;
 import com.aec.amazon.adv.sb.dao.AmzAdvReportAdsHsaMapper;
-import com.aecob.common.GeneralUtil;
+import com.aec.common.GeneralUtil;
 
 import cn.hutool.core.util.StrUtil;
 import tk.mybatis.mapper.util.StringUtil;

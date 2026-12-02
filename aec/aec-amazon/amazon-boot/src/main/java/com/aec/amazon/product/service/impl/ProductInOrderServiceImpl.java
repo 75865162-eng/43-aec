@@ -25,8 +25,8 @@ import com.aec.amazon.product.pojo.entity.ProductRank;
 import com.aec.amazon.product.service.IAmzProductPageviewsService;
 import com.aec.amazon.product.service.IProductInOrderService;
 import com.aec.amazon.summary.service.IOrdersSumService;
-import com.aecob.common.GeneralUtil;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.GeneralUtil;
+import com.aec.common.user.UserInfo;
 import lombok.RequiredArgsConstructor;
 
 /**

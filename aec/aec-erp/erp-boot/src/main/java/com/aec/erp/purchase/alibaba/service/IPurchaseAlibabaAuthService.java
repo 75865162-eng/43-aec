@@ -5,7 +5,7 @@ import java.util.Map;
 
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.aecob.common.user.UserInfo;
+import com.aec.common.user.UserInfo;
 import com.aec.erp.purchase.alibaba.pojo.entity.PurchaseAlibabaAuth;
 
 public interface IPurchaseAlibabaAuthService extends IService<PurchaseAlibabaAuth> {

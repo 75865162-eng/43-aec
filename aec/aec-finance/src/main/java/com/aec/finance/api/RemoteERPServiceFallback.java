@@ -1,6 +1,6 @@
 package com.aec.finance.api;
 
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;

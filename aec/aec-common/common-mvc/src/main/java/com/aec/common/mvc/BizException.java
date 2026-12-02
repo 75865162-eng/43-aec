@@ -1,9 +1,9 @@
-package com.aecob.common.mvc;
+package com.aec.common.mvc;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONException;
 import com.alibaba.fastjson.JSONObject;
-import com.aecob.common.result.IResultCode;
+import com.aec.common.result.IResultCode;
 
 import feign.FeignException;
 import lombok.Getter;

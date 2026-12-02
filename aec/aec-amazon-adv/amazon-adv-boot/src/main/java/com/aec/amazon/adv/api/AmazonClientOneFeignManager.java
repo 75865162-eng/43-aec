@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.aec.amazon.api.AmazonClientOneFeign;
-import com.aecob.common.result.Result;
+import com.aec.common.result.Result;
  
 
 
