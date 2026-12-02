@@ -116,6 +116,9 @@ quote|wimoor/wimoor-quote/quote-boot/target/quote-boot.jar|quote-boot.jar
 ai|wimoor/wimoor-ai/target/wimoor-ai-2.0.0.jar|wimoor-ai.jar
 EOF
 [ "$(find "$BUNDLE/jars" -name '*.jar' | wc -l)" -eq 10 ] || fail "jar 数量不足 10"
+# 品牌改造后 systemd(aec-ai.service) 指向 aec-ai.jar，而 start-all.sh 仍按 wimoor-ai.jar 查找；
+# 两条启动路径命名不一致会导致其中一条拿到旧 jar（新 API 404）。此处同时产出别名，两端都命中新版本。
+cp "$BUNDLE/jars/wimoor-ai.jar" "$BUNDLE/jars/aec-ai.jar"
 # 前端 html（从 CI 推送的 dist tar 解压）
 # CI 打包命令为 tar -czf wimoor-ui-dist.tar.gz dist，包内顶层是 dist/ 目录；
 # 历史手动包则不带顶层目录。两种格式都兼容：若解压出 html/dist/ 则上移一层，
