@@ -129,6 +129,21 @@ if [ -d "$BUNDLE/html/dist" ]; then
 fi
 [ -f "$BUNDLE/html/index.html" ] || fail "前端 dist 解压异常：html/ 下无 index.html"
 [ "$(find "$BUNDLE/html" -type f | wc -l)" -gt 100 ] || fail "前端 dist 解压异常（文件数不足）"
+# 品牌净化：源码若仍含 wimoor 品牌域名/标识，构建产物在此统一替换为 aec/aecob（落位：服务器端兜底，防止源码回退）
+BRAND_FIXED=0
+while IFS= read -r -d '' uif; do
+  if grep -qi 'wimoor' "$uif" 2>/dev/null; then
+    sed -i \
+      -e 's#photo\.wimoor\.com#photo.aecob.com#g' \
+      -e 's#app\.wimoor\.com#app.aecob.com#g' \
+      -e 's#h5\.wimoor\.com#h5.aecob.com#g' \
+      -e 's#wimoor-file\.oss-cn-shenzhen\.aliyuncs\.com#aecob-file.oss-cn-shenzhen.aliyuncs.com#g' \
+      -e 's#wimoor_supplier_login_#aec_supplier_login_#g' \
+      -e 's#wimoor-ui#aec-ui#g' \
+      "$uif" && BRAND_FIXED=$((BRAND_FIXED+1))
+  fi
+done < <(find "$BUNDLE/html" -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' \) -print0)
+log "[brand] 前端品牌净化完成：修正 $BRAND_FIXED 个文件（wimoor -> aec/aecob）"
 # 部署脚本 / 文档 / 工具
 cp -a "$SRC/deploy" "$BUNDLE/deploy"
 cp -a "$SRC/docs" "$BUNDLE/docs"
