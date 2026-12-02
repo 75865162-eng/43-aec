@@ -1,0 +1,121 @@
+[
+  {
+    "url": "/api/admin/api/v1/menus/route",
+    "status": 200,
+    "len": 29798,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"alwaysShow\":true,\"name\":\"16\",\"hidden\":false,\"meta\":{\"title\":\"产品\",\"icon\":\"Commodity\",\"permissions\":[\"erp:po:ass:update\",\"amz:ship:shipdone\",\"erp:customer:download\",\"amz:ship:delete\",\"erp:po:ass:in\",\"amz:ship:localdone\",\"erp:po:ass:stop\",\"erp:pi:supplier:link\",\"erp:wh:shelf:add\",\"erp:purchase:open1688:delete\",\"erp:material:download\",\"erp:po:ass:add\",\"erp:pi:list:item\",\"amz:ship:conship\"]},\"sort\":1,\"children\":[{\"path\":\" \",\"alwaysShow\":true,\"name\":\"126\",\"hidden\":false,\"meta\":{\"title\":\"基础产品\",\"icon\":\"\",\"permissions\":null},\"sort\":71,\"children\":[{\"path\":\"/erp/product/localproduct\",\"component\":\"erp/baseinfo/material/index\",\"redirect\":\"/pages/inventory/material/material_list.jsp\",\"name\":\"98\",\"hidden\":false,\"meta\":{\"title\":\"产品管理\",\"icon\":null,\"permissions\":null},\"sort\":51},{\"path\":\"/sys/tags\",\"component\":\"sys/tag/index\",\"name\":\"17\",\"hidden\":false,\"meta\":{\"title\":\"标签管理\",\"icon\":null,\"permissions\":null},\"sort\":52}]},{\"path\":\" \",\"alwaysShow\":true,\"name\":\"127\",\"hidden\":false,\"meta\":{\"title\":\"产品属性\",\"icon\":\"\",\"permissions\":null},\"sort\":72,\"children\":[{\"path\":\"/erp/baseinfo/brand\",\"component\":\"erp/baseinfo/brand/index\",\"name\":\"18\",\"hidden\":false,\"meta\":{\"title\":\"品牌管理\",\"icon\":null,\"permissions\":null},\"sort\":53},{\"path\":\"/erp/baseinfo/category\",\"component\":\"erp/baseinfo/category/index\",\"name\":\"19\",\"hidden\":false,\"meta\":{\"title\":\"品类管理\",\"icon\":null,\"permissions\":null},\"sort\":54}]},{\"alwaysShow\":true,\"name\":\"128\",\"hidden\":false,\"meta\":{\"title\":\"辅料包材\",\"icon\":\"\",\"permissions\":null},\"sort\":73,\"children\":[{\"path\":\"/erp/material/consumable\",\"component\":\"erp/baseinfo/material/consumable\",\"name\":\"125\",\"hidden\":false,\"meta\":{\"title\":\"辅料管理\",\"icon\":null,\"permissions\":null},\"sort\":56},{\"path\":\"/erp/material/package\",\"component\":\"erp/baseinfo/material/package\",\"name\":\"1251\",\"hidden\":false,\"meta\":{\"title\":\"箱子管理\",\"icon\":null,\"permissions\":null},\"sort\":57}]},{\"path\":\" \",\"alwaysShow\":true,\"name\":\"129\",\"hidden\":false,\"meta\":{\"title\":\"平台配对\",\"icon\":\"\",\"permissions\":null},\"sort\":74,\"children\":[{\"path\":\"/amazon/listing/relation\",\"component\":\"amazon/listing/relation_msku/index\",\"redirect\":\"/productInfo/viewMsku.do\",\"name\":\"110\",\"hidden\":false,\"meta\":{\"title\":\"SKU配对\",\"icon\":null,\"permissions\":null},\"sort\":323}]},{\"alwaysShow\":true,\"name\":\"1012171\",\"hidden\":false,\"meta\":{\"title\":\"工具\",\"icon\":\"calculator\",\"permissions\":null},\"sort\":75,\"children\":[{\"path\":\"/sys/fileuser\",\"component\":\"sys/fileuser/index\",\"name\":\"1012197\",\"hidden\":false,\"meta\":{\"title\":\"文件资源\",\"icon\":\"\",\"permissions\":null},\"sort\":1},{\"path\":\"/sys/deepseek\",\"component\":\"sys/deepseek/index\",\"name\":\"1012172\",\"hidden\":false,\"meta\":{\"title\":\"AI问答\",\"icon\":null,\"permissions\":null},\"sort\":11},{\"path\":\"/sys/notepad\",\"component\":\"sys/notepad/index\",\"name\":\"1012173\",\"hidden\":false,\"meta\":{\"title\":\"团队公告\",\"icon\":null,\"permissions\":null},\"sort\":11},{\"path\":\"/sys/ai/skills\",\"component\":\"sys/ai/skills/index\",\"name\":\"1012206\",\"hidden\":false,\"meta\":{\"title\":\"AI技能中心\",\"icon\":\"Tools\",\"permissions\":null},\"sort\":12},{\"path\":\"/sys/ai/r"
+  },
+  {
+    "url": "/amazon/api/v1/amzauthority/getAmazonGroup",
+    "status": 200,
+    "len": 373,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"id\":\"102184196314759643\",\"name\":\"Aecob\",\"shopid\":\"26138972975530053\",\"profitcfgid\":null,\"financeprofitid\":null,\"company\":null,\"isfinance\":false,\"taxNumber\":null,\"customNumber\":null,\"dxpid\":null,\"findex\":null,\"operator\":\"26138972975759242\",\"opttime\":1795877491000,\"creator\":\"26138972975759242\",\"createtime\":1795789215000,\"isdelete\":null}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/amazon/api/v1/report/product/productInfo/getProStatusList",
+    "status": 200,
+    "len": 265,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"id\":\"69\",\"shopid\":\"26138972975530053\",\"name\":\"已下架\",\"issystem\":false,\"color\":\"red\",\"opttime\":1796052147000,\"createtime\":1796052147000,\"operator\":\"26138972975759242\",\"creator\":\"26138972975759242\",\"remark\":\"Amazon已下架(API 404)自动标记\"}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/erp/api/v1/material/getOwnerList",
+    "status": 200,
+    "len": 35,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/sysTagsGroups/getAllTags",
+    "status": 200,
+    "len": 35,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/amazon/api/v1/report/product/productInfoStatus/getProStatusByShop",
+    "status": 200,
+    "len": 268,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"id\":\"69\",\"shopid\":\"26138972975530053\",\"name\":\"已下架\",\"issystem\":false,\"color\":\"danger\",\"opttime\":1796052147000,\"createtime\":1796052147000,\"operator\":\"26138972975759242\",\"creator\":\"26138972975759242\",\"remark\":\"Amazon已下架(API 404)自动标记\"}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/erp/api/v1/material/getCategory",
+    "status": 200,
+    "len": 223,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"id\":\"2126755456235745281\",\"operator\":\"26138972975759242\",\"opttime\":\"2026-11-29 03:09:49\",\"name\":\"sport\",\"number\":\"CG202611290001\",\"color\":null,\"shopid\":\"26138972975530053\",\"remark\":null}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/amazon/api/v1/amzauthority/getMarketByGroup?groupid=102184196314759643",
+    "status": 200,
+    "len": 2003,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"marketplaceid\":\"ATVPDKIKX0DER\",\"market\":\"US\",\"name\":\"美国\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"https://mws.amazonservices.com\",\"pointName\":\"Amazon.com\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":\"in\",\"weightUnits\":\"lb\",\"currency\":\"USD\",\"findex\":1,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"en_US\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null},{\"marketplaceid\":\"A2EUQ1WTGCTBG2\",\"market\":\"CA\",\"name\":\"加拿大\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"https://mws.amazonservices.com\",\"pointName\":\"Amazon.ca\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":\"cm\",\"weightUnits\":\"kg\",\"currency\":\"CAD\",\"findex\":2,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"en_CA\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null},{\"marketplaceid\":\"A1AM78C64UM0Y8\",\"market\":\"MX\",\"name\":\"墨西哥\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"\\thttps://mws.amazonservices.com.mx\",\"pointName\":\"Amazon.com.mx\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":\"cm\",\"weightUnits\":\"kg\",\"currency\":\"MXN\",\"findex\":12,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"es_MX\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null},{\"marketplaceid\":\"A2Q3Y263D00KWC\",\"market\":\"BR\",\"name\":\"巴西\",\"regionName\":\"北美\",\"region\":\"BR\",\"endPoint\":\"https://mws.amazonservices.com\",\"pointName\":\"Amazon.com.br\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":null,\"weightUnits\":null,\"currency\":\"BRL\",\"findex\":13,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"pt_BR\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/info",
+    "status": 200,
+    "len": 649,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":{\"limit\":null,\"usertype\":\"admin\",\"company\":\"admin\",\"user\":{\"userinfo\":{\"companyname\":\"admin\"},\"id\":\"26138972975759242\",\"account\":\"1\",\"password\":\"***\",\"salt\":\"***\",\"leaderId\":\"26138972975759242\",\"createDate\":1477929600000,\"losingeffect\":4070793600000,\"logicDelete\":false,\"disable\":false,\"member\":0,\"passwordkey\":null,\"lastlogintime\":1796095055000,\"lastloginip\":\"119.91.122.128\",\"lastloginsession\":\"fbe5f44c-b49b-47aa-bd48-047290008ec2\",\"ftype\":\"email\",\"isActive\":true,\"hasEmail\":true,\"deptid\":null,\"googleAuthenticatorSecret\":null,\"opttime\":null,\"shopid\":\"26138972975530053\",\"contextmap\":{},\"credentialsSalt\":\"1***\"}},\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/findbindlist",
+    "status": 200,
+    "len": 35,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/managerLimit/getMyManagerLimitmeal",
+    "status": 200,
+    "len": 25,
+    "method": "GET",
+    "body": "{\"code\":200,\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/info",
+    "status": 200,
+    "len": 649,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":{\"limit\":null,\"usertype\":\"admin\",\"company\":\"admin\",\"user\":{\"userinfo\":{\"companyname\":\"admin\"},\"id\":\"26138972975759242\",\"account\":\"1\",\"password\":\"***\",\"salt\":\"***\",\"leaderId\":\"26138972975759242\",\"createDate\":1477929600000,\"losingeffect\":4070793600000,\"logicDelete\":false,\"disable\":false,\"member\":0,\"passwordkey\":null,\"lastlogintime\":1796095055000,\"lastloginip\":\"119.91.122.128\",\"lastloginsession\":\"fbe5f44c-b49b-47aa-bd48-047290008ec2\",\"ftype\":\"email\",\"isActive\":true,\"hasEmail\":true,\"deptid\":null,\"googleAuthenticatorSecret\":null,\"opttime\":null,\"shopid\":\"26138972975530053\",\"contextmap\":{},\"credentialsSalt\":\"1***\"}},\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/getEnable",
+    "status": 200,
+    "len": 61,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"id\":\"26138972975759242\"}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/pullMessage",
+    "status": 200,
+    "len": 25,
+    "method": "GET",
+    "body": "{\"code\":200,\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/findNitofyNums",
+    "status": 200,
+    "len": 35,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/findNoReadByUserAll",
+    "status": 200,
+    "len": 35,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/amazon/api/v1/report/product/productInfo/productList",
+    "status": 200,
+    "len": 42691,
+    "method": "POST",
+    "body": "{\"code\":200,\"data\":{\"records\":[{\"id\":\"102190429117613225\",\"msku\":\"00-UGZA-U9VA\",\"invalid\":\"0\",\"mid\":null,\"asin\":\"B0HN32XKGC\",\"sku\":\"00-UGZA-U9VA\",\"marketplaceid\":\"ATVPDKIKX0DER\",\"sellerid\":\"A15ERE5CU8QFV0\",\"groupid\":\"102184196314759643\",\"pointName\":\"Amazon.com\",\"name\":\"Aecob Heavy Duty Knee Pads for Work, Comfort Gel Foam Knee Protection with Strong Stretchable Straps and Tough Shell, for Construction Flooring Gardening Cleaning and Roofing\",\"parentAsin\":null,\"skucolor\":null,\"opendate\":\"2026-10-14\",\"fulfillchannel\":\"DEFAULT\",\"binding\":null,\"region\":\"NA\",\"mregion\":\"NA\",\"manufacturer\":null,\"totalOfferCount\":null,\"followcount\":0,\"notread\":0,\"pgroup\":null,\"typename\":null,\"image\":null,\"country\":\"US\",\"landedAmount\":null,\"landedCurrency\":\"$\",\"afnFulfillableQuantity\":null,\"amazonAuthId\":\"2126376047930757122\",\"listingCurrency\":\"USD\",\"isparent\":false,\"disable\":false,\"isread\":false,\"negative\":false,\"haslocked\":false,\"itemshow\":false,\"flownnumber\":null,\"averageSalesDay\":null,\"averageSalesWeek\":null,\"averageSalesMonth\":null,\"sumweek\":null,\"orderweek\":null,\"sales15\":null,\"sessionrate\":null,\"advimpr\":null,\"advclick\":null,\"advsales\":null,\"advspend\":null,\"sessions\":null,\"advcpc\":null,\"advctr\":null,\"advacos\":null,\"advspc\":null,\"prorate\":null,\"proprate\":0.0000000000,\"acoas\":0.00000000,\"profits\":0.000000,\"othercost\":null,\"profitall\":0.000000,\"summonth\":null,\"priceweek\":null,\"profitrate\":0.00,\"newprorate\":null,\"param\":null,\"ordermonth\":null,\"salesreturnmonth\":null,\"orderReturnMonth\":null,\"rank\":null,\"feedbackCount\":null,\"fulfillquantity\":0,\"optstatus\":null,\"marketindex\":1,\"countryinv\":null,\"czinv\":null,\"dayfulfilla\":0.0000,\"dayinbound\":null,\"buybox\":null,\"positiveFeedbackRating\":0.0,\"changeprice\":null,\"mprice\":null,\"unitsordered7\":null,\"remark\":null,\"followid\":null,\"marketplacename\":\"美国\",\"groupname\":\"Aecob\",\"revid\":null,\"revrefreshtime\":\"--\",\"optstatusname\":null,\"optstatuscolor\":null,\"priceremark\":null,\"tagids\":null,\"profitid\":null,\"fulfillmentAvailability\":null,\"inSnl\":null,\"lastupdateTime\":null,\"lockedtime\":null,\"tagNameList\":null,\"children\":null,\"fbahealth\":null,\"owner\":null,\"ownername\":null,\"costDetail\":null,\"hasChildren\":false},{\"id\":\"102184196314784566\",\"msku\":\"00-ZPYQ-KJMM\",\"invalid\":\"0\",\"mid\":null,\"asin\":\"B0BXLHZZC6\",\"sku\":\"00-ZPYQ-KJMM\",\"marketplaceid\":\"ATVPDKIKX0DER\",\"sellerid\":\"A15ERE5CU8QFV0\",\"groupid\":\"102184196314759643\",\"pointName\":\"Amazon.com\",\"name\":\"Marine-Grade Heavy Duty Float Rope - High Visibility Rope with 316 Stainless Steel Hooks for Kayak Tow Line, Anchor Marker Buoy, Drift Sock Harness, Jet-Ski & PWC Boat Accessories\",\"parentAsin\":\"B0BXLL3NY4\",\"skucolor\":null,\"opendate\":\"2023-03-06\",\"fulfillchannel\":\"AMAZON_NA\",\"binding\":null,\"region\":\"NA\",\"mregion\":\"NA\",\"manufacturer\":\"MOOCY\",\"totalOfferCount\":null,\"followcount\":0,\"notread\":0,\"pgroup\":null,\"typename\":\"CARGO_STRAP\",\"image\":\"localdisk/amz/photos/productImg/26138972975530053/2126376047930757122/ATVPDKIKX0DER/1796047451016350.jpg\",\"country\":\"US\",\"landedAmount\":18.74,\"landedCurrency\":\"$\",\"afnFu"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "tag": "LI",
+    "text": "广告",
+    "cls": "el-menu-item is-active"
+  },
+  {
+    "tag": "SPAN",
+    "text": "广告",
+    "cls": ""
+  },
+  {
+    "tag": "DIV",
+    "text": "分类广告",
+    "cls": "menu-group flex-center"
+  },
+  {
+    "tag": "SPAN",
+    "text": "分类广告",
+    "cls": "font-extraSmall"
+  },
+  {
+    "tag": "DIV",
+    "text": "广告管理",
+    "cls": ""
+  },
+  {
+    "tag": "A",
+    "text": "广告管理",
+    "cls": "text"
+  },
+  {
+    "tag": "DIV",
+    "text": "广告操作记录",
+    "cls": ""
+  },
+  {
+    "tag": "A",
+    "text": "广告操作记录",
+    "cls": "text"
+  },
+  {
+    "tag": "DIV",
+    "text": "广告报表",
+    "cls": "menu-group flex-center"
+  },
+  {
+    "tag": "SPAN",
+    "text": "广告报表",
+    "cls": "font-extraSmall"
+  },
+  {
+    "tag": "DIV",
+    "text": "广告统计",
+    "cls": ""
+  },
+  {
+    "tag": "A",
+    "text": "广告统计",
+    "cls": "text"
+  },
+  {
+    "tag": "DIV",
+    "text": "广告规则",
+    "cls": ""
+  },
+  {
+    "tag": "A",
+    "text": "广告规则",
+    "cls": "text"
+  },
+  {
+    "tag": "DIV",
+    "text": "广告报表下载",
+    "cls": ""
+  },
+  {
+    "tag": "A",
+    "text": "广告报表下载",
+    "cls": "text"
+  }
+]

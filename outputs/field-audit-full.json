@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-01T05:29:20.416Z",
+  "totalRowsParsed": 673,
+  "apiRecords": 473,
+  "summary": {
+    "sku": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "asin": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "parentAsin": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "opendate": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "price(售价)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "averageSalesDay(日均销量)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "rank(销量排名)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sumweek(7天销量)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sales15(30日销量)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sessions(7日访问量)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sessionrate(转化率)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "buybox(购物车比例)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "afnFulfillableQuantity(可售库存)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "dayfulfilla(可售天数)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    }
+  },
+  "mismatches": []
+}

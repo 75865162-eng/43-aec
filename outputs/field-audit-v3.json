@@ -1,0 +1,2483 @@
+{
+  "generatedAt": "2026-12-01T05:34:08.316Z",
+  "totalRowsParsed": 700,
+  "apiRecords": 200,
+  "matchedRecs": 700,
+  "noRec": 0,
+  "summary": {
+    "sku": {
+      "total": 700,
+      "match": 700,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "asin": {
+      "total": 700,
+      "match": 700,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "price(售价)": {
+      "total": 700,
+      "match": 700,
+      "mismatch": 0,
+      "apiNull": 199
+    },
+    "averageSalesDay(日均销量)": {
+      "total": 700,
+      "match": 592,
+      "mismatch": 108,
+      "apiNull": 547
+    },
+    "rank(销量排名)": {
+      "total": 700,
+      "match": 700,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sumweek(7天销量)": {
+      "total": 700,
+      "match": 666,
+      "mismatch": 34,
+      "apiNull": 547
+    },
+    "sales15(30日销量)": {
+      "total": 700,
+      "match": 700,
+      "mismatch": 0,
+      "apiNull": 547
+    },
+    "sessions(7日访问量)": {
+      "total": 700,
+      "match": 700,
+      "mismatch": 0,
+      "apiNull": 503
+    },
+    "sessionrate(转化率)": {
+      "total": 700,
+      "match": 700,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "buybox(购物车比例)": {
+      "total": 700,
+      "match": 193,
+      "mismatch": 507,
+      "apiNull": 0
+    },
+    "afnFulfillableQuantity(可售库存)": {
+      "total": 700,
+      "match": 411,
+      "mismatch": 289,
+      "apiNull": 151
+    },
+    "dayfulfilla(可售天数)": {
+      "total": 700,
+      "match": 500,
+      "mismatch": 200,
+      "apiNull": 0
+    }
+  },
+  "mismatches": [
+    {
+      "sku": "00-UGZA-U9VA",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "00-UGZA-U9VA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "00-ZPYQ-KJMM",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "00-ZPYQ-KJMM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "02-AJLI-7P2X",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "02-AJLI-7P2X",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "02E-DC0-UD1",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "02E-DC0-UD1",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "02E-DC0-UD1",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 220000,
+      "exp": 220000,
+      "got": null
+    },
+    {
+      "sku": "03-D3IL-3T0P",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "03-D3IL-3T0P",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 120000,
+      "exp": 120000,
+      "got": null
+    },
+    {
+      "sku": "05-RKH5-EBHR",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "07-5LUL-XOWK",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "07-5LUL-XOWK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0AZ-9WZ-RCS",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0D9-T0Q-Q9M",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0M-WH51-2QYA",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0M-WH51-2QYA",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 310000,
+      "exp": 310000,
+      "got": null
+    },
+    {
+      "sku": "0O-RXJX-VK4G",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0O-RXJX-VK4G",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0P8-34A-QZD",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0W-OGZH-F1RH",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0W-OGZH-F1RH",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0Y-NLXM-ERBA",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0Y-NLXM-ERBA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "16-JQQC-XIX7",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "16-JQQC-XIX7",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "16-WLBG-B8HK",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "16-WLBG-B8HK",
+      "field": "sumweek(7天销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "16-WLBG-B8HK",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "16-WLBG-B8HK",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 340000,
+      "exp": 340000,
+      "got": null
+    },
+    {
+      "sku": "17-6AZ0-61W1",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "17-6AZ0-61W1",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "1A6-7W5-3CG",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1A6-7W5-3CG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "1BC-890-CKH",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1BC-890-CKH",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 90000,
+      "exp": 90000,
+      "got": null
+    },
+    {
+      "sku": "1E-HW4I-WF1Y",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1E-HW4I-WF1Y",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "1F-65ZZ-A86C",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1F-ZMD3-75Z4",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1M-NSTY-93E8",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1MB-5S5-PN9",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1MB-5S5-PN9",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "1Y-YN1E-CYQK",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018032518",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018032518",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032527",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018032527",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032534",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032555",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018032555",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018072601",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018072601",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "2018072602",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018072602",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "2019102902",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2019102902",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2019102906",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2019102906",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2019102907",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "21-49D8-PRDK",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "22",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "24-COR1-SU4U",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "28-TENL-MRI6",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "28-TENL-MRI6",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "2D-DN8D-58J4",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2E-4B6O-LDQX",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2E-4B6O-LDQX",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2Q-4FFN-DTB5",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2Q-4FFN-DTB5",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2S-6QBX-IKWZ",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2S-6QBX-IKWZ",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 690000,
+      "exp": 690000,
+      "got": null
+    },
+    {
+      "sku": "2V-4UF3-L6LY",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2V-4UF3-L6LY",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2X-8GW1-W7TY",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "33-CWY9-SZHY",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "34-EB65-WDVQ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "39-P5UB-Q2L9",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "3I-RXLU-GDU2",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "3I-RXLU-GDU2",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "3PX-JDE-4V5",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "3ZX-KM8-958",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "3ZX-KM8-958",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "44B-1SK-HB6",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "44B-1SK-HB6",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "45C-0FP-KQ",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "45C-0FP-KQW",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "47-9TE8-3KI0",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "47-CAZS-PSMR",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "47-CAZS-PSMR",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 280000,
+      "exp": 280000,
+      "got": null
+    },
+    {
+      "sku": "4A-9L5Z-TP72",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4CB-UW9-VDL",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4CB-UW9-VDL",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "4D-1XMG-UQIB",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4E-GVCI-UQOG",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4E-GVCI-UQOG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 690000,
+      "exp": 690000,
+      "got": null
+    },
+    {
+      "sku": "4G-XQUN-M9J8",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4O-YQG4-UUIZ",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4O-YQG4-UUIZ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "4Q-K5IJ-JGVT",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4Q-YEJF-3S23",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4Q-YEJF-3S23",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4R-5K3D-IW76",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4R-5K3D-IW76",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 540000,
+      "exp": 540000,
+      "got": null
+    },
+    {
+      "sku": "4T-ZVL2-QEPS",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4T-ZVL2-QEPS",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4Z-D7J7-GHEN",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "51-4ZTC-I0Y8",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5527080-02-15",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5527080-02-15",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5527080-02-17",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5527080-02-17",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5527080-02-19",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5527080-02-19",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "5C-Q5RO-99PE",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5C-Q5RO-99PE",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 1120000,
+      "exp": 1120000,
+      "got": null
+    },
+    {
+      "sku": "5L-N0KQ-R7HV",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5P-Z4O3-Y6GR",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5P-Z4O3-Y6GR",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5S-1K52-PBMQ",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5S-1K52-PBMQ",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5S-1K52-PBMQ",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 480000,
+      "exp": 480000,
+      "got": null
+    },
+    {
+      "sku": "5Y-91HR-2XA7",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 270000,
+      "exp": 270000,
+      "got": null
+    },
+    {
+      "sku": "62-N7I6-C43K",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "62-N7I6-C43K",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "67-61O2-53W5",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "67-61O2-53W5",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "69-1POQ-7P6Z",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6E-S9DO-CED3",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6E-S9DO-CED3",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6J-UTZJ-93Z0",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6J-UTZJ-93Z0",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6KX-RJZ-ZZP",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6KX-RJZ-ZZP",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6M-9QM1-WCR7",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6M-9QM1-WCR7",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 30000,
+      "exp": 30000,
+      "got": null
+    },
+    {
+      "sku": "6N-2EPY-7MEA",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6N-2EPY-7MEA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "70-O5ZI-TA6D",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "70-O5ZI-TA6D",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "72-GMKE-3DX4",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "77I-94I-C7Y",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "77I-94I-C7Y",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "78-L2WR-YZX7",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "78-L2WR-YZX7",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "7C-9OM5-J5DD",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7C-9OM5-J5DD",
+      "field": "sumweek(7天销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7C-9OM5-J5DD",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "7C-9OM5-J5DD",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7C-9OM5-J5DD",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "断货",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7K-X52V-LPO1",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "7K-X52V-LPO1",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "7SQ-SKD-5BM",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "7SQ-SKD-5BM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7T-30LJ-XK16",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "7T-30LJ-XK16",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7W-V0ZN-G2LT",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "31",
+      "api": 31.2,
+      "exp": 31.2,
+      "got": 31
+    },
+    {
+      "sku": "00-UGZA-U9VA",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "00-UGZA-U9VA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "00-ZPYQ-KJMM",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "00-ZPYQ-KJMM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "02-AJLI-7P2X",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "02-AJLI-7P2X",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "02E-DC0-UD1",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "02E-DC0-UD1",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "02E-DC0-UD1",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 220000,
+      "exp": 220000,
+      "got": null
+    },
+    {
+      "sku": "03-D3IL-3T0P",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "03-D3IL-3T0P",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 120000,
+      "exp": 120000,
+      "got": null
+    },
+    {
+      "sku": "05-RKH5-EBHR",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "07-5LUL-XOWK",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "07-5LUL-XOWK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0AZ-9WZ-RCS",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0D9-T0Q-Q9M",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0M-WH51-2QYA",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0M-WH51-2QYA",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 310000,
+      "exp": 310000,
+      "got": null
+    },
+    {
+      "sku": "0O-RXJX-VK4G",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0O-RXJX-VK4G",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0P8-34A-QZD",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0W-OGZH-F1RH",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0W-OGZH-F1RH",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0Y-NLXM-ERBA",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "0Y-NLXM-ERBA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "16-JQQC-XIX7",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "16-JQQC-XIX7",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "16-WLBG-B8HK",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "16-WLBG-B8HK",
+      "field": "sumweek(7天销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "16-WLBG-B8HK",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "16-WLBG-B8HK",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 340000,
+      "exp": 340000,
+      "got": null
+    },
+    {
+      "sku": "17-6AZ0-61W1",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "17-6AZ0-61W1",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "1A6-7W5-3CG",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1A6-7W5-3CG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "1BC-890-CKH",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1BC-890-CKH",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 90000,
+      "exp": 90000,
+      "got": null
+    },
+    {
+      "sku": "1E-HW4I-WF1Y",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1E-HW4I-WF1Y",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "1F-65ZZ-A86C",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1F-ZMD3-75Z4",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1M-NSTY-93E8",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1MB-5S5-PN9",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "1MB-5S5-PN9",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "1Y-YN1E-CYQK",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018032518",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018032518",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032527",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018032527",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032534",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032555",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018032555",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018072601",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018072601",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "2018072602",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2018072602",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "2019102902",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2019102902",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2019102906",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2019102906",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2019102907",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "21-49D8-PRDK",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "22",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "24-COR1-SU4U",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "28-TENL-MRI6",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "28-TENL-MRI6",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "2D-DN8D-58J4",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2E-4B6O-LDQX",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2E-4B6O-LDQX",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2Q-4FFN-DTB5",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2Q-4FFN-DTB5",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2S-6QBX-IKWZ",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2S-6QBX-IKWZ",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 690000,
+      "exp": 690000,
+      "got": null
+    },
+    {
+      "sku": "2V-4UF3-L6LY",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "2V-4UF3-L6LY",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2X-8GW1-W7TY",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "33-CWY9-SZHY",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "34-EB65-WDVQ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "39-P5UB-Q2L9",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "3I-RXLU-GDU2",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "3I-RXLU-GDU2",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "3PX-JDE-4V5",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "3ZX-KM8-958",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "3ZX-KM8-958",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "44B-1SK-HB6",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "44B-1SK-HB6",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "45C-0FP-KQ",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "45C-0FP-KQW",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "47-9TE8-3KI0",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "47-CAZS-PSMR",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "47-CAZS-PSMR",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 280000,
+      "exp": 280000,
+      "got": null
+    },
+    {
+      "sku": "4A-9L5Z-TP72",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4CB-UW9-VDL",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4CB-UW9-VDL",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "4D-1XMG-UQIB",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4E-GVCI-UQOG",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4E-GVCI-UQOG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 690000,
+      "exp": 690000,
+      "got": null
+    },
+    {
+      "sku": "4G-XQUN-M9J8",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4O-YQG4-UUIZ",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4O-YQG4-UUIZ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "4Q-K5IJ-JGVT",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4Q-YEJF-3S23",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4Q-YEJF-3S23",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4R-5K3D-IW76",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4R-5K3D-IW76",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 540000,
+      "exp": 540000,
+      "got": null
+    },
+    {
+      "sku": "4T-ZVL2-QEPS",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "4T-ZVL2-QEPS",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4Z-D7J7-GHEN",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "51-4ZTC-I0Y8",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5527080-02-15",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5527080-02-15",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5527080-02-17",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5527080-02-17",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5527080-02-19",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5527080-02-19",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "5C-Q5RO-99PE",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5C-Q5RO-99PE",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 1120000,
+      "exp": 1120000,
+      "got": null
+    },
+    {
+      "sku": "5L-N0KQ-R7HV",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5P-Z4O3-Y6GR",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5P-Z4O3-Y6GR",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5S-1K52-PBMQ",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5S-1K52-PBMQ",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "5S-1K52-PBMQ",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 480000,
+      "exp": 480000,
+      "got": null
+    },
+    {
+      "sku": "5Y-91HR-2XA7",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 270000,
+      "exp": 270000,
+      "got": null
+    },
+    {
+      "sku": "62-N7I6-C43K",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "62-N7I6-C43K",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "67-61O2-53W5",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "67-61O2-53W5",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "69-1POQ-7P6Z",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6E-S9DO-CED3",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6E-S9DO-CED3",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6J-UTZJ-93Z0",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6J-UTZJ-93Z0",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6KX-RJZ-ZZP",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6KX-RJZ-ZZP",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6M-9QM1-WCR7",
+      "field": "averageSalesDay(日均销量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6M-9QM1-WCR7",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 30000,
+      "exp": 30000,
+      "got": null
+    },
+    {
+      "sku": "6N-2EPY-7MEA",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "6N-2EPY-7MEA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "70-O5ZI-TA6D",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    },
+    {
+      "sku": "70-O5ZI-TA6D",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "72-GMKE-3DX4",
+      "field": "buybox(购物车比例)",
+      "dom": "-%",
+      "api": null,
+      "exp": "-%",
+      "got": "-"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "url": "/api/admin/api/v1/menus/route",
+    "status": 200,
+    "len": 29798,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"alwaysShow\":true,\"name\":\"16\",\"hidden\":false,\"meta\":{\"title\":\"产品\",\"icon\":\"Commodity\",\"permissions\":[\"erp:po:ass:update\",\"amz:ship:shipdone\",\"erp:customer:download\",\"amz:ship:delete\",\"erp:po:ass:in\",\"amz:ship:localdone\",\"erp:po:ass:stop\",\"erp:pi:supplier:link\",\"erp:wh:shelf:add\",\"erp:purchase:open1688:delete\",\"erp:material:download\",\"erp:po:ass:add\",\"erp:pi:list:item\",\"amz:ship:conship\"]},\"sort\":1,\"children\":[{\"path\":\" \",\"alwaysShow\":true,\"name\":\"126\",\"hidden\":false,\"meta\":{\"title\":\"基础产品\",\"icon\":\"\",\"permissions\":null},\"sort\":71,\"children\":[{\"path\":\"/erp/product/localproduct\",\"component\":\"erp/baseinfo/material/index\",\"redirect\":\"/pages/inventory/material/material_list.jsp\",\"name\":\"98\",\"hidden\":false,\"meta\":{\"title\":\"产品管理\",\"icon\":null,\"permissions\":null},\"sort\":51},{\"path\":\"/sys/tags\",\"component\":\"sys/tag/index\",\"name\":\"17\",\"hidden\":false,\"meta\":{\"title\":\"标签管理\",\"icon\":null,\"permissions\":null},\"sort\":52}]},{\"path\":\" \",\"alwaysShow\":true,\"name\":\"127\",\"hidden\":false,\"meta\":{\"title\":\"产品属性\",\"icon\":\"\",\"permissions\":null},\"sort\":72,\"children\":[{\"path\":\"/erp/baseinfo/brand\",\"component\":\"erp/baseinfo/brand/index\",\"name\":\"18\",\"hidden\":false,\"meta\":{\"title\":\"品牌管理\",\"icon\":null,\"permissions\":null},\"sort\":53},{\"path\":\"/erp/baseinfo/category\",\"component\":\"erp/baseinfo/category/index\",\"name\":\"19\",\"hidden\":false,\"meta\":{\"title\":\"品类管理\",\"icon\":null,\"permissions\":null},\"sort\":54}]},{\"alwaysShow\":true,\"name\":\"128\",\"hidden\":false,\"meta\":{\"title\":\"辅料包材\",\"icon\":\"\",\"permissions\":null},\"sort\":73,\"children\":[{\"path\":\"/erp/material/consumable\",\"component\":\"erp/baseinfo/material/consumable\",\"name\":\"125\",\"hidden\":false,\"meta\":{\"title\":\"辅料管理\",\"icon\":null,\"permissions\":null},\"sort\":56},{\"path\":\"/erp/material/package\",\"component\":\"erp/baseinfo/material/package\",\"name\":\"1251\",\"hidden\":false,\"meta\":{\"title\":\"箱子管理\",\"icon\":null,\"permissions\":null},\"sort\":57}]},{\"path\":\" \",\"alwaysShow\":true,\"name\":\"129\",\"hidden\":false,\"meta\":{\"title\":\"平台配对\",\"icon\":\"\",\"permissions\":null},\"sort\":74,\"children\":[{\"path\":\"/amazon/listing/relation\",\"component\":\"amazon/listing/relation_msku/index\",\"redirect\":\"/productInfo/viewMsku.do\",\"name\":\"110\",\"hidden\":false,\"meta\":{\"title\":\"SKU配对\",\"icon\":null,\"permissions\":null},\"sort\":323}]},{\"alwaysShow\":true,\"name\":\"1012171\",\"hidden\":false,\"meta\":{\"title\":\"工具\",\"icon\":\"calculator\",\"permissions\":null},\"sort\":75,\"children\":[{\"path\":\"/sys/fileuser\",\"component\":\"sys/fileuser/index\",\"name\":\"1012197\",\"hidden\":false,\"meta\":{\"title\":\"文件资源\",\"icon\":\"\",\"permissions\":null},\"sort\":1},{\"path\":\"/sys/deepseek\",\"component\":\"sys/deepseek/index\",\"name\":\"1012172\",\"hidden\":false,\"meta\":{\"title\":\"AI问答\",\"icon\":null,\"permissions\":null},\"sort\":11},{\"path\":\"/sys/notepad\",\"component\":\"sys/notepad/index\",\"name\":\"1012173\",\"hidden\":false,\"meta\":{\"title\":\"团队公告\",\"icon\":null,\"permissions\":null},\"sort\":11},{\"path\":\"/sys/ai/skills\",\"component\":\"sys/ai/skills/index\",\"name\":\"1012206\",\"hidden\":false,\"meta\":{\"title\":\"AI技能中心\",\"icon\":\"Tools\",\"permissions\":null},\"sort\":12},{\"path\":\"/sys/ai/research\",\"component\":\"sys/ai/research/index\",\"name\":\"1012207\",\"hidden\":false,\"meta\":{\"title\":\"选品研究\",\"icon\":\"Search\",\"permissions\":null},\"sort\":13},{\"path\":\"/sys/ai/history\",\"component\":\"sys/ai/history/index\",\"name\":\"1012208\",\"hidden\":false,\"meta\":{\"title\":\"AI运行历史\",\"icon\":\"Clock\",\"permissions\":null},\"sort\":14},{\"path\":\"/sys/ai/sellfox\",\"component\":\"sys/ai/sellfox/index\",\"name\":\"1012209\",\"hidden\":false,\"meta\":{\"title\":\"销量统计\",\"icon\":\"TrendCharts\",\"permissions\":null},\"sort\":15}]}]},{\"alwaysShow\":true,\"name\":\"121\",\"hidden\":false,\"meta\":{\"title\":\"销售\",\"icon\":\"SalesReport\",\"permissions\":null},\"sort\":2,\"children\":[{\"path\":\" \",\"alwaysShow\":true,\"name\":\"2\",\"hidden\":false,\"meta\":{\"title\":\"listing\",\"icon\":null,\"permissions\":null},\"sort\":33,\"children\":[{\"path\":\"/amazon/sale/listing\",\"component\":\"amazon/listing/products/index\",\"redirect\":\"/product/showproduct.do\",\"name\":\"43\",\"hidden\":false,\"meta\":{\"title\":\"商品分析\",\"icon\":null,\"permissions\":null},\"sort\":312},{\"path\":\"/amazon/listing/analysis\",\"component"
+  },
+  {
+    "url": "/amazon/api/v1/amzauthority/getAmazonGroup",
+    "status": 200,
+    "len": 373,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"id\":\"102184196314759643\",\"name\":\"Aecob\",\"shopid\":\"26138972975530053\",\"profitcfgid\":null,\"financeprofitid\":null,\"company\":null,\"isfinance\":false,\"taxNumber\":null,\"customNumber\":null,\"dxpid\":null,\"findex\":null,\"operator\":\"26138972975759242\",\"opttime\":1795877491000,\"creator\":\"26138972975759242\",\"createtime\":1795789215000,\"isdelete\":null}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/info",
+    "status": 200,
+    "len": 648,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":{\"limit\":null,\"usertype\":\"admin\",\"company\":\"admin\",\"user\":{\"userinfo\":{\"companyname\":\"admin\"},\"id\":\"26138972975759242\",\"account\":\"1\",\"password\":\"***\",\"salt\":\"***\",\"leaderId\":\"26138972975759242\",\"createDate\":1477929600000,\"losingeffect\":4070793600000,\"logicDelete\":false,\"disable\":false,\"member\":0,\"passwordkey\":null,\"lastlogintime\":1796094667000,\"lastloginip\":\"106.52.240.29\",\"lastloginsession\":\"fbe5f44c-b49b-47aa-bd48-047290008ec2\",\"ftype\":\"email\",\"isActive\":true,\"hasEmail\":true,\"deptid\":null,\"googleAuthenticatorSecret\":null,\"opttime\":null,\"shopid\":\"26138972975530053\",\"contextmap\":{},\"credentialsSalt\":\"1***\"}},\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/findbindlist",
+    "status": 200,
+    "len": 35,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/amazon/api/v1/amzauthority/getMarketByGroup?groupid=102184196314759643",
+    "status": 200,
+    "len": 2003,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"marketplaceid\":\"ATVPDKIKX0DER\",\"market\":\"US\",\"name\":\"美国\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"https://mws.amazonservices.com\",\"pointName\":\"Amazon.com\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":\"in\",\"weightUnits\":\"lb\",\"currency\":\"USD\",\"findex\":1,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"en_US\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null},{\"marketplaceid\":\"A2EUQ1WTGCTBG2\",\"market\":\"CA\",\"name\":\"加拿大\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"https://mws.amazonservices.com\",\"pointName\":\"Amazon.ca\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":\"cm\",\"weightUnits\":\"kg\",\"currency\":\"CAD\",\"findex\":2,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"en_CA\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null},{\"marketplaceid\":\"A1AM78C64UM0Y8\",\"market\":\"MX\",\"name\":\"墨西哥\",\"regionName\":\"北美\",\"region\":\"NA\",\"endPoint\":\"\\thttps://mws.amazonservices.com.mx\",\"pointName\":\"Amazon.com.mx\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":\"cm\",\"weightUnits\":\"kg\",\"currency\":\"MXN\",\"findex\":12,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"es_MX\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null},{\"marketplaceid\":\"A2Q3Y263D00KWC\",\"market\":\"BR\",\"name\":\"巴西\",\"regionName\":\"北美\",\"region\":\"BR\",\"endPoint\":\"https://mws.amazonservices.com\",\"pointName\":\"Amazon.com.br\",\"accesskey\":null,\"secretkey\":null,\"dimUnits\":null,\"weightUnits\":null,\"currency\":\"BRL\",\"findex\":13,\"advEndPoint\":null,\"developerUrl\":null,\"devAccountNum\":null,\"bytecode\":null,\"spApiEndpoint\":null,\"awsRegion\":null,\"language\":\"pt_BR\",\"amazonauthid\":\"2126376047930757122\",\"awsAccessKey\":null,\"awsSecretKey\":null,\"associateTag\":null}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/managerLimit/getMyManagerLimitmeal",
+    "status": 200,
+    "len": 25,
+    "method": "GET",
+    "body": "{\"code\":200,\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/info",
+    "status": 200,
+    "len": 648,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":{\"limit\":null,\"usertype\":\"admin\",\"company\":\"admin\",\"user\":{\"userinfo\":{\"companyname\":\"admin\"},\"id\":\"26138972975759242\",\"account\":\"1\",\"password\":\"***\",\"salt\":\"***\",\"leaderId\":\"26138972975759242\",\"createDate\":1477929600000,\"losingeffect\":4070793600000,\"logicDelete\":false,\"disable\":false,\"member\":0,\"passwordkey\":null,\"lastlogintime\":1796094667000,\"lastloginip\":\"106.52.240.29\",\"lastloginsession\":\"fbe5f44c-b49b-47aa-bd48-047290008ec2\",\"ftype\":\"email\",\"isActive\":true,\"hasEmail\":true,\"deptid\":null,\"googleAuthenticatorSecret\":null,\"opttime\":null,\"shopid\":\"26138972975530053\",\"contextmap\":{},\"credentialsSalt\":\"1***\"}},\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/findNitofyNums",
+    "status": 200,
+    "len": 35,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/users/getEnable",
+    "status": 200,
+    "len": 61,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[{\"id\":\"26138972975759242\"}],\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/pullMessage",
+    "status": 200,
+    "len": 25,
+    "method": "GET",
+    "body": "{\"code\":200,\"msg\":\"一切ok\"}"
+  },
+  {
+    "url": "/admin/api/v1/notify/findNoReadByUserAll",
+    "status": 200,
+    "len": 35,
+    "method": "GET",
+    "body": "{\"code\":200,\"data\":[],\"msg\":\"一切ok\"}"
+  }
+]

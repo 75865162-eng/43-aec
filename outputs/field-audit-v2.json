@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-01T05:30:38.624Z",
+  "totalRowsParsed": 673,
+  "apiRecords": 0,
+  "matchedRecs": 0,
+  "noRec": 673,
+  "summary": {
+    "sku": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "asin": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "price(售价)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "averageSalesDay(日均销量)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "rank(销量排名)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sumweek(7天销量)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sales15(30日销量)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sessions(7日访问量)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sessionrate(转化率)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "buybox(购物车比例)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "afnFulfillableQuantity(可售库存)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "dayfulfilla(可售天数)": {
+      "total": 0,
+      "match": 0,
+      "mismatch": 0,
+      "apiNull": 0
+    }
+  },
+  "mismatches": [],
+  "sampleRows": [
+    {
+      "dom_sku": "00-UGZA-U9VA",
+      "dom_asin": "B0HN32XKGC",
+      "dom_price": null,
+      "dom_avgSalesDay": "-",
+      "dom_rank": "-",
+      "dom_sumweek": "-",
+      "dom_sales30": "-",
+      "dom_sessions": "-",
+      "dom_rate": "0%",
+      "dom_buybox": "-%",
+      "dom_stock": "0",
+      "dom_days": "0"
+    },
+    {
+      "dom_sku": "00-ZPYQ-KJMM",
+      "dom_asin": "B0BXLHZZC6",
+      "dom_price": "18.74",
+      "dom_avgSalesDay": "-",
+      "dom_rank": "-",
+      "dom_sumweek": "-",
+      "dom_sales30": "-",
+      "dom_sessions": "-",
+      "dom_rate": "0%",
+      "dom_buybox": "-%",
+      "dom_stock": "-",
+      "dom_days": "0"
+    },
+    {
+      "dom_sku": "02-AJLI-7P2X",
+      "dom_asin": "B07B626DTP",
+      "dom_price": "13.99",
+      "dom_avgSalesDay": "-",
+      "dom_rank": "-",
+      "dom_sumweek": "-",
+      "dom_sales30": "-",
+      "dom_sessions": "-",
+      "dom_rate": "0%",
+      "dom_buybox": "-%",
+      "dom_stock": "0",
+      "dom_days": "0"
+    }
+  ]
+}

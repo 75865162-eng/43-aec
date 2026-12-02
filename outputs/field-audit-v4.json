@@ -1,0 +1,2528 @@
+{
+  "generatedAt": "2026-12-01T05:41:09.298Z",
+  "totalRowsParsed": 673,
+  "uniqSkus": 673,
+  "apiRecords": 673,
+  "matchedRecs": 673,
+  "noRec": 0,
+  "pageFirstSkus": [
+    {
+      "page": 1,
+      "first": "00-UGZA-U9VA",
+      "last": "7W-V0ZN-G2LT",
+      "count": 100
+    },
+    {
+      "page": 2,
+      "first": "7ZS-R99-YP9",
+      "last": "HO-UI8N-8CRT",
+      "count": 100
+    },
+    {
+      "page": 3,
+      "first": "HS-4VWA-R24L",
+      "last": "R6-OXJS-HNQ3",
+      "count": 100
+    },
+    {
+      "page": 4,
+      "first": "R6-PJ3D-O070",
+      "last": "ZV-AZJH-9RNC",
+      "count": 100
+    },
+    {
+      "page": 5,
+      "first": "ZX-440B-7RHL",
+      "last": "amzn.gr.K8-FJGH-3Z28-pCKz5hitv_r-Xjv2-VG",
+      "count": 100
+    },
+    {
+      "page": 6,
+      "first": "amzn.gr.KE3-Q7R-XVM--o4vGqBtlmqYe9s_j-VG",
+      "last": "amzn.gr.YPG-58J-7FE-zLC9OJkxin6W2tjqM-LN",
+      "count": 100
+    },
+    {
+      "page": 7,
+      "first": "amzn.gr.ZT-MH2Z-P8N9-0eztH0uibiIpsxlP-LN",
+      "last": "tripodcase55",
+      "count": 73
+    }
+  ],
+  "summary": {
+    "sku": {
+      "total": 673,
+      "match": 673,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "asin": {
+      "total": 673,
+      "match": 673,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "price(售价)": {
+      "total": 673,
+      "match": 673,
+      "mismatch": 0,
+      "apiNull": 203
+    },
+    "averageSalesDay(日均销量)": {
+      "total": 673,
+      "match": 673,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "rank(销量排名)": {
+      "total": 673,
+      "match": 673,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sumweek(7天销量)": {
+      "total": 673,
+      "match": 673,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "sales15(30日销量)": {
+      "total": 673,
+      "match": 673,
+      "mismatch": 0,
+      "apiNull": 569
+    },
+    "sessions(7日访问量)": {
+      "total": 673,
+      "match": 671,
+      "mismatch": 2,
+      "apiNull": 377
+    },
+    "sessionrate(转化率)": {
+      "total": 673,
+      "match": 673,
+      "mismatch": 0,
+      "apiNull": 0
+    },
+    "buybox(购物车比例)": {
+      "total": 673,
+      "match": 671,
+      "mismatch": 2,
+      "apiNull": 0
+    },
+    "afnFulfillableQuantity(可售库存)": {
+      "total": 673,
+      "match": 395,
+      "mismatch": 278,
+      "apiNull": 95
+    },
+    "dayfulfilla(可售天数)": {
+      "total": 673,
+      "match": 470,
+      "mismatch": 203,
+      "apiNull": 0
+    }
+  },
+  "mismatches": [
+    {
+      "sku": "00-UGZA-U9VA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "00-ZPYQ-KJMM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "02-AJLI-7P2X",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "03-D3IL-3T0P",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 120000,
+      "exp": 120000,
+      "got": null
+    },
+    {
+      "sku": "07-5LUL-XOWK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0O-RXJX-VK4G",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0W-OGZH-F1RH",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "0Y-NLXM-ERBA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "16-JQQC-XIX7",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "17-6AZ0-61W1",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "1A6-7W5-3CG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "1BC-890-CKH",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 90000,
+      "exp": 90000,
+      "got": null
+    },
+    {
+      "sku": "1E-HW4I-WF1Y",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "1MB-5S5-PN9",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032518",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032527",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032534",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018032555",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2018072601",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "2018072602",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "2019102902",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2019102906",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2019102907",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "22",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "28-TENL-MRI6",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "2D-DN8D-58J4",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2E-4B6O-LDQX",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2Q-4FFN-DTB5",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "2V-4UF3-L6LY",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "34-EB65-WDVQ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "3I-RXLU-GDU2",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "3ZX-KM8-958",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "44B-1SK-HB6",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4CB-UW9-VDL",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "4O-YQG4-UUIZ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "4Q-YEJF-3S23",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "4T-ZVL2-QEPS",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5527080-02-15",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5527080-02-17",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "5527080-02-19",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "5P-Z4O3-Y6GR",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "62-N7I6-C43K",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "67-61O2-53W5",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "6E-S9DO-CED3",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6J-UTZJ-93Z0",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6KX-RJZ-ZZP",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "6M-9QM1-WCR7",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 30000,
+      "exp": 30000,
+      "got": null
+    },
+    {
+      "sku": "6N-2EPY-7MEA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "70-O5ZI-TA6D",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "77I-94I-C7Y",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "78-L2WR-YZX7",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "7C-9OM5-J5DD",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7C-9OM5-J5DD",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "断货",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7K-X52V-LPO1",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "7SQ-SKD-5BM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7T-30LJ-XK16",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "7W-V0ZN-G2LT",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "31",
+      "api": 31.2,
+      "exp": 31.2,
+      "got": 31
+    },
+    {
+      "sku": "7ZS-R99-YP9",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "88-KWWL-G1Y9",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "8B-1RRW-BMKQ",
+      "field": "sessions(7日访问量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "8B-1RRW-BMKQ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "8B-QBNQ-OYJZ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "8F-OQ93-DGB8",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "8F-OQ93-DGB8",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "0",
+      "api": 0.5,
+      "exp": 0.5,
+      "got": 0
+    },
+    {
+      "sku": "8M-4LT3-YSF8",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "8R-892F-DCIN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "8X-0DQ9-8OJV",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "97-T83J-YR7I",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "9C-1CD9-KY4N",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "9Q-A3PX-ICXW",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "9S-HZWS-8T3L",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "9X-HU7Q-C005",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "9Y-9RFE-OGAM",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 80000,
+      "exp": 80000,
+      "got": null
+    },
+    {
+      "sku": "A5G-ZTX-7OG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "A95-MA9-ACM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "AE4-9A2-EOI",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 80000,
+      "exp": 80000,
+      "got": null
+    },
+    {
+      "sku": "AH-LJDI-P5FW",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "AO-Y1XY-MNR8",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "AS-SDES-DJTO",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 110000,
+      "exp": 110000,
+      "got": null
+    },
+    {
+      "sku": "AX-GB5U-IW69",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "AY6-Q8W-SMM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "Amazon.Found.B083NP91VD",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "B8-R2KJ-DIAR",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 40000,
+      "exp": 40000,
+      "got": null
+    },
+    {
+      "sku": "BFR-YLT-HRJ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "BJ-WGNN-LCUE",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "BKE-9WQ-TW6",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "BM-KDEF-J0AC",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "BP-5J3I-CZJY",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 120000,
+      "exp": 120000,
+      "got": null
+    },
+    {
+      "sku": "Black",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "C3-H9FA-4LPI",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "C6-OKAY-W9SC",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "CGZ-RNR-GJ9",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 90000,
+      "exp": 90000,
+      "got": null
+    },
+    {
+      "sku": "CJ-8EMM-7CPX",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "CL-HHX2-CLAT",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "CL-IE0P-YI7O",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 130000,
+      "exp": 130000,
+      "got": null
+    },
+    {
+      "sku": "CS-6RUW-LRBF",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "CWK-JCL-GW4",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "CX-LIYS-0XOM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "CY-9C98-0Z8E",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 140000,
+      "exp": 140000,
+      "got": null
+    },
+    {
+      "sku": "DE-NGDU-UN7D",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "DY-DZPY-FPMU",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "EAO-YIC-1D8",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "EB-VTGB-CCYQ",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 30000,
+      "exp": 30000,
+      "got": null
+    },
+    {
+      "sku": "ET-7BVR-5ILK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "EV-TS9Y-ALKJ",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 120000,
+      "exp": 120000,
+      "got": null
+    },
+    {
+      "sku": "EW-3YTS-5158",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "EWA-0GP-2KL",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "EX-QSGB-MX0I",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "F5-BNWP-YE81",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "FC-I2F8-8X78",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "FE-XBLB-992A",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 90000,
+      "exp": 90000,
+      "got": null
+    },
+    {
+      "sku": "FI4-88B-CQG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "FJF-6J9-NOP",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "FU5-1KY-FJC",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "FVS-8A8-WHC",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "G8-YYNV-D4TE",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "GB-GKD7-SR8S",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "GC-QSPR-L421",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "GD-N5JU-EZBT",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "GEM-RRD-M6N",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 120000,
+      "exp": 120000,
+      "got": null
+    },
+    {
+      "sku": "HJJ-3WF-Y4Q",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "HS-4VWA-R24L",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "HZ9-59W-6MO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "I0-LAF8-SR6R",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "I8-W5W0-GCBJ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "IH-XH5D-II5Z",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 120000,
+      "exp": 120000,
+      "got": null
+    },
+    {
+      "sku": "IS-N8KC-P4KU",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "IZ-89HG-K0WB",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "J89-RB7-5AH",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "K1-89Z7-W7OQ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "K8-FJGH-3Z28",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 170000,
+      "exp": 170000,
+      "got": null
+    },
+    {
+      "sku": "KAJ-4JB-AG3",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "KO-LISE-IFDT",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 110000,
+      "exp": 110000,
+      "got": null
+    },
+    {
+      "sku": "KO-RVEL-YC9X",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "L4-AYLZ-YTP3",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "3",
+      "api": 3.9231,
+      "exp": 3.9231,
+      "got": 3
+    },
+    {
+      "sku": "LH-A4G7-UUH5",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "LH-CX64-5E3T",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "LW-QW58-IKHQ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "M0-PMN7-WINB",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 140000,
+      "exp": 140000,
+      "got": null
+    },
+    {
+      "sku": "M4-HYKI-X431",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "MO201",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 30000,
+      "exp": 30000,
+      "got": null
+    },
+    {
+      "sku": "MOOCY11",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "N1V-KYQ-R34",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "N2-2TWW-16DC",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "NG-SWX6-3OUX",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "NN-7FWF-7WC3",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "NNQ-W55-OZM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "NS7-TQ3-4GK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "NVZ-VS9-SXT",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "NX-SXVD-R5UN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "O1-N5YZ-HO1W",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "O4-315Q-DS2F",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "O5-6MA6-DO83",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "O6-SJJ8-F304",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 170000,
+      "exp": 170000,
+      "got": null
+    },
+    {
+      "sku": "OB6-WXS-RB1",
+      "field": "sessions(7日访问量)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "OB6-WXS-RB1",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "ON-K5EC-FZZE",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "OQ9-KHY-FEU",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "OV-QGK9-V1JX",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "OW-M60Y-02AX",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "PB-VSY4-6EXM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "PE-5O0C-VZ4F",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 70000,
+      "exp": 70000,
+      "got": null
+    },
+    {
+      "sku": "PH-5O60-3V6Z",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 90000,
+      "exp": 90000,
+      "got": null
+    },
+    {
+      "sku": "PK-S130-62Y3",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "PX-WYRT-8MOS",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "Q",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "R3-H3QL-G5A3",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 70000,
+      "exp": 70000,
+      "got": null
+    },
+    {
+      "sku": "R6-OXJS-HNQ3",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "R6-PJ3D-O070",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "RB-1DFT-V8XB",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "RC-4BNR-6XZF",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "RL-TGI3-8KET",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": 5,
+      "exp": 5,
+      "got": 0
+    },
+    {
+      "sku": "RL-TGI3-8KET",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "RY3-XDQ-1N0",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "Rack1",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "Rope",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "S2-QMBE-4BPQ",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "S2X-VMP-PARENT-5v.F1V5WT32c5KQpnZD5tQ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "S2X-VMP-PARENT-DvMuix0CQs2oJ5W8zXCs.Q",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "S2X-VMP-PARENT-oHqzC1XlRo2y5ZdgIiFdkA",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "SDFG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "SM-D4QS-L3MT",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "34",
+      "api": 34.5,
+      "exp": 34.5,
+      "got": 34
+    },
+    {
+      "sku": "SO-P9HL-Y7L2",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "SS-ZYJ1-PW06",
+      "field": "buybox(购物车比例)",
+      "dom": "97.73%",
+      "api": 97.725,
+      "exp": "97.725%",
+      "got": "97.73%"
+    },
+    {
+      "sku": "T3-MCIB-YVJV",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "T4-BXH8-SBW1",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "T6-8825-1AVI",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "T9-EZXK-60UR",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "TF-5PZF-XOHZ",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "TU8-VNH-0AL",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "TV-63XX-JNC7",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "U0-C6F4-BPHP",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "U2-HMRC-7YTM",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "U7U-4AU-6YR",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "UE4-PIK-WYV",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "UF-3MTD-K5I4",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "UF-KTKP-LBEN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "UH-9HAB-JH1A",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "UP-B9R2-6MLS",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "UX-I7PF-E390",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "UZ-LS4P-V7G4",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "V3-PLG8-83A2",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "88",
+      "api": 88.8,
+      "exp": 88.8,
+      "got": 88
+    },
+    {
+      "sku": "VHO-BMC-VFH",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "VMP_3I-088V-7QM7_2_PK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "VMP_77-7R4M-PVC0_2_PK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "VMP_YPG-58J-7FE_2_PK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "VMP_lasdfgjia-M_2_PK",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "W9-S8WI-L73T",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 70000,
+      "exp": 70000,
+      "got": null
+    },
+    {
+      "sku": "WP-B1OM-MI6Q",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 80000,
+      "exp": 80000,
+      "got": null
+    },
+    {
+      "sku": "WP-GEN1-D7EP",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "XJ-6JB5-MOT2",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "XM-77NU-15UG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "Y2H-W8P-U99",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": 108,
+      "exp": 108,
+      "got": 0
+    },
+    {
+      "sku": "YI8-MJP-T1A",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "YO-USC4-CSQT",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 40000,
+      "exp": 40000,
+      "got": null
+    },
+    {
+      "sku": "YO-YAV6-H1L0",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "YX-7MEH-9S9D",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "Z2-TUS4-W0PG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "Z8-MPOS-NVSF",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 70000,
+      "exp": 70000,
+      "got": null
+    },
+    {
+      "sku": "ZL-4H71-XEZO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "ZN-0G7E-GPP9",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "ZT-MH2Z-P8N9",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "ZZZ-R94-T2C",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "afacai",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "0",
+      "api": null,
+      "exp": null,
+      "got": 0
+    },
+    {
+      "sku": "amzn.gr.0M-WH51-2QYA-3IhkuLBn2jMUKCMV-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.1U-0DPF-HD9X-7-cLVw3cTcia1o6s-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.1U-0DPF-HD9X-AtF9W-c-ATaJTh85-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.1U-0DPF-HD9X-Cxy9a_rg9GzxroGz-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.1U-0DPF-HD9X-WuvnvGqaX3N2Q4Us-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.1U-0DPF-HD9X-q77I6EWt3VC2az6U-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 40000,
+      "exp": 40000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.47-CAZS-PSMR-3JsaccL0nmU6NDuf-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.47-CAZS-PSMR-3WxqNWaRzZ7rnQ5O-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.47-CAZS-PSMR-b1MueOQ0D2Jnrog_-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.47-CAZS-PSMR-bXe2Nxi8YAGjSEqw-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.47-CAZS-PSMR-gO1aywciy3wEysBN-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4E-GVCI-UQOG-8kGME9OEOB1W3ohm-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4E-GVCI-UQOG-TOs1FhKXwfKmVaaB-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 100000,
+      "exp": 100000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4E-GVCI-UQOG-lDwpng7FgVZbUlME-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4E-GVCI-UQOG-u4--Q44XSGcgBLAv-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 30000,
+      "exp": 30000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4E-GVCI-UQOG-vnylitZDKFWt2gKA-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4R-5K3D-IW76-MKN5e3I9hcmDtYN3-LN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4R-5K3D-IW76-MKN5e3I9hcmDtYN3-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4R-5K3D-IW76-TX6qjmFEUQ0RmQBa-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.4R-5K3D-IW76-iZNiFxPuVHrHtulS-VG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.5O-10T5-VG3E-0LVZhNjYeLfDcbAE-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.5O-10T5-VG3E-KwXFLiA5NvAxFG74-LN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.5O-10T5-VG3E-KwXFLiA5NvAxFG74-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.5O-10T5-VG3E-PihG_kTk1qoKuMFr-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.5O-10T5-VG3E-nTy2h7PQbLHKG8G7-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.5O-10T5-VG3E-qdOu7huB3HGhhnfS-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.6P3-CGA-RTP-3wPBKrGRxkfMwSUy8-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 30000,
+      "exp": 30000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.6P3-CGA-RTP-MZqzEop2_fnE-zBwq-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 30000,
+      "exp": 30000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.6P3-CGA-RTP-PEIdm3Tz0C5hVcYot-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 40000,
+      "exp": 40000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.6P3-CGA-RTP-z3Hgve97zCkvAJrdy-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.77-7R4M-PVC0-ABS7C3xteqUAHrHn-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.77-7R4M-PVC0-_uHRga3GLIYbaII4-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.77-7R4M-PVC0-w-kQ34oDisMOKdcN-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 60000,
+      "exp": 60000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.7C-9OM5-J5DD-z6M0NXXwvBUCsskT-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.7W-V0ZN-G2LT-7G_IJtVkDtdyNCap-LN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.7W-V0ZN-G2LT-r5NBHittLW_NxJaI-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8F-OQ93-DGB8-NdmNqXGMh7Eir22H-VG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8F-OQ93-DGB8-NdmNqXGMh7Eir22H-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "断货",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8F-OQ93-DGB8-RNL9zHAmAMjqyl7n-LN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8F-OQ93-DGB8-RNL9zHAmAMjqyl7n-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "断货",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8X-0DQ9-8OJV-7vwl2uMINbNiiflh-LN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8X-3Z27-8K25-344j4jUkY8rgd5ON-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8X-3Z27-8K25-SUK_SaS6AbEETqrj-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8X-3Z27-8K25-Tzllj00dSacKnoAc-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8X-3Z27-8K25-cLLlgSbHC3eFRro_-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8X-3Z27-8K25-f2aXunzjK-zyu6VS-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 100000,
+      "exp": 100000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.8X-3Z27-8K25-o-4-UxUoTruoSErQ-LN",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-0JkeQSNDPvYKfVYK-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 40000,
+      "exp": 40000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-D0ppS5isCjMcs4so-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-GKL1jcMzPY2GotQt-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-IGTo9SMapk4_wbvj-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-Q5Jm08e98yB8Rqsj-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-Q5Jm08e98yB8Rqsj-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 40000,
+      "exp": 40000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-U8hCUaIEgY7Gz2-4-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-U8hCUaIEgY7Gz2-4-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-_sfxL705ztyRDe2f-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 50000,
+      "exp": 50000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-a41OwR9JnVSRs2Q9-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-nplChBu-cNjB529p-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.98-JIOP-LON5-s17EHOigxG_qrY9O-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 20000,
+      "exp": 20000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.AD-RH5N-M4FS-AN9Raei6PwClFM9v-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.AD-RH5N-M4FS-NQ74vqmqoP2d-fi2-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.AD-RH5N-M4FS-es3-1I7IlEvzzDMt-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.AD-RH5N-M4FS-vyLQ-eGWIiA_Felo-VG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.AD-RH5N-M4FS-wZo4kJBR05p94oIL-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.AS-SDES-DJTO-tX32oMtS7Ch7Lfd5-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.B0-HKIA-ET3I-ScQm3yPG0K4Z1T5t-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.C1-DYJS-LJHN-AAuvQhzetjokBoEn-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.C1-DYJS-LJHN-J_65OZcSD_VDBhL9-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.C1-DYJS-LJHN-xWxila4KHdaiT50N-VG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.CN-3M5Q-5ZXB-geS_-VSh0i_cSiPZ-PO",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.CXG-TRE-7VI-9p5ok76y-Mfb9c8e3-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.CXG-TRE-7VI-vzkTMjkeAnZQ_t7UT-VG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.EV-TS9Y-ALKJ-3J9rL1-jvb4BS9vT-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.EV-TS9Y-ALKJ-E2UhFngDzP0GG8Rm-VG",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.EV-TS9Y-ALKJ-JAvSD3qTdqvUH36D-LN",
+      "field": "dayfulfilla(可售天数)",
+      "dom": "大于180",
+      "api": 10000,
+      "exp": 10000,
+      "got": null
+    },
+    {
+      "sku": "amzn.gr.EV-TS9Y-ALKJ-QzGa0AnwvgCQ-sKy-VG",
+      "field": "afnFulfillableQuantity(可售库存)",
+      "dom": "-",
+      "api": 0,
+      "exp": 0,
+      "got": null
+    }
+  ]
+}
