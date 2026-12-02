@@ -87,8 +87,17 @@ ai|wimoor/wimoor-ai/target/wimoor-ai-2.0.0.jar|wimoor-ai.jar
 EOF
 [ "$(find "$BUNDLE/jars" -name '*.jar' | wc -l)" -eq 10 ] || fail "jar 数量不足 10"
 # 前端 html（从 CI 推送的 dist tar 解压）
+# CI 打包命令为 tar -czf wimoor-ui-dist.tar.gz dist，包内顶层是 dist/ 目录；
+# 历史手动包则不带顶层目录。两种格式都兼容：若解压出 html/dist/ 则上移一层，
+# 保证 index.html 直接位于 html/ 根，避免前端因多套一层 dist/ 而 404。
 mkdir -p "$BUNDLE/html"
 tar -xzf "$UI_DIST_TAR" -C "$BUNDLE/html"
+if [ -d "$BUNDLE/html/dist" ]; then
+  cp -a "$BUNDLE/html/dist/." "$BUNDLE/html/"
+  rm -rf "$BUNDLE/html/dist"
+  log "[ui] 已剥离 dist/ 顶层目录（兼容 CI artifact 打包格式）"
+fi
+[ -f "$BUNDLE/html/index.html" ] || fail "前端 dist 解压异常：html/ 下无 index.html"
 [ "$(find "$BUNDLE/html" -type f | wc -l)" -gt 100 ] || fail "前端 dist 解压异常（文件数不足）"
 # 部署脚本 / 文档 / 工具
 cp -a "$SRC/deploy" "$BUNDLE/deploy"
