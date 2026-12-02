@@ -47,7 +47,8 @@ write_report() {
     "${STAGE_T[lock]:-$T0}" "${STAGE_T[verify]:-$T0}" "${STAGE_T[stage]:-$T0}" \
     "${STAGE_T[migrate]:-$T0}" "${STAGE_T[switch]:-$T0}" "${STAGE_T[start]:-$T0}" \
     "${STAGE_T[health]:-$T0}" "${STAGE_T[accept]:-$T0}" "$T0" \
-    "${ACCEPT_COUNTS[PASS]}" "${ACCEPT_COUNTS[FAIL]}" "${ACCEPT_COUNTS[SKIP]}" <<'PY'
+    "${ACCEPT_COUNTS[PASS]}" "${ACCEPT_COUNTS[FAIL]}" "${ACCEPT_COUNTS[SKIP]}" \
+    "${TOTAL_FILES:-0}" "${CHANGED_FILES:-0}" "${REUSED_FILES:-0}" <<'PY'
 import sys, json, datetime
 r=sys.argv
 def dur(a,b): return max(0, int(b)-int(a))
@@ -61,6 +62,7 @@ data={
     "health": dur(r[15],r[16]), "accept": dur(r[16],r[17]),
   },
   "acceptance": {"pass": int(r[18]), "fail": int(r[19]), "skip": int(r[20])},
+  "delta": {"total_files": int(r[21]), "written_files": int(r[22]), "reused_files": int(r[23])},
   "generated_at": datetime.datetime.now().isoformat(timespec='seconds'),
 }
 open(r[1],'w').write(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
@@ -100,11 +102,40 @@ NEW="$RELEASES/$SHA"
 log "[stage] 版本 $SHA 档位 $CHANGE_TIER 类型 $CHANGE_TYPES"
 stage_done verify
 
-# 3) 新版本独立目录（不覆盖旧版本）
-log "[stage] 写入 $NEW"
-rm -rf "$NEW"; mkdir -p "$NEW"; cp -a "$BUNDLE"/. "$NEW"/
+# 3) 新版本独立目录（不覆盖旧版本）—— 按文件增量落盘
+# 目标：只把「内容变化的文件」写到新版本目录，未变文件与旧版本共享 inode（零字节复制）。
+# 做法：
+#   1) 旧版本目录 cp -al 硬链接继承到 $NEW（只建目录项，不复制字节，瞬时完成）；
+#   2) rsync --checksum 用本次 bundle 覆盖 $NEW：按内容比对，仅变化文件写新内容
+#      （自动断开硬链接，copy-on-write，绝不污染旧版本）；--delete 删除 bundle 中已不存在的文件
+#      （前端 Vite hash 文件名更新时，旧 hash 资源必须删除）。
+# 语义与原来的 `cp -a bundle/. $NEW/` 完全等价（已本地逐文件 diff 验证），
+# 但 1.6G 的 fat jar 未变更时不再逐字节复制，落盘成本从 O(全量) 降为 O(差异)。
+# 版本目录 + current 软链 + 回滚链保持不变，安全性不降级。
+log "[stage] 写入 $NEW（增量落盘）"
 OLD_TARGET=""
 [ -e "$CURRENT" ] && OLD_TARGET="$(readlink -f "$CURRENT" || true)"
+rm -rf "$NEW"; mkdir -p "$NEW"
+if [ -n "$OLD_TARGET" ] && [ -d "$OLD_TARGET" ] && command -v rsync >/dev/null 2>&1; then
+  cp -al "$OLD_TARGET"/. "$NEW"/ 2>/dev/null || true
+  rsync -a --checksum --delete "$BUNDLE"/ "$NEW"/ \
+    || { FAIL_REASON="增量落盘失败（rsync 差异覆盖）"; log "$FAIL_REASON" >&2; exit 1; }
+  # 统计增量效果： bundle 内文件总数 / 相对旧版本真正写入的文件数。
+  TOTAL_FILES=$(cd "$BUNDLE" && find . -type f ! -name '.*' | wc -l)
+  CHANGED_FILES=$(cd "$BUNDLE" && find . -type f ! -name '.*' -print0 \
+    | while IFS= read -r -d '' f; do
+        cmp -s "$BUNDLE/$f" "$OLD_TARGET/$f" 2>/dev/null || printf x
+      done | wc -c)
+  REUSED_FILES=$((TOTAL_FILES - CHANGED_FILES))
+  log "[stage] 增量统计：本次产物 $TOTAL_FILES 个文件，写入(新增/修改) $CHANGED_FILES，复用(未变) $REUSED_FILES"
+else
+  # 兜底：无旧版本 / 无 rsync 时，退回原来的全量复制（行为不变，保证可用）。
+  log "[stage] 无增量基线或 rsync 不可用，回退全量 cp -a"
+  cp -a "$BUNDLE"/. "$NEW"/ \
+    || { FAIL_REASON="全量落盘失败（cp -a）"; log "$FAIL_REASON" >&2; exit 1; }
+  TOTAL_FILES=$(cd "$BUNDLE" && find . -type f ! -name '.*' | wc -l)
+  CHANGED_FILES="$TOTAL_FILES"; REUSED_FILES=0
+fi
 stage_done stage
 
 # 4) DB 迁移（幂等；失败停止，不回滚数据库）
@@ -171,16 +202,18 @@ if [ -d "$NEW/deploy/wimoor-p0" ]; then
       mkdir -p "$NGINX_CERTS" && cp_cert "$CERTS_LIVE"/fullchain.pem "$CERTS_LIVE"/privkey.pem "$NGINX_CERTS"/ || true
       log "[switch] 证书已从当前运行版本目录补齐到新版本" >&2
     else
-      # 最终兜底：所有权威/历史路径均无证书时，从版本内 nginx.conf 移除 443 server 块。
-      # 保证 nginx 只启 80 一定能起来、web=200 验收通过、新版本(含新 API)能上线。
-      # 否则 nginx 整体启动失败 → web=0 → 回滚 → 新功能永远上不了线。
-      NGINX_CONF_LOCAL="$NEW/deploy/wimoor-p0/nginx.conf"
-      if [ -f "$NGINX_CONF_LOCAL" ] && grep -q "listen 443 ssl" "$NGINX_CONF_LOCAL" 2>/dev/null; then
-        sed -i '/^# HTTPS (443)/,$d' "$NGINX_CONF_LOCAL" \
-          && log "[switch] 未找到证书，已从 nginx.conf 移除 443 块降级（保证 80/web 可用，新 API 可上线）" >&2
-      else
-        log "[switch] 警告：未找到 SSL 证书且 nginx.conf 无可降级 443 块（需人工放置证书）" >&2
-      fi
+      # 【2026-12-02 事故修复】不再静默删除 443 块。
+      # 旧逻辑在所有证书候选都失败时，用 sed 删掉整个 443 server 块，让 nginx 只启 80，
+      # 于是 web=200 验收通过、部署"成功"，但 aecob.com 的 HTTPS 已全部 502
+      # （实测生产 HTTPS 由源站 443 直接承载，CF Pingora 回源到此）。80 健康检查发现不了。
+      # 上面已有多级兜底（OLD_TARGET / LE权威路径 / docker cp 运行中容器 / 旧版本目录），
+      # 走到这里说明证书确实缺失，应让问题暴露：保留 443 配置，nginx 因 ssl_certificate
+      # 缺失启动失败 → 验收 FAIL → 回滚 → 人工介入，而不是悄悄降级成一个"半瘫"的站点。
+      MISSING=""
+      [ -f "$CERTS_LIVE/fullchain.pem" ] || MISSING="$MISSING fullchain.pem"
+      [ -f "$CERTS_LIVE/privkey.pem" ] || MISSING="$MISSING privkey.pem"
+      FAIL_REASON="SSL 证书耗尽所有候选仍缺失（缺:$MISSING），保留443配置，需人工补齐"
+      log "[switch] 严重警告：$FAIL_REASON" >&2
     fi
   fi
   # 2) html：start-all.sh 用 $NEW/deploy/wimoor-p0 作为 compose 目录，nginx 挂载 ./html
