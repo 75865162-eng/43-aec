@@ -32,9 +32,11 @@ export const aiApi = {
   mcpRpc: (payload) => request.post('/ai/api/v1/mcp', payload),
   mcpMappings: () => request.get('/ai/api/v1/tool-config/mappings'),
 
-  // 市场数据源 MCP（卖家精灵 / 西柚）：配置读写 / 连接测试 / 工具目录
+  // 市场数据源 MCP（卖家精灵 / 西柚 / 任意自定义）：列表 / 配置读写 / 连接测试 / 工具目录 / 删除
+  listMarketMcp: () => request.get('/ai/api/v1/market-mcp/list'),
   marketMcpSettings: (provider) => request.get(`/ai/api/v1/market-mcp/${provider}/settings`),
   saveMarketMcpSettings: (provider, payload) => request.put(`/ai/api/v1/market-mcp/${provider}/settings`, payload),
+  deleteMarketMcpSettings: (provider) => request.delete(`/ai/api/v1/market-mcp/${provider}/settings`),
   testMarketMcp: (provider) => request.post(`/ai/api/v1/market-mcp/${provider}/test`),
   marketMcpTools: (provider) => request.get(`/ai/api/v1/market-mcp/${provider}/tools`),
 

@@ -201,9 +201,32 @@ public class AiWriteController {
 
     private String validProvider(String provider) {
         String p = provider == null ? "" : provider.trim().toLowerCase();
-        if (!MarketMcpSettingsStore.SELLERSPRITE.equals(p) && !MarketMcpSettingsStore.XIYOU.equals(p))
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "UNKNOWN_PROVIDER: 仅支持 sellersprite / xiyou");
+        // 支持任意 MCP provider（管理页可新增/删除），仅做安全约束：小写字母/数字/下划线/中划线，长度 1-32。
+        // 防止路径穿越、SQL 注入及拼接到 header/URL 时引入非法字符。
+        if (p.isEmpty() || p.length() > 32 || !p.matches("[a-z0-9_-]+"))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "INVALID_PROVIDER: 仅允许小写字母、数字、下划线、中划线，长度 1-32");
         return p;
+    }
+
+    /** 列出全部市场数据源配置（管理页动态渲染；密钥不回传）。 */
+    @GetMapping("/market-mcp/list")
+    public Object listMarketMcpSettings() {
+        if (marketMcpSettingsStore == null)
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "AI_PERSISTENCE_DISABLED");
+        return marketMcpSettingsStore.list();
+    }
+
+    /** 删除一条市场数据源配置（幂等）。 */
+    @DeleteMapping("/market-mcp/{provider}/settings")
+    public Object deleteMarketMcpSettings(@PathVariable String provider) {
+        if (marketMcpSettingsStore == null)
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "AI_PERSISTENCE_DISABLED");
+        String p = validProvider(provider);
+        marketMcpSettingsStore.delete(p);
+        java.util.Map<String, Object> out = new LinkedHashMap<>();
+        out.put("provider", p);
+        out.put("deleted", true);
+        return out;
     }
 
     /** 读取市场数据源配置（脱敏视图：密钥不回传明文）。 */
