@@ -766,8 +766,9 @@ public class ShipInboundPlanQuotaV2ServiceImpl implements IShipInboundPlanQuotaV
 	@SuppressWarnings("deprecation")
 	public static String formatterName(String title) {
 		char[] array = title.toCharArray();
-		String path = new ClassPathResource("font/simsun.ttc").getPath();
-		Font f = new Font(path, Font.PLAIN, 12);
+		// 原实现把字体文件路径当字体名传给 new Font(name,...)，Java 根本加载不了该字体，
+		// 实际一直 fallback 到默认字体量宽度。直接用逻辑字体 Dialog，行为等价且不再依赖 simsun.ttc。
+		Font f = new Font(Font.DIALOG, Font.PLAIN, 12);
 		FontMetrics fm =Toolkit.getDefaultToolkit().getFontMetrics (f) ;
 		String pre = "";
 		int begin = 0;

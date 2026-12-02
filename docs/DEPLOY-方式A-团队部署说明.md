@@ -48,7 +48,7 @@
 ### 方式一：GitHub Actions（推荐，团队统一入口）
 
 1. 打开仓库 `43-aec` → **Actions** → 左侧 **Build Aec Java+MySQL Stack**。
-2. 点 **Run workflow**，分支选 `main`，**勾选 `deploy_production`**，确认运行。
+2. 点 **Run workflow**，分支选 `main`，**勾选 `deploy_production`**；按需填 `services`（见下方增量档位表），确认运行。
 3. CI 只跑 `build-frontend` → `deploy-production`：
    - 云端编译前端 dist 并推送（约 26M，不传 1.5GB bundle）；
    - SSH 触发服务器 `scripts/build-on-server.sh`，本地编译 10 个 jar + 原子部署；
@@ -58,6 +58,21 @@
 > 注意：只有 `workflow_dispatch` 且勾选 `deploy_production` 才会真正部署；普通 `push`/`PR` 只跑前端构建做校验、不部署。
 >
 > 已移除 `build-backend` / `package-release` / `change-plan` 三个 job：方式A用不上它们产出的 1.5G jar/bundle，但每次 push 都会在 GitHub artifact 上中转 1.5G×3，国内慢链路阻塞导致构建 1-2 小时。后端编译校验改由服务器本地 `mvn package` 承担，编译失败即中止、不切换生产版本。若确需离线 bundle，可在本地/CI 单独跑打包脚本，不再随每次 push 生成。
+
+#### 增量部署档位（`services` 参数）
+
+只改 1-2 个服务时不必全量重编译 10 个 jar。`services` 填值决定档位，服务端脚本与 `server-deploy.sh` 按同一契约执行：
+
+| `services` 填值 | 档位 | 行为 | 适用场景 |
+|---|---|---|---|
+| 留空 / `full` | 全量 | 重编译 10 个 jar，全部重启 | 品牌/公共库/首次部署，或不确定影响面 |
+| `ai` | 增量(svc) | 只重编译重启 ai（`-am` 带上游依赖），其余 9 个 jar 复用当前版本 | 只改 AI/MCP |
+| `ai,erp` | 增量(svc) | 只重编译重启这两个，其余复用 | 改多个服务，逗号分隔 |
+| `ui` | 只前端 | 跳过后端编译与重启，仅切换前端 dist | 只改前端页面/样式 |
+
+- 可选服务名：`gateway` `admin` `erp` `amazon` `amazon-adv` `finance` `data` `gen` `quote` `ai`（须与 systemd `aec-<svc>` 一致）；填错会直接失败退出。
+- 增量档要求服务器上已有当前版本目录（`/opt/aec/current`），会复用其中未被改动的 jar；若复用文件缺失则报错并提示改用全量。
+- 部署报告 `release.json` 会记录 `change_tier` / `services`，可在 Job Summary 核对本次实际范围。
 
 ### 方式二：服务器上手动触发（CI 不可用时）
 
@@ -71,6 +86,10 @@ SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/aec \
   UI_DIST_TAR=/opt/aec/.ui-dist.tar.gz \
   bash scripts/build-on-server.sh          # 不传 commit 则用当前 HEAD
 # 或指定版本：bash scripts/build-on-server.sh <commit>
+# 增量：第二参数传服务名（留空/full=全量，ui=只前端）
+bash scripts/build-on-server.sh '' ai          # 只重编译重启 ai
+bash scripts/build-on-server.sh '' ai,erp      # 只重编译重启 ai + erp
+bash scripts/build-on-server.sh '' ui          # 只切前端，不碰后端
 ```
 
 脚本内部有单实例锁（`/opt/aec/.build.lock`），并发触发会直接失败退出，不会互相踩踏。

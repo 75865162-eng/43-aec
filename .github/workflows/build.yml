@@ -20,6 +20,11 @@ on:
         required: false
         type: boolean
         default: false
+      services:
+        description: 后端增量部署范围。留空/full=全量10个；填服务名只编译重启这些(gateway,admin,erp,amazon,amazon-adv,finance,data,gen,quote,ai，逗号分隔)；ui=只更前端不动后端
+        required: false
+        type: string
+        default: ""
 
 # 同一分支的发布互斥：不取消进行中的构建（避免半途产物被覆盖），但后续排队。
 concurrency:
@@ -121,6 +126,7 @@ jobs:
           REMOTE_DIR: ${{ secrets.PRODUCTION_SERVER_DIR }}
           SOURCE_DIR: ${{ secrets.PRODUCTION_SOURCE_DIR }}
           COMMIT: ${{ github.sha }}
+          SERVICES: ${{ inputs.services }}
         run: |
           set -euo pipefail
           ROOT_DIR="${REMOTE_DIR:-/opt/aec}"
@@ -139,9 +145,10 @@ jobs:
           # 2) 触发服务器本地编译部署：脚本内部单实例锁 + git 更新到本次 commit +
           #    mvn 本地编译 10 jar + 组装 bundle + server-deploy.sh 原子切换/验收/回滚。
           #    TARGET_COMMIT 显式传入，保证 CI 产物与服务器部署的代码版本一致。
-          echo "[deploy] 触发方式A：服务器本地编译 + 部署，目标 commit: $COMMIT"
+          echo "[deploy] 触发方式A：服务器本地编译 + 部署，目标 commit: $COMMIT，服务范围: ${SERVICES:-全量}"
+          # SERVICES 第二参数透传：空/full=全量；ai 或 ai,erp=增量；ui=只前端。服务端脚本做白名单校验。
           timeout 1800 ssh $SSHOPT ubuntu@"$HOST" \
-            "SOURCE_DIR='$SRC_DIR' ROOT_DIR='$ROOT_DIR' UI_DIST_TAR='$DIST_TAR' bash '$SRC_DIR/scripts/build-on-server.sh' '$COMMIT'"
+            "SOURCE_DIR='$SRC_DIR' ROOT_DIR='$ROOT_DIR' UI_DIST_TAR='$DIST_TAR' bash '$SRC_DIR/scripts/build-on-server.sh' '$COMMIT' '$SERVICES'"
 
       - name: 拉取部署报告并写入 Summary
         if: always()

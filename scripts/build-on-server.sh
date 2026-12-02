@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # 服务器本地编译部署（方式A）：绕开海外 runner 传 1.5GB bundle 的慢链路。
-# 用法: build-on-server.sh [commit]
-#   commit 可选：指定则 git checkout 到该提交；缺省用当前 HEAD。
+# 用法: build-on-server.sh [commit] [services]
+#   commit   可选：指定则 git checkout 到该提交；缺省用当前 HEAD。
+#   services 可选：逗号分隔服务名(gateway/admin/erp/amazon/amazon-adv/finance/data/gen/quote/ai)，
+#             只重编译并重启这些服务，其余 jar 复用当前版本；ui=只切前端不碰后端；
+#             留空/full=全量（默认，行为与旧版完全一致）。服务名须与 server-deploy.sh 的 aec-<svc> 一致。
 # 流程: git 增量更新 -> 私有jar + mvn 后端编译 -> 解压 CI 推送的前端 dist -> 组装 bundle -> 调 server-deploy.sh 原子切换+验收。
 # 分工: 后端 jar 在服务器本地编译（阿里云镜像+缓存，根治 1.5GB 国际链路）；
 #       前端 dist 由 CI 在内存充足环境编译后推送（$UI_DIST_TAR，约 9-26M）。
@@ -17,6 +20,38 @@ BUNDLE="$ROOT/.build-bundle"
 
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 fail() { echo "[FATAL] $*" >&2; exit 1; }
+
+# ---- 变更范围档位（与 server-deploy.sh 的 change_tier 契约一致） ----
+SERVICES="${2:-}"   # 逗号分隔服务名 / ui / 空或 full(全量)
+# 服务名 -> Maven 模块路径（与下方 jar 组装表一一对应）
+declare -A SVC_MODULE=(
+  [gateway]="aec-gateway"
+  [admin]="aec-admin/admin-boot"
+  [erp]="aec-erp/erp-boot"
+  [amazon]="aec-amazon/amazon-boot"
+  [amazon-adv]="aec-amazon-adv/amazon-adv-boot"
+  [finance]="aec-finance"
+  [data]="aec-data"
+  [gen]="aec-gen"
+  [quote]="aec-quote/quote-boot"
+  [ai]="aec-ai"
+)
+if [ -z "$SERVICES" ] || [ "$SERVICES" = "full" ]; then
+  CHANGE_TIER="full"
+elif [ "$SERVICES" = "ui" ]; then
+  CHANGE_TIER="ui"
+else
+  CHANGE_TIER="svc"
+fi
+SVC_LIST=()
+if [ "$CHANGE_TIER" = "svc" ]; then
+  IFS=',' read -ra SVC_LIST <<< "$SERVICES"
+  for sv in "${SVC_LIST[@]}"; do
+    [ -n "${SVC_MODULE[$sv]:-}" ] \
+      || fail "未知服务名: $sv（可选: gateway admin erp amazon amazon-adv finance data gen quote ai）"
+  done
+fi
+log "[scope] 部署档位=$CHANGE_TIER 指定服务=${SERVICES:-全量}"
 
 # ---- 0) 单实例互斥 ----
 LOCK="$ROOT/.build.lock"
@@ -79,14 +114,30 @@ mvn -B -q install:install-file \
   -Dfile=src/main/resources/lib/aop-sdk-message-0.9.0.jar \
   -DgroupId=alibaba.message -DartifactId=alibaba.message -Dversion=0.9.0 -Dpackaging=jar 2>&1 | tail -2
 
-# ---- 3) 后端全量编译（服务器 .m2 缓存复用，阿里云镜像） ----
+# ---- 3) 后端编译（按档位：full 全量 / svc 增量 / ui 跳过） ----
 cd "$SRC/aec" || fail "缺失 aec 目录"
 FULL="aec-gateway,aec-admin/admin-boot,aec-erp/erp-boot,aec-amazon/amazon-boot,aec-amazon-adv/amazon-adv-boot,aec-finance,aec-data,aec-gen,aec-quote/quote-boot,aec-ai"
-log "[mvn] 全量编译 10 个服务（阿里云镜像 + 本地缓存）"
-mvn -B -pl "$FULL" -am -DskipTests -Dmaven.test.skip=true -Djava.version=11 package \
-  > /tmp/build-on-server-mvn.log 2>&1 || { tail -30 /tmp/build-on-server-mvn.log; fail "后端编译失败"; }
-grep -q "BUILD SUCCESS" /tmp/build-on-server-mvn.log || { tail -30 /tmp/build-on-server-mvn.log; fail "后端编译未成功"; }
-log "[mvn] 编译成功"
+BUILD_MODS="$FULL"
+case "$CHANGE_TIER" in
+  ui)
+    log "[mvn] ui 档位：跳过后端编译（只切前端 dist），后端 jar 全部复用当前版本"
+    ;;
+  svc)
+    BUILD_MODS=""
+    for sv in "${SVC_LIST[@]}"; do BUILD_MODS="$BUILD_MODS,${SVC_MODULE[$sv]}"; done
+    BUILD_MODS="${BUILD_MODS#,}"
+    log "[mvn] svc 档位：只编译 ${SVC_LIST[*]}（模块: $BUILD_MODS，-am 带上游依赖）"
+    ;;
+  *)
+    log "[mvn] full 档位：全量编译 10 个服务（阿里云镜像 + 本地缓存）"
+    ;;
+esac
+if [ "$CHANGE_TIER" != "ui" ]; then
+  mvn -B -pl "$BUILD_MODS" -am -DskipTests -Dmaven.test.skip=true -Djava.version=11 package \
+    > /tmp/build-on-server-mvn.log 2>&1 || { tail -30 /tmp/build-on-server-mvn.log; fail "后端编译失败"; }
+  grep -q "BUILD SUCCESS" /tmp/build-on-server-mvn.log || { tail -30 /tmp/build-on-server-mvn.log; fail "后端编译未成功"; }
+  log "[mvn] 编译成功"
+fi
 
 # ---- 4) 前端 dist（严禁在服务器编译：vite build 会 OOM 拖垮生产 JVM） ----
 # 服务器仅 7.5Gi 内存且跑 10 个 Java 服务（约 4.8GB），实测 vite build 即使限制
@@ -99,10 +150,30 @@ log "[ui] 使用外部编译的前端 dist: $UI_DIST_TAR ($(du -sh "$UI_DIST_TAR
 # ---- 5) 组装 bundle（对齐 server-deploy.sh 契约） ----
 log "[bundle] 组装部署包"
 rm -rf "$BUNDLE" && mkdir -p "$BUNDLE"
-# jar：复用 jar-scope.sh 的映射，统一命名
+# jar：复用 jar-scope.sh 的映射，统一命名。
+# 增量档位下：本次变更的服务取新编译产物，未变更的服务从当前版本目录复用，
+# 保证 bundle 始终含全部 10 个 jar（server-deploy.sh 的 rsync --delete 会删除 bundle 中缺失的文件）。
+OLD_RELEASE=""
+if [ -e "$ROOT/current" ]; then OLD_RELEASE="$(readlink -f "$ROOT/current" 2>/dev/null || true)"; fi
+need_rebuild() {
+  case "$CHANGE_TIER" in
+    full) return 0 ;;
+    ui)   return 1 ;;
+    svc)  local sv; for sv in "${SVC_LIST[@]}"; do [ "$sv" = "$1" ] && return 0; done; return 1 ;;
+  esac
+}
+jar_reused=0
 while IFS='|' read -r svc path name; do
   mkdir -p "$BUNDLE/jars"
-  cp "$SRC/$path" "$BUNDLE/jars/$name" 2>/dev/null || fail "缺失 jar: $path"
+  if need_rebuild "$svc"; then
+    cp "$SRC/$path" "$BUNDLE/jars/$name" 2>/dev/null || fail "缺失 jar: $path"
+  else
+    [ -n "$OLD_RELEASE" ] && [ -f "$OLD_RELEASE/jars/$name" ] \
+      || fail "增量档需复用当前版本的 $name，但未找到（$OLD_RELEASE/jars/$name）；请改用全量部署"
+    cp -a "$OLD_RELEASE/jars/$name" "$BUNDLE/jars/$name" \
+      || fail "复用 jar 失败: $OLD_RELEASE/jars/$name"
+    jar_reused=$((jar_reused+1))
+  fi
 done <<'EOF'
 gateway|aec/aec-gateway/target/aec-gateway.jar|aec-gateway.jar
 admin|aec/aec-admin/admin-boot/target/admin-boot.jar|admin-boot.jar
@@ -116,6 +187,7 @@ quote|aec/aec-quote/quote-boot/target/quote-boot.jar|quote-boot.jar
 ai|aec/aec-ai/target/aec-ai-2.0.0.jar|aec-ai.jar
 EOF
 [ "$(find "$BUNDLE/jars" -name '*.jar' | wc -l)" -eq 10 ] || fail "jar 数量不足 10"
+log "[bundle] 档位=$CHANGE_TIER，本次重编译=${#SVC_LIST[@]} 个，复用当前版本 jar=$jar_reused 个（别名另计）"
 # 品牌改造后 systemd(aec-*.service) 的 ExecStart 指向 aec-*.jar，而构建产出的是
 # aec-gateway/finance/data/gen/ai.jar（其余服务 jar 名本就与 systemd 一致）。
 # 命名不一致会导致 systemd 重启时 "Unable to access jarfile aec-*.jar" 反复失败
@@ -166,14 +238,20 @@ cp -a "$SRC/scripts" "$BUNDLE/scripts"
 ( cd "$BUNDLE" && find . -type f ! -name 'SHA256SUMS' ! -name '.*' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
 # 发布元数据
 FULL_SHA=$(git rev-parse HEAD)
+SERVICES_JSON="[]"
+if [ "$CHANGE_TIER" = "svc" ] && [ "${#SVC_LIST[@]}" -gt 0 ]; then
+  SERVICES_JSON=$(printf '%s\n' "${SVC_LIST[@]}" \
+    | python3.11 -c "import sys,json; print(json.dumps([x.strip() for x in sys.stdin if x.strip()]))")
+fi
+CHANGE_TYPES="local-build:$CHANGE_TIER${SERVICES:+:$SERVICES}"
 cat > "$BUNDLE/release.json" <<EOF
 {
   "commit": "$FULL_SHA",
   "branch": "main",
   "built_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-  "change_tier": "full",
-  "change_types": "local-build",
-  "services": [],
+  "change_tier": "$CHANGE_TIER",
+  "change_types": "$CHANGE_TYPES",
+  "services": $SERVICES_JSON,
   "jar_count": 10,
   "files": $(cd "$BUNDLE" && find . -type f ! -name 'SHA256SUMS' ! -name '.*' | wc -l)
 }

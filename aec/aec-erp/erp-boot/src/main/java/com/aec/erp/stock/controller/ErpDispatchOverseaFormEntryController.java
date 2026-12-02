@@ -100,8 +100,9 @@ public class ErpDispatchOverseaFormEntryController {
     @SuppressWarnings("deprecation")
     public static String formatterName(String title) {
         char[] array = title.toCharArray();
-        String path = new ClassPathResource("font/simsun.ttc").getPath();
-        Font f = new Font(path, Font.PLAIN, 12);
+        // 原实现引用 font/simsun.ttc，但 erp 模块从未打包该文件；且把路径当字体名传给
+        // new Font(name,...) 本就加载不了。改用逻辑字体 Dialog，行为等价且修复缺文件隐患。
+        Font f = new Font(Font.DIALOG, Font.PLAIN, 12);
         FontMetrics fm =Toolkit.getDefaultToolkit().getFontMetrics (f) ;
         String pre = "";
         int begin = 0;
