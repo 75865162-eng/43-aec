@@ -28,6 +28,12 @@
 环境要求：JDK 11、Docker + Compose、Node.js（仅前端构建用）。
 
 ```bash
+# 0. 首次拉取必做：安装 2 个私有 jar 到本地 Maven 仓库（一次性，幂等）
+#    ocean.client.java.biz.jar / aop-sdk-message-0.9.0.jar 随源码在
+#    aec/aec-erp/erp-boot/src/main/resources/lib/，不在中央仓库。
+#    不先执行会在 -am 编译时报 "Could not resolve com.biz:biz / alibaba.message"。
+bash scripts/init-private-jars.sh /usr/lib/jvm/java-11-openjdk-amd64
+
 # 1. 编译后端（JDK 11，离线或在线二选一）
 cd aec
 export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64

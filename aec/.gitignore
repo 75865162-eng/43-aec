@@ -4,6 +4,8 @@
 .vscode/
 target/
 *.jar
+# 例外：ERP 运行必需的私有依赖 jar（Maven 中央仓库没有，必须随源码入库）
+!aec-erp/erp-boot/src/main/resources/lib/*.jar
 *.war
 *.ear
 *.class
