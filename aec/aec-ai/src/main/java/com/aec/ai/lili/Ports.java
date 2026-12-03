@@ -150,6 +150,42 @@ public final class Ports {
             int end = p.indexOf('/', idx + 3);
             return end < 0 ? p : p.substring(0, end);
         }
+
+        /**
+         * 同源比较（CSRF 校验）：比较 scheme + host，忽略端口差异。
+         *
+         * <p>反向代理场景下 nginx 用 {@code proxy_set_header Host $host} 转发的 Host 不含端口，
+         * 而浏览器自动携带的 Origin 含端口（如 IP 直连 {@code http://ip:8080}），两者严格比较会
+         * 误判 origin_mismatch。真正的跨站请求 host 必然不同，忽略端口不会削弱 CSRF 防护。
+         */
+        public static boolean sameOrigin(String origin, String selfOrigin) {
+            if (origin == null || selfOrigin == null) return false;
+            String a = originHost(origin);
+            String b = originHost(selfOrigin);
+            return a != null && a.equals(b);
+        }
+
+        /** 归一化到 {@code scheme://host}（去端口、去尾部斜杠、host 小写）。 */
+        private static String originHost(String raw) {
+            if (raw == null) return null;
+            String s = raw.trim();
+            int idx = s.indexOf("://");
+            if (idx < 0) return null;
+            String scheme = s.substring(0, idx).toLowerCase(java.util.Locale.ROOT);
+            String rest = s.substring(idx + 3);
+            int slash = rest.indexOf('/');
+            if (slash >= 0) rest = rest.substring(0, slash);
+            // 去端口：IPv6 [::1]:8080 与域名/IPv4 分开处理。
+            int colon = rest.indexOf(':');
+            if (rest.startsWith("[")) {
+                int close = rest.indexOf(']');
+                if (close >= 0) rest = rest.substring(0, close + 1);
+            } else if (colon >= 0) {
+                rest = rest.substring(0, colon);
+            }
+            if (rest.isEmpty()) return null;
+            return scheme + "://" + rest.toLowerCase(java.util.Locale.ROOT);
+        }
     }
 
     /** 审计日志写入端口（tool-config-server.ts / research-bearer-mcp.ts / device-pairing.ts 的 auditLog.create）。 */

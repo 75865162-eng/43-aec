@@ -118,7 +118,7 @@ public final class Api {
             String key = endpointKey(parts);
             if ("mcp".equals(key)) {
                 String origin = request.header("origin");
-                if (origin != null && !origin.equals(request.origin()))
+                if (origin != null && !Ports.ApiRequest.sameOrigin(origin, request.origin()))
                     return ApiResponse.json(Ports.jsonObject("error", "origin_mismatch"), 403);
                 String version = request.header("mcp-protocol-version");
                 if (version != null && !SUPPORTED_PROTOCOLS.contains(version))
@@ -164,7 +164,7 @@ public final class Api {
                 return ApiResponse.empty(405).withHeader("Allow", String.join(", ", endpoint.methods));
             if (!"GET".equals(request.method)) {
                 String origin = request.header("origin");
-                if (origin != null && !origin.equals(request.origin()))
+                if (origin != null && !Ports.ApiRequest.sameOrigin(origin, request.origin()))
                     return ApiResponse.json(Ports.jsonObject("ok", false, "error", "origin_mismatch"), 403);
             }
 

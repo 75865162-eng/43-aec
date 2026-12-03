@@ -56,7 +56,7 @@ public final class PublicMcp {
             || (body.containsKey("id") && body.get("id") != null && !(body.get("id") instanceof String)
                 && !(body.get("id") instanceof Number))) return new McpResult(invalid, false);
         String origin = request.header("origin");
-        if (origin != null && !origin.equals(request.origin()))
+        if (origin != null && !Ports.ApiRequest.sameOrigin(origin, request.origin()))
             return new McpResult(ApiResponse.json(Ports.jsonObject("error", "origin_mismatch"), 403), true);
         Map<String, Object> params = JsonSupport.obj(body.get("params"));
         if (body.get("params") != null && params == null) return new McpResult(invalid, false);

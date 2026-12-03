@@ -116,4 +116,21 @@ class ApiTest {
         assertEquals("UNSUPPORTED_EXECUTOR",
             JsonSupport.obj(JsonSupport.obj(unmapped.body).get("nextAction")).get("kind"));
     }
+
+    @Test
+    void originComparisonIgnoresPortForReverseProxy() {
+        // IP 直连：浏览器 Origin 带端口，nginx $host 推导的 selfOrigin 不带端口 —— 应视为同源。
+        assertTrue(Ports.ApiRequest.sameOrigin("http://43.143.28.153:8080", "http://43.143.28.153"));
+        assertTrue(Ports.ApiRequest.sameOrigin("http://43.143.28.153", "http://43.143.28.153:8080"));
+        // 域名入口（标准场景）仍正常。
+        assertTrue(Ports.ApiRequest.sameOrigin("https://aecob.com", "https://aecob.com"));
+        // scheme 不一致视为不同源（https vs http）。
+        assertFalse(Ports.ApiRequest.sameOrigin("https://43.143.28.153:8080", "http://43.143.28.153"));
+        // 真正的跨站请求（host 不同）必须拒绝，端口忽略不得削弱 CSRF 防护。
+        assertFalse(Ports.ApiRequest.sameOrigin("https://evil.com", "https://aecob.com"));
+        assertFalse(Ports.ApiRequest.sameOrigin("http://evil.com:8080", "http://43.143.28.153"));
+        // null/畸形输入拒绝。
+        assertFalse(Ports.ApiRequest.sameOrigin(null, "https://aecob.com"));
+        assertFalse(Ports.ApiRequest.sameOrigin("not-a-url", "https://aecob.com"));
+    }
 }
