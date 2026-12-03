@@ -66,11 +66,29 @@ RPONG=$(docker exec wm-p0-redis redis-cli -a 123456 ping 2>/dev/null | tr -d '\r
 [ "$RPONG" = "PONG" ] && result "redis" PASS "PONG" || result "redis" FAIL "无 PONG（容器名或状态异常）"
 
 # 5) Nacos（ready + 关键服务实例数）
+# 【修复 2026-12-04】实例查询必须带 namespaceId=prod：生产服务注册在 prod namespace，
+# 旧版查 public 恒为 0 健康实例；且即便 0 也判 PASS 是降标准的假阳性。现改为：
+#   - 用 NACOS_NAMESPACE / NACOS_USERNAME / NACOS_PASSWORD 环境变量（默认 prod + aecop），
+#     与 setup-systemd.sh / nacos.env 保持一致；
+#   - ready=200 且 admin 健康实例>0 才 PASS，否则 FAIL（不再掩盖注册失败）。
+NACOS_NS="${NACOS_NAMESPACE:-prod}"
+NACOS_USER="${NACOS_USERNAME:-}"
+NACOS_PASS="${NACOS_PASSWORD:-}"
+# 凭据由部署环境注入（与 nacos.env 一致）；未注入时不带 header（实测实例查询接口无需认证）。
+NACOS_AUTH_HDRS=()
+if [ -n "$NACOS_USER" ] && [ -n "$NACOS_PASS" ]; then
+  NACOS_AUTH_HDRS=(-H "username:${NACOS_USER}" -H "password:${NACOS_PASS}")
+fi
 NREADY=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:8848/nacos/v1/console/health/readiness 2>/dev/null || echo 000)
 if [ "$NREADY" = "200" ]; then
-  inst=$(curl -s --max-time 5 "http://127.0.0.1:8848/nacos/v1/ns/instance/list?serviceName=aec-admin" 2>/dev/null \
-    | python3.11 -c "import sys,json; d=json.load(sys.stdin); print(len([h for h in d.get('hosts',[]) if h.get('healthy')]))" 2>/dev/null)
-  result "nacos" PASS "ready，admin 健康实例=$inst"
+  inst=$(curl -s --max-time 5 "http://127.0.0.1:8848/nacos/v1/ns/instance/list?serviceName=aec-admin&namespaceId=${NACOS_NS}&groupName=DEFAULT_GROUP" \
+    "${NACOS_AUTH_HDRS[@]}" 2>/dev/null \
+    | python3.11 -c "import sys,json; d=json.load(sys.stdin); print(len([h for h in d.get('hosts',[]) if h.get('healthy')]))" 2>/dev/null || echo 0)
+  if [ "${inst:-0}" -gt 0 ] 2>/dev/null; then
+    result "nacos" PASS "ready，prod namespace admin 健康实例=$inst"
+  else
+    result "nacos" FAIL "ready 但 prod namespace admin 健康实例=${inst:-0}（服务未注册/健康检查未过）"
+  fi
 else
   result "nacos" FAIL "readiness HTTP $NREADY"
 fi

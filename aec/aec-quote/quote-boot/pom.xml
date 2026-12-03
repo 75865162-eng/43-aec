@@ -123,6 +123,13 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+        <!-- SystemLogAspect(common-entity) 使用 org.aspectj.lang.JoinPoint；common-entity 的
+             spring-boot-starter-aop 为 optional 不向下传递，Boot3 下未间接引入 aspectjweaver，
+             运行时报 NoClassDefFoundError: org/aspectj/lang/JoinPoint。此处显式声明。 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>

@@ -37,6 +37,13 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webflux</artifactId>
         </dependency>
+        <!-- gateway 的 @ComponentScan(com.aec.**) 会扫描到 common-entity 的 SystemLogAspect，
+             其使用 org.aspectj.lang.JoinPoint；common-entity 的 spring-boot-starter-aop 为 optional
+             不向下传递，运行时报 NoClassDefFoundError。此处显式声明 aspectjweaver。 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-gateway</artifactId>

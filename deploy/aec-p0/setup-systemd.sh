@@ -1,70 +1,118 @@
 #!/usr/bin/env bash
-# 生成并安装 10 个 AEC Java 服务的 systemd unit（优雅停止 + 失败自重启）。
+# 生成并安装 10 个 AEC Java 服务的 systemd unit（优雅停止 + 失败自重启 + prod + 非root + Nacos认证 + 口令脱敏）
 # 用法: setup-systemd.sh <发布根目录，默认 /opt/aec>
 #   setup-systemd.sh /opt/aec
 # 说明:
 #   - ExecStart 指向 current 软链下的 jar，配合 server-deploy.sh 原子切换实现版本升级。
-#   - ExecStop 用 SIGTERM，给服务 30 秒优雅退出（处理完在途请求/任务），超时 systemd 自动 KILL。
+#   - ExecStop 用 SIGTERM，给服务 30 秒优雅退出，超时 systemd 自动 KILL。
 #   - Restart=on-failure 失败自启；RestartSec=5 避免频繁重启风暴。
 #   - 不再使用 nohup + pgrep，进程由 systemd 统一管理。
+#   - 【生产整改 2026-12-03】统一 prod profile / 非root用户 aec / Nacos认证凭据外置 / aec-ai口令外置 / 差异化JVM / systemd安全选项。
 set -euo pipefail
 
 ROOT="${1:-/opt/aec}"
 CURRENT="$ROOT/current"
 UNIT_DIR="/etc/systemd/system"
 LOGS="$ROOT/logs"
+CONFIG_DIR="$ROOT/config"
+RUN_USER="aec"
 mkdir -p "$LOGS"
+# 【日志版本隔离 2026-12-04】systemd stdout/stderr 写入「版本目录」，避免新旧版本
+# 与临时诊断进程混写同一 /opt/aec/logs/<svc>.log（实测 admin.err.log 累积 1.9MB 混杂）。
+# 版本号取 current 软链解析结果；jar 内部 logback 的 logs/aec-<svc>/ 相对 WorkingDirectory
+# 已随 current 天然隔离，此处只隔离 systemd 接管的 stdout/stderr。
+RELEASE_HASH="$(basename "$(readlink -f "$CURRENT" 2>/dev/null || echo "$CURRENT")" 2>/dev/null)"
+[ -z "$RELEASE_HASH" ] && RELEASE_HASH="unknown"
+SVC_LOG_DIR="$LOGS/releases/$RELEASE_HASH"
+mkdir -p "$SVC_LOG_DIR"
+chown -R aec:aec "$SVC_LOG_DIR" 2>/dev/null || true
+chmod -R 775 "$SVC_LOG_DIR" 2>/dev/null || true
 
-# 服务清单：名称 | jar 相对路径 | 额外 JVM/应用参数
-# 端口由各服务自身配置决定；actuator 非全量可用，健康检查用网关 8080 入口。
-# 注意：必须用数组逐行声明；`read -r -a SERVICES <<EOF` 只读第一行，曾导致只生成 gateway 一个 unit。
-# jar 路径统一指向 CI 产物稳定目录 $CURRENT/jars/（产物名与 jar-scope.sh 第三列、
-# server-deploy.sh 的版本目录布局一致）。旧的 aec/.../target/xxx.jar 在部署包里
-# 根本不存在，是历史上必须手工添加 override.conf 硬编码 release hash 的根因，已废弃。
+# 服务清单：名称 | jar 相对路径 | JVM参数 | 额外应用参数
+# JVM 按实测 RSS 差异化分配（7.5G 总量 / 10 服务 + 4 容器，需留 ≥1.5G 余量）：
+#   amazon(实测~830M)、amazon-adv(~725M) 给 1g 堆；admin/erp(~510M) 给 640m；
+#   其余 480m；gateway 走 WebFlux 384m。全部限制 Metaspace + 保留 ~150m 堆外余量。
 SERVICES=(
-"gateway|jars/aec-gateway.jar||"
-"admin|jars/admin-boot.jar||"
-"erp|jars/erp-boot.jar||"
-"amazon|jars/amazon-boot.jar||"
-"amazon-adv|jars/amazon-adv-boot.jar|-Xms256m -Xmx1024m -XX:+UseG1GC -XX:MaxMetaspaceSize=256m|"
-"finance|jars/aec-finance.jar||"
-"data|jars/aec-data.jar||"
-"gen|jars/aec-gen.jar||"
-"quote|jars/quote-boot.jar||"
-"ai|jars/aec-ai.jar||--server.port=8110 --ai.persistence=jdbc '--ai.datasource.url=jdbc:mysql://127.0.0.1:13306/db_ai?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai' --ai.datasource.username=root --ai.datasource.password=123456"
+"gateway|jars/aec-gateway.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:MaxRAMPercentage=0||"
+"admin|jars/admin-boot.jar|-Xms320m -Xmx640m -XX:MaxMetaspaceSize=256m||"
+"erp|jars/erp-boot.jar|-Xms320m -Xmx640m -XX:MaxMetaspaceSize=256m||"
+"amazon|jars/amazon-boot.jar|-Xms384m -Xmx1024m -XX:MaxMetaspaceSize=320m -XX:+UseG1GC||"
+"amazon-adv|jars/amazon-adv-boot.jar|-Xms384m -Xmx1024m -XX:MaxMetaspaceSize=320m -XX:+UseG1GC||"
+"finance|jars/aec-finance.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
+"data|jars/aec-data.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
+"gen|jars/aec-gen.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
+"quote|jars/quote-boot.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
+# aec-ai 口令不进命令行：由 config/ai.env 的 AI_DATASOURCE_PASSWORD 注入（JdbcAutoConfiguration 用 env.getProperty 读取）
+"ai|jars/aec-ai.jar|-Xms192m -Xmx384m -XX:MaxMetaspaceSize=192m|--server.port=8110 --ai.persistence=jdbc"
 )
 
-# 架构升级(494bb53d)后 jar 为 JDK17 字节码，运行时须用 JDK17，否则 UnsupportedClassVersionError。
+# 运行时必须为 JDK17（jar 为 JDK17 字节码）。
 JAVA_HOME_BIN=/usr/lib/jvm/java-17-openjdk-amd64/bin/java
-[ -x "$JAVA_HOME_BIN" ] || JAVA_HOME_BIN=/usr/lib/jvm/java-11-openjdk-amd64/bin/java
-[ -x "$JAVA_HOME_BIN" ] || JAVA_HOME_BIN="$(command -v java)"
 
-echo "[systemd] 生成 unit，jar 根目录: $CURRENT/jars"
+# 【生产整改 2026-12-03】目录属主为 aec（服务运行用户），部署由 sudo 执行后生成的
+# 文件会变成 root:root。此处在写 unit 前把关键目录属主统一归一到 aec，保证后续
+# 服务以 aec 用户可写日志/上传/配置读取。幂等。
+if id -u aec >/dev/null 2>&1; then
+  chown -R aec:aec "$LOGS" "$CURRENT/jars/logs" 2>/dev/null || true
+  chmod 775 "$LOGS" 2>/dev/null || true
+  # logback 文件日志写 /logs/aec-<svc>/（不在 $LOGS 下），是 aec 用户启动的关键坑。
+  # 必须按服务清单逐个 mkdir（finance/gen 等目录可能不存在），再授权。
+  for svc in gateway admin erp amazon amazon-adv finance data gen quote ai; do
+    mkdir -p "/logs/aec-$svc" 2>/dev/null || true
+    chown -R aec:aec "/logs/aec-$svc" 2>/dev/null || true
+    chmod -R 775 "/logs/aec-$svc" 2>/dev/null || true
+  done
+  [ -d "$CURRENT/jars/logs" ] && chown -R aec:aec "$CURRENT/jars/logs" 2>/dev/null || true
+  [ -d /data/aec-files ] && chown -R aec:aec /data/aec-files 2>/dev/null && chmod -R 775 /data/aec-files 2>/dev/null || true
+  [ -f "$CONFIG_DIR/nacos.env" ] && chown aec:aec "$CONFIG_DIR/nacos.env" && chmod 600 "$CONFIG_DIR/nacos.env" || true
+  [ -f "$CONFIG_DIR/ai.env" ] && chown aec:aec "$CONFIG_DIR/ai.env" && chmod 600 "$CONFIG_DIR/ai.env" || true
+fi
+[ -x "$JAVA_HOME_BIN" ] || { echo "[FATAL] 未找到 JDK17: $JAVA_HOME_BIN" >&2; exit 1; }
+
+# 认证与安全凭据配置文件（由部署流程预置，600 aec:aec）
+NACOS_ENV="$CONFIG_DIR/nacos.env"
+AI_ENV="$CONFIG_DIR/ai.env"
+
+echo "[systemd] 生成 unit，jar 根目录: $CURRENT/jars，运行用户: $RUN_USER，profile: prod"
 
 for entry in "${SERVICES[@]}"; do
   IFS='|' read -r name jar jvm app <<< "$entry"
   JVM_OPTS="${jvm:-}"
-  [ -z "$JVM_OPTS" ] && JVM_OPTS="-Xmx480m -XX:+UseSerialGC -XX:MaxMetaspaceSize=180m"
+  [ -z "$JVM_OPTS" ] && JVM_OPTS="-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m"
   unit="$UNIT_DIR/aec-$name.service"
+  # EnvironmentFile 缺失时用 "-${file}" 让 systemd 忽略（启动会因子系统缺凭据失败，但不会因文件缺失直接报错无法解析 unit）
   cat > "$unit" <<EOF
 [Unit]
-Description=AEC $name service
+Description=AEC $name service (prod, JDK17)
 After=network-online.target docker.service
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=root
+User=$RUN_USER
+Group=$RUN_USER
 WorkingDirectory=$CURRENT/jars
 Environment=JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-ExecStart=$JAVA_HOME_BIN $JVM_OPTS -Dspring.profiles.active=dev -DNACOS_SERVER_ADDR=127.0.0.1:8848 -jar $CURRENT/$jar $app
+Environment=SPRING_PROFILES_ACTIVE=prod
+Environment=NACOS_SERVER_ADDR=127.0.0.1:8848
+Environment=NACOS_NAMESPACE=prod
+EnvironmentFile=-$NACOS_ENV
+EnvironmentFile=-$AI_ENV
+# seata.enabled=false：源码 @GlobalTransactional 全部注释（业务未用分布式事务），
+# 生产无 Seata Server；Seata 2.1.0 默认 fail-fast，TM 连不上 server 会导致所有
+# 引入 seata starter 的服务启动即失败（实测复现）。显式关闭该自动配置。
+ExecStart=$JAVA_HOME_BIN $JVM_OPTS -Dspring.profiles.active=prod -Dseata.enabled=false -jar $CURRENT/$jar $app
 ExecStop=/bin/kill -TERM \$MAINPID
 KillMode=mixed
 TimeoutStopSec=30
 Restart=on-failure
 RestartSec=5
-StandardOutput=append:$LOGS/$name.log
-StandardError=append:$LOGS/$name.err.log
+StandardOutput=append:$SVC_LOG_DIR/$name.log
+StandardError=append:$SVC_LOG_DIR/$name.err.log
+# 安全加固（低风险项；ProtectSystem/ProtectHome/ReadWritePaths 因需逐个核实服务实际读写路径，
+# 放在功能验收通过后的后续窗口再启用，避免一次全改叠加难以定位的故障面）
+NoNewPrivileges=true
+PrivateTmp=true
 
 [Install]
 WantedBy=multi-user.target
@@ -73,10 +121,6 @@ EOF
 done
 
 # 规范化历史手工 override.conf 里硬编码的 release hash jar 路径。
-# 背景：早期 unit 的 jar 路径错误，运维把 jar 放进 releases/<hash>/jars/ 并加
-# override.conf 覆盖 ExecStart；这会让每次新版本部署后服务仍加载旧 hash 的 jar，
-# 造成"升级不生效/图片修复回退"。统一替换为 current 稳定路径，保留文件里原有
-# JVM 参数（如 amazon-adv 的 G1GC 调优）不变，幂等。
 for odir in /etc/systemd/system/aec-*.service.d; do
   [ -d "$odir" ] || continue
   ov="$odir/override.conf"

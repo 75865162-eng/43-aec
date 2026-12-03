@@ -12,6 +12,15 @@ LOCK="$ROOT/.deploy.lock"
 RELEASES="$ROOT/releases"
 CURRENT="$ROOT/current"
 LOG_DIR="$ROOT/logs"
+# Nacos 健康检查参数（回滚段也会用，故在脚本早处统一初始化，避免 set -u 下未定义）。
+# 凭据由部署环境注入；未注入时不带认证 header（实测 prod namespace 实例查询无需认证）。
+NACOS_NS="${NACOS_NAMESPACE:-prod}"
+NACOS_USER="${NACOS_USERNAME:-}"
+NACOS_PASS="${NACOS_PASSWORD:-}"
+NACOS_AUTH_HDRS=()
+if [ -n "$NACOS_USER" ] && [ -n "$NACOS_PASS" ]; then
+  NACOS_AUTH_HDRS=(-H "username:${NACOS_USER}" -H "password:${NACOS_PASS}")
+fi
 # 前端：nginx 的 bind-mount 源是一个固定软链，指向当前版本的 html 目录。
 # 切换 current 后重启 nginx 使其重新解析新 inode（历史 html swap 旧 inode 500 的根因）。
 HTML_LINK="${HTML_LINK:-/home/ubuntu/tt/deploy/aec-p0/html}"
@@ -149,6 +158,15 @@ fi
 stage_done migrate
 
 # 5) 原子切换（后端 current + 前端 html 软链同一版本）
+# 【回滚完整性 2026-12-04】切换前备份当前 10 个 systemd unit 到版本外稳定目录。
+# 旧版回滚必须同时恢复旧版 unit（JVM 参数/profile/seata开关/运行用户/EnvironmentFile），
+# 否则会出现「旧 jar + 新 unit」错配（实测根因：回滚只切 current 不还原 unit）。
+UNIT_BAK="$ROOT/.rollback-units"
+rm -rf "$UNIT_BAK" && mkdir -p "$UNIT_BAK"
+for svc in gateway admin erp amazon amazon-adv finance data gen quote ai; do
+  [ -f "/etc/systemd/system/aec-$svc.service" ] && cp -a "/etc/systemd/system/aec-$svc.service" "$UNIT_BAK/aec-$svc.service"
+done
+log "[switch] 已备份切换前 systemd unit 到 $UNIT_BAK（$(ls "$UNIT_BAK" 2>/dev/null | wc -l) 个）"
 log "[switch] 原子切换到新版本"
 ln -sfn "$NEW" "$CURRENT.tmp" && mv -Tf "$CURRENT.tmp" "$CURRENT"
 # nginx 挂载源就绪（版本化遗留缺陷修复，幂等）：
@@ -295,14 +313,24 @@ for i in $(seq 1 45); do
   sleep 2
 done
 if [ "$ok" -eq 1 ]; then
+  # 【修复 2026-12-04】服务注册在 prod namespace，旧版查 public 恒为 0 → 误判未就绪。
+  # 带上 namespaceId=NACOS_NAMESPACE(默认prod)+认证，与验收/服务配置一致。
+  # 初始窗口由 180s 延长到 300s（Boot3 首次启动/Quartz 初始化可能更久），
+  # 超时输出 admin 进程/JAR/端口/最近日志，便于定位而非盲目回滚。
   admin_ready=0
-  for i in $(seq 1 60); do
-    inst=$(curl -s --max-time 3 'http://127.0.0.1:8848/nacos/v1/ns/instance/list?serviceName=aec-admin' 2>/dev/null \
+  for i in $(seq 1 100); do
+    inst=$(curl -s --max-time 3 "http://127.0.0.1:8848/nacos/v1/ns/instance/list?serviceName=aec-admin&namespaceId=${NACOS_NS}&groupName=DEFAULT_GROUP" \
+      "${NACOS_AUTH_HDRS[@]}" 2>/dev/null \
       | python3.11 -c "import sys,json; d=json.load(sys.stdin); print(len([h for h in d.get('hosts',[]) if h.get('healthy')]))" 2>/dev/null || echo 0)
     if [ "${inst:-0}" -gt 0 ] 2>/dev/null; then admin_ready=1; break; fi
     sleep 3
   done
-  [ "$admin_ready" -ne 1 ] && log "[health] 警告：admin 未在 180s 内注册 nacos，验收 api_login 可能失败" >&2
+  if [ "$admin_ready" -ne 1 ]; then
+    log "[health] 错误：admin 未在 300s 内于 ${NACOS_NS} namespace 注册健康实例，输出诊断：" >&2
+    log "[health] admin 进程: $(systemctl is-active aec-admin 2>/dev/null) / pid=$(systemctl show -p MainPID --value aec-admin 2>/dev/null)" >&2
+    log "[health] admin jar: $(readlink -f "$CURRENT/jars/admin-boot.jar" 2>/dev/null)" >&2
+    log "[health] admin 日志尾: $(tail -3 "$LOG_DIR/releases/$(basename "$(readlink -f "$CURRENT" 2>/dev/null)" 2>/dev/null)/admin.err.log" 2>/dev/null | tr '\n' ' ')" >&2
+  fi
 fi
 stage_done health
 
@@ -355,6 +383,21 @@ if [ "$ok" -ne 1 ] || [ "$AC_OK" -ne 1 ]; then
       docker restart "$NGINX_CONTAINER" >/dev/null 2>&1 || true
     fi
     if [ "$USE_SYSTEMD" -eq 1 ]; then
+      # 【回滚完整性 2026-12-04】先还原切换前备份的 systemd unit，再 daemon-reload，
+      # 保证「旧 jar + 旧 unit」配套（否则旧 jar 用新 unit 的 prod/seata/用户/JVM 参数会错配）。
+      if [ -d "$UNIT_BAK" ] && [ -n "$(ls -A "$UNIT_BAK" 2>/dev/null)" ]; then
+        for uf in "$UNIT_BAK"/aec-*.service; do
+          [ -f "$uf" ] && cp -a "$uf" "/etc/systemd/system/$(basename "$uf")"
+        done
+        systemctl daemon-reload 2>/dev/null || true
+        log "[rollback] 已还原切换前的 systemd unit 并 daemon-reload" >&2
+      else
+        # 兜底：无备份时用旧版本自带的 setup-systemd.sh 重建 unit（仍指向 current=旧版）。
+        if [ -f "$OLD_TARGET/deploy/aec-p0/setup-systemd.sh" ]; then
+          bash "$OLD_TARGET/deploy/aec-p0/setup-systemd.sh" "$ROOT" > "$LOG_DIR/rollback-systemd-$SHA.log" 2>&1 || true
+          log "[rollback] 无 unit 备份，已用旧版 setup-systemd.sh 重建 unit" >&2
+        fi
+      fi
       # 回滚重启范围与部署一致；ui 档无后端变更则无需回滚后端。
       for svc in $RESTART_SVCS; do
         systemctl stop "aec-$svc" 2>/dev/null || true
@@ -363,14 +406,36 @@ if [ "$ok" -ne 1 ] || [ "$AC_OK" -ne 1 ]; then
     elif [ -n "$RESTART_SVCS" ]; then
       bash "$OLD_TARGET/deploy/aec-p0/start-all.sh" 9>&- > "$LOG_DIR/rollback-$SHA.log" 2>&1 || true
     fi
-    # 回滚后再次检查服务和业务
+    # 回滚后再次检查服务和业务（【2026-12-04】不再只看 web=200：
+    # 追加 admin 在 prod namespace 的健康实例 + 登录 session，确认旧版整体环境真正恢复）。
     rb=0
     for i in $(seq 1 30); do
       c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 2 http://127.0.0.1:8080/ 2>/dev/null || echo 000)
       [ "$c" = "200" ] && { rb=1; break; }; sleep 2
     done
-    [ "$rb" -eq 1 ] && ROLLBACK="true" && log "[rollback] 已切回 $OLD_TARGET 且健康检查通过" >&2 \
-      || log "[rollback] 已切回 $OLD_TARGET 但健康仍异常，需人工介入" >&2
+    rb_admin=0
+    if [ "$rb" -eq 1 ]; then
+      for i in $(seq 1 40); do
+        ri=$(curl -s --max-time 3 "http://127.0.0.1:8848/nacos/v1/ns/instance/list?serviceName=aec-admin&namespaceId=${NACOS_NS}&groupName=DEFAULT_GROUP" \
+          "${NACOS_AUTH_HDRS[@]}" 2>/dev/null \
+          | python3.11 -c "import sys,json; d=json.load(sys.stdin); print(len([h for h in d.get('hosts',[]) if h.get('healthy')]))" 2>/dev/null || echo 0)
+        [ "${ri:-0}" -gt 0 ] 2>/dev/null && { rb_admin=1; break; }
+        sleep 3
+      done
+    fi
+    rb_login=0
+    if [ "$rb_admin" -eq 1 ]; then
+      rs=$(curl -s --max-time 8 -X POST http://127.0.0.1:8080/admin/api/v1/auth/login \
+        -H 'Content-Type: application/json' -d '{"account":"1","password":"1"}' 2>/dev/null \
+        | python3.11 -c "import sys,json; d=json.load(sys.stdin); print((d.get('data') or {}).get('session') or '')" 2>/dev/null)
+      [ -n "$rs" ] && rb_login=1
+    fi
+    if [ "$rb" -eq 1 ] && [ "$rb_admin" -eq 1 ] && [ "$rb_login" -eq 1 ]; then
+      ROLLBACK="true"
+      log "[rollback] 已切回 $OLD_TARGET 且健康检查通过（web/admin注册/登录全部恢复）" >&2
+    else
+      log "[rollback] 已切回 $OLD_TARGET 但验证未全通过（web=$rb admin注册=$rb_admin 登录=$rb_login），需人工介入" >&2
+    fi
   else
     log "[rollback] 无旧版本可回退，需人工介入" >&2
   fi

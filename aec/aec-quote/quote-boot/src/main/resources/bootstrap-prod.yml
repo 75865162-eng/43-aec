@@ -5,17 +5,28 @@ server:
 spring:
   application:
     name: aec-quote
+  # 【Boot3 ConfigData 修复 2026-12-04】legacy bootstrap shared-configs 在 Spring Cloud 2023
+  # 下不进入 Environment，必须用 spring.config.import 显式导入 Nacos 配置。
+  config:
+    import:
+      - optional:nacos:aec-commom-ext?refresh=true
+      - optional:nacos:aec-common?refresh=true
+      - optional:nacos:aec-quote?refresh=true
   cloud:
     nacos:
       # 注册中心
       discovery:
         server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
         namespace: ${NACOS_NAMESPACE:prod}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
         ip: ${NACOS_IP:127.0.0.1}
       # 配置中心
       config:
         server-addr: ${spring.cloud.nacos.discovery.server-addr}
         namespace: ${NACOS_NAMESPACE:prod}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
         file-extension: yaml
         # 公共配置
         shared-configs[0]: 

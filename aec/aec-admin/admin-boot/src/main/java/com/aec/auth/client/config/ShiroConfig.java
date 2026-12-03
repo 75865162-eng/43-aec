@@ -39,8 +39,9 @@ public class ShiroConfig {
     public static String casserver;
     public static String authserver;
 
-    @Autowired(required = false)
-    private CasAuthenticationProvider casAuthenticationProvider;
+    // 已移除 @Autowired private CasAuthenticationProvider casAuthenticationProvider 字段：
+    // 该字段全项目零引用，且与本类 @Bean casAuthenticationProvider(...) 方法形成循环依赖，
+    // Spring Boot 3 默认禁止循环引用导致启动失败。Provider 注入由 Spring Security 过滤器链按类型完成。
 
     @Value("${config.photo-server:}")
     private String photo_server;
