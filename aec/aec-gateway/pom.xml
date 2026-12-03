@@ -13,7 +13,7 @@
 	<packaging>jar</packaging>
 	<description>for aec sso-client </description>
 	<properties>
-		<java.version>9</java.version>
+		<java.version>17</java.version>
 		<spring.shiro.version>1.6.0</spring.shiro.version>
 		<aec.version>2.0.0</aec.version>
 	</properties>

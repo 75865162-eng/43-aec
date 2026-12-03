@@ -13,7 +13,7 @@
     <packaging>jar</packaging>
     <description>AI/Skill/选品研究能力模块（条条 ERP 迁移）。核心规则为纯 Java 逻辑；真实持久化通过 ai.persistence=jdbc 可选启用，默认内存态保持低内存。</description>
     <properties>
-        <java.version>11</java.version>
+        <java.version>17</java.version>
     </properties>
 
     <dependencies>
