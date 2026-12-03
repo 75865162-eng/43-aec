@@ -77,10 +77,15 @@
             <artifactId>common-mvc</artifactId>
             <version>${aec.version}</version>
         </dependency>
+        <!-- 【Boot3/Spring6 迁移修复 2026-12-04】原显式锁 2.1.1(Boot2 时代)覆盖了
+             mybatis-spring-boot-starter 3.0.4 传递的 3.0.4，导致启动抛
+             BeanDefinitionStoreException: Invalid value type for attribute
+             'factoryBeanObjectType': java.lang.String（Spring 6.1 严格校验）。
+             源码仅用 @MapperScan 注解，3.0.4 完全兼容；改为 3.0.4 与 starter 对齐。 -->
         <dependency>
             <groupId>org.mybatis</groupId>
             <artifactId>mybatis-spring</artifactId>
-            <version>2.1.1</version>
+            <version>3.0.4</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>

@@ -26,7 +26,7 @@ spring:
       # 配置中心
       config:
         server-addr: ${spring.cloud.nacos.discovery.server-addr}
-        file-extension: Properties
+        file-extension: yaml
         namespace: ${NACOS_NAMESPACE:prod}
         username: ${NACOS_USERNAME:nacos}
         password: ${NACOS_PASSWORD:nacos}

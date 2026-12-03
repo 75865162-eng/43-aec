@@ -27,7 +27,7 @@ spring:
         namespace: ${NACOS_NAMESPACE:prod}
         username: ${NACOS_USERNAME:nacos}
         password: ${NACOS_PASSWORD:nacos}
-        file-extension: Properties
+        file-extension: yaml
         # 公共配置
         shared-configs[0]:
           data-id: aec-common
