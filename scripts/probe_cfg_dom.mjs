@@ -21,5 +21,5 @@ const body=(await p.evaluate(()=>document.body?.innerText||'')).replace(/\s+/g,'
 console.log('BODY TAIL:',body.slice(-500));
 console.log('hasSave=',body.includes('保存配置'),'hasProbe=',body.includes('测试连通'),'hasConfigTitle=',body.includes('AI 模型配置'));
 console.log('errs=',errs);
-await p.screenshot({path:'/workspace/tt/outputs/ai-settings-final.png'});
+await p.screenshot({path:'/workspace/aec/outputs/ai-settings-final.png'});
 await b.close();

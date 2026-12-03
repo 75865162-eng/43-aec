@@ -43,6 +43,6 @@ try {
       if (r.hasTitle || r.hasSave || r.inputs.length) out.steps.push({ step: 'frame-content', ...r });
     } catch (e) { /* 跨域 iframe 跳过 */ }
   }
-  await page.screenshot({ path: '/workspace/tt/outputs/ai-settings-ui4.png' });
+  await page.screenshot({ path: '/workspace/aec/outputs/ai-settings-ui4.png' });
 } catch (e) { out.errors.push(String(e)); }
 finally { console.log(JSON.stringify(out, null, 2)); await browser.close(); }

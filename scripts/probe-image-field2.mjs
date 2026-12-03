@@ -32,5 +32,5 @@ console.log('搜索后API记录',latest.length);
 for(const r of latest){
   console.log(r.sku,'| asin=',r.asin,'| image=',r.image,'| price=',r.price,'| openDate=',r.opendate);
 }
-await page.screenshot({path:'/workspace/tt/outputs/image-search-asin.png'});
+await page.screenshot({path:'/workspace/aec/outputs/image-search-asin.png'});
 await browser.close();

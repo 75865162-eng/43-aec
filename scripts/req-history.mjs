@@ -13,5 +13,5 @@ await lp.locator('button.tt-submit').click(); await sleep(3500);
 const sid=await lp.evaluate(()=>localStorage.getItem('jsessionid'));
 console.log('SID=',sid);
 if(!sid){await browser.close();process.exit(2);}
-fs.writeFileSync('/workspace/tt/outputs/current-sid.txt',sid);
+fs.writeFileSync('/workspace/aec/outputs/current-sid.txt',sid);
 await browser.close();

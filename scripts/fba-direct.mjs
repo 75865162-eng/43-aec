@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const BASE='http://43.143.28.153:8080';
+const TOKEN=process.argv[2];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+const ctx=await browser.newContext({viewport:{width:1680,height:1050}});
+await ctx.addInitScript((t)=>{localStorage.setItem('jsessionid',t);localStorage.setItem('jsessiontime',String(Date.now()));},TOKEN);
+const page=await ctx.newPage();
+const apiLog=[];
+page.on('response',async r=>{if(r.url().includes('getWarehouse')||r.url().includes('menus/route')){let t='';try{t=await r.text();}catch(e){};apiLog.push(r.status()+' '+r.url().split('/api').pop()?.slice(0,50)+' => '+t.slice(0,120));}});
+await page.goto(BASE+'/amazon/inventory/fba',{waitUntil:'domcontentloaded',timeout:25000});await sleep(3500);
+console.log('URL:',page.url());
+console.log('title:',await page.title());
+const body=(await page.locator('body').innerText()).slice(0,300).replace(/\n/g,' | ');
+console.log('body:',body);
+console.log('=== API ===');apiLog.slice(0,8).forEach(x=>console.log(' ',x));
+await page.screenshot({path:'/workspace/aec/outputs/fba-direct.png',fullPage:true});
+await browser.close();

@@ -43,6 +43,6 @@ try {
     };
   });
   out.steps.push({ step: 'final', ...check });
-  await page.screenshot({ path: '/workspace/tt/outputs/ai-settings-ui2.png' });
+  await page.screenshot({ path: '/workspace/aec/outputs/ai-settings-ui2.png' });
 } catch (e) { out.errors.push(String(e)); }
 finally { console.log(JSON.stringify(out, null, 2)); await browser.close(); }

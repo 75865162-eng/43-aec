@@ -15,5 +15,5 @@ const info=await page.evaluate(()=>({
   links:[...document.querySelectorAll('a')].map(a=>({t:a.innerText.trim().slice(0,20),href:a.getAttribute('href')})).slice(0,20)
 }));
 console.log(JSON.stringify(info,null,2));
-await page.screenshot({path:'/workspace/tt/outputs/login-page.png'});
+await page.screenshot({path:'/workspace/aec/outputs/login-page.png'});
 await browser.close();

@@ -57,7 +57,7 @@ const rows = await page.evaluate(() => {
 });
 console.log('DOM行数:', rows.length);
 console.log('样例行:', rows[0]?.text?.slice(0,260));
-fs.writeFileSync('/workspace/tt/outputs/audit-rows.json', JSON.stringify({ rows, reqParams, apiCount: Object.keys(apiBySku).length }, null, 2));
-fs.writeFileSync('/workspace/tt/outputs/audit-api.json', JSON.stringify(apiBySku, null, 2));
+fs.writeFileSync('/workspace/aec/outputs/audit-rows.json', JSON.stringify({ rows, reqParams, apiCount: Object.keys(apiBySku).length }, null, 2));
+fs.writeFileSync('/workspace/aec/outputs/audit-api.json', JSON.stringify(apiBySku, null, 2));
 await browser.close();
 console.log('DONE');

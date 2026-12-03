@@ -36,5 +36,5 @@ console.log('BODY snippet=',(await page.evaluate(()=>(document.body?.innerText||
 console.log('TABLE rows=',await page.evaluate(()=>document.querySelectorAll('.el-table__body tbody tr, .el-table__row, tbody tr').length));
 console.log('=== API CALLS ===');
 apis.forEach((a,i)=>console.log(`[${i}] ${a.status} ${a.url} len=${a.len}`));
-fs.writeFileSync('/workspace/tt/outputs/probe-catalog-apis.json',JSON.stringify(apis,null,2));
+fs.writeFileSync('/workspace/aec/outputs/probe-catalog-apis.json',JSON.stringify(apis,null,2));
 await browser.close();

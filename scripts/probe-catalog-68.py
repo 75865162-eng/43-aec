@@ -1,6 +1,6 @@
 import paramiko, json, re
 # 从 no-donor-158.txt 提取唯一 ASIN
-lines=open('/workspace/tt/outputs/no-donor-158.txt').read().splitlines()
+lines=open('/workspace/aec/outputs/no-donor-158.txt').read().splitlines()
 asins=[]
 for l in lines:
     p=l.split('\t')
@@ -55,4 +55,4 @@ for a,v in result.items():
     if not v['found']:
         print(' ',a);cnt+=1
         if cnt>=20:break
-json.dump(result,open('/workspace/tt/outputs/catalog-68-result.json','w'),ensure_ascii=False,indent=2)
+json.dump(result,open('/workspace/aec/outputs/catalog-68-result.json','w'),ensure_ascii=False,indent=2)

@@ -41,13 +41,13 @@ async function probe(path, label) {
   console.log('MENU:', JSON.stringify([...new Set(menu)]));
   console.log('APIS(' + apis.length + '):');
   apis.slice(0, 40).forEach(a => console.log('  ', a.status, a.url));
-  await page.screenshot({ path: '/workspace/tt/outputs/home-' + label + '.png', fullPage: false });
+  await page.screenshot({ path: '/workspace/aec/outputs/home-' + label + '.png', fullPage: false });
   await page.close();
   return { title, bodyText, headers, menu, apis };
 }
 
 const home = await probe('/', 'home');
 const listing = await probe('/amazon/sale/listing', 'listing');
-fs.writeFileSync('/workspace/tt/outputs/home-fields-probe.json', JSON.stringify({ home, listing }, null, 2));
+fs.writeFileSync('/workspace/aec/outputs/home-fields-probe.json', JSON.stringify({ home, listing }, null, 2));
 await browser.close();
 console.log('\nDONE');

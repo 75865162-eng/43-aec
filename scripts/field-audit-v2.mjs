@@ -129,7 +129,7 @@ allRows.forEach(row => {
   });
 });
 const out = { generatedAt:new Date().toISOString(), totalRowsParsed:allRows.length, apiRecords:Object.keys(allApi).length, matchedRecs, noRec, summary, mismatches, sampleRows:allRows.slice(0,3) };
-fs.writeFileSync('/workspace/tt/outputs/field-audit-v2.json', JSON.stringify(out, null, 2));
+fs.writeFileSync('/workspace/aec/outputs/field-audit-v2.json', JSON.stringify(out, null, 2));
 console.log('\n===== 逐字段核对结果 =====');
 console.log('DOM解析行', allRows.length, '| API记录', Object.keys(allApi).length, '| 匹配到记录', matchedRecs, '| 未匹配', noRec);
 Object.entries(summary).forEach(([k,v]) => console.log(`${k.padEnd(34)} 总${String(v.total).padStart(3)} 匹配${String(v.match).padStart(3)} 不匹配${String(v.mismatch).padStart(3)} apiNull${String(v.apiNull).padStart(3)}`));

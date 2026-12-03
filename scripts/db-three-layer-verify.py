@@ -1,6 +1,6 @@
 import paramiko, json
 
-exp = json.load(open('/workspace/tt/outputs/db-expected.json'))
+exp = json.load(open('/workspace/aec/outputs/db-expected.json'))
 skus = sorted(exp.keys())
 print('期望SKU数', len(skus))
 
@@ -53,4 +53,4 @@ for m in mismatch[:30]:
     print('  MISMATCH', m)
 
 json.dump({'expCount': len(exp), 'dbFound': len(db), 'matched': matched, 'noDb': no_db, 'mismatch': mismatch},
-          open('/workspace/tt/outputs/db-three-layer-verify.json', 'w'), ensure_ascii=False, indent=2)
+          open('/workspace/aec/outputs/db-three-layer-verify.json', 'w'), ensure_ascii=False, indent=2)

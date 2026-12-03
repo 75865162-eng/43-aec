@@ -18,7 +18,7 @@ const PASSWORD = process.env.ACCEPT_PASSWORD || '1';
 const settle = parseInt(arg('--settle', '3000'), 10);
 const only = arg('--only', '');
 const limit = parseInt(arg('--limit', '0'), 10);
-const outFile = arg('--json', '/workspace/tt/outputs/page-data-acceptance.json');
+const outFile = arg('--json', '/workspace/aec/outputs/page-data-acceptance.json');
 
 let urls = fs.readFileSync('/tmp/page_urls.txt', 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
 const titleMap = JSON.parse(fs.readFileSync('/tmp/path_title_map.json', 'utf8'));

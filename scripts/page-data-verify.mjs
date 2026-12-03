@@ -6,7 +6,7 @@ import path from 'path';
 
 const BASE = 'http://43.143.28.153:8080';
 const CACHE = '/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d80-2d3885ae1000/static_full';
-const OUT = '/workspace/tt/outputs/page-data-verify-20261129.json';
+const OUT = '/workspace/aec/outputs/page-data-verify-20261129.json';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const PAGES = [

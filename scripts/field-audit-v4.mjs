@@ -106,9 +106,9 @@ allRows.forEach(row=>{
   });
 });
 const out={generatedAt:new Date().toISOString(),totalRowsParsed:allRows.length,uniqSkus:uniqSkus.size,apiRecords:Object.keys(apiBySku).length,matchedRecs,noRec,pageFirstSkus,summary,mismatches};
-fs.writeFileSync('/workspace/tt/outputs/field-audit-v4.json',JSON.stringify(out,null,2));
+fs.writeFileSync('/workspace/aec/outputs/field-audit-v4.json',JSON.stringify(out,null,2));
 // 导出全量DOM+API明细，供DB三层核验
-fs.writeFileSync('/workspace/tt/outputs/field-audit-rows.json',JSON.stringify(allRows.map(r=>({
+fs.writeFileSync('/workspace/aec/outputs/field-audit-rows.json',JSON.stringify(allRows.map(r=>({
   sku:r.dom_sku,asin:r.dom_asin,
   dom:{price:r.dom_price,avgSalesDay:r.dom_avgSalesDay,rank:r.dom_rank,sumweek:r.dom_sumweek,sales30:r.dom_sales30,sessions:r.dom_sessions,rate:r.dom_rate,buybox:r.dom_buybox,stock:r.dom_stock,days:r.dom_days},
   api:{changeprice:apiBySku[r.dom_sku]?.changeprice,averageSalesDay:apiBySku[r.dom_sku]?.averageSalesDay,rank:apiBySku[r.dom_sku]?.rank,sumweek:apiBySku[r.dom_sku]?.sumweek,sales15:apiBySku[r.dom_sku]?.sales15,sessions:apiBySku[r.dom_sku]?.sessions,sessionrate:apiBySku[r.dom_sku]?.sessionrate,buybox:apiBySku[r.dom_sku]?.buybox,afnFulfillableQuantity:apiBySku[r.dom_sku]?.afnFulfillableQuantity,dayfulfilla:apiBySku[r.dom_sku]?.dayfulfilla}

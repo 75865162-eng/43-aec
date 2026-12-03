@@ -113,7 +113,7 @@ allRows.forEach(row=>{
   });
 });
 const out={generatedAt:new Date().toISOString(),totalRowsParsed:allRows.length,apiRecords:Object.keys(apiBySku).length,matchedRecs,noRec,summary,mismatches};
-fs.writeFileSync('/workspace/tt/outputs/field-audit-v3.json',JSON.stringify(out,null,2));
+fs.writeFileSync('/workspace/aec/outputs/field-audit-v3.json',JSON.stringify(out,null,2));
 console.log('\n===== 逐字段核对结果 =====');
 console.log('DOM行',allRows.length,'API记录',Object.keys(apiBySku).length,'匹配',matchedRecs,'未匹配',noRec);
 Object.entries(summary).forEach(([k,v])=>console.log(`${k.padEnd(34)} 总${String(v.total).padStart(3)} 匹配${String(v.match).padStart(3)} 不匹配${String(v.mismatch).padStart(3)} apiNull${String(v.apiNull).padStart(3)}`));

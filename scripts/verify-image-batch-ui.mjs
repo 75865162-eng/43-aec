@@ -3,7 +3,7 @@ import fs from 'fs';
 const BASE='http://43.143.28.153:8080';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // 从备份文件取4个回填SKU做抽查
-const lines=fs.readFileSync('/workspace/tt/outputs/image-fill-backup-20261201.txt','utf8').split('\n').filter(l=>l.includes('\t')&&!l.includes('sku\t'));
+const lines=fs.readFileSync('/workspace/aec/outputs/image-fill-backup-20261201.txt','utf8').split('\n').filter(l=>l.includes('\t')&&!l.includes('sku\t'));
 const samples=[];const seen=new Set();
 for(const l of lines){const [sku,mkt,asin,img]=l.split('\t');if(sku&&!seen.has(sku)){seen.add(sku);samples.push({sku,mkt,asin,img});}if(samples.length>=5)break;}
 console.log('抽查SKU:',samples.map(s=>s.sku).join(', '));
@@ -32,8 +32,8 @@ for(const s of samples){
   results.push({sku:s.sku,mkt:s.mkt,asin:s.asin,apiImage:rec?.image||null,domSrc:dom?.src||null,naturalW:dom?.w||0,ok:!!(dom&&dom.w>0)});
   console.log(s.sku,'| api image=',rec?.image?'有URL':'空','| DOM naturalWidth=',dom?.w,'| OK=',!!(dom&&dom.w>0));
 }
-fs.writeFileSync('/workspace/tt/outputs/image-batch-ui-verify.json',JSON.stringify(results,null,2));
-await page.screenshot({path:'/workspace/tt/outputs/image-batch-ui-verify.png'});
+fs.writeFileSync('/workspace/aec/outputs/image-batch-ui-verify.json',JSON.stringify(results,null,2));
+await page.screenshot({path:'/workspace/aec/outputs/image-batch-ui-verify.png'});
 await browser.close();
 const okCount=results.filter(r=>r.ok).length;
 console.log('\n抽查通过:',okCount,'/',results.length);

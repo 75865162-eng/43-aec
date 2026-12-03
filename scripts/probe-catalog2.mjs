@@ -37,5 +37,5 @@ console.log('DOM=',JSON.stringify(dom,null,2));
 // dump the getMarketByGroup response
 const mk=apis.find(a=>a.url.includes('getMarketByGroup'));
 console.log('MARKET=',mk?mk.body.slice(0,2000):'none');
-fs.writeFileSync('/workspace/tt/outputs/probe-catalog2-apis.json',JSON.stringify(apis,null,2));
+fs.writeFileSync('/workspace/aec/outputs/probe-catalog2-apis.json',JSON.stringify(apis,null,2));
 await browser.close();

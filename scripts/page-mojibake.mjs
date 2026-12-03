@@ -45,10 +45,10 @@ for(const [url,name] of pages){
     const badLines=txt.split('\n').filter(l=>MOJI.test(l)||/[\uFFFD]{2,}/.test(l)).slice(0,8);
     MOJI.lastIndex=0;
     result.push({url,name,len:txt.length,mojiCount:mojis.length,moji:mojis.slice(0,10),qm:qm.slice(0,3),badLines,badHttp:apiErrs.slice(0,5),sample:txt.slice(0,400)});
-    await p.screenshot({path:`/workspace/tt/outputs/moji-${url.replace(/\//g,'_')}.png`});
+    await p.screenshot({path:`/workspace/aec/outputs/moji-${url.replace(/\//g,'_')}.png`});
   }catch(e){result.push({url,name,error:e.message.slice(0,150)});}
   await p.close();
 }
 console.log(JSON.stringify(result,null,2));
-fs.writeFileSync('/workspace/tt/outputs/page-mojibake.json',JSON.stringify(result,null,2));
+fs.writeFileSync('/workspace/aec/outputs/page-mojibake.json',JSON.stringify(result,null,2));
 await b.close();

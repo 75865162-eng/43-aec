@@ -42,9 +42,9 @@ const cardInfo = await page.evaluate((sku) => {
 }, target);
 console.log('CARD tag=', cardInfo.tag, 'cls=', cardInfo.cls);
 console.log('CARD text=', cardInfo.text);
-fs.writeFileSync('/workspace/tt/outputs/card-dom-sample.html', cardInfo.html || '');
+fs.writeFileSync('/workspace/aec/outputs/card-dom-sample.html', cardInfo.html || '');
 // 保存 API 响应用于对照
-fs.writeFileSync('/workspace/tt/outputs/productList-card-probe.json', JSON.stringify(pl, null, 2));
+fs.writeFileSync('/workspace/aec/outputs/productList-card-probe.json', JSON.stringify(pl, null, 2));
 console.log('\nAPI records=', pl?.data?.records?.length, 'total=', pl?.data?.total);
 const rec = pl?.data?.records?.find(r => r.sku === target);
 console.log('TARGET API RECORD:', JSON.stringify(rec, null, 2));

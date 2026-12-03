@@ -16,7 +16,7 @@ await page.goto(BASE+'/home',{waitUntil:'domcontentloaded',timeout:25000}); awai
 const menu=await page.evaluate(async()=>{
   const r=await fetch('/api/admin/api/v1/menus/route'); return r.json();
 });
-fs.writeFileSync('/workspace/tt/outputs/menu-route.json',JSON.stringify(menu,null,2));
+fs.writeFileSync('/workspace/aec/outputs/menu-route.json',JSON.stringify(menu,null,2));
 // 递归找含 products / 商品 的节点
 function walk(nodes,path,out){
   for(const n of nodes||[]){

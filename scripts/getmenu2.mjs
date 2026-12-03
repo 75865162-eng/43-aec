@@ -19,7 +19,7 @@ page.on('response',async resp=>{
 await page.goto(BASE+'/home',{waitUntil:'domcontentloaded',timeout:25000});
 try{await page.waitForLoadState('networkidle',{timeout:8000});}catch(e){}
 await sleep(1500);
-fs.writeFileSync('/workspace/tt/outputs/menu-route.json',JSON.stringify(menu,null,2));
+fs.writeFileSync('/workspace/aec/outputs/menu-route.json',JSON.stringify(menu,null,2));
 function walk(nodes,path,out){
   for(const n of nodes||[]){
     const comp=(n.component||'')+'';

@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const BASE='http://43.143.28.153:8080';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+const ctx=await browser.newContext({viewport:{width:1680,height:1050}});
+const page=await ctx.newPage();
+const loginResp=[];
+page.on('response',async r=>{if(r.url().includes('/login')||r.url().includes('/auth')||r.url().includes('menus/route')){let t='';try{t=await r.text();}catch(e){};loginResp.push(r.status()+' '+r.url().split('/api').pop()?.slice(0,60)+' => '+t.slice(0,150));}});
+await page.goto(BASE+'/login',{waitUntil:'domcontentloaded',timeout:25000});await sleep(1500);
+await page.locator('button.mc-login-fab').click();await sleep(600);
+await page.locator('input[placeholder="Account"]').fill('1');
+await page.locator('input[placeholder="Password"]').fill('1');
+await page.locator('button.tt-submit').click();await sleep(4000);
+console.log('=== 登录后 URL ===',page.url());
+console.log('=== 相关响应 ===');loginResp.slice(0,10).forEach(x=>console.log(' ',x));
+console.log('=== dialog 是否还在 ===',await page.locator('.mc-login-dialog').count());
+console.log('=== 错误提示 ===',(await page.locator('body').innerText()).match(/error|错误|失败|invalid|incorrect/gi)?.slice(0,5)||'无');
+await browser.close();

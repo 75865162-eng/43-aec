@@ -31,5 +31,5 @@ const dom=await page.evaluate(()=>{
   }).filter(Boolean);
 });
 console.log('页面DOM 7日访问量样例:',JSON.stringify(dom.slice(0,8)));
-fs.writeFileSync('/workspace/tt/outputs/verify-session7-apis.json',JSON.stringify(pl,null,2));
+fs.writeFileSync('/workspace/aec/outputs/verify-session7-apis.json',JSON.stringify(pl,null,2));
 await browser.close();

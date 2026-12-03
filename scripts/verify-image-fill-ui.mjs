@@ -29,5 +29,5 @@ const imgs=await page.evaluate(()=>[...document.querySelectorAll('.el-table__bod
   return {sku:skuEl?.innerText.trim(),src:img?.getAttribute('src'),w:img?.naturalWidth};
 }));
 console.log('DOM图片:',JSON.stringify(imgs.slice(0,3)));
-await page.screenshot({path:'/workspace/tt/outputs/image-fill-single-verify.png'});
+await page.screenshot({path:'/workspace/aec/outputs/image-fill-single-verify.png'});
 await browser.close();

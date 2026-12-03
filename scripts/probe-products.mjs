@@ -33,5 +33,5 @@ const dom=await page.evaluate(()=>({
 console.log('DOM=',JSON.stringify(dom,null,2));
 console.log('=== data APIs ===');
 apis.filter(a=>a.len>300).forEach((a,i)=>console.log(`[${i}] ${a.method} ${a.url} len=${a.len}`));
-fs.writeFileSync('/workspace/tt/outputs/probe-products-apis.json',JSON.stringify(apis,null,2));
+fs.writeFileSync('/workspace/aec/outputs/probe-products-apis.json',JSON.stringify(apis,null,2));
 await browser.close();

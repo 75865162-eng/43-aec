@@ -19,5 +19,5 @@ try{await page.waitForLoadState('networkidle',{timeout:10000});}catch(e){}
 await sleep(3000);
 console.log('SID=',sid);
 console.log('BODY=',reqBody);
-fs.writeFileSync('/workspace/tt/outputs/product-req.json',JSON.stringify({sid,body:reqBody},null,2));
+fs.writeFileSync('/workspace/aec/outputs/product-req.json',JSON.stringify({sid,body:reqBody},null,2));
 await browser.close();

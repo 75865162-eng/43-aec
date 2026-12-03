@@ -24,7 +24,7 @@ try{await page.waitForLoadState('networkidle',{timeout:10000});}catch(e){}
 await sleep(4000);
 console.log('productList captured=',!!productList);
 if(productList){
-  fs.writeFileSync('/workspace/tt/outputs/productList-full.json',JSON.stringify(productList,null,2));
+  fs.writeFileSync('/workspace/aec/outputs/productList-full.json',JSON.stringify(productList,null,2));
   console.log('code=',productList.code,'msg=',productList.msg);
   const d=productList.data;
   if(d){

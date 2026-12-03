@@ -18,5 +18,5 @@ await page.goto(BASE+'/amazon/sale/listing',{waitUntil:'domcontentloaded',timeou
 try{await page.waitForLoadState('networkidle',{timeout:10000});}catch(e){}
 await sleep(3000);
 console.log('REQ HEADERS=',JSON.stringify(reqHeaders,null,2));
-fs.writeFileSync('/workspace/tt/outputs/product-req-headers.json',JSON.stringify(reqHeaders,null,2));
+fs.writeFileSync('/workspace/aec/outputs/product-req-headers.json',JSON.stringify(reqHeaders,null,2));
 await browser.close();

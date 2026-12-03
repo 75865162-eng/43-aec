@@ -44,7 +44,7 @@ try {
     };
   });
   out.steps.push({ step: 'settings-page', ...pageCheck });
-  await page.screenshot({ path: '/workspace/tt/outputs/ai-settings-ui.png' });
+  await page.screenshot({ path: '/workspace/aec/outputs/ai-settings-ui.png' });
 } catch (e) {
   out.errors.push(String(e));
 } finally {

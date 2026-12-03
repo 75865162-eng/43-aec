@@ -6,8 +6,8 @@ import fs from 'fs';
 
 const BASE = process.env.ACC_BASE || 'http://43.143.28.153:8080';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const TOKEN_FILE = process.env.ACC_TOKEN_FILE || '/workspace/tt/outputs/acc-token.txt';
-const REPORT_FILE = process.env.ACC_REPORT || '/workspace/tt/outputs/acc-l1-report.json';
+const TOKEN_FILE = process.env.ACC_TOKEN_FILE || '/workspace/aec/outputs/acc-token.txt';
+const REPORT_FILE = process.env.ACC_REPORT || '/workspace/aec/outputs/acc-l1-report.json';
 const TOKEN = fs.readFileSync(TOKEN_FILE, 'utf8').trim();
 
 // 21 个核心页面（来自验收标准第三部分 + 第五部分）
