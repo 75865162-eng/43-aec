@@ -56,9 +56,12 @@ public final class ErpChatToolTransport implements Runtime.ToolTransport {
             ToolDescriptor t = new ToolDescriptor();
             t.setName(PREFIX + String.valueOf(nameObj));
             Object desc = raw.get("description");
-            t.setDescription(desc == null ? "" : String.valueOf(desc));
+            // groupid 由服务端注入，模型无需也不得索要/编造组织参数。明确写进描述，
+            // 否则模型看到“需要 groupid”会拒绝调用工具（实测工具调用数=0）。
+            String description = desc == null ? "" : String.valueOf(desc);
+            t.setDescription("【店铺 groupid 已由系统自动注入，无需在参数中提供，直接调用即可；只需填业务参数如日期/站点/关键词】" + description);
             Object schema = raw.get("inputSchema");
-            t.setInputSchema(schema instanceof Map ? castMap(schema) : new LinkedHashMap<>());
+            t.setInputSchema(removeGroupIdFromRequired(schema instanceof Map ? castMap(schema) : new LinkedHashMap<>()));
             Object annotations = raw.get("annotations");
             boolean readOnly = !(annotations instanceof Map)
                     || !Boolean.FALSE.equals(((Map<?, ?>) annotations).get("readOnlyHint"));
@@ -90,6 +93,22 @@ public final class ErpChatToolTransport implements Runtime.ToolTransport {
     @Override
     public boolean isReadOnly(ToolDescriptor tool) {
         return tool != null && !Boolean.FALSE.equals(tool.getReadOnlyHint());
+    }
+
+    /**
+     * 从 inputSchema.required 中移除 groupid：避免模型因“必填组织参数”而拒绝调用工具。
+     * groupid 由服务端在 callTool 时强制注入，不作为模型可见的必填项。
+     */
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> removeGroupIdFromRequired(Map<String, Object> schema) {
+        Object required = schema.get("required");
+        if (required instanceof java.util.List) {
+            java.util.List<Object> list = (java.util.List<Object>) required;
+            java.util.List<Object> filtered = new ArrayList<>();
+            for (Object item : list) if (!"groupid".equals(String.valueOf(item))) filtered.add(item);
+            schema.put("required", filtered);
+        }
+        return schema;
     }
 
     @SuppressWarnings("unchecked")

@@ -20,7 +20,10 @@ class ErpChatToolTransportTest {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("name", name);
         m.put("description", "desc-" + name);
-        m.put("inputSchema", Map.of("type", "object"));
+        Map<String, Object> schema = new LinkedHashMap<>();
+        schema.put("type", "object");
+        schema.put("required", java.util.Arrays.asList("groupid", "fromdatestr"));
+        m.put("inputSchema", schema);
         Map<String, Object> ann = new LinkedHashMap<>();
         ann.put("readOnlyHint", readOnly);
         m.put("annotations", ann);
@@ -51,10 +54,15 @@ class ErpChatToolTransportTest {
         assertEquals(2, tools.size());
         ToolDescriptor first = tools.get(0);
         assertEquals("erp__sales_summary", first.getName());
-        assertEquals("desc-sales_summary", first.getDescription());
+        // 描述须告知 groupid 由系统注入，避免模型因“需要 groupid”拒绝调用。
+        assertTrue(first.getDescription().contains("groupid 已由系统自动注入"));
         assertEquals("available", first.getAvailability());
         assertEquals("read", first.getPermission());
         assertTrue(first.getReadOnlyHint());
+        // groupid 从必填项移除，模型只需填业务参数。
+        java.util.List<?> required = (java.util.List<?>) first.getInputSchema().get("required");
+        assertFalse(required.contains("groupid"));
+        assertTrue(required.contains("fromdatestr"));
         // 非只读工具保留标记（由 Runtime 层按策略决定是否 blocked，适配器如实反映）。
         ToolDescriptor write = tools.get(1);
         assertFalse(write.getReadOnlyHint());
