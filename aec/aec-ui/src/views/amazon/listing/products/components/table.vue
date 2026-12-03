@@ -417,12 +417,15 @@
 						  </div>
 						  <div class="m-t-8">
 						  <div class="font-extraSmall">可售天数</div>
-							<span v-if="scope.row.dayfulfilla>180" >大于180 <up-two theme="filled" title="滞销" size="11"  fill="#ff1044" />
+							<span v-if="daySupplyLevel(scope.row.dayfulfilla)">
+								<el-tooltip :content="daySupplyLevel(scope.row.dayfulfilla).title" placement="top" :hide-after="0" :show-after="200">
+									<span :style="{color:daySupplyLevel(scope.row.dayfulfilla).color}">
+										{{daySupplyLevel(scope.row.dayfulfilla).label}}
+										({{formatInteger(scope.row.dayfulfilla)}}天)
+									</span>
+								</el-tooltip>
 							</span>
-							<span v-else-if="scope.row.dayfulfilla>0">
-								{{formatInteger(scope.row.dayfulfilla)}}
-							</span>
-							<span  v-else>
+							<span v-else>
 								<span v-if="scope.row.summonth>0">断货<down-two theme="filled" title="断货" size="11" fill="#ff1044"/></span>
 								<span v-else>0</span>
 							</span>
@@ -1224,6 +1227,17 @@
 			 }
 			 return rate;
 		 }
+		 // 可售天数分档（dayfulfilla 为系统计算值）：返回 {label,color,title}
+		 function daySupplyLevel(days){
+			 if(days==null||days<=0) return null;
+			 if(days>365) return {label:'366+',color:'#d9001b',title:'严重滞销'};
+			 if(days>270) return {label:'271-365',color:'#ff1044',title:'滞销预警'};
+			 if(days>180) return {label:'181-270',color:'#ff7d00',title:'偏高'};
+			 if(days>90)  return {label:'91-180',color:'#00aa00',title:'健康'};
+			 if(days>60)  return {label:'61-90',color:'#d7a200',title:'正常'};
+			 if(days>30)  return {label:'31-60',color:'#e69600',title:'偏低'};
+			 return {label:'1-30',color:'#ff1044',title:'紧缺'};
+		 }
 		 function showRankInfo(row){
 			 row.rankDataloading=true;
 			 productRankApi.rank({"id":row.id}).then((res)=>{
@@ -1344,7 +1358,7 @@
 			formatInteger,modifyPrice,editRemarks,viewProfitDetails,handlarrivalChart,NullTransform,EditStatus,loadData,
 			showCostModal,loadInventory,refreshInventory,refreshProduct,showPrice,openUrl,handleAnalysis,loadEUInventory,submitTags,
 			changeTags,disable,undisable,showOwner,getOwner,updateOwner,cellClassName,handleToMaterial,handleShowFlow,avgrateCalc,
-			showRankInfo,updatePrice,changeFBMInventory ,changeFBMPrice,refreshTable,handleSearchSku,handleAfterModifyPrice,recover,rowKey,
+			showRankInfo,updatePrice,changeFBMInventory ,changeFBMPrice,refreshTable,handleSearchSku,handleAfterModifyPrice,recover,rowKey,daySupplyLevel,
 			changeSize,objectSpanMethod,handleRowClassName,tableRowClick,loadDetailData,handleAdvShowHide,handleShowFbaHistory,showProductPlus,
 			handleShowFeedback,handleShowAI,
 			//variable

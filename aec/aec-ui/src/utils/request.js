@@ -21,6 +21,38 @@ let downloadLoadingInstance
 const CancelToken = axios.CancelToken;
 let cancelMap = new Map();
 
+// ===== 全站搜索关键词归一化：不分大小写、不分空格 =====
+// 仅处理"纯搜索用途"的参数名，避免误伤保存/编辑实体时同名字段。
+// 编码/关键词类：去所有空白 + 转大写（SKU/ASIN/关键词本身无空格，配合后端可命中带空格输入）。
+const SEARCH_PARAM_KEYS_FULL = new Set([
+	'search', 'keywords', 'keyword', 'searchKey', 'searchText', 'searchValue', 'queryText', 'query'
+]);
+// 名称类：仅去首尾空格 + 转大写（名称本身可能含空格，去内部空格会破坏 DB 中带空格的值）。
+const SEARCH_PARAM_KEYS_TRIM = new Set([
+	'campaignName', 'adGroupsName', 'adGroupName'
+]);
+const normalizeSearchParams = (obj) => {
+	if (!obj || typeof obj !== 'object' || Array.isArray(obj)
+		|| obj instanceof FormData || obj instanceof URLSearchParams || obj instanceof Blob) {
+		return obj;
+	}
+	let copy = null;
+	for (const key of Object.keys(obj)) {
+		if (typeof obj[key] !== 'string') continue;
+		let normalized = null;
+		if (SEARCH_PARAM_KEYS_FULL.has(key)) {
+			normalized = obj[key].replace(/\s+/g, '').toUpperCase();
+		} else if (SEARCH_PARAM_KEYS_TRIM.has(key)) {
+			normalized = obj[key].trim().toUpperCase();
+		}
+		if (normalized !== null && normalized !== obj[key]) {
+			if (!copy) copy = { ...obj };
+			copy[key] = normalized;
+		}
+	}
+	return copy === null ? obj : copy;
+};
+
 // 处理大数字精度问题（将超过安全整数范围的数字转为字符串）
 const jsonParseWithBigInt = (data) => {
 	if (typeof data !== 'string') {
@@ -239,6 +271,9 @@ request.interceptors.request.use(async config => {
 		cancelMap.set(config.url, c)
 	})
 
+	// 全站搜索关键词归一化：GET params 与 POST body 均处理，实现不分大小写、不分空格
+	config.params = normalizeSearchParams(config.params);
+	config.data = normalizeSearchParams(config.data);
 
 	return config
 }, error => {

@@ -80,6 +80,19 @@ public class ProductInfoController {
 	IProductInOptService iProductInOptService;
 	@Autowired
 	ErpClientOneFeignManager erpClientOneFeign;
+
+	/**
+	 * 搜索关键词规范化：去除所有空白字符并转大写，实现不分大小写与空格匹配。
+	 * 返回 null 表示空关键词（不做搜索）。
+	 */
+	private static String normalizeLikeSearch(String search) {
+		if (search == null) {
+			return null;
+		}
+		String normalized = search.replaceAll("\\s+", "").toUpperCase();
+		return normalized.isEmpty() ? null : "%" + normalized + "%";
+	}
+
 	    @ApiOperation(value = "创建对象")
 	    @ApiImplicitParams({
             @ApiImplicitParam(name = "table", value = "数据库的表明", paramType = "query", dataType = "String"),
@@ -117,7 +130,7 @@ public class ProductInfoController {
 			String searchtype = query.getSearchtype();
 			Map<String, Object> parameter = new HashMap<String, Object>();
 			parameter.put("searchtype", searchtype);
-			parameter.put("search", search != null && !search.isEmpty() ? "%" + search.trim() + "%" : null);
+			parameter.put("search", normalizeLikeSearch(search));
 			String marketplace = query.getMarketplace();
 			String disable = query.getDisable();
 			if (!"all".equals(disable)) {
@@ -238,7 +251,7 @@ public class ProductInfoController {
 			String searchtype = query.getSearchtype();
 			Map<String, Object> parameter = new HashMap<String, Object>();
 			parameter.put("searchtype", searchtype);
-			parameter.put("search", search != null && !search.isEmpty() ? "%" + search.trim() + "%" : null);
+			parameter.put("search", normalizeLikeSearch(search));
 			String marketplace = query.getMarketplace();
 			String disable = query.getDisable();
 			if (!"all".equals(disable)) {
@@ -511,11 +524,7 @@ public class ProductInfoController {
 			map.put("groupid", groupid);
 			map.put("shopid", user.getCompanyid());
 			map.put("marketplaceid", marketplaceid);
-			if(StrUtil.isNotBlank(search)) {
-				map.put("search", "%"+search.trim()+"%");
-			}else {
-				map.put("search", null);
-			}
+			map.put("search", normalizeLikeSearch(search));
 			IPage<Map<String,Object>> list=iProductInfoService.getProductInfoWithFnSKU(dto.getPage(),map);
 			if(dto.getFtype()!=null&&"simple".equals(dto.getFtype())) {
 				return Result.success(list);

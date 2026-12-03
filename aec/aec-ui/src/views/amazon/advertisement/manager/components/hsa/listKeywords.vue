@@ -212,13 +212,11 @@
 	v-model="bidVisible"
 	width="60%"
 	>
-	<div v-loading="bidloading">
 	 <el-input v-model="editRow.bid"></el-input>
-	 </div>
-	 <div style="margin-top:15px;" v-if="editRow.suggestedBid">
+	 <div style="margin-top:15px;min-height:20px;" v-loading="bidloading" v-if="editRow.suggestedBid">
 	 		建议竞价:{{editRow.suggestedBid.bid}},竞价范围:{{editRow.suggestedBid.rangeStart}}-{{editRow.suggestedBid.rangeEnd}}
 	 </div>
-	 <div style="margin-top:15px;" v-else>{{editRow.suggestText}}</div>
+	 <div style="margin-top:15px;min-height:20px;" v-else>{{editRow.suggestText}}</div>
 	<template #footer>
 		<el-button @click="bidVisible=false">取消</el-button>
 		<el-button type="primary" @click="handleSubmitUpdate(state,'bid',editRow)"  >确认</el-button>
@@ -314,11 +312,12 @@
 		//展示图表
 	}
 	function showBidModal(row){
-		state.bidVisible=true;
 		state.editRow=row;
 		state.editRow.bid = row.bid;
-		//加载建议竞价数据
-		loadSuggestedkeywords(state.editRow);
+		// 先秒开弹窗、输入框可立即编辑，建议竞价异步补填
+		state.bidVisible=true;
+		state.bidloading=true;
+		loadSuggestedkeywords(state.editRow,()=>{ state.bidloading=false; });
 	}
 	function changedate(dates,val,type){
 			state.queryParams.fromDate=dates.start;

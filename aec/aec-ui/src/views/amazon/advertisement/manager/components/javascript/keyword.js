@@ -254,15 +254,18 @@ export function handleExpandChange(state,row,treeNode,resolve){
  	
  }
  
- //获取关键词建议竞价
- export function loadSuggestedkeywords(row){
+ //获取关键词建议竞价（异步加载，不阻塞弹窗；onDone 用于关闭 loading）
+ export function loadSuggestedkeywords(row, onDone){
 	 row.suggestText="建议竞价加载中......";
+	 row.suggestedBid=null;
+	 var finish=function(){ if(typeof onDone==='function'){ try{onDone();}catch(e){} } };
+	 var fail=function(msg){ row.suggestedBid=null; row.suggestText=msg||"建议竞价暂时无法获取，可手动填写"; finish(); };
 	 var profileid=row.profileid;
 	 var campaignType=row.campaignType;
 	 var param={};
 	 if(campaignType=="sp"){
 		 var target=[];
-		 target.push({"keyword":row.keywordText,"matchType":row.matchType.toUpperCase(),"userselectedKeyword":true});
+		 target.push({"keyword":row.keywordText,"matchType":(row.matchType||'').toUpperCase(),"userselectedKeyword":true});
 		  param= {"recommendationType":"KEYWORDS_FOR_ADGROUP",
 		              "campaignId":row.campaignId, 
 		 			 "adGroupId":row.adGroupId,
@@ -270,44 +273,50 @@ export function handleExpandChange(state,row,treeNode,resolve){
 		 param.targets=target;
 		 param.maxRecommendations= 0;
 		 advKeywordsApi.getSuggestedkeywords(profileid,campaignType,param).then((res)=>{
-		 	 var data={};
-		 	 if(res&&res.data){
-		 	     data=JSON.parse(res.data);	
-		 			 row.suggestedBid={"bid":null,"rangeStart":null,"rangeEnd":null};
-		 	 	if(data&&data.keywordTargetList){
-		 	 		data.keywordTargetList.forEach(item=>{
-		 	 			if(item.bidInfo && item.bidInfo.length>0){
-		 	 				item.bidInfo.forEach(info=>{
-		 	 					if(info.bid){
-		 	 						row.suggestedBid.bid=parseFloat(info.bid)/100.0;
-		 	 					}
-		 	 					if(info.suggestedBid && info.suggestedBid.rangeStart){
-		 	 						row.suggestedBid.rangeStart=parseFloat(info.suggestedBid.rangeStart)/100.0;
-		 	 					}
-		 	 					if(info.suggestedBid && info.suggestedBid.rangeEnd){
-		 	 						row.suggestedBid.rangeEnd=parseFloat(info.suggestedBid.rangeEnd)/100.0;
-		 	 					}
-		 	 				});
-		 	 			} 
-		 	 		})
-		 	 	}
-		 	 }
-		 	 
-		 });
+		 	 try{
+			 	 var data={};
+			 	 if(res&&res.data){
+			 	     data=JSON.parse(res.data);	
+			 		 	 row.suggestedBid={"bid":null,"rangeStart":null,"rangeEnd":null};
+			 	 	if(data&&data.keywordTargetList){
+			 	 		data.keywordTargetList.forEach(item=>{
+			 	 			if(item.bidInfo && item.bidInfo.length>0){
+			 	 				item.bidInfo.forEach(info=>{
+			 	 					if(info.bid){
+			 	 						row.suggestedBid.bid=parseFloat(info.bid)/100.0;
+			 	 					}
+			 	 					if(info.suggestedBid && info.suggestedBid.rangeStart){
+			 	 						row.suggestedBid.rangeStart=parseFloat(info.suggestedBid.rangeStart)/100.0;
+			 	 					}
+			 	 					if(info.suggestedBid && info.suggestedBid.rangeEnd){
+			 	 						row.suggestedBid.rangeEnd=parseFloat(info.suggestedBid.rangeEnd)/100.0;
+			 	 					}
+			 	 				});
+			 	 			} 
+			 	 		})
+			 	 	}
+			 	 }
+			 	 finish();
+		 	 }catch(e){ fail(); }
+		 }).catch(()=>{ fail(); });
 	 }else if(campaignType=="hsa"){
 		 var list=[];
-		 list.push({'keywordText':row.keywordText,'matchType':row.matchType.toLowerCase()});
+		 list.push({'keywordText':row.keywordText,'matchType':(row.matchType||'').toLowerCase()});
 		advKeywordsApi.getAmzKeywordBid(profileid,campaignType,{"keywords":list}).then((res)=>{
-			var data=JSON.parse(res.data);
-			 row.suggestedBid={"bid":null,"rangeStart":null,"rangeEnd":null};
-			var result=data.keywordsBidsRecommendationSuccessResults;
-			if(result&& result.length>0){
-				row.suggestedBid.bid=result[0].recommendedBid.recommended;
-				row.suggestedBid.rangeStart=result[0].recommendedBid.rangeStart;
-				row.suggestedBid.rangeEnd=result[0].recommendedBid.rangeEnd;
-			}
-			 
-		});
+			try{
+				var data=JSON.parse(res.data);
+				 row.suggestedBid={"bid":null,"rangeStart":null,"rangeEnd":null};
+				var result=data.keywordsBidsRecommendationSuccessResults;
+				if(result&& result.length>0){
+					row.suggestedBid.bid=result[0].recommendedBid.recommended;
+					row.suggestedBid.rangeStart=result[0].recommendedBid.rangeStart;
+					row.suggestedBid.rangeEnd=result[0].recommendedBid.rangeEnd;
+				}
+				finish();
+			}catch(e){ fail(); }
+		}).catch(()=>{ fail(); });
+	 }else{
+		 fail("该广告类型暂不支持建议竞价，可手动填写");
 	 }
 	 
  }
