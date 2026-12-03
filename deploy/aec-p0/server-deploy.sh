@@ -257,6 +257,9 @@ fi
 # 前端：把 nginx 挂载源软链指向新版本的 html 目录。
 # 幂等：首次迁移时 HTML_LINK 可能是物理目录，需先移除（其内容已在版本目录/备份中）。
 if [ -d "$NEW/html" ]; then
+  # 【2026-12-04 加固】HTML_LINK 父目录可能不存在（实测 /home/ubuntu/tt/deploy/aec-p0 缺失），
+  # 不先建目录则下方 ln 报 "No such file or directory" 静默失败，前端挂载源不更新。
+  mkdir -p "$(dirname "$HTML_LINK")" 2>/dev/null || true
   if [ -e "$HTML_LINK" ] && [ ! -L "$HTML_LINK" ]; then
     log "[switch] $HTML_LINK 是物理目录，迁移为软链（旧目录重命名为 .html.pre-ci 保留）"
     mv -Tf "$HTML_LINK" "${HTML_LINK}.pre-ci" 2>/dev/null || {
@@ -264,8 +267,27 @@ if [ -d "$NEW/html" ]; then
     }
   fi
   ln -sfn "$NEW/html" "$HTML_LINK.tmp" && mv -Tf "$HTML_LINK.tmp" "$HTML_LINK"
-  # docker bind-mount 缓存旧 inode，必须 restart 才能看到新版本文件。
+  # 【2026-12-04 加固】nginx 容器 bind-mount 的 html 源是「创建容器时的固定版本路径」
+  # （如 /opt/aec/releases/<hash>/deploy/aec-p0/html），不随 current 切换。该源本身常是
+  # 指向某版本 html 的软链；历史版本被 KEEP_RELEASES 清理后软链断链 → 容器内
+  # /usr/share/nginx/html 为空 → web=403（本次实测事故）。每次部署主动探测容器实际
+  # 挂载源，若为软链/缺失则重定向到当前版本 $NEW/html，实现前端切换自愈。
   if command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$NGINX_CONTAINER"; then
+    MOUNT_HTML_SRC=$(docker inspect "$NGINX_CONTAINER" \
+      --format '{{range .Mounts}}{{if eq .Destination "/usr/share/nginx/html"}}{{.Source}}{{end}}{{end}}' 2>/dev/null)
+    if [ -n "$MOUNT_HTML_SRC" ] && [ -d "$NEW/html" ] && [ ! -L "$NEW/html" ]; then
+      # 仅当源是软链或不存在时重定向；物理目录不动（避免误删容器内实际数据）。
+      if [ -L "$MOUNT_HTML_SRC" ] || [ ! -e "$MOUNT_HTML_SRC" ]; then
+        RESOLVED=$(readlink -f "$MOUNT_HTML_SRC" 2>/dev/null || true)
+        if [ "$RESOLVED" != "$NEW/html" ]; then
+          mkdir -p "$(dirname "$MOUNT_HTML_SRC")" 2>/dev/null || true
+          ( sudo -n ln -sfn "$NEW/html" "$MOUNT_HTML_SRC" 2>/dev/null \
+            || ln -sfn "$NEW/html" "$MOUNT_HTML_SRC" 2>/dev/null ) \
+            && log "[switch] nginx 容器挂载源软链已重定向：$MOUNT_HTML_SRC -> $NEW/html" >&2
+        fi
+      fi
+    fi
+    # docker bind-mount 缓存旧 inode，必须 restart 才能看到新版本文件。
     docker restart "$NGINX_CONTAINER" >/dev/null 2>&1 || log "[switch] 警告：nginx 容器重启失败，前端可能仍为旧版本" >&2
   fi
 fi
@@ -380,6 +402,17 @@ if [ "$ok" -ne 1 ] || [ "$AC_OK" -ne 1 ]; then
     # 前端软链一并回退到旧版本 html
     if [ -d "$OLD_TARGET/html" ] && [ -L "$HTML_LINK" ]; then
       ln -sfn "$OLD_TARGET/html" "$HTML_LINK.tmp" && mv -Tf "$HTML_LINK.tmp" "$HTML_LINK"
+    fi
+    # 【2026-12-04 加固】回滚同样修正 nginx 容器实际挂载源软链到旧版本 html，
+    # 否则回滚后容器挂载源仍指向已切换走的版本 → web=403。
+    if command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$NGINX_CONTAINER"; then
+      ROLLBACK_MOUNT_SRC=$(docker inspect "$NGINX_CONTAINER" \
+        --format '{{range .Mounts}}{{if eq .Destination "/usr/share/nginx/html"}}{{.Source}}{{end}}{{end}}' 2>/dev/null)
+      if [ -n "$ROLLBACK_MOUNT_SRC" ] && [ -d "$OLD_TARGET/html" ] \
+         && { [ -L "$ROLLBACK_MOUNT_SRC" ] || [ ! -e "$ROLLBACK_MOUNT_SRC" ]; }; then
+        ( sudo -n ln -sfn "$OLD_TARGET/html" "$ROLLBACK_MOUNT_SRC" 2>/dev/null \
+          || ln -sfn "$OLD_TARGET/html" "$ROLLBACK_MOUNT_SRC" 2>/dev/null ) || true
+      fi
       docker restart "$NGINX_CONTAINER" >/dev/null 2>&1 || true
     fi
     if [ "$USE_SYSTEMD" -eq 1 ]; then
