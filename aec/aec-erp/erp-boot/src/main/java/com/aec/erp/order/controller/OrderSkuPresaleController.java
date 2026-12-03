@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
-import org.springframework.web.multipart.commons.CommonsMultipartResolver;
+import org.springframework.web.multipart.support.StandardServletMultipartResolver;
 
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
@@ -230,7 +230,7 @@ public class OrderSkuPresaleController {
     
     @RequestMapping(value = "/uploadSalesExcel")
 	public Result<String> uploadExcelAction(HttpServletRequest request, HttpServletResponse response) {
-		CommonsMultipartResolver multipartResolver = new CommonsMultipartResolver(request.getSession().getServletContext());
+		StandardServletMultipartResolver multipartResolver = new StandardServletMultipartResolver();
 		UserInfo user = UserInfoContext.get();
 		if (multipartResolver.isMultipart(request)) {
 			MultipartHttpServletRequest multiRequest = (MultipartHttpServletRequest) request;

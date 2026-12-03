@@ -29,7 +29,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -1164,8 +1163,22 @@ public ShipInboundCustomsXml createDeclaration(UserInfo userinfo, ShipInboundCus
              OutputStream outputStream = fileItem.getOutputStream()) {
              long l = inputStream.transferTo(outputStream);
         }
-        // 转换为CommonsMultipartFile
-        return new CommonsMultipartFile(fileItem);
+        // Spring 6 移除了 CommonsMultipartFile，改用内联 MultipartFile 实现（数据仍来自 DiskFileItem）
+        final DiskFileItem finalFileItem = fileItem;
+        final String finalFilename = filename;
+        return new MultipartFile() {
+            public String getName() { return "file"; }
+            public String getOriginalFilename() { return finalFilename; }
+            public String getContentType() { return "text/plain"; }
+            public boolean isEmpty() { return finalFileItem.getSize() == 0; }
+            public long getSize() { return finalFileItem.getSize(); }
+            public byte[] getBytes() throws IOException { return finalFileItem.get(); }
+            public InputStream getInputStream() throws IOException { return finalFileItem.getInputStream(); }
+            public void transferTo(java.io.File dest) throws IOException, IllegalStateException {
+                java.nio.file.Files.copy(getInputStream(), dest.toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+        };
     }
 
         //下载文件

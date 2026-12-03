@@ -22,9 +22,8 @@ import com.aec.common.user.UserInfo;
 import com.aec.common.user.UserType;
 import com.aec.sys.tool.agent.AgentToolExecutor;
 import com.aec.sys.tool.agent.AgentTools;
-import org.apache.shiro.SecurityUtils;
-import org.apache.shiro.subject.Subject;
-import org.apache.shiro.util.ThreadContext;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import com.aec.sys.tool.pojo.dto.SysChartCompletionRequestDTO;
 import com.aec.sys.tool.pojo.entity.DeepSeekMessage;
 import com.aec.sys.tool.pojo.entity.DeepseekChatMessages;
@@ -190,29 +189,23 @@ public class SysDeepSeekServiceImpl implements ISysDeepSeekService {
         // 创建SseEmitter，设置超时时间
         SseEmitter emitter = new SseEmitter(300000L); // 5分钟超时
 
-        // 捕获当前线程的Shiro上下文，传播到异步线程
-        org.apache.shiro.mgt.SecurityManager securityManager = null;
-        Subject subject = null;
+        // 捕获当前线程的 Spring Security 上下文，传播到异步线程（原 Shiro 上下文迁移）
+        SecurityContext securityContext = null;
         try {
-            securityManager = SecurityUtils.getSecurityManager();
-            subject = SecurityUtils.getSubject();
+            securityContext = SecurityContextHolder.getContext();
         } catch (Exception e) {
-            log.warn("获取Shiro上下文失败，将不传播Shiro上下文: {}", e.getMessage());
+            log.warn("获取安全上下文失败，将不传播安全上下文: {}", e.getMessage());
         }
 
         // 保存最终值用于lambda表达式
-        final org.apache.shiro.mgt.SecurityManager finalSecurityManager = securityManager;
-        final Subject finalSubject = subject;
+        final SecurityContext finalSecurityContext = securityContext;
 
         // 异步处理流式请求
         executorService.execute(() -> {
             try {
-                // 绑定Shiro上下文到异步线程
-                if (finalSecurityManager != null) {
-                    ThreadContext.bind(finalSecurityManager);
-                }
-                if (finalSubject != null) {
-                    ThreadContext.bind(finalSubject);
+                // 绑定 Spring Security 上下文到异步线程（原 Shiro ThreadContext.bind 迁移）
+                if (finalSecurityContext != null) {
+                    SecurityContextHolder.setContext(finalSecurityContext);
                 }
                 // 构建消息列表
                 List<Message> messageList = new ArrayList<>();
@@ -360,8 +353,8 @@ public class SysDeepSeekServiceImpl implements ISysDeepSeekService {
                 emitter.completeWithError(e);
             } finally {
                 // 清理Shiro上下文，防止内存泄漏
-                ThreadContext.unbindSecurityManager();
-                ThreadContext.unbindSubject();
+                // 清理异步线程安全上下文（原 Shiro ThreadContext.unbind 迁移）
+                SecurityContextHolder.clearContext();
             }
         });
 
@@ -703,30 +696,24 @@ public class SysDeepSeekServiceImpl implements ISysDeepSeekService {
         final Set<Integer> allowedMenuIds = getUserAllowedMenuIds(userInfo);
         log.info("[Agent] 用户可访问菜单数: {}", allowedMenuIds != null ? allowedMenuIds.size() : "全部");
 
-        // 捕获当前线程的Shiro上下文，传播到异步线程
-        org.apache.shiro.mgt.SecurityManager securityManager = null;
-        Subject subject = null;
+        // 捕获当前线程的 Spring Security 上下文，传播到异步线程（原 Shiro 上下文迁移）
+        SecurityContext securityContext = null;
         try {
-            securityManager = SecurityUtils.getSecurityManager();
-            subject = SecurityUtils.getSubject();
+            securityContext = SecurityContextHolder.getContext();
         } catch (Exception e) {
-            log.warn("获取Shiro上下文失败，将不传播Shiro上下文: {}", e.getMessage());
+            log.warn("获取安全上下文失败，将不传播安全上下文: {}", e.getMessage());
         }
 
         // 保存最终值用于lambda表达式
-        final org.apache.shiro.mgt.SecurityManager finalSecurityManager = securityManager;
-        final Subject finalSubject = subject;
+        final SecurityContext finalSecurityContext = securityContext;
 
         log.info("[Agent] 提交异步任务到线程池");
         executorService.execute(() -> {
             log.info("[Agent] 异步任务开始执行");
             try {
-                // 绑定Shiro上下文到异步线程
-                if (finalSecurityManager != null) {
-                    ThreadContext.bind(finalSecurityManager);
-                }
-                if (finalSubject != null) {
-                    ThreadContext.bind(finalSubject);
+                // 绑定 Spring Security 上下文到异步线程（原 Shiro ThreadContext.bind 迁移）
+                if (finalSecurityContext != null) {
+                    SecurityContextHolder.setContext(finalSecurityContext);
                 }
                 // 立即发送"正在准备"状态事件，让用户知道后端已开始处理
                 sendStatusEvent(emitter, "preparing", "正在准备中...");
@@ -1263,8 +1250,8 @@ public class SysDeepSeekServiceImpl implements ISysDeepSeekService {
                 emitter.completeWithError(e);
             } finally {
                 // 清理Shiro上下文，防止内存泄漏
-                ThreadContext.unbindSecurityManager();
-                ThreadContext.unbindSubject();
+                // 清理异步线程安全上下文（原 Shiro ThreadContext.unbind 迁移）
+                SecurityContextHolder.clearContext();
             }
         });
 

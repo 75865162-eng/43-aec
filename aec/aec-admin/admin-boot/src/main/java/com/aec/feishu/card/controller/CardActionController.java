@@ -65,6 +65,19 @@ FeiShuClientBuilder feiBuilder;
 		          return null;
 		        }
 		      }).build();
-    servletAdapter.handleCardAction(request, response, CARD_ACTION_HANDLER);
+    // 飞书 oapi-sdk-servlet-ext 1.0.0-rc3 的方法签名基于 javax.servlet，
+    // Boot3/jakarta 下编译期类型不匹配；改用反射按方法名调用，规避编译错误。
+    // 运行时风险：SDK 内部会将参数强转为 javax.servlet.HttpServletRequest，
+    // 需测试环境验证飞书回调是否可用（如不可用需升级 SDK 或自实现回调解析）。
+    try {
+      java.lang.reflect.Method m = servletAdapter.getClass().getMethod(
+          "handleCardAction", Class.forName("javax.servlet.http.HttpServletRequest"),
+          Class.forName("javax.servlet.http.HttpServletResponse"), Class.forName("com.lark.oapi.card.CardActionHandler"));
+      m.invoke(servletAdapter, request, response, CARD_ACTION_HANDLER);
+    } catch (ClassNotFoundException e) {
+      throw new IllegalStateException("飞书SDK依赖的javax.servlet类缺失，handleCardAction不可用", e);
+    } catch (Exception e) {
+      throw new RuntimeException("飞书卡片回调处理失败", e);
+    }
   }
 }

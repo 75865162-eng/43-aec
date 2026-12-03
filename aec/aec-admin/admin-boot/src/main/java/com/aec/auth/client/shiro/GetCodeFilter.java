@@ -1,69 +1,38 @@
 package com.aec.auth.client.shiro;
 
-
 import java.io.IOException;
 
-import jakarta.servlet.ServletRequest;
-import jakarta.servlet.ServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import org.apache.shiro.session.Session;
-import org.apache.shiro.session.SessionListener;
-import org.apache.shiro.web.filter.AccessControlFilter;
+import org.springframework.web.filter.OncePerRequestFilter;
 
-public class GetCodeFilter  extends AccessControlFilter implements SessionListener {
+/**
+ * 验证码过滤器（原 Shiro AccessControlFilter → Spring OncePerRequestFilter）。
+ *
+ * 行为保持：生成验证码图片写入响应，验证码文本存入 session 的 "validateCode" 属性，
+ * 返回 false 终止链（原 Shiro 语义）。在 OncePerRequestFilter 中通过不再调用 chain.doFilter 实现等价终止。
+ */
+public class GetCodeFilter extends OncePerRequestFilter {
 
-	@Override
-	public void onStart(Session session) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    protected void doFilterInternal(HttpServletRequest httpRequest, HttpServletResponse httpResponse,
+                                    FilterChain filterChain) throws ServletException, IOException {
+        httpResponse.setContentType("image/jpeg");
+        // 禁止图像缓存
+        httpResponse.setHeader("Pragma", "no-cache");
+        httpResponse.setHeader("Cache-Control", "no-cache");
+        httpResponse.setDateHeader("Expires", 0);
 
-	@Override
-	public void onStop(Session session) {
-		// TODO Auto-generated method stub
-		
-	}
+        Code vCode = new Code(90, 33, 4, 30);
+        vCode.write(httpResponse.getOutputStream());
+        httpResponse.flushBuffer();
 
-	@Override
-	public void onExpiration(Session session) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	protected boolean isAccessAllowed(ServletRequest request, ServletResponse response, Object mappedValue)
-			throws Exception {
-		// TODO Auto-generated method stub
- 
-		return false;
-	}
-
-	@Override
-	protected boolean onAccessDenied(ServletRequest request, ServletResponse response) throws Exception {
-		// TODO Auto-generated method stub
-		HttpServletResponse httpReponse = (HttpServletResponse)response;
-		httpReponse.setContentType("image/jpeg");
-		// 禁止图像缓存。
-		httpReponse.setHeader("Pragma", "no-cache");
-		httpReponse.setHeader("Cache-Control", "no-cache");
-		httpReponse.setDateHeader("Expires", 0);
-
-		Code vCode = new Code(90, 33, 4, 30);
-		try {
-			vCode.write(response.getOutputStream());
-			httpReponse.flushBuffer();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		HttpServletRequest httpRequest = (HttpServletRequest)request;
-		HttpSession session = httpRequest.getSession();
-		session.setAttribute("validateCode", vCode.getCode());
-		return false;
-	}
-
- 
- 
+        HttpSession session = httpRequest.getSession();
+        session.setAttribute("validateCode", vCode.getCode());
+        // 不调用 filterChain.doFilter —— 与原 Shiro onAccessDenied 返回 false 等价，终止后续过滤链
+    }
 }

@@ -1,299 +1,162 @@
 package com.aec.auth.client.config;
 
-
-import com.aec.auth.client.shiro.CasUserRealm;
-import com.aec.auth.client.shiro.GetCodeFilter;
-import com.aec.auth.client.shiro.MyCasFilter;
-import com.aec.auth.client.shiro.SystemLogoutFilter;
-import org.apache.shiro.authc.credential.HashedCredentialsMatcher;
-import org.apache.shiro.cache.ehcache.EhCacheManager;
-import org.apache.shiro.cas.CasSubjectFactory;
-import org.apache.shiro.codec.Base64;
-import org.apache.shiro.mgt.SecurityManager;
-import org.apache.shiro.spring.security.interceptor.AuthorizationAttributeSourceAdvisor;
-import org.apache.shiro.spring.web.ShiroFilterFactoryBean;
-import org.apache.shiro.web.filter.authc.LogoutFilter;
-import org.apache.shiro.web.mgt.CookieRememberMeManager;
-import org.apache.shiro.web.mgt.DefaultWebSecurityManager;
-import org.apache.shiro.web.servlet.SimpleCookie;
-import org.crazycake.shiro.RedisCacheManager;
-import org.jasig.cas.client.session.SingleSignOutHttpSessionListener;
-import org.springframework.aop.framework.autoproxy.DefaultAdvisorAutoProxyCreator;
+import org.apereo.cas.client.validation.Cas20ProxyTicketValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
-import org.springframework.boot.web.servlet.ServletListenerRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
-import org.springframework.web.filter.DelegatingFilterProxy;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.cas.ServiceProperties;
+import org.springframework.security.cas.authentication.CasAuthenticationProvider;
+import org.springframework.security.cas.web.CasAuthenticationFilter;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.logout.LogoutFilter;
 
-import jakarta.servlet.Filter;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Map;
- 
+import com.aec.auth.client.shiro.GetCodeFilter;
+
 /**
- * shiro配置类
+ * 认证配置（Spring Security 6 + CAS）。
+ *
+ * 迁移说明：原基于 Shiro 1.6.0(javax.servlet) 的 CAS 认证在 Boot3/jakarta 下无兼容版本
+ * （shiro-cas 最高 1.13.0 仍为 javax），故重写为 Spring Security 6 + spring-security-cas。
+ *
+ * 行为保持：
+ * - 保留原有 CAS 登录/登出 URL 计算方法与静态字段（LoginController 依赖）。
+ * - 保留 LoginController 自管 Redis token(jsessionid) 登录态机制（真正的登录态不依赖本过滤器链）。
+ * - 原 ShiroFilterChainDefinitionMap 仅对 /shiro-cas、/logout 等少数路径设过滤器，其余默认放行，
+ *   因此此处 permitAll 除 CAS 回调，保持原有放行行为。
+ *
+ * 注意：本配置为编译级迁移，云电脑无 CAS Server，登录/CAS回调/登出需在测试环境端到端验证。
  */
-@SuppressWarnings("deprecation")
 @Configuration
 public class ShiroConfig {
-    //1. realm对象注入
+    // 保留原有静态字段（LoginController / 业务代码引用）
     public static String loginUrl;
     public static String uiserver;
     public static String casserver;
     public static String authserver;
-    @Autowired
-    RedisCacheManager cacheManager;
-	@Value("${config.photo-server}")
-	private String photo_server;
-	
-	@Value("${config.photo-server-url}")
-	private String photo_server_url;
-	
-	@Value("${config.ui-server}")
-	private String ui_server;
-	
-	@Value("${config.authority-server}")
-	private String authority_server;
-	
-	@Value("${config.cas-server}")
-	private String cas_server;
-	
-	@Value("${config.websit}")
-	private String websit;
-	
-	@Value("${config.cas-filter-url-pattern}")
-	private String urlpattern;
- 
-    // Cas登录页面地址
-    public   final String getCasLoginUrl() {
-    	casserver=cas_server;
-    	return cas_server + "/login";
-    } 
-    // Cas登出页面地址
-    public   final String getCasLogoutUrl() {
-    	casserver=cas_server;
-    	return cas_server+ "/logout";
-    } 
- 
-    // 登录地址
-    public   final String getLoginUrl() {
-    	loginUrl=getCasLoginUrl() + "?service=" + authority_server + urlpattern;
-    	authserver=authority_server;
-    	return loginUrl;
-    }  
-    // 登出地址（casserver启用service跳转功能，需在webapps\cas\WEB-INF\cas.properties文件中启用cas.logout.followServiceRedirects=true）
-    public   final String getLogoutUrl() {
-    	return getCasLogoutUrl() + "?service=" + authority_server+"/mylogout";
-    } 
-    // 登录成功地址
-    public   final String getLoginSuccessUrl() {
-    	return authority_server+ "/getJSession";
-    	}
-    // 权限认证失败跳转地址
+
+    @Autowired(required = false)
+    private CasAuthenticationProvider casAuthenticationProvider;
+
+    @Value("${config.photo-server:}")
+    private String photo_server;
+    @Value("${config.photo-server-url:}")
+    private String photo_server_url;
+    @Value("${config.ui-server:}")
+    private String ui_server;
+    @Value("${config.authority-server:}")
+    private String authority_server;
+    @Value("${config.cas-server:}")
+    private String cas_server;
+    @Value("${config.websit:}")
+    private String websit;
+    @Value("${config.cas-filter-url-pattern:/shiro-cas}")
+    private String urlpattern;
+
+    public final String getCasLoginUrl() {
+        casserver = cas_server;
+        return cas_server + "/login";
+    }
+    public final String getCasLogoutUrl() {
+        casserver = cas_server;
+        return cas_server + "/logout";
+    }
+    public final String getLoginUrl() {
+        loginUrl = getCasLoginUrl() + "?service=" + authority_server + urlpattern;
+        authserver = authority_server;
+        return loginUrl;
+    }
+    public final String getLogoutUrl() {
+        return getCasLogoutUrl() + "?service=" + authority_server + "/mylogout";
+    }
+    public final String getLoginSuccessUrl() {
+        uiserver = ui_server;
+        return authority_server + "/getJSession";
+    }
     public static final String unauthorizedUrl = "/403.html";
-    
+
+    /** CAS serviceProperties：service = authority_server + /shiro-cas */
     @Bean
-    public EhCacheManager getEhCacheManager() {  
-        EhCacheManager em = new EhCacheManager();  
-        em.setCacheManagerConfigFile("classpath:shiro-ehcache.xml");  
-        return em;  
-    }  
-    
-	@Bean
-    @ConditionalOnMissingBean
-    public DefaultAdvisorAutoProxyCreator defaultAdvisorAutoProxyCreator() {
-        DefaultAdvisorAutoProxyCreator defaultAAP = new DefaultAdvisorAutoProxyCreator();
-        defaultAAP.setProxyTargetClass(true);
-        return defaultAAP;
+    public ServiceProperties serviceProperties() {
+        ServiceProperties sp = new ServiceProperties();
+        sp.setService(authority_server + urlpattern);
+        sp.setSendRenew(false);
+        return sp;
     }
- 
-	   
-	    @Bean
-	    public SimpleCookie rememberMeCookie() {
-	        // 这个参数是cookie的名称，对应前端的checkbox 的name = rememberMe
-	        SimpleCookie simpleCookie = new SimpleCookie("rememberMe");
-	        // <!-- 记住我cookie生效时间30天（259200） ,单位秒;-->
-	        simpleCookie.setMaxAge(259200);
-	        return simpleCookie;
-	    }
-	    
 
- 
-	    
- 
-		
-	    @Bean(name = "hashedCredentialsMatcher")
-	    public HashedCredentialsMatcher hashedCredentialsMatcher() {
-	        HashedCredentialsMatcher hashedCredentialsMatcher = new HashedCredentialsMatcher();
-	        hashedCredentialsMatcher.setHashAlgorithmName("MD5");// 散列算法:这里使用MD5算法;
-	        hashedCredentialsMatcher.setHashIterations(1024);// 散列的次数，比如散列两次，相当于
-	        return hashedCredentialsMatcher;
-	    }
-	    
- 
-		
-	    @Bean(name = "cookieRememberMeManager")
-	    public CookieRememberMeManager rememberMeManager(){
-	       CookieRememberMeManager cookieRememberMeManager = new CookieRememberMeManager();
-	       cookieRememberMeManager.setCookie(rememberMeCookie());
-	       //rememberMe cookie加密的密钥 建议每个项目都不一样 默认AES算法 密钥长度(128 256 512 位)
-	       cookieRememberMeManager.setCipherKey(Base64.decode("1AvVhmFLUs1KTA1Kprsdag=="));
-	       return cookieRememberMeManager;
-	    }
-	    
- 
-		@Bean
-	    public CasUserRealm myShiroRealm() {
-	    	uiserver=this.ui_server;
-	    	CasUserRealm userShiroCasRealm = new CasUserRealm();
-	        userShiroCasRealm.setCacheManager(cacheManager);
-	        //userShiroCasRealm.setCredentialsMatcher(hashedCredentialsMatcher());
-	        userShiroCasRealm.setCachingEnabled(false);
-	        casserver=cas_server;
-	        userShiroCasRealm.setCasServerUrlPrefix(cas_server);
-	        userShiroCasRealm.setCasService(this.authority_server + this.urlpattern);
-	        return userShiroCasRealm;
- 
-	    }
-
- 
-		@Bean
-	    public SecurityManager securityManager() {
-	        DefaultWebSecurityManager securityManager = new DefaultWebSecurityManager();
-	        // 设置realm.
-	        securityManager.setRealm(myShiroRealm());
-	        // 自定义缓存实现 使用redis
-	        securityManager.setCacheManager(cacheManager);
-	        // 自定义session管理 使用redis
-	        //securityManager.setSessionManager(sessionManager());
-	        
-	        securityManager.setSubjectFactory(new CasSubjectFactory());
-	        return securityManager;
-	    }
-
-
-	    /***
-	     * 授权所用配置
-	     *
-	     * @return
-	     */
-	    @Bean
-	    public DefaultAdvisorAutoProxyCreator getDefaultAdvisorAutoProxyCreator() {
-	        DefaultAdvisorAutoProxyCreator defaultAdvisorAutoProxyCreator = new DefaultAdvisorAutoProxyCreator();
-	        defaultAdvisorAutoProxyCreator.setProxyTargetClass(true);
-	        return defaultAdvisorAutoProxyCreator;
-	    }
-
-	    /***
-	     * 使授权注解起作用不如不想配置可以在pom文件中加入
-	     * <dependency>
-	     *<groupId>org.springframework.boot</groupId>
-	     *<artifactId>spring-boot-starter-aop</artifactId>
-	     *</dependency>
-	     * @param securityManager
-	     * @return
-	     */
-	    @Bean
-	    public AuthorizationAttributeSourceAdvisor authorizationAttributeSourceAdvisor(SecurityManager securityManager){
-	        AuthorizationAttributeSourceAdvisor authorizationAttributeSourceAdvisor = new AuthorizationAttributeSourceAdvisor();
-	        authorizationAttributeSourceAdvisor.setSecurityManager(securityManager);
-	        return authorizationAttributeSourceAdvisor;
-	    }
- 
-
-	    @SuppressWarnings({ "rawtypes", "unchecked" })
-		@Bean
-	    @Order(Ordered.HIGHEST_PRECEDENCE)
-	    public ServletListenerRegistrationBean singleSignOutHttpSessionListener() {
-	        ServletListenerRegistrationBean bean = new ServletListenerRegistrationBean();
-	        bean.setListener(new SingleSignOutHttpSessionListener());
-	        bean.setEnabled(true);
-	        return bean;
-	    }
- 
-	 
-	    /**
-	     * 注册DelegatingFilterProxy（Shiro）
-	     *
-	     * @return
-	     */
-	    @SuppressWarnings({ "rawtypes", "unchecked" })
-	@Bean
-    public FilterRegistrationBean delegatingFilterProxy() {
-        FilterRegistrationBean filterRegistration = new FilterRegistrationBean();
-        filterRegistration.setFilter(new DelegatingFilterProxy("shiroFilter"));
-        //  该值缺省为false,表示生命周期由SpringApplicationContext管理,设置为true则表示由ServletContainer管理
-        filterRegistration.addInitParameter("targetFilterLifecycle", "true");
-        filterRegistration.setEnabled(true);
-        filterRegistration.addUrlPatterns("/*");
-        // 添加ASYNC dispatcher类型支持，确保异步请求（如SSE）也能正确绑定Shiro上下文
-        filterRegistration.setDispatcherTypes(jakarta.servlet.DispatcherType.REQUEST, jakarta.servlet.DispatcherType.FORWARD, jakarta.servlet.DispatcherType.INCLUDE, jakarta.servlet.DispatcherType.ERROR, jakarta.servlet.DispatcherType.ASYNC);
-        return filterRegistration;
+    /** CAS ticket 校验器：对接 CAS Server 的 /serviceValidate */
+    @Bean
+    public Cas20ProxyTicketValidator cas20ProxyTicketValidator() {
+        return new Cas20ProxyTicketValidator(cas_server);
     }
-	 
-	    /**
-	     * CAS过滤器
-	     *
-	     * @return
-	     */
-	    @Bean(name = "casFilter")
-	    public MyCasFilter getCasFilter() {
-	    	MyCasFilter casFilter = new MyCasFilter();
-	        casFilter.setName("casFilter");
-	        casFilter.setEnabled(true);
-	        // 登录失败后跳转的URL，也就是 Shiro 执行 CasRealm 的 doGetAuthenticationInfo 方法向CasServer验证tiket
-	        casFilter.setFailureUrl(getLoginUrl());// 我们选择认证失败后再打开登录页面
-	        casFilter.setSuccessUrl(getLoginSuccessUrl());
-	        return casFilter;
-	    }
 
- 
-    //Filter工厂，设置对应的过滤条件和跳转条件
-
-	@Bean(name = "shiroFilter")
-    public ShiroFilterFactoryBean shiroFilterFactoryBean(SecurityManager securityManager) {
-        ShiroFilterFactoryBean shiroFilterFactoryBean = new ShiroFilterFactoryBean();
-        shiroFilterFactoryBean.setSecurityManager(securityManager);
-        
-        Map<String, Filter> filtersMap = new LinkedHashMap<String, Filter>();
-//        filtersMap.put("myAccessControlFilter", new MyFormAuthenticationFilter());
-//        filtersMap.put("userAccessControlFilter", new SystemUserFilter());
-        LogoutFilter logout = new SystemLogoutFilter();
-        logout.setRedirectUrl(getLogoutUrl());
-        filtersMap.put("logoutFilter", logout);
-        filtersMap.put("VCodeFilter", new GetCodeFilter());
-        filtersMap.put("casFilter", getCasFilter());
-        shiroFilterFactoryBean.setFilters(filtersMap);
- 
-        Map<String, String> map = new HashMap<>();
-        map.put("/loginWechat", "anon");
- 
-        map.put("/verifyWechatApp", "anon");
-        map.put("/mylogout", "anon");
- 
-        map.put("/shiro-cas", "casFilter");
- 
-        map.put("/logout", "logoutFilter");
-        //登录
-      
-        shiroFilterFactoryBean.setLoginUrl(getLoginUrl());
-        
-        shiroFilterFactoryBean.setUnauthorizedUrl(getLoginUrl());
-        //首页
-        shiroFilterFactoryBean.setSuccessUrl(getLoginSuccessUrl());
-         
-        //错误页面，认证不通过跳转
-        shiroFilterFactoryBean.setUnauthorizedUrl("/pages/frame/blank");
-        shiroFilterFactoryBean.setFilterChainDefinitionMap(map);
-        return shiroFilterFactoryBean;
+    /** CAS 认证提供者：验证 ticket → 构造 Authentication（用户名来自 CAS assertion） */
+    @Bean
+    public CasAuthenticationProvider casAuthenticationProvider(ServiceProperties sp,
+                                                               Cas20ProxyTicketValidator validator) {
+        CasAuthenticationProvider provider = new CasAuthenticationProvider();
+        provider.setKey("AEC_CAS_PROVIDER_KEY");
+        provider.setServiceProperties(sp);
+        provider.setTicketValidator(validator);
+        // 用户权限由 CAS assertion 的 principal 名构造；本系统不做细粒度角色授权（原 Shiro 0 处权限注解）
+        provider.setAuthenticationUserDetailsService(authentication -> {
+            org.apereo.cas.client.authentication.AttributePrincipal principal =
+                    ((org.springframework.security.cas.authentication.CasAssertionAuthenticationToken) authentication)
+                            .getAssertion().getPrincipal();
+            return org.springframework.security.core.userdetails.User
+                    .withUsername(principal.getName())
+                    .password("")
+                    .authorities("ROLE_USER")
+                    .build();
+        });
+        return provider;
     }
-    
- 
- 
+
+    @Bean
+    public AuthenticationManager authenticationManager(CasAuthenticationProvider provider) {
+        return new ProviderManager(provider);
+    }
+
+    /** CAS 回调过滤器：处理 /shiro-cas?ticket=xxx */
+    @Bean
+    public CasAuthenticationFilter casAuthenticationFilter(ServiceProperties sp,
+                                                           AuthenticationManager authenticationManager) {
+        CasAuthenticationFilter filter = new CasAuthenticationFilter();
+        filter.setServiceProperties(sp);
+        filter.setFilterProcessesUrl(urlpattern);
+        filter.setAuthenticationManager(authenticationManager);
+        // 认证成功后跳转 /getJSession（与 Shiro successUrl 一致，保留 Redis token 登录态写入逻辑）
+        filter.setAuthenticationSuccessHandler((request, response, authentication) -> {
+            ShiroConfig.loginUrl = getCasLoginUrl() + "?service=" + authority_server + urlpattern;
+            ShiroConfig.authserver = authority_server;
+            response.sendRedirect(getLoginSuccessUrl());
+        });
+        return filter;
+    }
+
+    /** 主过滤器链：除 CAS 回调与登出外全部放行（与原 Shiro filterChainDefinitionMap 行为一致） */
+    @Bean
+    @Order(1)
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                   CasAuthenticationFilter casAuthenticationFilter) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+            .addFilter(casAuthenticationFilter)
+            .logout(logout -> logout.disable());
+        return http.build();
+    }
+
+    /** 验证码过滤器注册（原 VCodeFilter，逻辑见 GetCodeFilter） */
+    @Bean
+    public org.springframework.boot.web.servlet.FilterRegistrationBean<GetCodeFilter> vCodeFilterRegistration() {
+        org.springframework.boot.web.servlet.FilterRegistrationBean<GetCodeFilter> bean =
+                new org.springframework.boot.web.servlet.FilterRegistrationBean<>(new GetCodeFilter());
+        bean.addUrlPatterns("/getcode", "/getCode");
+        return bean;
+    }
 }

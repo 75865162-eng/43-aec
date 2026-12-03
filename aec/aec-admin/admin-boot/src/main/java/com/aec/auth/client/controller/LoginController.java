@@ -16,8 +16,8 @@ import com.aec.common.result.Result;
 import com.aec.common.result.ResultCode;
 import com.aec.common.user.UserInfo;
 import feign.FeignException;
-import org.apache.shiro.SecurityUtils;
-import org.apache.shiro.subject.Subject;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -90,8 +90,8 @@ public class LoginController {
 		}finally {
 			String key =CacheConstants.LOGIN_TOKEN_KEY+jsessionid;
 		    stringRedisTemplate.delete(key);
-			Subject subject = SecurityUtils.getSubject();
-			subject.logout();
+			// Shiro subject.logout() → Spring Security 清除安全上下文
+			SecurityContextHolder.clearContext();
 		}
 		  return null;
 	}
@@ -147,11 +147,13 @@ public class LoginController {
 		String jsessionid = session.getId();
 		String errorpage="index";
 		try {
-			Subject subject = SecurityUtils.getSubject();
-			if(subject.getPrincipal()!=null) {
+			// Shiro subject.getPrincipal() → Spring Security Authentication.getName()
+			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+			if(authentication!=null && authentication.getName()!=null
+			   && !"anonymousUser".equals(authentication.getName())) {
 				  int expiresIn =3600;
 			        String key = jsessionid;
-			        String value = (String) subject.getPrincipal();
+			        String value = authentication.getName();
 			        byte[] bytes = value.getBytes();
 			        Base64.Encoder encoder = Base64.getEncoder();
 			        String encodeValue = encoder.encodeToString(bytes);

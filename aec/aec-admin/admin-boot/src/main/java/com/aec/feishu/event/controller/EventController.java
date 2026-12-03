@@ -137,7 +137,18 @@ public class EventController {
 			  .onCustomizedEvent("approval.instance.status_changed_v4",p1LeaveApprovalHandler)
 			  .build();
 	  p1LeaveApprovalHandler.setEventDispatcher(eventDispatcher);
-	  servletAdapter.handleEvent(cachedRequest, response, eventDispatcher);
+	  // 飞书 oapi-sdk-servlet-ext 基于 javax.servlet，Boot3/jakarta 编译期类型不匹配；
+  // 改用反射调用，运行时需测试环境验证飞书事件回调（详见 17-风险清单）。
+  try {
+    java.lang.reflect.Method m = servletAdapter.getClass().getMethod(
+        "handleEvent", Class.forName("javax.servlet.http.HttpServletRequest"),
+        Class.forName("javax.servlet.http.HttpServletResponse"), Class.forName("com.lark.oapi.event.EventDispatcher"));
+    m.invoke(servletAdapter, cachedRequest, response, eventDispatcher);
+  } catch (ClassNotFoundException e) {
+    throw new IllegalStateException("飞书SDK依赖的javax.servlet类缺失，handleEvent不可用", e);
+  } catch (Exception e) {
+    throw new RuntimeException("飞书事件回调处理失败", e);
+  }
   }
 
 }

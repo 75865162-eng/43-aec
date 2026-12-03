@@ -83,9 +83,9 @@ public class SecurityGlobalFilter implements GlobalFilter, Ordered {
         	return true;
         }
         PathMatcher pathMatcher = new AntPathMatcher();
-        //String method = request.getMethodValue();
+        //String method = request.getMethod().name();
         String path = request.getURI().getPath();
-        String method = request.getMethodValue();
+        String method = request.getMethod().name();
         String restfulPath = method + ":" + path;
         /**
          * 鉴权开始

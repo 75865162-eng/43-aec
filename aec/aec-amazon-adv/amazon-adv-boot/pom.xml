@@ -17,6 +17,16 @@
         <aec.version>2.0.0</aec.version>
 	</properties>
 	<dependencies>
+	    <!-- 实体类使用 jakarta.persistence 注解（Boot2 的 javax.persistence 迁移而来），版本由 Boot3 BOM 管理 -->
+	    <dependency>
+	        <groupId>jakarta.persistence</groupId>
+	        <artifactId>jakarta.persistence-api</artifactId>
+	    </dependency>
+	    <!-- Spring 6 HttpComponentsClientHttpRequestFactory 基于 HttpClient5 -->
+	    <dependency>
+	        <groupId>org.apache.httpcomponents.client5</groupId>
+	        <artifactId>httpclient5</artifactId>
+	    </dependency>
 	    <dependency>
                <groupId>com.alibaba.cloud</groupId>
                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>

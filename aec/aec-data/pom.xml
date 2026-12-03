@@ -45,7 +45,7 @@
 		 <dependency>
 		     <groupId>com.alibaba</groupId>
 		     <artifactId>druid</artifactId>
-		     <version>1.2.15</version>
+		     <version>${druid.version}</version>
 		</dependency>
        <dependency>
             <groupId>org.springframework.cloud</groupId>
@@ -121,6 +121,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!-- Boot3/OpenFeign4 不再传递 spring-boot-starter-aop，DataSourceAspect 依赖 aspectjweaver，需显式声明 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

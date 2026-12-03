@@ -54,7 +54,8 @@ public class BasePageQuery {
         			if(i<orderarray.length) {
         				morder=orderarray[i];
         			}
-        			orderlist.add(new OrderItem(msort,"asc".equals(morder.toLowerCase())));
+        			// MyBatis-Plus 3.5.7 移除了 OrderItem(column, isAsc) 构造器，改用静态工厂
+        			orderlist.add("asc".equals(morder.toLowerCase()) ? OrderItem.asc(msort) : OrderItem.desc(msort));
         		}
         		page.addOrder(orderlist);
         }
