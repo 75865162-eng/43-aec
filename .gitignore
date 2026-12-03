@@ -3,6 +3,9 @@ node_modules/
 core.*
 core
 *.core
+# 例外：com.aec.common.core 是项目源码包（common-core-ext 等模块），不能当 core dump 忽略
+!aec/aec-common/common-core-ext/src/main/java/com/aec/common/core/
+!aec/aec-common/common-core-ext/src/main/java/com/aec/common/core/**
 
 # ===== 构建产物排除（CI 产出的 jar / 前端 dist / Maven target 均不入库）=====
 # Java/Maven 编译输出
