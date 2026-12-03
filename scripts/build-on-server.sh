@@ -12,6 +12,17 @@
 #       会拖垮同机 10 个生产 Java 服务（服务器仅 7.5Gi 内存）。
 set -uo pipefail
 
+# 架构升级(494bb53d)要求 JDK17：CI 经 ssh 非登录 shell 执行本脚本，默认 JAVA_HOME 可能仍是 11，
+# 导致 -Djava.version=17 用 JDK11 的 javac 编译失败(unsupported release)。此处显式锁定 JDK17。
+JDK17_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+if [ -x "$JDK17_HOME/bin/java" ]; then
+  export JAVA_HOME="$JDK17_HOME"
+  export PATH="$JDK17_HOME/bin:$PATH"
+else
+  echo "[FATAL] 未找到 JDK17 ($JDK17_HOME)，架构升级后无法编译，请先安装 openjdk-17-jdk-headless" >&2
+  exit 1
+fi
+
 TARGET_COMMIT="${1:-}"
 # 目录支持环境变量覆盖（默认沿用已验证路径，向后兼容）；CI 通过 SOURCE_DIR 透传。
 SRC="${SOURCE_DIR:-/home/ubuntu/aec-src}"
@@ -133,7 +144,7 @@ case "$CHANGE_TIER" in
     ;;
 esac
 if [ "$CHANGE_TIER" != "ui" ]; then
-  mvn -B -pl "$BUILD_MODS" -am -DskipTests -Dmaven.test.skip=true -Djava.version=11 package \
+  mvn -B -pl "$BUILD_MODS" -am -DskipTests -Dmaven.test.skip=true -Djava.version=17 package \
     > /tmp/build-on-server-mvn.log 2>&1 || { tail -30 /tmp/build-on-server-mvn.log; fail "后端编译失败"; }
   grep -q "BUILD SUCCESS" /tmp/build-on-server-mvn.log || { tail -30 /tmp/build-on-server-mvn.log; fail "后端编译未成功"; }
   log "[mvn] 编译成功"

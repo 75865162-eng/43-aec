@@ -34,7 +34,9 @@ SERVICES=(
 "ai|jars/aec-ai.jar||--server.port=8110 --ai.persistence=jdbc '--ai.datasource.url=jdbc:mysql://127.0.0.1:13306/db_ai?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai' --ai.datasource.username=root --ai.datasource.password=123456"
 )
 
-JAVA_HOME_BIN=/usr/lib/jvm/java-11-openjdk-amd64/bin/java
+# 架构升级(494bb53d)后 jar 为 JDK17 字节码，运行时须用 JDK17，否则 UnsupportedClassVersionError。
+JAVA_HOME_BIN=/usr/lib/jvm/java-17-openjdk-amd64/bin/java
+[ -x "$JAVA_HOME_BIN" ] || JAVA_HOME_BIN=/usr/lib/jvm/java-11-openjdk-amd64/bin/java
 [ -x "$JAVA_HOME_BIN" ] || JAVA_HOME_BIN="$(command -v java)"
 
 echo "[systemd] 生成 unit，jar 根目录: $CURRENT/jars"
@@ -54,7 +56,7 @@ Wants=network-online.target
 Type=simple
 User=root
 WorkingDirectory=$CURRENT/jars
-Environment=JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+Environment=JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 ExecStart=$JAVA_HOME_BIN $JVM_OPTS -Dspring.profiles.active=dev -DNACOS_SERVER_ADDR=127.0.0.1:8848 -jar $CURRENT/$jar $app
 ExecStop=/bin/kill -TERM \$MAINPID
 KillMode=mixed
