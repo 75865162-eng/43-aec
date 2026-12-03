@@ -88,11 +88,6 @@
 			    <version>1.2.17</version>
 			</dependency>
 			   <!--通用Mapper-->
-			<dependency>
-			    <groupId>com.github.miemiedev</groupId>
-			    <artifactId>mybatis-paginator</artifactId>
-			    <version>1.2.17</version>
-			</dependency>
 	        <dependency>
 	            <groupId>tk.mybatis</groupId>
 	            <artifactId>mapper</artifactId>
@@ -175,10 +170,6 @@
 		    <artifactId>ehcache</artifactId>
 		</dependency>
          <!--lombok用来简化实体类：需要安装lombok插件-->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-        </dependency>
  
         <dependency>
             <groupId>org.crazycake</groupId>
@@ -260,10 +251,6 @@
        	<optional>true</optional>
        </dependency>
       <!-- https://mvnrepository.com/artifact/com.googlecode.aviator/aviator -->
-	<dependency>
-	    <groupId>com.googlecode.aviator</groupId>
-	    <artifactId>aviator</artifactId> 
-	</dependency>
  	  <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-quartz</artifactId>
