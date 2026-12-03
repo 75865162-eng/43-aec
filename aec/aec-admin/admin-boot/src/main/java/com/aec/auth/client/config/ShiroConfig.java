@@ -79,8 +79,11 @@ public class ShiroConfig {
     }
     public static final String unauthorizedUrl = "/403.html";
 
-    /** CAS serviceProperties：service = authority_server + /shiro-cas */
-    @Bean
+    /** CAS serviceProperties：service = authority_server + /shiro-cas
+     *  显式命名 casServiceProperties，避免与 Seata 自动配置的
+     *  org.apache.seata...ServiceProperties bean 同名冲突
+     *  （BeanDefinitionOverrideException，导致 admin-boot 启动失败）。 */
+    @Bean("casServiceProperties")
     public ServiceProperties serviceProperties() {
         ServiceProperties sp = new ServiceProperties();
         sp.setService(authority_server + urlpattern);

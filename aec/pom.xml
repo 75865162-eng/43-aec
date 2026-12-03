@@ -28,6 +28,10 @@
 
 	<properties>
 		<java.version>17</java.version>
+		<!-- JDK17 统一基线：显式 release，优先于任何子模块的 source/target 覆盖 -->
+		<maven.compiler.release>17</maven.compiler.release>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
 		<spring-boot.version>3.3.9</spring-boot.version>
 		<spring-cloud.version>2023.0.5</spring-cloud.version>
 		<spring-cloud-alibaba.version>2023.0.3.3</spring-cloud-alibaba.version>
@@ -171,6 +175,22 @@
 
 	</dependencyManagement>
 
-
+	<!-- JDK17 统一基线：锁定 maven-compiler-plugin 使用 release=17，
+	     确保全部 31 个模块编译产物为 class major 61，杜绝 major 65/55/53 混合字节码。 -->
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<configuration>
+						<release>17</release>
+						<source>17</source>
+						<target>17</target>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
 
 </project>
