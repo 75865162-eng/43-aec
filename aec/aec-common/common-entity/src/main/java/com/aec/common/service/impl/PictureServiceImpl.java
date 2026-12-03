@@ -8,6 +8,7 @@ import com.aec.common.mapper.PictureMapper;
 import com.aec.common.mvc.FileUpload;
 import com.aec.common.pojo.entity.Picture;
 import com.aec.common.service.IPictureService;
+import com.aec.common.service.ObjectHandler;
 import lombok.RequiredArgsConstructor;
 import net.coobird.thumbnailator.Thumbnails;
 import org.springframework.stereotype.Service;
@@ -16,7 +17,11 @@ import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
  
 
 @Service("pictureService")
@@ -406,5 +411,77 @@ public class PictureServiceImpl extends ServiceImpl<PictureMapper,Picture> imple
 		}
 		return picture;
 	}
-	
+
+	/**
+	 * 幂等补齐本地磁盘缺失的图片文件。
+	 * 复用现有 StorageService(urlPrefix/bucketName/baseDir) 与 nginx /photo/ 映射，
+	 * 不改 DB、不改文件名：location 已经是权威路径，只把 url 对应的字节补到该路径。
+	 * 已存在文件直接跳过，供历史回填与新店铺自愈反复调用。
+	 */
+	@Override
+	public Map<String, Object> backfillMissingFiles(String locationPrefix, int limit) {
+		Map<String, Object> stat = new LinkedHashMap<String, Object>();
+		int scanned = 0, existed = 0, downloaded = 0, failed = 0, skippedNoUrl = 0;
+
+		LambdaQueryWrapper<Picture> qw = new LambdaQueryWrapper<Picture>();
+		qw.isNotNull(Picture::getLocation).ne(Picture::getLocation, "");
+		if (StrUtil.isNotBlank(locationPrefix)) {
+			qw.likeRight(Picture::getLocation, locationPrefix);
+		}
+		if (limit > 0) {
+			qw.last("limit " + limit);
+		}
+		List<Picture> pictures = this.list(qw);
+		if (pictures != null) {
+			for (Picture picture : pictures) {
+				scanned++;
+				String url = picture.getUrl();
+				if (StrUtil.isBlank(url) || !url.startsWith("http")) {
+					skippedNoUrl++;
+					continue;
+				}
+				// location: localdisk/amz/photos/... -> objectName: amz/photos/...（去掉 bucket 前缀）
+				String objectName = buildDestinationPath(picture.getLocation());
+				if (objectName == null || objectName.length() == 0) {
+					failed++;
+					continue;
+				}
+				// 文件已存在则跳过：getObject 命中时回调置位
+				final boolean[] exists = { false };
+				try {
+					storageService.getObject(storageService.getBucketName(), objectName,
+							new ObjectHandler() {
+								@Override
+								public void treatReader(InputStream in, Map<String, Object> param) {
+									exists[0] = true;
+									try { if (in != null) in.close(); } catch (Exception ignore) {}
+								}
+							}, null);
+				} catch (Exception ignore) {
+					// 探测失败按缺失处理
+				}
+				if (exists[0]) {
+					existed++;
+					continue;
+				}
+				InputStream in = null;
+				try {
+					in = new URL(url).openStream();
+					boolean ok = storageService.putObject(storageService.getBucketName(), objectName, in);
+					if (ok) downloaded++; else failed++;
+				} catch (Exception e) {
+					failed++;
+				} finally {
+					if (in != null) { try { in.close(); } catch (Exception ignore) {} }
+				}
+			}
+		}
+		stat.put("scanned", scanned);
+		stat.put("existed", existed);
+		stat.put("downloaded", downloaded);
+		stat.put("failed", failed);
+		stat.put("skippedNoUrl", skippedNoUrl);
+		return stat;
+	}
+
 }

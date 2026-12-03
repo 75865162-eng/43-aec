@@ -25,6 +25,7 @@ import com.aec.amazon.auth.pojo.entity.AmazonAuthority;
 import com.aec.amazon.auth.service.IAmazonAuthorityService;
 import com.aec.amazon.product.pojo.dto.ProductCatalogItemsDTO;
 import com.aec.common.result.Result;
+import com.aec.common.service.IPictureService;
 
 import cn.hutool.core.util.StrUtil;
 import io.swagger.annotations.Api;
@@ -56,6 +57,7 @@ public class AmzProductRefreshController {
 	final IProductInReviewService iProductInReviewService;
 	final IProductListingSmallAndLightService iProductListingSmallAndLightService;
 	final IProductBatchSyncService iProductBatchSyncService;
+	final IPictureService pictureService;
 
     @ApiOperation(value = "批量同步当前在售listing(补图片/价格)")
     @GetMapping("/syncListingsBatch")
@@ -168,6 +170,14 @@ public class AmzProductRefreshController {
     	AmazonAuthority auth = amazonAuthorityService.getById(authid);
     	Map<String, Object> stat = iProductCatalogItemService.fillMissingNames(auth,
     			marketplaceid, limit == null ? 50 : limit);
+        return Result.success(stat);
+    }
+
+    @ApiOperation(value = "幂等补齐本地磁盘缺失的图片文件（历史回填/新店铺自愈通用）")
+    @GetMapping("/backfillImageFiles")
+    public Result<?> backfillImageFiles(String locationPrefix, Integer limit) {
+        log.info("backfillImageFiles-----locationPrefix={}, limit={}", locationPrefix, limit);
+        Map<String, Object> stat = pictureService.backfillMissingFiles(locationPrefix, limit == null ? 0 : limit);
         return Result.success(stat);
     }
 
