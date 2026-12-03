@@ -17,7 +17,7 @@
         <el-statistic title="技能数" :value="health.skills" />
         <el-statistic title="工具数" :value="health.tools" />
         <el-statistic title="工作流数" :value="health.workflows" />
-        <el-statistic title="版本" :value="health.liliVersion" />
+        <el-statistic title="版本" :value="health.liliVersion || '-'" />
       </div>
 
       <el-tabs v-model="tab" class="tabs">
@@ -25,9 +25,13 @@
           <el-input v-model="keyword" placeholder="搜索技能名称/slug" clearable class="search" />
           <el-table :data="filteredSkills" v-loading="loading" stripe size="small" max-height="520">
             <el-table-column prop="slug" label="Slug" min-width="180" />
-            <el-table-column prop="name" label="名称" min-width="160" />
+            <el-table-column label="名称" min-width="160">
+              <template #default="{ row }">{{ row.nameZh || row.nameEn || row.name || '-' }}</template>
+            </el-table-column>
             <el-table-column prop="category" label="分类" width="150" />
-            <el-table-column prop="summary" label="说明" min-width="300" show-overflow-tooltip />
+            <el-table-column label="说明" min-width="300" show-overflow-tooltip>
+              <template #default="{ row }">{{ row.summaryZh || row.summaryEn || row.summary || '-' }}</template>
+            </el-table-column>
             <el-table-column label="操作" width="120" fixed="right">
               <template #default="{ row }">
                 <el-button link type="primary" @click="viewManifest(row)">Manifest</el-button>
@@ -38,14 +42,22 @@
         <el-tab-pane label="工具 Tools" name="tools">
           <el-table :data="tools" v-loading="loading" stripe size="small" max-height="520">
             <el-table-column prop="name" label="工具名" min-width="220" />
-            <el-table-column prop="provider" label="提供方" width="140" />
-            <el-table-column prop="description" label="说明" min-width="360" show-overflow-tooltip />
+            <el-table-column label="分类" width="140">
+              <template #default="{ row }">{{ row.category || row.provider || '-' }}</template>
+            </el-table-column>
+            <el-table-column label="说明" min-width="360" show-overflow-tooltip>
+              <template #default="{ row }">{{ row.descriptionZh || row.description || '-' }}</template>
+            </el-table-column>
           </el-table>
         </el-tab-pane>
         <el-tab-pane label="工作流 Workflows" name="workflows">
           <el-table :data="workflows" v-loading="loading" stripe size="small" max-height="520">
-            <el-table-column prop="name" label="工作流" min-width="220" />
-            <el-table-column prop="description" label="说明" min-width="420" show-overflow-tooltip />
+            <el-table-column label="工作流" min-width="220">
+              <template #default="{ row }">{{ row.titleZh || row.titleEn || row.name || '-' }}</template>
+            </el-table-column>
+            <el-table-column label="说明" min-width="420" show-overflow-tooltip>
+              <template #default="{ row }">{{ row.summaryZh || row.summaryEn || row.description || '-' }}</template>
+            </el-table-column>
           </el-table>
         </el-tab-pane>
       </el-tabs>
@@ -77,7 +89,10 @@ const filteredSkills = computed(() => {
   if (!keyword.value) return skills.value
   const k = keyword.value.toLowerCase()
   return skills.value.filter(s =>
-    (s.slug || '').toLowerCase().includes(k) || (s.name || '').toLowerCase().includes(k))
+    (s.slug || '').toLowerCase().includes(k) ||
+    (s.nameZh || '').toLowerCase().includes(k) ||
+    (s.nameEn || '').toLowerCase().includes(k) ||
+    (s.name || '').toLowerCase().includes(k))
 })
 
 async function load() {
