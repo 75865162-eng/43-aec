@@ -1,0 +1,41 @@
+{
+  "time": "2026-12-03T06:30:16.331Z",
+  "base": "http://43.143.28.153:8080",
+  "checks": [
+    {
+      "name": "前端新JS加载",
+      "ok": true,
+      "detail": "index-CDfXxxXG.js"
+    },
+    {
+      "name": "广告表头无乱码",
+      "ok": true,
+      "detail": "status=200 bad=false good=true"
+    },
+    {
+      "name": "可售天数分档渲染",
+      "ok": true,
+      "detail": "命中档位: 366+,1-30 | 样本: 可售天数\n0   / 可售天数\n0   / 可售天数\n0  "
+    },
+    {
+      "name": "搜索不分大小写/空格(实质命中)",
+      "ok": true,
+      "detail": "精确=4 小写=4 带空格=4"
+    },
+    {
+      "name": "广告关键词页可加载",
+      "ok": true,
+      "detail": "存在可见弹窗=false（关闭态正常）"
+    },
+    {
+      "name": "无JS运行时错误",
+      "ok": true,
+      "detail": "0 errors"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  }
+}
