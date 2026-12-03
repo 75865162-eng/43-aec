@@ -27,7 +27,7 @@ import java.util.List;
  * A list of error responses returned when a request is unsuccessful.
  */
 @Schema(description = "A list of error responses returned when a request is unsuccessful.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
 
 public class ErrorList {
   @SerializedName("errors")

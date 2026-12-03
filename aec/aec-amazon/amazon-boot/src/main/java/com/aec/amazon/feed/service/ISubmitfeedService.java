@@ -3,7 +3,7 @@ package com.aec.amazon.feed.service;
 import java.io.ByteArrayOutputStream;
 import java.util.Map;
 
-import javax.servlet.ServletOutputStream;
+import jakarta.servlet.ServletOutputStream;
 
 import com.amazon.spapi.model.feeds.CreateFeedDocumentResponse;
 import com.amazon.spapi.model.feeds.CreateFeedResponse;

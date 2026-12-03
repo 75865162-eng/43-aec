@@ -26,7 +26,7 @@ import java.util.Objects;
  * Contains information pertaining to the placement of the contents of an inbound plan and the related costs.
  */
 @ApiModel(description = "Contains information pertaining to the placement of the contents of an inbound plan and the related costs.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class PlacementOption {
   @SerializedName("discounts")
   private List<Incentive> discounts = new ArrayList<Incentive>();

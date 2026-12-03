@@ -28,7 +28,7 @@ import java.io.IOException;
  * Date Range for query the results.
  */
 @ApiModel(description = "Date Range for query the results.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class DateRange {
   @SerializedName("startDate")
   private String startDate = null;

@@ -29,7 +29,7 @@ import java.io.IOException;
  * Information about the destination created when you call the &#x60;createDestination&#x60; operation.
  */
 @ApiModel(description = "Information about the destination created when you call the `createDestination` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class Destination {
   @SerializedName("name")
   private String name = null;

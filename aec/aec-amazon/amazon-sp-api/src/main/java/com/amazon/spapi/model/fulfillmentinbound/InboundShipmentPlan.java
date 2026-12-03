@@ -32,7 +32,7 @@ import java.io.IOException;
  * Inbound shipment information used to create an inbound shipment. Returned by the createInboundShipmentPlan operation.
  */
 @ApiModel(description = "Inbound shipment information used to create an inbound shipment. Returned by the createInboundShipmentPlan operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class InboundShipmentPlan {
   @SerializedName("ShipmentId")
   private String shipmentId = null;

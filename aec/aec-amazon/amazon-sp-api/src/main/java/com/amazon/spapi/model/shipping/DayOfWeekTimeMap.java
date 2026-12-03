@@ -24,7 +24,7 @@ import java.util.Map;
  * Map of day of the week to operating hours of that day
  */
 @ApiModel(description = "Map of day of the week to operating hours of that day")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class DayOfWeekTimeMap extends HashMap<String, OperatingHours> {
 
   @Override

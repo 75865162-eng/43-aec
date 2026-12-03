@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Pallet information, including weight, dimensions, quantity, stackability, freight class, and declared value.
  */
 @ApiModel(description = "Pallet information, including weight, dimensions, quantity, stackability, freight class, and declared value.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class PalletInformation {
   @SerializedName("declaredValue")
   private Currency declaredValue = null;

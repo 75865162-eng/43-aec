@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * An array of return reason code details.
  */
 @ApiModel(description = "An array of return reason code details.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class ReasonCodeDetailsList extends ArrayList<ReasonCodeDetails> {
 
   @Override

@@ -14,7 +14,7 @@ public class PublicAPIConfiguration {
     	HttpComponentsClientHttpRequestFactory httpRequestFactory = new HttpComponentsClientHttpRequestFactory();
         httpRequestFactory.setConnectionRequestTimeout(6000);
         httpRequestFactory.setConnectTimeout(60000);
-        httpRequestFactory.setReadTimeout(60000);
+        httpRequestFactory.setReadTimeout(java.time.Duration.ofMillis(60000));
         return new RestTemplate(httpRequestFactory);
     }
 }

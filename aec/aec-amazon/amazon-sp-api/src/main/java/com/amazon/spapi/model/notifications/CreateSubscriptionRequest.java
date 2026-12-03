@@ -29,7 +29,7 @@ import java.io.IOException;
  * The request schema for the &#x60;createSubscription&#x60; operation.
  */
 @ApiModel(description = "The request schema for the `createSubscription` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class CreateSubscriptionRequest {
   @SerializedName("payloadVersion")
   private String payloadVersion = null;

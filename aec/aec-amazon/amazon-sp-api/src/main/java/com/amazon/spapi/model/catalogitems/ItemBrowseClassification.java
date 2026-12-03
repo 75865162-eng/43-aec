@@ -28,7 +28,7 @@ import java.io.IOException;
  * Classification (browse node) associated with an Amazon catalog item.
  */
 @ApiModel(description = "Classification (browse node) associated with an Amazon catalog item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemBrowseClassification {
   @SerializedName("displayName")
   private String displayName = null;

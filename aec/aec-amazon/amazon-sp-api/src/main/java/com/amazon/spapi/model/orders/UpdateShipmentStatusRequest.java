@@ -30,7 +30,7 @@ import java.io.IOException;
  * The request body for the updateShipmentStatus operation.
  */
 @ApiModel(description = "The request body for the updateShipmentStatus operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class UpdateShipmentStatusRequest {
   @SerializedName("marketplaceId")
   private String marketplaceId = null;

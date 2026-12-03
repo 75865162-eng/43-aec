@@ -1,8 +1,8 @@
 package com.aec.amazon.adv.report.pojo;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 import com.aec.amazon.adv.common.pojo.BaseObject;
 import com.aec.amazon.adv.utils.EmojiFilterUtils;

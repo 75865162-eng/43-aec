@@ -11,7 +11,7 @@ import com.aec.amazon.report.pojo.entity.ReportType;
 import com.aec.amazon.util.AmzDateUtils;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.math.BigDecimal;

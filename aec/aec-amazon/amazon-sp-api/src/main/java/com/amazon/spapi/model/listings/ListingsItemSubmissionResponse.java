@@ -31,7 +31,7 @@ import java.util.List;
  * Response containing the results of a submission to the Selling Partner API for Listings Items.
  */
 @ApiModel(description = "Response containing the results of a submission to the Selling Partner API for Listings Items.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
 public class ListingsItemSubmissionResponse {
   @SerializedName("sku")
   private String sku = null;

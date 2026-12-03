@@ -30,7 +30,7 @@ import java.io.IOException;
  * Defines exceptions to standard operating hours for certain date ranges.
  */
 @ApiModel(description = "Defines exceptions to standard operating hours for certain date ranges.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class ExceptionOperatingHours {
   @SerializedName("dateRange")
   private DateRange dateRange = null;

@@ -29,7 +29,7 @@ import java.io.IOException;
  * The Response  for the GetCollectionFormHistoryResponse operation.
  */
 @ApiModel(description = "The Response  for the GetCollectionFormHistoryResponse operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class GetCollectionFormHistoryResponse {
   @SerializedName("collectionFormsHistoryRecordList")
   private CollectionFormsHistoryRecordList collectionFormsHistoryRecordList = null;

@@ -6,7 +6,7 @@ import com.aec.common.service.util.*;
 import io.minio.messages.Part;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Shipment information required for requesting shipping service offers or for creating a shipment.
  */
 @ApiModel(description = "Shipment information required for requesting shipping service offers or for creating a shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class ShipmentRequestDetails {
   @SerializedName("AmazonOrderId")
   private String amazonOrderId = null;

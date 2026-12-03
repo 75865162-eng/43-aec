@@ -29,7 +29,7 @@ import java.io.IOException;
  * An item associated with an order item. For example, a tire installation service purchased with tires.
  */
 @ApiModel(description = "An item associated with an order item. For example, a tire installation service purchased with tires.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class AssociatedItem {
   @SerializedName("OrderId")
   private String orderId = null;

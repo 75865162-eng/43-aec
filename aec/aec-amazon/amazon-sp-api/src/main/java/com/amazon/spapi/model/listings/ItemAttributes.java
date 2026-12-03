@@ -21,7 +21,7 @@ import io.swagger.annotations.ApiModel;
  * A JSON object containing structured listings item attribute data keyed by attribute name.
  */
 @ApiModel(description = "A JSON object containing structured listings item attribute data keyed by attribute name.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
 public class ItemAttributes {
 
   @Override

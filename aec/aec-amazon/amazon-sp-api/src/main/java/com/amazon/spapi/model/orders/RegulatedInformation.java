@@ -31,7 +31,7 @@ import java.util.List;
  * The regulated information collected during purchase and used to verify the order.
  */
 @ApiModel(description = "The regulated information collected during purchase and used to verify the order.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class RegulatedInformation {
   @SerializedName("Fields")
   private List<RegulatedInformationField> fields = new ArrayList<RegulatedInformationField>();

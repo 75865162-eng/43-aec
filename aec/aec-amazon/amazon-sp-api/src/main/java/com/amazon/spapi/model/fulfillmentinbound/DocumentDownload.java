@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Resource to download the requested document.
  */
 @ApiModel(description = "Resource to download the requested document.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class DocumentDownload {
   @SerializedName("downloadType")
   private String downloadType = null;

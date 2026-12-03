@@ -29,7 +29,7 @@ import java.io.IOException;
  * A container that holds all of the necessary properties to configure the aggregation of notifications.
  */
 @ApiModel(description = "A container that holds all of the necessary properties to configure the aggregation of notifications.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class AggregationSettings {
   @SerializedName("aggregationTimePeriod")
   private AggregationTimePeriod aggregationTimePeriod = null;

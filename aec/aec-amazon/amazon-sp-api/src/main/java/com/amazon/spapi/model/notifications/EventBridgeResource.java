@@ -28,7 +28,7 @@ import java.io.IOException;
  * The Amazon EventBridge destination.
  */
 @ApiModel(description = "The Amazon EventBridge destination.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class EventBridgeResource {
   @SerializedName("name")
   private String name = null;

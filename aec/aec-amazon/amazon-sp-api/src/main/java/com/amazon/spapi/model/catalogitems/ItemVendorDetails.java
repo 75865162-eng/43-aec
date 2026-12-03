@@ -24,7 +24,7 @@ import java.util.List;
  * Vendor details associated with an Amazon catalog item. Vendor details are available to vendors only.
  */
 @ApiModel(description = "Vendor details associated with an Amazon catalog item. Vendor details are available to vendors only.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemVendorDetails extends ArrayList<ItemVendorDetailsByMarketplace> {
 
   @Override

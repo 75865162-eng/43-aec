@@ -24,7 +24,7 @@ import java.util.List;
  * A list of packages, including carrier, tracking number, and status information for each package.
  */
 @ApiModel(description = "A list of packages, including carrier, tracking number, and status information for each package.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class NonPartneredSmallParcelPackageOutputList extends ArrayList<NonPartneredSmallParcelPackageOutput> {
 
   @Override

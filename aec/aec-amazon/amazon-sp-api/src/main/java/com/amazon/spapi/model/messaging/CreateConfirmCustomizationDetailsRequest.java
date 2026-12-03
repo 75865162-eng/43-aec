@@ -31,7 +31,7 @@ import java.util.List;
  * The request schema for the confirmCustomizationDetails operation.
  */
 @ApiModel(description = "The request schema for the confirmCustomizationDetails operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
 public class CreateConfirmCustomizationDetailsRequest {
   @SerializedName("text")
   private String text = null;

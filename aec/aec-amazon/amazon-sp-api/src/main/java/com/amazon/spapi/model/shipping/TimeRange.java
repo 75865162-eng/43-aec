@@ -29,7 +29,7 @@ import org.threeten.bp.OffsetDateTime;
  * The time range.
  */
 @ApiModel(description = "The time range.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class TimeRange {
   @SerializedName("start")
   private OffsetDateTime start = null;

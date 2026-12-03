@@ -31,7 +31,7 @@ import java.util.List;
  * An issue with a listings item.
  */
 @ApiModel(description = "An issue with a listings item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
 public class Issue {
   @SerializedName("code")
   private String code = null;

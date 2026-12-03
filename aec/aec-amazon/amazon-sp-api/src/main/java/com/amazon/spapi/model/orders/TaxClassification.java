@@ -28,7 +28,7 @@ import java.io.IOException;
  * The tax classification for the order.
  */
 @ApiModel(description = "The tax classification for the order.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class TaxClassification {
   @SerializedName("Name")
   private String name = null;

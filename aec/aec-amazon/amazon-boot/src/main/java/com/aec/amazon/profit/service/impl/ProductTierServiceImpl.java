@@ -1,6 +1,6 @@
 package com.aec.amazon.profit.service.impl;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;

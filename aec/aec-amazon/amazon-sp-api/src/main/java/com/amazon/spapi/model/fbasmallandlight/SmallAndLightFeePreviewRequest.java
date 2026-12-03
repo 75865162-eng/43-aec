@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Request schema for submitting items for which to retrieve fee estimates.
  */
 @ApiModel(description = "Request schema for submitting items for which to retrieve fee estimates.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:31.421+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:31.421+08:00")
 public class SmallAndLightFeePreviewRequest {
   @SerializedName("marketplaceId")
   private String marketplaceId = null;

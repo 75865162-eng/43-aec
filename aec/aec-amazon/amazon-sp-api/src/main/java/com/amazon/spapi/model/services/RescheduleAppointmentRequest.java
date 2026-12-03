@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Input for rescheduled appointment operation.
  */
 @ApiModel(description = "Input for rescheduled appointment operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class RescheduleAppointmentRequest {
   @SerializedName("appointmentTime")
   private AppointmentTimeInput appointmentTime = null;

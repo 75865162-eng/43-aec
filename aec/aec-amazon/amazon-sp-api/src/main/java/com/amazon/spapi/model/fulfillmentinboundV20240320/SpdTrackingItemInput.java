@@ -23,7 +23,7 @@ import java.util.Objects;
  * Small Parcel Delivery (SPD) tracking items input information.
  */
 @ApiModel(description = "Small Parcel Delivery (SPD) tracking items input information.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class SpdTrackingItemInput {
   @SerializedName("boxId")
   private String boxId = null;

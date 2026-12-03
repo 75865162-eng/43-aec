@@ -29,7 +29,7 @@ import java.io.IOException;
  * The amount to collect on delivery.
  */
 @ApiModel(description = "The amount to collect on delivery.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class CollectOnDelivery {
   @SerializedName("amount")
   private Currency amount = null;

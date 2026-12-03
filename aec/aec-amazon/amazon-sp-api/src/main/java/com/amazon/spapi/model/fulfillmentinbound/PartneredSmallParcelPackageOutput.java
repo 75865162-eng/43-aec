@@ -31,7 +31,7 @@ import java.io.IOException;
  * Dimension, weight, and shipping information for the package.
  */
 @ApiModel(description = "Dimension, weight, and shipping information for the package.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class PartneredSmallParcelPackageOutput {
   @SerializedName("Dimensions")
   private Dimensions dimensions = null;

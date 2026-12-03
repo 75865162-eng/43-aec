@@ -1,12 +1,10 @@
 package com.aec.common.mybatisplus;
 
-import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.generator.AutoGenerator;
 import com.baomidou.mybatisplus.generator.config.DataSourceConfig;
 import com.baomidou.mybatisplus.generator.config.GlobalConfig;
 import com.baomidou.mybatisplus.generator.config.PackageConfig;
 import com.baomidou.mybatisplus.generator.config.StrategyConfig;
-import com.baomidou.mybatisplus.generator.config.rules.NamingStrategy;
 /**
  * 用mybatis-plus根据数据库的表构建项目文件
  * @author admin
@@ -21,99 +19,47 @@ public class MysqlGenerator {
 	 
     public static void autoGenerator(String table,String pkg,String tablePrefix) {
 
-        AutoGenerator autoGenerator = new AutoGenerator();
-
-        //全局配置
-        GlobalConfig gc = new GlobalConfig();
-
         //得到当前项目的路径
         String oPath = System.getProperty("user.dir");
 
-        //生成文件输出根目录
-        gc.setOutputDir(oPath + "/src/main/java");
+        // 数据源配置（3.5.7 构造器要求 url/username/password；dbType 由 JDBC URL 自动推断）
+        DataSourceConfig dsc = new DataSourceConfig.Builder(
+                "jdbc:mysql://192.168.0.252:3306/db_plum?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&autoReconnect=true",
+                "root", "123456")
+                .build();
 
-        //生成完成后不弹出文件框
-        gc.setOpen(false);
+        //全局配置：输出根目录、不弹窗、作者、Swagger 注解
+        GlobalConfig gc = new GlobalConfig.Builder()
+                .outputDir(oPath + "/src/main/java")
+                .disableOpenDir()
+                .author("AEC team")
+                .enableSwagger()
+                .build();
 
-        //文件覆盖
-        gc.setFileOverride(false);
-
-        // 不需要ActiveRecord特性的请改为false
-        gc.setActiveRecord(false);
-
-        // XML 二级缓存
-        gc.setEnableCache(false);
-
-        // XML ResultMap
-        gc.setBaseResultMap(true);
-
-        // XML columList
-        gc.setBaseColumnList(false);
-
-        // 作者
-        gc.setAuthor("AEC team");
-        gc.setSwagger2(true);
-
-        // 自定义文件命名，注意 %s 会自动填充表实体属性！
-        gc.setControllerName("%sController");
-        gc.setServiceName("I%sService");
-        gc.setServiceImplName("%sServiceImpl");
-        gc.setMapperName("%sMapper");
-        gc.setXmlName("%sMapper");
-        gc.setEntityName("%s");
-        autoGenerator.setGlobalConfig(gc);
-
-        // 数据源配置
-        DataSourceConfig dsc = new DataSourceConfig();
-
-        //设置数据库类型
-        dsc.setDbType(DbType.MYSQL);
-        
-        dsc.setDriverName("com.mysql.cj.jdbc.Driver");
-
-        //用户名
-        dsc.setUsername("root");
-
-        //密码
-        dsc.setPassword("123456");
-
-        //指定数据库
-        dsc.setUrl("jdbc:mysql://192.168.0.252:3306/db_plum?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&autoReconnect=true");
-        
-        autoGenerator.setDataSource(dsc);
-
-        // 策略配置
-        StrategyConfig strategy = new StrategyConfig();
-
-        // 表名生成策略
-        strategy.setNaming(NamingStrategy.underline_to_camel);
-
-        // 需要生成的表
-        strategy.setInclude(new String[]{table});
-        //strategy.setSuperServiceClass(BaseEntity.class);
-        //strategy.setSuperServiceImplClass(ServiceImpl.class);
-        strategy.setSuperMapperClass(null);
-        strategy.setEntityLombokModel(true);
-
-        //去除表前缀
-        strategy.setTablePrefix(tablePrefix);
-        //去除字段前缀
-        strategy.setFieldPrefix("");
-        autoGenerator.setStrategy(strategy);
+        // 策略配置：指定表、去表前缀、下划线转驼峰(默认)、Lombok 实体
+        StrategyConfig strategy = new StrategyConfig.Builder()
+                .addInclude(table)
+                .addTablePrefix(tablePrefix)
+                .build();
+        strategy.entityBuilder().enableLombok();
 
         // 包配置
-        PackageConfig pc = new PackageConfig();
-        //父包路径
-        pc.setParent(pkg);
-        pc.setController("controller");
-        pc.setService("service");
-        pc.setServiceImpl("service.impl");
-        pc.setMapper("mapper");
-        pc.setEntity("pojo.entity");
-        pc.setXml("mapper");
-        autoGenerator.setPackageInfo(pc);
-        // 执行生成
-        autoGenerator.execute();
+        PackageConfig pc = new PackageConfig.Builder()
+                .parent(pkg)
+                .controller("controller")
+                .service("service")
+                .serviceImpl("service.impl")
+                .mapper("mapper")
+                .entity("pojo.entity")
+                .xml("mapper")
+                .build();
+
+        // 3.5.7 构造器以 DataSourceConfig 为入参，链式装配后执行
+        new AutoGenerator(dsc)
+                .global(gc)
+                .strategy(strategy)
+                .packageInfo(pc)
+                .execute();
     }
  
 }

@@ -31,7 +31,7 @@ import org.threeten.bp.OffsetDateTime;
  * The total estimated fees for an item and a list of details.
  */
 @ApiModel(description = "The total estimated fees for an item and a list of details.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class FeesEstimate {
   @SerializedName("TimeOfFeesEstimation")
   private OffsetDateTime timeOfFeesEstimation = null;

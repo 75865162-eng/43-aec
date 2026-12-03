@@ -29,7 +29,7 @@ import java.io.IOException;
  * The payload for the getShipmentDocuments operation.
  */
 @ApiModel(description = "The payload for the getShipmentDocuments operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class GetShipmentDocumentsResult {
   @SerializedName("shipmentId")
   private String shipmentId = null;

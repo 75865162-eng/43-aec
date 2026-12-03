@@ -29,7 +29,7 @@ import java.math.BigDecimal;
  * The monetary value in the currency indicated, in ISO 4217 standard format.
  */
 @ApiModel(description = "The monetary value in the currency indicated, in ISO 4217 standard format.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class Currency {
   @SerializedName("value")
   private BigDecimal value = null;

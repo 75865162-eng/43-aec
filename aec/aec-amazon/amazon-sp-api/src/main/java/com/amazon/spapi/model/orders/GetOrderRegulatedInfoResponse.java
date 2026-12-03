@@ -30,7 +30,7 @@ import java.io.IOException;
  * The response schema for the getOrderRegulatedInfo operation.
  */
 @ApiModel(description = "The response schema for the getOrderRegulatedInfo operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class GetOrderRegulatedInfoResponse {
   @SerializedName("payload")
   private OrderRegulatedInfo payload = null;

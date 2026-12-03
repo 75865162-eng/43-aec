@@ -7,7 +7,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import cn.hutool.extra.spring.SpringUtil;
 import com.aec.amazon.performance.mapper.AmazonAuthMarketPerformanceMapper;

@@ -24,7 +24,7 @@ import java.util.List;
  * A list of &#x60;FailedAdhocDisbursementEvent&#x60;s.
  */
 @ApiModel(description = "A list of `FailedAdhocDisbursementEvent`s.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class FailedAdhocDisbursementEventList extends ArrayList<FailedAdhocDisbursementEvent> {
 
   @Override

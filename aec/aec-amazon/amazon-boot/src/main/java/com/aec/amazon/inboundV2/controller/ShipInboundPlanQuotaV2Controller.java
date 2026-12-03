@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 
 import com.amazon.spapi.model.fulfillmentinboundV20240320.ListShipmentItemsResponse;
 import com.aec.amazon.inboundV2.pojo.dto.ShipmentItemsDTO;

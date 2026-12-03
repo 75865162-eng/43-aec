@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The &#x60;updateItemComplianceDetails&#x60; request.
  */
 @ApiModel(description = "The `updateItemComplianceDetails` request.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class UpdateItemComplianceDetailsRequest {
   @SerializedName("msku")
   private String msku = null;

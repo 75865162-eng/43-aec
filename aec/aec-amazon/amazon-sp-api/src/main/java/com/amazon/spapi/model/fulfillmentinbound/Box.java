@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Contains information about a box that is used in the inbound plan. The box may contain an item and metadata about the box itself.
  */
 @ApiModel(description = "Contains information about a box that is used in the inbound plan. The box may contain an item and metadata about the box itself.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class Box {
   @SerializedName("boxId")
   private String boxId = null;

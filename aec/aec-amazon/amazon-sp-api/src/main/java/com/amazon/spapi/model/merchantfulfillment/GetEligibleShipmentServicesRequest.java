@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Request schema.
  */
 @ApiModel(description = "Request schema.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class GetEligibleShipmentServicesRequest {
   @SerializedName("ShipmentRequestDetails")
   private ShipmentRequestDetails shipmentRequestDetails = null;

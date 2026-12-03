@@ -24,7 +24,7 @@ import java.util.Objects;
  * Contains a start and end DateTime representing a time range.
  */
 @ApiModel(description = "Contains a start and end DateTime representing a time range.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class Window {
   @SerializedName("editableUntil")
   private OffsetDateTime editableUntil = null;

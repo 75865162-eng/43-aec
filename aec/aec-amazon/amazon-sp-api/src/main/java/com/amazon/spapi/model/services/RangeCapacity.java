@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Range capacity entity where each entry has a capacity type and corresponding slots.
  */
 @ApiModel(description = "Range capacity entity where each entry has a capacity type and corresponding slots.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class RangeCapacity {
   @SerializedName("capacityType")
   private CapacityType capacityType = null;

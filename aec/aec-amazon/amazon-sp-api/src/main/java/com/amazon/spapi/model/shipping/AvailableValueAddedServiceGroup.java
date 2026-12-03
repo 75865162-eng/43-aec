@@ -31,7 +31,7 @@ import java.util.List;
  * The value-added services available for purchase with a shipping service offering.
  */
 @ApiModel(description = "The value-added services available for purchase with a shipping service offering.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class AvailableValueAddedServiceGroup {
   @SerializedName("groupId")
   private String groupId = null;

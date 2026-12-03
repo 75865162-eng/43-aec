@@ -25,7 +25,7 @@ import java.io.IOException;
  * The effects of a topic on a browse node&#x27;s star rating.
  */
 @Schema(description = "The effects of a topic on a browse node's star rating.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
 
 public class BrowseNodeStarRatingImpact {
   @SerializedName("allProducts")

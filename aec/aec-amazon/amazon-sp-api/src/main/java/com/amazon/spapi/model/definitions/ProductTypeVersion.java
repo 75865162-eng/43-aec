@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The version details for an Amazon product type.
  */
 @ApiModel(description = "The version details for an Amazon product type.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
 public class ProductTypeVersion {
   @SerializedName("version")
   private String version = null;

@@ -28,7 +28,7 @@ import java.io.IOException;
  * The label specification info.
  */
 @ApiModel(description = "The label specification info.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class LabelSpecification {
   /**
    * The format of the label. Enum of PNG only for now.

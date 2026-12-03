@@ -24,7 +24,7 @@ import java.util.List;
  * The value-added services to be added to a shipping service purchase.
  */
 @ApiModel(description = "The value-added services to be added to a shipping service purchase.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class RequestedValueAddedServiceList extends ArrayList<RequestedValueAddedService> {
 
   @Override

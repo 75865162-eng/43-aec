@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The breakdown of eligibility inventory by feature.
  */
 @ApiModel(description = "The breakdown of eligibility inventory by feature.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class GetFeatureInventoryResponse {
   @SerializedName("payload")
   private GetFeatureInventoryResult payload = null;

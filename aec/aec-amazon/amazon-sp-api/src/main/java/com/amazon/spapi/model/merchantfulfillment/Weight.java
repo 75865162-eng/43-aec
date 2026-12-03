@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The weight.
  */
 @ApiModel(description = "The weight.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class Weight {
   @SerializedName("Value")
   private BigDecimal value = null;

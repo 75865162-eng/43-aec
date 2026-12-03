@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The Response schema.
  */
 @ApiModel(description = "The Response schema.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
 public class GetInventorySummariesResponse {
   @SerializedName("payload")
   private GetInventorySummariesResult payload = null;

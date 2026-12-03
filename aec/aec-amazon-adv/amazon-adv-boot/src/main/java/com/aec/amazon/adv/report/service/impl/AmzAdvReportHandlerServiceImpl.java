@@ -2,7 +2,7 @@ package com.aec.amazon.adv.report.service.impl;
 
 import java.util.*;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import org.springframework.stereotype.Service;
 

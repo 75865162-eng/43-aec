@@ -30,7 +30,7 @@ import java.io.IOException;
  * The type of fee, fee amount, and other details.
  */
 @ApiModel(description = "The type of fee, fee amount, and other details.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class FeeDetail {
   @SerializedName("FeeType")
   private String feeType = null;

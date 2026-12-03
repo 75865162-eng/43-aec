@@ -30,7 +30,7 @@ import java.io.IOException;
  * The response schema for the &#x60;getDestination&#x60; operation.
  */
 @ApiModel(description = "The response schema for the `getDestination` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class GetDestinationResponse {
   @SerializedName("payload")
   private Destination payload = null;

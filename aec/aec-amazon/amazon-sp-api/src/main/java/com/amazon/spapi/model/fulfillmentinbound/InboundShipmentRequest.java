@@ -30,7 +30,7 @@ import java.io.IOException;
  * The request schema for an inbound shipment.
  */
 @ApiModel(description = "The request schema for an inbound shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class InboundShipmentRequest {
   @SerializedName("InboundShipmentHeader")
   private InboundShipmentHeader inboundShipmentHeader = null;

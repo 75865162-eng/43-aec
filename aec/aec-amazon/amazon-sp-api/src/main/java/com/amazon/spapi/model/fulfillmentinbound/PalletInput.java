@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Set pallet configuration for Less-Than-Truckload (LTL).
  */
 @ApiModel(description = "Set pallet configuration for Less-Than-Truckload (LTL).")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class PalletInput {
   @SerializedName("dimensions")
   private Dimensions dimensions = null;

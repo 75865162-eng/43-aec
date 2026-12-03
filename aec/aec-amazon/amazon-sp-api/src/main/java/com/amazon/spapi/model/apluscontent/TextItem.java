@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Rich positional text, usually presented as a collection of bullet points.
  */
 @ApiModel(description = "Rich positional text, usually presented as a collection of bullet points.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class TextItem {
   @SerializedName("position")
   private Integer position = null;

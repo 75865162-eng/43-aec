@@ -24,7 +24,7 @@ import java.util.List;
  * A list of destinations.
  */
 @ApiModel(description = "A list of destinations.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class DestinationList extends ArrayList<Destination> {
 
   @Override

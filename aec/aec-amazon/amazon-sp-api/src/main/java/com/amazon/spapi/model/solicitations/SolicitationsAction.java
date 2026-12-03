@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A simple object containing the name of the template.
  */
 @ApiModel(description = "A simple object containing the name of the template.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:05.334+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:05.334+08:00")
 public class SolicitationsAction {
   @SerializedName("name")
   private String name = null;

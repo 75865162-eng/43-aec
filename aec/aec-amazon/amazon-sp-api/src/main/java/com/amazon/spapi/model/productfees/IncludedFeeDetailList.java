@@ -24,7 +24,7 @@ import java.util.List;
  * A list of other fees that contribute to a given fee.
  */
 @ApiModel(description = "A list of other fees that contribute to a given fee.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class IncludedFeeDetailList extends ArrayList<IncludedFeeDetail> {
 
   @Override

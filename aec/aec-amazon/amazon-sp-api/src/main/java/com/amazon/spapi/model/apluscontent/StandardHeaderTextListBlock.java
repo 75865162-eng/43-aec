@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The A+ standard fixed-length list of text, with a related headline.
  */
 @ApiModel(description = "The A+ standard fixed-length list of text, with a related headline.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardHeaderTextListBlock {
   @SerializedName("headline")
   private TextComponent headline = null;

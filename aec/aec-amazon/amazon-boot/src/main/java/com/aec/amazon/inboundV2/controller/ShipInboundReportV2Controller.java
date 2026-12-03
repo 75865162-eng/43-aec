@@ -3,8 +3,8 @@ package com.aec.amazon.inboundV2.controller;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 
 import com.aec.amazon.inbound.pojo.dto.ShipInboundShipmenSummaryDTO;
 import com.aec.amazon.inboundV2.service.IShipInboundItemService;

@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A set of order metrics, each scoped to a particular time interval.
  */
 @ApiModel(description = "A set of order metrics, each scoped to a particular time interval.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:15:42.325+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:15:42.325+08:00")
 public class OrderMetricsList extends ArrayList<OrderMetricsInterval> {
 
   @Override

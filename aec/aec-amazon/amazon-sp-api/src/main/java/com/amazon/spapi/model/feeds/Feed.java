@@ -33,7 +33,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Detailed information about the feed.
  */
 @ApiModel(description = "Detailed information about the feed.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
 public class Feed {
   @SerializedName("feedId")
   private String feedId = null;

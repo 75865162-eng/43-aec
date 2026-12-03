@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Standard product description text.
  */
 @ApiModel(description = "Standard product description text.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardProductDescriptionModule {
   @SerializedName("body")
   private ParagraphComponent body = null;

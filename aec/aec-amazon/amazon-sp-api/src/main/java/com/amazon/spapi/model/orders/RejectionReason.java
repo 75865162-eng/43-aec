@@ -28,7 +28,7 @@ import java.io.IOException;
  * The reason for rejecting the order&#39;s regulated information. Not present if the order isn&#39;t rejected.
  */
 @ApiModel(description = "The reason for rejecting the order's regulated information. Not present if the order isn't rejected.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class RejectionReason {
   @SerializedName("RejectionReasonId")
   private String rejectionReasonId = null;

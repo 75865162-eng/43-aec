@@ -33,7 +33,7 @@ import org.threeten.bp.LocalDate;
  * Summary details of an Amazon catalog item for the indicated Amazon marketplace.
  */
 @ApiModel(description = "Summary details of an Amazon catalog item for the indicated Amazon marketplace.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemSummaryByMarketplace {
   @SerializedName("marketplaceId")
   private String marketplaceId = null;

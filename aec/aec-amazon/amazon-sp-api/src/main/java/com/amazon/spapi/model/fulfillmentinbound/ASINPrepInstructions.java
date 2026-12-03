@@ -28,7 +28,7 @@ import java.io.IOException;
  * Item preparation instructions to help with item sourcing decisions.
  */
 @ApiModel(description = "Item preparation instructions to help with item sourcing decisions.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class ASINPrepInstructions {
   @SerializedName("ASIN")
   private String ASIN = null;

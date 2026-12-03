@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The request body schema for the updateFulfillmentOrder operation.
  */
 @ApiModel(description = "The request body schema for the updateFulfillmentOrder operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class UpdateFulfillmentOrderRequest {
   @SerializedName("marketplaceId")
   private String marketplaceId = null;

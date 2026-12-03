@@ -24,7 +24,7 @@ import java.util.Map;
  * Map of type of access point to list of access points
  */
 @ApiModel(description = "Map of type of access point to list of access points")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class AccessPointsMap extends HashMap<String, AccessPointList> {
 
   @Override

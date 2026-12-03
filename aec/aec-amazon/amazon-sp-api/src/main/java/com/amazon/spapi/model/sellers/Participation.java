@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Detailed information that is specific to a seller in a Marketplace.
  */
 @ApiModel(description = "Detailed information that is specific to a seller in a Marketplace.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:08:01.972+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:08:01.972+08:00")
 public class Participation {
   @SerializedName("isParticipating")
   private Boolean isParticipating = null;

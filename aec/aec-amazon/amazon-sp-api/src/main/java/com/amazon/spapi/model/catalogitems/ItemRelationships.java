@@ -24,7 +24,7 @@ import java.util.List;
  * Relationships by marketplace for an Amazon catalog item (for example, variations).
  */
 @ApiModel(description = "Relationships by marketplace for an Amazon catalog item (for example, variations).")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemRelationships extends ArrayList<ItemRelationshipsByMarketplace> {
 
   @Override

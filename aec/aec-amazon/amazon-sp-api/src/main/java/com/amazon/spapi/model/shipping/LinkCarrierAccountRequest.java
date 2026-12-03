@@ -30,7 +30,7 @@ import java.io.IOException;
  * The request schema for verify and add the merchant&#39;s account with a certain carrier.
  */
 @ApiModel(description = "The request schema for verify and add the merchant's account with a certain carrier.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class LinkCarrierAccountRequest {
   @SerializedName("clientReferenceDetails")
   private ClientReferenceDetails clientReferenceDetails = null;

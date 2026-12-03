@@ -29,7 +29,7 @@ import java.io.IOException;
  * The order items list along with the order ID.
  */
 @ApiModel(description = "The order items list along with the order ID.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class OrderItemsList {
   @SerializedName("OrderItems")
   private OrderItemList orderItems = null;

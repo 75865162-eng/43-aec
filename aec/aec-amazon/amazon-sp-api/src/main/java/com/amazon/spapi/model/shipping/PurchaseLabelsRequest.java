@@ -29,7 +29,7 @@ import java.io.IOException;
  * The request schema for the purchaseLabels operation.
  */
 @ApiModel(description = "The request schema for the purchaseLabels operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class PurchaseLabelsRequest {
   @SerializedName("rateId")
   private String rateId = null;

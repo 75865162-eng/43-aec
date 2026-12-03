@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The misplaced or warehouse damaged inventory that is actively being confirmed at our fulfillment centers.
  */
 @ApiModel(description = "The misplaced or warehouse damaged inventory that is actively being confirmed at our fulfillment centers.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
 public class ResearchingQuantityEntry {
   /**
    * The duration of the research.

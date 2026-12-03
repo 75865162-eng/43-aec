@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A property group represents a logical grouping of schema properties that can be used for display or informational purposes.
  */
 @ApiModel(description = "A property group represents a logical grouping of schema properties that can be used for display or informational purposes.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
 public class PropertyGroup {
   @SerializedName("title")
   private String title = null;

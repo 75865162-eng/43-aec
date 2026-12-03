@@ -30,7 +30,7 @@ import java.util.List;
  * Model of a restricted resource.
  */
 @ApiModel(description = "Model of a restricted resource.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:07.591+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:07.591+08:00")
 public class RestrictedResource {
   /**
    * The HTTP method in the restricted resource.

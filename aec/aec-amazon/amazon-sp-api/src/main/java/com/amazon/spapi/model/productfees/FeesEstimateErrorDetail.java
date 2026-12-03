@@ -23,7 +23,7 @@ import java.util.List;
  * Additional information that can help the caller understand or fix the issue.
  */
 @ApiModel(description = "Additional information that can help the caller understand or fix the issue.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class FeesEstimateErrorDetail extends ArrayList<Object> {
 
   @Override

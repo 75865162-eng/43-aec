@@ -32,7 +32,7 @@ import java.io.IOException;
  * An event related to a rental transaction.
  */
 @ApiModel(description = "An event related to a rental transaction.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class RentalTransactionEvent {
   @SerializedName("AmazonOrderId")
   private String amazonOrderId = null;

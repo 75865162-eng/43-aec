@@ -26,7 +26,7 @@ import java.util.Objects;
  * Inbound plan containing details of the inbound workflow.
  */
 @ApiModel(description = "Inbound plan containing details of the inbound workflow.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class InboundPlan {
   @SerializedName("createdAt")
   private OffsetDateTime createdAt = null;

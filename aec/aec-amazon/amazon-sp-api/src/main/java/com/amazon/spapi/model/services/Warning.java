@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Warning returned when the request is successful, but there are important callouts based on which API clients should take defined actions.
  */
 @ApiModel(description = "Warning returned when the request is successful, but there are important callouts based on which API clients should take defined actions.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class Warning {
   @SerializedName("code")
   private String code = null;

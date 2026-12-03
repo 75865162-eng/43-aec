@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A list of product attributes if they are applicable to the product that is returned.
  */
 @ApiModel(description = "A list of product attributes if they are applicable to the product that is returned.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class AttributeSetList extends ArrayList<Object> {
 
   @Override

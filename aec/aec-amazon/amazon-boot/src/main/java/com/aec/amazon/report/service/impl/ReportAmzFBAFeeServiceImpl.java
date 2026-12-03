@@ -7,7 +7,7 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.amazon.spapi.model.reports.CreateReportSpecification;
 import com.aec.amazon.auth.pojo.entity.Marketplace;

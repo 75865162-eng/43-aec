@@ -24,7 +24,7 @@ import java.util.List;
  * Summary details of a listings item.
  */
 @ApiModel(description = "Summary details of a listings item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
 public class ItemSummaries extends ArrayList<ItemSummaryByMarketplace> {
 
   @Override

@@ -32,7 +32,7 @@ import java.io.IOException;
  * The shipment related data.
  */
 @ApiModel(description = "The shipment related data.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class Shipment {
   @SerializedName("shipmentId")
   private String shipmentId = null;

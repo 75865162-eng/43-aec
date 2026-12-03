@@ -23,7 +23,7 @@ import java.util.Objects;
  * Tracking information input for Less-Than-Truckload (LTL) and Small Parcel Delivery (SPD) shipments.
  */
 @ApiModel(description = "Tracking information input for Less-Than-Truckload (LTL) and Small Parcel Delivery (SPD) shipments.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class TrackingDetailsInput {
   @SerializedName("ltlTrackingDetail")
   private LtlTrackingDetailInput ltlTrackingDetail = null;

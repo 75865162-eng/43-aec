@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A list of fulfillment order previews, including estimated shipping weights, estimated shipping fees, and estimated ship dates and arrival dates.
  */
 @ApiModel(description = "A list of fulfillment order previews, including estimated shipping weights, estimated shipping fees, and estimated ship dates and arrival dates.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class GetFulfillmentPreviewResult {
   @SerializedName("fulfillmentPreviews")
   private FulfillmentPreviewList fulfillmentPreviews = null;

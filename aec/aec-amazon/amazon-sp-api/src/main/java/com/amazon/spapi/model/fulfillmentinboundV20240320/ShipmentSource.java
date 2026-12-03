@@ -23,7 +23,7 @@ import java.util.Objects;
  * Specifies the &#39;ship from&#39; address for the shipment.
  */
 @ApiModel(description = "Specifies the 'ship from' address for the shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class ShipmentSource {
   @SerializedName("address")
   private Address address = null;

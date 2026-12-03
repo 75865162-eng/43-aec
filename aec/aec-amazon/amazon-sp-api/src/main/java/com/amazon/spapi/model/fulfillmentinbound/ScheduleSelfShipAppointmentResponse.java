@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * &#x60;scheduleSelfShipAppointment&#x60; response.
  */
 @ApiModel(description = "`scheduleSelfShipAppointment` response.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class ScheduleSelfShipAppointmentResponse {
   @SerializedName("selfShipAppointmentDetails")
   private SelfShipAppointmentDetails selfShipAppointmentDetails = null;

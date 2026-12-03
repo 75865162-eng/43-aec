@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.aec.amazon.performance.mapper.AmazonAuthMarketPerformanceMapper;
 import com.aec.amazon.performance.pojo.entity.AmazonAuthMarketPerformance;

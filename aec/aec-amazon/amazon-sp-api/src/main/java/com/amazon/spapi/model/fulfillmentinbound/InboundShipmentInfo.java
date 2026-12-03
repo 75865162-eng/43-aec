@@ -33,7 +33,7 @@ import java.io.IOException;
  * Information about the seller&#39;s inbound shipments. Returned by the listInboundShipments operation.
  */
 @ApiModel(description = "Information about the seller's inbound shipments. Returned by the listInboundShipments operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class InboundShipmentInfo {
   @SerializedName("ShipmentId")
   private String shipmentId = null;

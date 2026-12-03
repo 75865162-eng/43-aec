@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Encryption details for required client-side encryption and decryption of document contents.
  */
 @ApiModel(description = "Encryption details for required client-side encryption and decryption of document contents.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class EncryptionDetails {
   /**
    * The encryption standard required to encrypt or decrypt the document contents.

@@ -29,7 +29,7 @@ import java.io.IOException;
  * The updated values of the VerificationStatus field.
  */
 @ApiModel(description = "The updated values of the VerificationStatus field.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class UpdateVerificationStatusRequestBody {
   @SerializedName("status")
   private VerificationStatus status = null;

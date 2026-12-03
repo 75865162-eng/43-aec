@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A standard image with several paragraphs and a bulleted list.
  */
 @ApiModel(description = "A standard image with several paragraphs and a bulleted list.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardSingleImageHighlightsModule {
   @SerializedName("image")
   private ImageComponent image = null;

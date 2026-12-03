@@ -24,7 +24,7 @@ import java.util.List;
  * A list of events related to the seller&#39;s Pay with Amazon account.
  */
 @ApiModel(description = "A list of events related to the seller's Pay with Amazon account.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class PayWithAmazonEventList extends ArrayList<PayWithAmazonEvent> {
 
   @Override

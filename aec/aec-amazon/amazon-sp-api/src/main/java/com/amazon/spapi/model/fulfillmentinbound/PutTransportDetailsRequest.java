@@ -30,7 +30,7 @@ import java.io.IOException;
  * The request schema for a putTransportDetails operation.
  */
 @ApiModel(description = "The request schema for a putTransportDetails operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class PutTransportDetailsRequest {
   @SerializedName("IsPartnered")
   private Boolean isPartnered = null;

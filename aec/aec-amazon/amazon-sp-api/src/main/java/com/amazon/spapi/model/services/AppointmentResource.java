@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The resource that performs or performed appointment fulfillment.
  */
 @ApiModel(description = "The resource that performs or performed appointment fulfillment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class AppointmentResource {
   @SerializedName("resourceId")
   private String resourceId = null;

@@ -29,7 +29,7 @@ import java.io.IOException;
  * The request schema for the retrieveShippingLabel operation.
  */
 @ApiModel(description = "The request schema for the retrieveShippingLabel operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class RetrieveShippingLabelRequest {
   @SerializedName("labelSpecification")
   private LabelSpecification labelSpecification = null;

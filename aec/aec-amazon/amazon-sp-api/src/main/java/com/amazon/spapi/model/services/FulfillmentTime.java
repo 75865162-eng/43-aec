@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Input for fulfillment time details
  */
 @ApiModel(description = "Input for fulfillment time details")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class FulfillmentTime {
   @SerializedName("startTime")
   private OffsetDateTime startTime = null;

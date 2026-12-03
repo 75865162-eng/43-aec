@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Packing information for the inbound plan.
  */
 @ApiModel(description = "Packing information for the inbound plan.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class PackageGroupingInput {
   @SerializedName("boxes")
   private List<BoxInput> boxes = new ArrayList<BoxInput>();

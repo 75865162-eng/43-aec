@@ -24,7 +24,7 @@ import java.util.List;
  * A list of service types that can be used to send the shipment.
  */
 @ApiModel(description = "A list of service types that can be used to send the shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class ServiceTypeList extends ArrayList<ServiceType> {
 
   @Override

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The request associated with the &#x60;getListingOffersBatch&#x60; API call.
  */
 @ApiModel(description = "The request associated with the `getListingOffersBatch` API call.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class GetListingOffersBatchRequest {
   @SerializedName("requests")
   private ListingOffersRequestList requests = null;

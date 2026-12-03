@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The fee estimate for a specific item.
  */
 @ApiModel(description = "The fee estimate for a specific item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:31.421+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:31.421+08:00")
 public class FeePreview {
   @SerializedName("asin")
   private String asin = null;

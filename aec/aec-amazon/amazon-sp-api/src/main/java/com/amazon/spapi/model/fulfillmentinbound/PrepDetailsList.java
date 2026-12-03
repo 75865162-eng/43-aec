@@ -24,7 +24,7 @@ import java.util.List;
  * A list of preparation instructions and who is responsible for that preparation.
  */
 @ApiModel(description = "A list of preparation instructions and who is responsible for that preparation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class PrepDetailsList extends ArrayList<PrepDetails> {
 
   @Override

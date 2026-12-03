@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Dimensions for printing a shipping label.
  */
 @ApiModel(description = "Dimensions for printing a shipping label.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class LabelDimensions {
   @SerializedName("Length")
   private BigDecimal length = null;

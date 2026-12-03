@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The payload for the getFeatures operation.
  */
 @ApiModel(description = "The payload for the getFeatures operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class GetFeaturesResult {
   @SerializedName("features")
   private Features features = null;

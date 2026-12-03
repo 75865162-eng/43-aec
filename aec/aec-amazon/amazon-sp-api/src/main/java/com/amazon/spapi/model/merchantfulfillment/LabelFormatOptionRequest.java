@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Whether to include a packing slip.
  */
 @ApiModel(description = "Whether to include a packing slip.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class LabelFormatOptionRequest {
   @SerializedName("IncludePackingSlipWithLabel")
   private Boolean includePackingSlipWithLabel = null;

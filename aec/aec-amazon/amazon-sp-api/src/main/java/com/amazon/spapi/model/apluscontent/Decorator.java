@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A decorator applied to a content string value in order to create rich text.
  */
 @ApiModel(description = "A decorator applied to a content string value in order to create rich text.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class Decorator {
   @SerializedName("type")
   private DecoratorType type = null;

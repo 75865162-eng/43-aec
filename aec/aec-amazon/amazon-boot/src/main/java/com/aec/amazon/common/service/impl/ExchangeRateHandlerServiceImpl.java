@@ -10,7 +10,7 @@ import com.aec.amazon.common.service.IExchangeRateService;
 import com.aec.common.mvc.BizException;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Date;

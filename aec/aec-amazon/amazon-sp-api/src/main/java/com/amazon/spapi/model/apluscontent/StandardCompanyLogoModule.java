@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The standard company logo image.
  */
 @ApiModel(description = "The standard company logo image.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardCompanyLogoModule {
   @SerializedName("companyLogo")
   private ImageComponent companyLogo = null;

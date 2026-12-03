@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The seller&#39;s contact information.
  */
 @ApiModel(description = "The seller's contact information.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class ContactInformation {
   @SerializedName("email")
   private String email = null;

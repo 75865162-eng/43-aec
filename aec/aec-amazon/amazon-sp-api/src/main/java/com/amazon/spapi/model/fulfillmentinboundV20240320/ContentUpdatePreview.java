@@ -24,7 +24,7 @@ import java.util.Objects;
  * Preview of the changes that will be applied to the shipment.
  */
 @ApiModel(description = "Preview of the changes that will be applied to the shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class ContentUpdatePreview {
   @SerializedName("contentUpdatePreviewId")
   private String contentUpdatePreviewId = null;

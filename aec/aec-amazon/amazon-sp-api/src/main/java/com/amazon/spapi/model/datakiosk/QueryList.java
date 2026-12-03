@@ -20,7 +20,7 @@ import java.util.Objects;
  * A list of queries.
  */
 @Schema(description = "A list of queries.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2026-02-02T15:42:34.641057900+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2026-02-02T15:42:34.641057900+08:00[Asia/Shanghai]")
 
 public class QueryList extends ArrayList<Query> {
 

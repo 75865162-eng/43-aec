@@ -28,7 +28,7 @@ import java.io.IOException;
  * The request body schema for the &#x60;putListingsItem&#x60; operation.
  */
 @ApiModel(description = "The request body schema for the `putListingsItem` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
 public class ListingsItemPutRequest {
   @SerializedName("productType")
   private String productType = null;

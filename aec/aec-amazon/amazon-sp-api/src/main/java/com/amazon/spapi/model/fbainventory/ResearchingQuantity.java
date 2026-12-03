@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The number of misplaced or warehouse damaged units that are actively being confirmed at our fulfillment centers.
  */
 @ApiModel(description = "The number of misplaced or warehouse damaged units that are actively being confirmed at our fulfillment centers.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
 public class ResearchingQuantity {
   @SerializedName("totalResearchingQuantity")
   private Integer totalResearchingQuantity = null;

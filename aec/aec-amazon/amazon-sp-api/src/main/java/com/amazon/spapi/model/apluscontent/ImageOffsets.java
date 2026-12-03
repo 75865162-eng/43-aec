@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The top left corner of the cropped image, specified in the original image&#39;s coordinate space.
  */
 @ApiModel(description = "The top left corner of the cropped image, specified in the original image's coordinate space.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class ImageOffsets {
   @SerializedName("x")
   private IntegerWithUnits x = null;

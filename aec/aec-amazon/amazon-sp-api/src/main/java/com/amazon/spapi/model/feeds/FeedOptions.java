@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * Additional options to control the feed. These vary by feed type.
  */
 @ApiModel(description = "Additional options to control the feed. These vary by feed type.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
 public class FeedOptions extends HashMap<String, String> {
 
   @Override

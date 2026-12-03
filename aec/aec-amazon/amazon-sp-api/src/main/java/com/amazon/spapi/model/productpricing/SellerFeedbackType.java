@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Information about the seller&#39;s feedback, including the percentage of positive feedback, and the total number of ratings received.
  */
 @ApiModel(description = "Information about the seller's feedback, including the percentage of positive feedback, and the total number of ratings received.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class SellerFeedbackType {
   @SerializedName("SellerPositiveFeedbackRating")
   private Double sellerPositiveFeedbackRating = null;

@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The payload for the &#x60;getServiceJobs&#x60; operation.
  */
 @ApiModel(description = "The payload for the `getServiceJobs` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class JobListing {
   @SerializedName("totalResultSize")
   private Integer totalResultSize = null;

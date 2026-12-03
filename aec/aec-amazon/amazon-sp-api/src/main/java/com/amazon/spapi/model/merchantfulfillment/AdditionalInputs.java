@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Maps the additional seller input to the definition. The key to the map is the field name.
  */
 @ApiModel(description = "Maps the additional seller input to the definition. The key to the map is the field name.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class AdditionalInputs {
   @SerializedName("AdditionalInputFieldName")
   private String additionalInputFieldName = null;

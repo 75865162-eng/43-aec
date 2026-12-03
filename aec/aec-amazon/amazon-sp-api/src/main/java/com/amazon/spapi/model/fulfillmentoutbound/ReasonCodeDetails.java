@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A return reason code, a description, and an optional description translation.
  */
 @ApiModel(description = "A return reason code, a description, and an optional description translation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class ReasonCodeDetails {
   @SerializedName("returnReasonCode")
   private String returnReasonCode = null;

@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A list of Amazon product types with definitions available.
  */
 @ApiModel(description = "A list of Amazon product types with definitions available.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
 public class ProductTypeList {
   @SerializedName("productTypes")
   private List<ProductType> productTypes = new ArrayList<ProductType>();

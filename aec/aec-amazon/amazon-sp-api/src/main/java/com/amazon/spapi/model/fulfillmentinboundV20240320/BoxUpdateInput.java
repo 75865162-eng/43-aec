@@ -25,7 +25,7 @@ import java.util.Objects;
  * Input information for updating a box
  */
 @ApiModel(description = "Input information for updating a box")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class BoxUpdateInput {
   @SerializedName("contentInformationSource")
   private BoxContentInformationSource contentInformationSource = null;

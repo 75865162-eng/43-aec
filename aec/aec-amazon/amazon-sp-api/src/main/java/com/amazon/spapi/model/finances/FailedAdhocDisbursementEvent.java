@@ -29,7 +29,7 @@ import java.io.IOException;
  * Failed ad hoc disbursement event list.
  */
 @ApiModel(description = "Failed ad hoc disbursement event list.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class FailedAdhocDisbursementEvent {
   @SerializedName("FundsTransfersType")
   private String fundsTransfersType = null;

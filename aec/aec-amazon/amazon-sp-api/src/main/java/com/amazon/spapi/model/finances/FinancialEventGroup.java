@@ -29,7 +29,7 @@ import java.io.IOException;
  * Information related to a financial event group.
  */
 @ApiModel(description = "Information related to a financial event group.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class FinancialEventGroup {
   @SerializedName("FinancialEventGroupId")
   private String financialEventGroupId = null;

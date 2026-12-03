@@ -28,7 +28,7 @@ import java.io.IOException;
  * Information about whether or not a buyer requested cancellation.
  */
 @ApiModel(description = "Information about whether or not a buyer requested cancellation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class BuyerRequestedCancel {
   @SerializedName("IsBuyerRequestedCancel")
   private Boolean isBuyerRequestedCancel = null;

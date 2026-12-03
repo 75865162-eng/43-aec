@@ -31,7 +31,7 @@ import java.util.List;
  * The hours in which the access point shall remain operational
  */
 @ApiModel(description = "The hours in which the access point shall remain operational")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class OperatingHours {
   @SerializedName("closingTime")
   private TimeOfDay closingTime = null;

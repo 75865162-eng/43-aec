@@ -31,7 +31,7 @@ import java.io.IOException;
  * An event related to coupon payments.
  */
 @ApiModel(description = "An event related to coupon payments.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class CouponPaymentEvent {
   @SerializedName("PostedDate")
   private String postedDate = null;

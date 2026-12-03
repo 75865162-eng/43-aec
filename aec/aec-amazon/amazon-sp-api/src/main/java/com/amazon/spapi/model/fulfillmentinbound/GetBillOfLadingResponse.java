@@ -30,7 +30,7 @@ import java.io.IOException;
  * The response schema for the getBillOfLading operation.
  */
 @ApiModel(description = "The response schema for the getBillOfLading operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class GetBillOfLadingResponse {
   @SerializedName("payload")
   private BillOfLadingDownloadURL payload = null;

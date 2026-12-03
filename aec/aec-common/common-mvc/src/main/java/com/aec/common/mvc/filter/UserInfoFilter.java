@@ -16,8 +16,8 @@ import com.aec.common.user.UserInfoContext;
 import cn.hutool.core.net.URLDecoder;
 import cn.hutool.core.util.StrUtil;
 
-import javax.servlet.*;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.*;
+import jakarta.servlet.http.HttpServletRequest;
  
 
 @Slf4j

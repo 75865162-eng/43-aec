@@ -4,7 +4,7 @@ import java.math.BigInteger;
 import java.util.List;
 import java.util.Map;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.aec.amazon.adv.sb.pojo.AmzAdvReportHsaPurchaseProduct;
 import org.springframework.web.bind.annotation.PathVariable;

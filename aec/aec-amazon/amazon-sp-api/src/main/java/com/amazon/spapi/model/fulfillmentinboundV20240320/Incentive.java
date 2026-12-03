@@ -23,7 +23,7 @@ import java.util.Objects;
  * Contains details about cost related modifications to the placement cost.
  */
 @ApiModel(description = "Contains details about cost related modifications to the placement cost.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class Incentive {
   @SerializedName("description")
   private String description = null;

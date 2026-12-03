@@ -29,7 +29,7 @@ import java.io.IOException;
  * A value-added service available for purchase with a shipment service offering.
  */
 @ApiModel(description = "A value-added service available for purchase with a shipment service offering.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class ValueAddedService {
   @SerializedName("id")
   private String id = null;

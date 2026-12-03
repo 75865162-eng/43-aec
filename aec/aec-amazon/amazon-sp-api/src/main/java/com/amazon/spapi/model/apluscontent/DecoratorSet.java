@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A set of content decorators.
  */
 @ApiModel(description = "A set of content decorators.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class DecoratorSet extends ArrayList<Decorator> {
 
   @Override

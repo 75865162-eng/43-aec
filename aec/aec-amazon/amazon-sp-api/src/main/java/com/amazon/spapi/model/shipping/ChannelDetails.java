@@ -31,7 +31,7 @@ import java.io.IOException;
  * Shipment source channel related information.
  */
 @ApiModel(description = "Shipment source channel related information.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class ChannelDetails {
   @SerializedName("channelType")
   private ChannelType channelType = null;

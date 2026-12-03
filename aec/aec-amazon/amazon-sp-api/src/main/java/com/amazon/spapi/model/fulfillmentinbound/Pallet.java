@@ -30,7 +30,7 @@ import java.io.IOException;
  * Pallet information.
  */
 @ApiModel(description = "Pallet information.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class Pallet {
   @SerializedName("Dimensions")
   private Dimensions dimensions = null;

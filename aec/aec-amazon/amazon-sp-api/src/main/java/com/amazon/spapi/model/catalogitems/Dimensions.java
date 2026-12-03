@@ -29,7 +29,7 @@ import java.io.IOException;
  * Dimensions of an Amazon catalog item or item in its packaging.
  */
 @ApiModel(description = "Dimensions of an Amazon catalog item or item in its packaging.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class Dimensions {
   @SerializedName("height")
   private Dimension height = null;

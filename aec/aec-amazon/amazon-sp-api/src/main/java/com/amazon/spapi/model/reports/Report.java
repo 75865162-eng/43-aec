@@ -28,7 +28,7 @@ import org.threeten.bp.OffsetDateTime;
  * Detailed information about the report.
  */
 @Schema(description = "Detailed information about the report.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-17T17:44:03.075337400+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-17T17:44:03.075337400+08:00[Asia/Shanghai]")
 
 public class Report {
   @SerializedName("marketplaceIds")

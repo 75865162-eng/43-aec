@@ -28,7 +28,7 @@ import java.io.IOException;
  * Defines the latitude and longitude of the access point.
  */
 @ApiModel(description = "Defines the latitude and longitude of the access point.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class Geocode {
   @SerializedName("latitude")
   private String latitude = null;

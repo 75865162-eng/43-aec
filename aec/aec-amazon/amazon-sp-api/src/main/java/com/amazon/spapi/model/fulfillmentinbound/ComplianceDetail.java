@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Contains item identifiers and related tax information.
  */
 @ApiModel(description = "Contains item identifiers and related tax information.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class ComplianceDetail {
   @SerializedName("asin")
   private String asin = null;

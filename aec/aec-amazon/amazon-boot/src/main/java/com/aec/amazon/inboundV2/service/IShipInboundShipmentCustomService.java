@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.amazon.inboundV2.pojo.entity.ShipInboundShipmentCustom;
 import com.aec.common.user.UserInfo;
 
-import javax.servlet.ServletOutputStream;
+import jakarta.servlet.ServletOutputStream;
 
 public interface IShipInboundShipmentCustomService extends IService<ShipInboundShipmentCustom> {
 

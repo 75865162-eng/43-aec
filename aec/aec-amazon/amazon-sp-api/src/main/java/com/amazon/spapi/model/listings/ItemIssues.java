@@ -24,7 +24,7 @@ import java.util.List;
  * The issues associated with the listings item.
  */
 @ApiModel(description = "The issues associated with the listings item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
 public class ItemIssues extends ArrayList<Issue> {
 
   @Override

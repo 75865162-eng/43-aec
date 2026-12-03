@@ -24,7 +24,7 @@ import java.util.List;
  * For partial shipment status updates, the list of order items and quantities to be updated.
  */
 @ApiModel(description = "For partial shipment status updates, the list of order items and quantities to be updated.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class OrderItems extends ArrayList<OrderItemsInner> {
 
   @Override

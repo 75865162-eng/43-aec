@@ -30,7 +30,7 @@ import java.io.IOException;
  * Info About CarrierAccountInput
  */
 @ApiModel(description = "Info About CarrierAccountInput")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class CarrierAccountInput {
   @SerializedName("descriptionLocalizationKey")
   private String descriptionLocalizationKey = null;

@@ -28,7 +28,7 @@ import java.io.IOException;
  * Contains the instructions about the fulfillment like where should it be fulfilled from.
  */
 @ApiModel(description = "Contains the instructions about the fulfillment like where should it be fulfilled from.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class FulfillmentInstruction {
   @SerializedName("FulfillmentSupplySourceId")
   private String fulfillmentSupplySourceId = null;

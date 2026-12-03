@@ -18,7 +18,7 @@ import java.util.Objects;
 /**
  * AvailableFormatOptionsForLabel
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class AvailableFormatOptionsForLabel {
 
   @Override

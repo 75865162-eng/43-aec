@@ -23,7 +23,7 @@ import java.util.Objects;
  * Represents an MSKU and the related quantity.
  */
 @ApiModel(description = "Represents an MSKU and the related quantity.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class MskuQuantity {
   @SerializedName("msku")
   private String msku = null;

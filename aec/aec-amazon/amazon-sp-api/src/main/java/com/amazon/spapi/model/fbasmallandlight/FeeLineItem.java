@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Fee details for a specific fee.
  */
 @ApiModel(description = "Fee details for a specific fee.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:31.421+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:31.421+08:00")
 public class FeeLineItem {
   /**
    * The type of fee charged to the seller.

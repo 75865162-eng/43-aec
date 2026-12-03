@@ -24,7 +24,7 @@ import java.util.List;
  * A list of excluded benefit. Refer to the ExcludeBenefit object for further documentation
  */
 @ApiModel(description = "A list of excluded benefit. Refer to the ExcludeBenefit object for further documentation")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class ExcludedBenefits extends ArrayList<ExcludedBenefit> {
 
   @Override

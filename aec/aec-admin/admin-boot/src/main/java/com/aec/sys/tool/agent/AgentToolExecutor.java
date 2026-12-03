@@ -42,7 +42,7 @@ public class AgentToolExecutor {
     /**
      * 应用启动时清除端点缓存，确保加载最新的配置文件
      */
-    @javax.annotation.PostConstruct
+    @jakarta.annotation.PostConstruct
     public void init() {
         clearCache();
         log.info("[AgentToolExecutor] 端点缓存已清除，将在首次使用时重新加载");

@@ -1,7 +1,7 @@
 package com.aec.erp.stock.pojo.entity;
 
  
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.Size;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;

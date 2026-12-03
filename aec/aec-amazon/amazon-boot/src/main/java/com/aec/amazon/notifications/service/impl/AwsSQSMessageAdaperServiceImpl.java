@@ -1,6 +1,6 @@
 package com.aec.amazon.notifications.service.impl;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import org.springframework.stereotype.Service;
 

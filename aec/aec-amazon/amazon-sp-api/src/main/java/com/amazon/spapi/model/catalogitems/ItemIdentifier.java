@@ -28,7 +28,7 @@ import java.io.IOException;
  * Identifier associated with the item in the Amazon catalog, such as a UPC or EAN identifier.
  */
 @ApiModel(description = "Identifier associated with the item in the Amazon catalog, such as a UPC or EAN identifier.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemIdentifier {
   @SerializedName("identifierType")
   private String identifierType = null;

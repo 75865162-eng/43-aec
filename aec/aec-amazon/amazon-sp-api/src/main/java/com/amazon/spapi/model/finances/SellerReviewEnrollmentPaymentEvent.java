@@ -31,7 +31,7 @@ import java.io.IOException;
  * A fee payment event for the Early Reviewer Program.
  */
 @ApiModel(description = "A fee payment event for the Early Reviewer Program.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class SellerReviewEnrollmentPaymentEvent {
   @SerializedName("PostedDate")
   private String postedDate = null;

@@ -28,7 +28,7 @@ import java.io.IOException;
  * The enforcement action taken by Amazon that affect the publishing or status of a listing
  */
 @ApiModel(description = "The enforcement action taken by Amazon that affect the publishing or status of a listing")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
 public class IssueEnforcementAction {
   @SerializedName("action")
   private String action = null;

@@ -25,7 +25,7 @@ import java.util.Objects;
  * Provide units going to the warehouse.
  */
 @ApiModel(description = "Provide units going to the warehouse.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class CustomPlacementInput {
   @SerializedName("items")
   private List<ItemInput> items = new ArrayList<ItemInput>();

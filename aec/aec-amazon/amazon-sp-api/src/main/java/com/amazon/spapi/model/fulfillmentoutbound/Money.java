@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * An amount of money, including units in the form of currency.
  */
 @ApiModel(description = "An amount of money, including units in the form of currency.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class Money {
   @SerializedName("currencyCode")
   private String currencyCode = null;

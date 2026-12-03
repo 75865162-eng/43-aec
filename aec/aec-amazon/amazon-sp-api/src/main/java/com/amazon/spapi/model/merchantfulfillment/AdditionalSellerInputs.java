@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * An additional set of seller inputs required to purchase shipping.
  */
 @ApiModel(description = "An additional set of seller inputs required to purchase shipping.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class AdditionalSellerInputs {
   @SerializedName("AdditionalInputFieldName")
   private String additionalInputFieldName = null;

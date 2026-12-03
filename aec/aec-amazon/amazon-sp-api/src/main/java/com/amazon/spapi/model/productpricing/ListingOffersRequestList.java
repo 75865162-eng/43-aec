@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A list of &#x60;getListingOffers&#x60; batched requests to run.
  */
 @ApiModel(description = "A list of `getListingOffers` batched requests to run.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class ListingOffersRequestList extends ArrayList<ListingOffersRequest> {
 
   @Override

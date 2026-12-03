@@ -28,7 +28,7 @@ import java.io.IOException;
  * Product information on the number of items.
  */
 @ApiModel(description = "Product information on the number of items.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class ProductInfoDetail {
   @SerializedName("NumberOfItems")
   private Integer numberOfItems = null;

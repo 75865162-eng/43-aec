@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The process of returning the results to a request in batches of a defined size called pages. This is done to exercise some control over result size and overall throughput. It&#39;s a form of traffic management.
  */
 @ApiModel(description = "The process of returning the results to a request in batches of a defined size called pages. This is done to exercise some control over result size and overall throughput. It's a form of traffic management.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
 public class Pagination {
   @SerializedName("nextToken")
   private String nextToken = null;

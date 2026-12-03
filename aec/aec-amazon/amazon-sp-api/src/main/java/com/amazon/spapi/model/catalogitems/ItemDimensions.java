@@ -24,7 +24,7 @@ import java.util.List;
  * Array of dimensions associated with the item in the Amazon catalog by Amazon marketplace.
  */
 @ApiModel(description = "Array of dimensions associated with the item in the Amazon catalog by Amazon marketplace.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemDimensions extends ArrayList<ItemDimensionsByMarketplace> {
 
   @Override

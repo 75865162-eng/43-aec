@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Appointment details for carrier pickup or fulfillment center appointments.
  */
 @ApiModel(description = "Appointment details for carrier pickup or fulfillment center appointments.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class SelfShipAppointmentDetails {
   @SerializedName("appointmentId")
   private BigDecimal appointmentId = null;

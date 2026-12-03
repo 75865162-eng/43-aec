@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * List of marketplace participations.
  */
 @ApiModel(description = "List of marketplace participations.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:08:01.972+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:08:01.972+08:00")
 public class MarketplaceParticipationList extends ArrayList<MarketplaceParticipation> {
 
   @Override

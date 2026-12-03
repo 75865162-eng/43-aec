@@ -30,7 +30,7 @@ import java.io.IOException;
  * A product, marketplace, and proposed price used to request estimated fees.
  */
 @ApiModel(description = "A product, marketplace, and proposed price used to request estimated fees.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class FeesEstimateRequest {
   @SerializedName("MarketplaceId")
   private String marketplaceId = null;

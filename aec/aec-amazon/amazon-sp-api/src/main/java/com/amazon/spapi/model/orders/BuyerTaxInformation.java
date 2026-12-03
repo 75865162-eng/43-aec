@@ -28,7 +28,7 @@ import java.io.IOException;
  * Contains the business invoice tax information. Available only in the TR marketplace.
  */
 @ApiModel(description = "Contains the business invoice tax information. Available only in the TR marketplace.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class BuyerTaxInformation {
   @SerializedName("BuyerLegalCompanyName")
   private String buyerLegalCompanyName = null;

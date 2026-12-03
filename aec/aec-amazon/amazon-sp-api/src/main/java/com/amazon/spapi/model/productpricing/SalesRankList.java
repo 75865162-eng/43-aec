@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A list of sales rank information for the item, by category.
  */
 @ApiModel(description = "A list of sales rank information for the item, by category.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class SalesRankList extends ArrayList<SalesRankType> {
 
   @Override

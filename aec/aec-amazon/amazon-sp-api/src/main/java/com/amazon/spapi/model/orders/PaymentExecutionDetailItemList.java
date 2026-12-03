@@ -24,7 +24,7 @@ import java.util.List;
  * A list of payment execution detail items.
  */
 @ApiModel(description = "A list of payment execution detail items.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class PaymentExecutionDetailItemList extends ArrayList<PaymentExecutionDetailItem> {
 
   @Override

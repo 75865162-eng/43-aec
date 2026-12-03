@@ -29,7 +29,7 @@ import java.io.IOException;
  * The vendor procurement information for the listings item.
  */
 @ApiModel(description = "The vendor procurement information for the listings item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:40.926+08:00")
 public class ItemProcurement {
   @SerializedName("costPrice")
   private Money costPrice = null;

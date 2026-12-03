@@ -24,7 +24,7 @@ import java.util.List;
  * A list of post-purchase details about a package that will be shipped using a shipping service.
  */
 @ApiModel(description = "A list of post-purchase details about a package that will be shipped using a shipping service.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class PackageDocumentDetailList extends ArrayList<PackageDocumentDetail> {
 
   @Override

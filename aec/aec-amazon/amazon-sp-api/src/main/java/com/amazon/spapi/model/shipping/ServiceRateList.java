@@ -24,7 +24,7 @@ import java.util.List;
  * A list of service rates.
  */
 @ApiModel(description = "A list of service rates.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class ServiceRateList extends ArrayList<ServiceRate> {
 
   @Override

@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * List of &#x60;AvailabilityRecord&#x60;s to represent the capacity of a resource over a time range.
  */
 @ApiModel(description = "List of `AvailabilityRecord`s to represent the capacity of a resource over a time range.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class AvailabilityRecords extends ArrayList<AvailabilityRecord> {
 
   @Override

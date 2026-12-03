@@ -28,7 +28,7 @@ import java.io.IOException;
  * Buyer information for custom orders from the Amazon Custom program.
  */
 @ApiModel(description = "Buyer information for custom orders from the Amazon Custom program.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class BuyerCustomizedInfoDetail {
   @SerializedName("CustomizedURL")
   private String customizedURL = null;

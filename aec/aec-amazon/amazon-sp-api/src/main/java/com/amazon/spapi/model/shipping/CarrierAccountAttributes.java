@@ -24,7 +24,7 @@ import java.util.List;
  * A list of all attributes required by the carrier in order to successfully link the merchant&#39;s account
  */
 @ApiModel(description = "A list of all attributes required by the carrier in order to successfully link the merchant's account")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class CarrierAccountAttributes extends ArrayList<CarrierAccountAttribute> {
 
   @Override

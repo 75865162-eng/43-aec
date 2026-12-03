@@ -21,7 +21,7 @@ import java.util.Map;
  * Additional information passed to reports. This varies by report type.
  */
 @Schema(description = "Additional information passed to reports. This varies by report type.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-17T17:44:03.075337400+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-17T17:44:03.075337400+08:00[Asia/Shanghai]")
 
 public class ReportOptions extends HashMap<String, String> {
 

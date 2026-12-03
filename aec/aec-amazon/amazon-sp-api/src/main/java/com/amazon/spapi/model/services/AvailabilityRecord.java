@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * &#x60;AvailabilityRecord&#x60; to represent the capacity of a resource over a time range.
  */
 @ApiModel(description = "`AvailabilityRecord` to represent the capacity of a resource over a time range.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class AvailabilityRecord {
   @SerializedName("startTime")
   private OffsetDateTime startTime = null;

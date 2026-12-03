@@ -28,7 +28,7 @@ import java.io.IOException;
  * Collection Form Document Details
  */
 @ApiModel(description = "Collection Form Document Details")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class CollectionsFormDocument {
   @SerializedName("base64EncodedContent")
   private String base64EncodedContent = null;

@@ -29,7 +29,7 @@ import java.io.IOException;
  * Information about the subscription.
  */
 @ApiModel(description = "Information about the subscription.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class Subscription {
   @SerializedName("subscriptionId")
   private String subscriptionId = null;

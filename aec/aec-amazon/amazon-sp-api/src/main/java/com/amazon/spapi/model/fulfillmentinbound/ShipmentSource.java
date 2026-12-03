@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Specifies the &#39;ship from&#39; address for the shipment.
  */
 @ApiModel(description = "Specifies the 'ship from' address for the shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class ShipmentSource {
   @SerializedName("address")
   private Address address = null;

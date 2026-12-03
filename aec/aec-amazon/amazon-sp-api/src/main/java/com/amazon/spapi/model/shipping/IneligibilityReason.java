@@ -29,7 +29,7 @@ import java.io.IOException;
  * The reason why a shipping service offering is ineligible.
  */
 @ApiModel(description = "The reason why a shipping service offering is ineligible.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class IneligibilityReason {
   @SerializedName("code")
   private IneligibilityReasonCode code = null;

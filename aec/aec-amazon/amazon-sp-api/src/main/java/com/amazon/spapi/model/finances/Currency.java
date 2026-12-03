@@ -29,7 +29,7 @@ import java.math.BigDecimal;
  * A currency type and amount.
  */
 @ApiModel(description = "A currency type and amount.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class Currency {
   @SerializedName("CurrencyCode")
   private String currencyCode = null;

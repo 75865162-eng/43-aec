@@ -3,8 +3,8 @@ package com.aec.amazon.adv.report.pojo;
 import java.math.BigInteger;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.persistence.Id;
 
 public class AmzAdvSumProductAdsKey {
 	@Id

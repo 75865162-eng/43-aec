@@ -33,7 +33,7 @@ import java.util.List;
  * Items in the Amazon catalog and search related metadata.
  */
 @ApiModel(description = "Items in the Amazon catalog and search related metadata.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemSearchResults {
   @SerializedName("numberOfResults")
   private Integer numberOfResults = null;

@@ -23,7 +23,7 @@ import java.util.List;
  * A list of container.
  */
 @ApiModel(description = "A list of container.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class ContainerList extends ArrayList<Container> {
 
   @Override

@@ -21,7 +21,7 @@ import java.util.List;
  * A list of reports.
  */
 @Schema(description = "A list of reports.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-17T17:44:03.075337400+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-17T17:44:03.075337400+08:00[Asia/Shanghai]")
 
 public class ReportList extends ArrayList<Report> {
 

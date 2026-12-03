@@ -28,7 +28,7 @@ import java.io.IOException;
  * Description of a classification that can be used to get more fine-grained search results.
  */
 @ApiModel(description = "Description of a classification that can be used to get more fine-grained search results.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ClassificationRefinement {
   @SerializedName("numberOfResults")
   private Integer numberOfResults = null;

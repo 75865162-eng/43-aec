@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Standard images with text, presented one at a time. The user clicks on thumbnails to view each block.
  */
 @ApiModel(description = "Standard images with text, presented one at a time. The user clicks on thumbnails to view each block.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardMultipleImageTextModule {
   @SerializedName("blocks")
   private List<StandardImageTextCaptionBlock> blocks = null;

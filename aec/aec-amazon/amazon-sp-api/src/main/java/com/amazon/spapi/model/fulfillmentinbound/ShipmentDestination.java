@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The Amazon fulfillment center address and warehouse ID.
  */
 @ApiModel(description = "The Amazon fulfillment center address and warehouse ID.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class ShipmentDestination {
   @SerializedName("address")
   private Address address = null;

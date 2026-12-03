@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A Link object.
  */
 @ApiModel(description = "A Link object.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:05.334+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:05.334+08:00")
 public class LinkObject {
   @SerializedName("href")
   private String href = null;

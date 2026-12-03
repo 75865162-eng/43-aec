@@ -1,6 +1,6 @@
 package com.aec.erp.inventory.pojo.entity;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 
 import com.aec.erp.common.pojo.entity.EnumByInventory;
 import com.aec.erp.common.pojo.entity.ErpBaseEntity;

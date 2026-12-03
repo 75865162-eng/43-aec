@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * List of available delivery experience options.
  */
 @ApiModel(description = "List of available delivery experience options.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class AvailableDeliveryExperienceOptionsList extends ArrayList<AvailableDeliveryExperienceOption> {
 
   @Override

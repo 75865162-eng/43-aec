@@ -29,7 +29,7 @@ import java.io.IOException;
  * A fee associated with the event.
  */
 @ApiModel(description = "A fee associated with the event.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class FeeComponent {
   @SerializedName("FeeType")
   private String feeType = null;

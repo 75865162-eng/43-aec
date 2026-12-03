@@ -29,7 +29,7 @@ import java.io.IOException;
  * The time interval for which the business is open.
  */
 @ApiModel(description = "The time interval for which the business is open.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class OpenInterval {
   @SerializedName("StartTime")
   private OpenTimeInterval startTime = null;

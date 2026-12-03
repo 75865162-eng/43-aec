@@ -29,7 +29,7 @@ import java.math.BigDecimal;
  * Individual dimension value of an Amazon catalog item or item package.
  */
 @ApiModel(description = "Individual dimension value of an Amazon catalog item or item package.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class Dimension {
   @SerializedName("unit")
   private String unit = null;

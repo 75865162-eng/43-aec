@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Information about an item associated with the service job.
  */
 @ApiModel(description = "Information about an item associated with the service job.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class AssociatedItem {
   @SerializedName("asin")
   private String asin = null;

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A carrier who is temporarily unavailable, most likely due to a service outage experienced by the carrier.
  */
 @ApiModel(description = "A carrier who is temporarily unavailable, most likely due to a service outage experienced by the carrier.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class TemporarilyUnavailableCarrier {
   @SerializedName("CarrierName")
   private String carrierName = null;

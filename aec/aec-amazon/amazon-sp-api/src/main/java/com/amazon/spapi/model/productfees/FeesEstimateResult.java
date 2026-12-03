@@ -31,7 +31,7 @@ import java.io.IOException;
  * An item identifier and the estimated fees for the item.
  */
 @ApiModel(description = "An item identifier and the estimated fees for the item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class FeesEstimateResult {
   @SerializedName("Status")
   private String status = null;

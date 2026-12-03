@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * An array of items that Amazon accepted for return. Returns empty if no items were accepted for return.
  */
 @ApiModel(description = "An array of items that Amazon accepted for return. Returns empty if no items were accepted for return.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class ReturnItemList extends ArrayList<ReturnItem> {
 
   @Override

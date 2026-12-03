@@ -2,7 +2,7 @@ package com.aec.amazon.adv.sd.service.impl;
 
 import java.math.BigInteger;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import org.springframework.stereotype.Service;
 

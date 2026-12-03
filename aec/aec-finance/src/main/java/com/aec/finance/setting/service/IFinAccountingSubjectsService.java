@@ -6,7 +6,7 @@ import com.aec.finance.closing.domain.FinClosingTemplateItem;
 import com.aec.finance.setting.domain.FinAccountingSubjects;
 import com.aec.finance.voucher.domain.FinVouchers;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;

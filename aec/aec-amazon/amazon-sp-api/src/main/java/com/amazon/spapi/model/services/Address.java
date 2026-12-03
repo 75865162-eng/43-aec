@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The shipping address for the service job.
  */
 @ApiModel(description = "The shipping address for the service job.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class Address {
   @SerializedName("name")
   private String name = null;

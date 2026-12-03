@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The A+ Content standard label and description block, comprised of a pair of text components.
  */
 @ApiModel(description = "The A+ Content standard label and description block, comprised of a pair of text components.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardTextPairBlock {
   @SerializedName("label")
   private TextComponent label = null;

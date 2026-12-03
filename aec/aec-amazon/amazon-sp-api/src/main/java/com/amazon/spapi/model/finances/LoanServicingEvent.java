@@ -29,7 +29,7 @@ import java.io.IOException;
  * A loan advance, loan payment, or loan refund.
  */
 @ApiModel(description = "A loan advance, loan payment, or loan refund.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class LoanServicingEvent {
   @SerializedName("LoanAmount")
   private Currency loanAmount = null;

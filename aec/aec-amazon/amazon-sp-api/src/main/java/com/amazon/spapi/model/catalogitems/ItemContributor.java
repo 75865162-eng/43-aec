@@ -29,7 +29,7 @@ import java.io.IOException;
  * Individual contributor to the creation of an item, such as an author or actor.
  */
 @ApiModel(description = "Individual contributor to the creation of an item, such as an author or actor.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemContributor {
   @SerializedName("role")
   private ItemContributorRole role = null;

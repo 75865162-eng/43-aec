@@ -24,7 +24,7 @@ import java.util.List;
  * Product types associated with the Amazon catalog item.
  */
 @ApiModel(description = "Product types associated with the Amazon catalog item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemProductTypes extends ArrayList<ItemProductTypeByMarketplace> {
 
   @Override

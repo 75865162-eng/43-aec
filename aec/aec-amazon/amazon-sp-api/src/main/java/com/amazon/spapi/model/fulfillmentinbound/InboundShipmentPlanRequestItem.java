@@ -30,7 +30,7 @@ import java.io.IOException;
  * Item information for creating an inbound shipment plan. Submitted with a call to the createInboundShipmentPlan operation.
  */
 @ApiModel(description = "Item information for creating an inbound shipment plan. Submitted with a call to the createInboundShipmentPlan operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class InboundShipmentPlanRequestItem {
   @SerializedName("SellerSKU")
   private String sellerSKU = null;

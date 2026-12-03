@@ -25,7 +25,7 @@ import java.util.Objects;
  * The &#x60;listInboundPlans&#x60; response.
  */
 @ApiModel(description = "The `listInboundPlans` response.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class ListInboundPlansResponse {
   @SerializedName("inboundPlans")
   private List<InboundPlanSummary> inboundPlans = null;

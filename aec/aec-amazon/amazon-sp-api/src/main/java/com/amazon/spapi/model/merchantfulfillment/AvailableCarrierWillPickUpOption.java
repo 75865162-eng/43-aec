@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Indicates whether the carrier will pick up the package, and what fee is charged, if any.
  */
 @ApiModel(description = "Indicates whether the carrier will pick up the package, and what fee is charged, if any.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class AvailableCarrierWillPickUpOption {
   @SerializedName("CarrierWillPickUpOption")
   private CarrierWillPickUpOption carrierWillPickUpOption = null;

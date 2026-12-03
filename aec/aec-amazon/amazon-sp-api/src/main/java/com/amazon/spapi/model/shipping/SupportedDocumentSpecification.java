@@ -31,7 +31,7 @@ import java.io.IOException;
  * Document specification that is supported for a service offering.
  */
 @ApiModel(description = "Document specification that is supported for a service offering.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class SupportedDocumentSpecification {
   @SerializedName("format")
   private DocumentFormat format = null;

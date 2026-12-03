@@ -24,7 +24,7 @@ import java.util.List;
  * A collection of substitution options.
  */
 @ApiModel(description = "A collection of substitution options.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class SubstitutionOptionList extends ArrayList<SubstitutionOption> {
 
   @Override

@@ -28,7 +28,7 @@ import java.io.IOException;
  * The account related with the shipment.
  */
 @ApiModel(description = "The account related with the shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class Party {
   @SerializedName("accountId")
   private String accountId = null;

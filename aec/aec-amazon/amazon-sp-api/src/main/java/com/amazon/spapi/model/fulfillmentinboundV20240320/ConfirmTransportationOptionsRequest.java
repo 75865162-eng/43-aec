@@ -25,7 +25,7 @@ import java.util.Objects;
  * The &#x60;confirmTransportationOptions&#x60; request.
  */
 @ApiModel(description = "The `confirmTransportationOptions` request.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class ConfirmTransportationOptionsRequest {
   @SerializedName("transportationSelections")
   private List<TransportationSelection> transportationSelections = new ArrayList<TransportationSelection>();

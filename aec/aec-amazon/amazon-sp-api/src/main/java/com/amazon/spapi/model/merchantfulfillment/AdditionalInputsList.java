@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A list of additional inputs.
  */
 @ApiModel(description = "A list of additional inputs.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class AdditionalInputsList extends ArrayList<AdditionalInputs> {
 
   @Override

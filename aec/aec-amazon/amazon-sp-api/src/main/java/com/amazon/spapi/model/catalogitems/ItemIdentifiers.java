@@ -24,7 +24,7 @@ import java.util.List;
  * Identifiers associated with the item in the Amazon catalog, such as UPC and EAN identifiers.
  */
 @ApiModel(description = "Identifiers associated with the item in the Amazon catalog, such as UPC and EAN identifiers.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemIdentifiers extends ArrayList<ItemIdentifiersByMarketplace> {
 
   @Override

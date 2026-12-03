@@ -1,6 +1,6 @@
 package com.aec.gen.domain;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 import com.aec.common.core.utils.StringUtils;
 import com.aec.common.core.web.domain.BaseEntity;
 

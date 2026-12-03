@@ -24,7 +24,7 @@ import java.util.List;
  * A list of &#x60;ShipmentEvent&#x60; items.
  */
 @ApiModel(description = "A list of `ShipmentEvent` items.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class ShipmentSettleEventList extends ArrayList<ShipmentEvent> {
 
   @Override

@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * An array of item information for creating a fulfillment order.
  */
 @ApiModel(description = "An array of item information for creating a fulfillment order.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class CreateFulfillmentOrderItemList extends ArrayList<CreateFulfillmentOrderItem> {
 
   @Override

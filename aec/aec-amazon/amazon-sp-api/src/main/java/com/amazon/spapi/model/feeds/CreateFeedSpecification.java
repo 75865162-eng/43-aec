@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Information required to create the feed.
  */
 @ApiModel(description = "Information required to create the feed.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
 public class CreateFeedSpecification {
   @SerializedName("feedType")
   private String feedType = null;

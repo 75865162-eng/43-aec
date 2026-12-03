@@ -40,7 +40,7 @@ import java.util.List;
  * A single order item.
  */
 @ApiModel(description = "A single order item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class OrderItem {
   @SerializedName("ASIN")
   private String ASIN = null;

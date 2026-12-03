@@ -26,7 +26,7 @@ import org.threeten.bp.OffsetDateTime;
  * A date range.
  */
 @Schema(description = "A date range.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
 
 public class DateRange {
   @SerializedName("startDate")

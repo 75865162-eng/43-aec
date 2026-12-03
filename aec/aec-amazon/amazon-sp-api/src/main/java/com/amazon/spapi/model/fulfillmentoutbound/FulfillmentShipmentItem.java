@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Item information for a shipment in a fulfillment order.
  */
 @ApiModel(description = "Item information for a shipment in a fulfillment order.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class FulfillmentShipmentItem {
   @SerializedName("sellerSku")
   private String sellerSku = null;

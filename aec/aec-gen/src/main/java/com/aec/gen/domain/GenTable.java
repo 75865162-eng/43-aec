@@ -5,8 +5,8 @@ import com.aec.common.core.utils.StringUtils;
 import com.aec.common.core.web.domain.BaseEntity;
 import org.apache.commons.lang3.ArrayUtils;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 
 /**

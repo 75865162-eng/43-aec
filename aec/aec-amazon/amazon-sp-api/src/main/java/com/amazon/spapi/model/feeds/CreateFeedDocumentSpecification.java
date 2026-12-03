@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Specifies the content type for the createFeedDocument operation.
  */
 @ApiModel(description = "Specifies the content type for the createFeedDocument operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
 public class CreateFeedDocumentSpecification {
   @SerializedName("contentType")
   private String contentType = null;

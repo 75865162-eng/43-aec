@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The response schema for the getItemEligibilityPreview operation.
  */
 @ApiModel(description = "The response schema for the getItemEligibilityPreview operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T17:08:06.122+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T17:08:06.122+08:00")
 public class GetItemEligibilityPreviewResponse {
   @SerializedName("payload")
   private ItemEligibilityPreview payload = null;

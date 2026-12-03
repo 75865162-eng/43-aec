@@ -27,7 +27,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Information about an SKU, including the count available, identifiers, and a list of overlapping SKUs that share the same inventory pool.
  */
 @ApiModel(description = "Information about an SKU, including the count available, identifiers, and a list of overlapping SKUs that share the same inventory pool.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class FeatureSku {
   @SerializedName("sellerSku")
   private String sellerSku = null;

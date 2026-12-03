@@ -28,7 +28,7 @@ import java.io.IOException;
  * Product type associated with the Amazon catalog item for the indicated Amazon marketplace.
  */
 @ApiModel(description = "Product type associated with the Amazon catalog item for the indicated Amazon marketplace.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemProductTypeByMarketplace {
   @SerializedName("marketplaceId")
   private String marketplaceId = null;

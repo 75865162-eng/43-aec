@@ -31,7 +31,7 @@ import java.util.List;
  * The format options available for a label.
  */
 @ApiModel(description = "The format options available for a label.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class PrintOption {
   @SerializedName("supportedDPIs")
   private List<Integer> supportedDPIs = null;

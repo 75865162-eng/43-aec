@@ -32,7 +32,7 @@ import java.io.IOException;
  * The specific rate for a shipping service, or null if no service available.
  */
 @ApiModel(description = "The specific rate for a shipping service, or null if no service available.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class ServiceRate {
   @SerializedName("totalCharge")
   private Currency totalCharge = null;

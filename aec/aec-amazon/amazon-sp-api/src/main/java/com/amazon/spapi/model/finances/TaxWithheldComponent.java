@@ -29,7 +29,7 @@ import java.io.IOException;
  * Information about the taxes withheld.
  */
 @ApiModel(description = "Information about the taxes withheld.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class TaxWithheldComponent {
   @SerializedName("TaxCollectionModel")
   private String taxCollectionModel = null;

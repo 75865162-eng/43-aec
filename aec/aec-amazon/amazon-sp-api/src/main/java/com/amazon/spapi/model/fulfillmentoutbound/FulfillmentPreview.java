@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Information about a fulfillment order preview, including delivery and fee information based on shipping method.
  */
 @ApiModel(description = "Information about a fulfillment order preview, including delivery and fee information based on shipping method.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class FulfillmentPreview {
   @SerializedName("shippingSpeedCategory")
   private ShippingSpeedCategory shippingSpeedCategory = null;

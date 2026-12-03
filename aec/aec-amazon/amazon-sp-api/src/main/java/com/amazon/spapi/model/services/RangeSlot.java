@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Capacity slots represented in a format similar to availability rules.
  */
 @ApiModel(description = "Capacity slots represented in a format similar to availability rules.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class RangeSlot {
   @SerializedName("startDateTime")
   private OffsetDateTime startDateTime = null;

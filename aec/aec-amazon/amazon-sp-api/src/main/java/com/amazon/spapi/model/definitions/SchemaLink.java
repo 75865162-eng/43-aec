@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModelProperty;
 /**
  * SchemaLink
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
 public class SchemaLink {
   @SerializedName("link")
   private SchemaLinkLink link = null;

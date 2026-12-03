@@ -29,7 +29,7 @@ import okhttp3.*;
 import org.springframework.stereotype.Service;
 import org.threeten.bp.OffsetDateTime;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.io.*;
 import java.math.BigDecimal;
 import java.nio.charset.Charset;

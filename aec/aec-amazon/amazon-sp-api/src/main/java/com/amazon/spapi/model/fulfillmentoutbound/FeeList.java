@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * An array of fee type and cost pairs.
  */
 @ApiModel(description = "An array of fee type and cost pairs.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class FeeList extends ArrayList<Fee> {
 
   @Override

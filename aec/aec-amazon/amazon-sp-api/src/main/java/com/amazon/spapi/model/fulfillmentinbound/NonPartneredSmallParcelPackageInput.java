@@ -28,7 +28,7 @@ import java.io.IOException;
  * The tracking number of the package, provided by the carrier.
  */
 @ApiModel(description = "The tracking number of the package, provided by the carrier.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class NonPartneredSmallParcelPackageInput {
   @SerializedName("TrackingId")
   private String trackingId = null;

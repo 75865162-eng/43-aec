@@ -3,14 +3,14 @@ package com.aec.common.mvc.config;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
  
 
 @SuppressWarnings("deprecation")
 @Configuration
-public class CustomWebMvcConfigurer extends WebMvcConfigurerAdapter {
-    // 如果继承了WebMvcConfigurationSupport,会覆盖访问静态资源的配置，无法访问静态资源，必须继承WebMvcConfigurerAdapter
+public class CustomWebMvcConfigurer implements WebMvcConfigurer {
+    // Spring6 移除了 WebMvcConfigurerAdapter，改为直接实现 WebMvcConfigurer（不要继承 WebMvcConfigurationSupport，否则覆盖静态资源配置）
     @Override
     public void configurePathMatch(PathMatchConfigurer pathMatchConfigurer) {
         //是否是后缀模式匹配,如果是true,请求download.* 可以映射到download

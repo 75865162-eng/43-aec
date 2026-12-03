@@ -29,7 +29,7 @@ import java.math.BigDecimal;
  * Item in the container.
  */
 @ApiModel(description = "Item in the container.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class ContainerItem {
   @SerializedName("quantity")
   private BigDecimal quantity = null;

@@ -2,7 +2,7 @@ package com.aec.amazon.adv.config;
 
 import java.util.Set;
 
-import javax.persistence.Table;
+import jakarta.persistence.Table;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;

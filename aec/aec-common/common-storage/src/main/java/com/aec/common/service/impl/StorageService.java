@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.aec.common.pojo.entity.StorageType;
 import com.aec.common.service.ObjectHandler;

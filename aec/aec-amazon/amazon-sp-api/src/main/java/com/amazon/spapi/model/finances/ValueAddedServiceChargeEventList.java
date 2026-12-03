@@ -24,7 +24,7 @@ import java.util.List;
  * A list of &#x60;ValueAddedServiceCharge&#x60; events.
  */
 @ApiModel(description = "A list of `ValueAddedServiceCharge` events.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class ValueAddedServiceChargeEventList extends ArrayList<ValueAddedServiceChargeEvent> {
 
   @Override

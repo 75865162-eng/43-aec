@@ -23,7 +23,7 @@ import java.util.Map;
  * The JSON schema to use to provide additional inputs when required to purchase a shipping offering.
  */
 @ApiModel(description = "The JSON schema to use to provide additional inputs when required to purchase a shipping offering.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class GetAdditionalInputsResult extends HashMap<String, Object> {
 
   @Override

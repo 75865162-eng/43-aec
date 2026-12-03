@@ -8,7 +8,7 @@ import com.aec.feishu.pojo.entity.FeishuChatGroup;
 import com.aec.feishu.pojo.entity.FeishuChatMember;
 import com.aec.feishu.pojo.entity.FeishuChatMessage;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Map;
 

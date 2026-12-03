@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The base response data for all A+ Content operations when a request is successful or partially successful. Individual operations may extend this with additional data.
  */
 @ApiModel(description = "The base response data for all A+ Content operations when a request is successful or partially successful. Individual operations may extend this with additional data.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class AplusResponse {
   @SerializedName("warnings")
   private MessageSet warnings = null;

@@ -23,7 +23,7 @@ import java.util.Objects;
  * Information pertaining to the preparation of inbound goods.
  */
 @ApiModel(description = "Information pertaining to the preparation of inbound goods.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class PrepInstruction {
   @SerializedName("fee")
   private Currency fee = null;

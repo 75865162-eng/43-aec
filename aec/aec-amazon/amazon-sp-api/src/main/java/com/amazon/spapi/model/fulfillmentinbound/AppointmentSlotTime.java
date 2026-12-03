@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * An appointment slot time with a start and end.
  */
 @ApiModel(description = "An appointment slot time with a start and end.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class AppointmentSlotTime {
   @SerializedName("endTime")
   private OffsetDateTime endTime = null;

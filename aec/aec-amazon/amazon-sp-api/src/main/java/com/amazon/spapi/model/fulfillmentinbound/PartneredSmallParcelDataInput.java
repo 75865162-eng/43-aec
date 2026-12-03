@@ -29,7 +29,7 @@ import java.io.IOException;
  * Information that is required by an Amazon-partnered carrier to ship a Small Parcel inbound shipment.
  */
 @ApiModel(description = "Information that is required by an Amazon-partnered carrier to ship a Small Parcel inbound shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class PartneredSmallParcelDataInput {
   @SerializedName("PackageList")
   private PartneredSmallParcelPackageInputList packageList = null;

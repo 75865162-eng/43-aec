@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The Small and Light eligibility status of the item indicated by the specified seller SKU.
  */
 @ApiModel(description = "The Small and Light eligibility status of the item indicated by the specified seller SKU.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:31.421+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:31.421+08:00")
 public class SmallAndLightEligibility {
   @SerializedName("marketplaceId")
   private String marketplaceId = null;

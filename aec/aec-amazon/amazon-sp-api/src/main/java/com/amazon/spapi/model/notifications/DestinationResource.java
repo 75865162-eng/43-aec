@@ -30,7 +30,7 @@ import java.io.IOException;
  * The destination resource types.
  */
 @ApiModel(description = "The destination resource types.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class DestinationResource {
   @SerializedName("sqs")
   private SqsResource sqs = null;

@@ -57,7 +57,7 @@ import java.io.IOException;
  * Contains all information related to a financial event.
  */
 @ApiModel(description = "Contains all information related to a financial event.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class FinancialEvents {
   @SerializedName("ShipmentEventList")
   private ShipmentEventList shipmentEventList = null;

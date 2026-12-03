@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * List of carriers whose terms and conditions were not accepted by the seller.
  */
 @ApiModel(description = "List of carriers whose terms and conditions were not accepted by the seller.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class TermsAndConditionsNotAcceptedCarrierList extends ArrayList<TermsAndConditionsNotAcceptedCarrier> {
 
   @Override

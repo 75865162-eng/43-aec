@@ -29,7 +29,7 @@ import java.io.IOException;
  * The payload for the GetAccessPoints API.
  */
 @ApiModel(description = "The payload for the GetAccessPoints API.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class GetAccessPointsResult {
   @SerializedName("accessPointsMap")
   private AccessPointsMap accessPointsMap = null;

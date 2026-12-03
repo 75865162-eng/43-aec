@@ -29,7 +29,7 @@ import java.io.IOException;
  * An item of a debt payment or debt adjustment.
  */
 @ApiModel(description = "An item of a debt payment or debt adjustment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class DebtRecoveryItem {
   @SerializedName("RecoveryAmount")
   private Currency recoveryAmount = null;

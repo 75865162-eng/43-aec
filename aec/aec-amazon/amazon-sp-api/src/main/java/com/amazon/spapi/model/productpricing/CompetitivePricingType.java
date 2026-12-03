@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Competitive pricing information for the item.
  */
 @ApiModel(description = "Competitive pricing information for the item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class CompetitivePricingType {
   @SerializedName("CompetitivePrices")
   private CompetitivePriceList competitivePrices = null;

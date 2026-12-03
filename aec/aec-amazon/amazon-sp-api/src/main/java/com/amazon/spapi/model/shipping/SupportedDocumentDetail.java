@@ -29,7 +29,7 @@ import java.io.IOException;
  * The supported document types for a service offering.
  */
 @ApiModel(description = "The supported document types for a service offering.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class SupportedDocumentDetail {
   @SerializedName("name")
   private DocumentType name = null;

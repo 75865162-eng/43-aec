@@ -1,8 +1,8 @@
 package com.aec.amazon.adv.common.pojo;
 
 
-import javax.persistence.Column;
-import javax.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.persistence.Id;
 
 public class AmzAdvWarningDateKey {
 	

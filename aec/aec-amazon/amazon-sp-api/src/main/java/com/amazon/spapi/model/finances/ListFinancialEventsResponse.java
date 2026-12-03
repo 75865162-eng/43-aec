@@ -30,7 +30,7 @@ import java.io.IOException;
  * The response schema for the listFinancialEvents operation.
  */
 @ApiModel(description = "The response schema for the listFinancialEvents operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class ListFinancialEventsResponse {
   @SerializedName("payload")
   private ListFinancialEventsPayload payload = null;

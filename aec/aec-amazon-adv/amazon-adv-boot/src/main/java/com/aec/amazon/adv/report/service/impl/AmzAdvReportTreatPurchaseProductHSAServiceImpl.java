@@ -10,7 +10,7 @@ import com.aec.amazon.adv.sb.pojo.AmzAdvReportHsaPurchaseProduct;
 import com.aec.common.GeneralUtil;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;

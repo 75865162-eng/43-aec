@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Specifies the identifiers used to uniquely identify an item.
  */
 @ApiModel(description = "Specifies the identifiers used to uniquely identify an item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class IdentifierType {
   @SerializedName("MarketplaceASIN")
   private ASINIdentifier marketplaceASIN = null;

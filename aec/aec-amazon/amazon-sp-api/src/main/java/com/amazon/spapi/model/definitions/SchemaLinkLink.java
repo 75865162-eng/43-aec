@@ -29,7 +29,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Link to retrieve the schema.
  */
 @ApiModel(description = "Link to retrieve the schema.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:30:56.681+08:00")
 public class SchemaLinkLink {
   @SerializedName("resource")
   private String resource = null;

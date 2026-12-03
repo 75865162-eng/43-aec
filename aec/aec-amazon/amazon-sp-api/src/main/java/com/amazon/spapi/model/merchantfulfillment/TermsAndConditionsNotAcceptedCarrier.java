@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A carrier whose terms and conditions have not been accepted by the seller.
  */
 @ApiModel(description = "A carrier whose terms and conditions have not been accepted by the seller.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class TermsAndConditionsNotAcceptedCarrier {
   @SerializedName("CarrierName")
   private String carrierName = null;

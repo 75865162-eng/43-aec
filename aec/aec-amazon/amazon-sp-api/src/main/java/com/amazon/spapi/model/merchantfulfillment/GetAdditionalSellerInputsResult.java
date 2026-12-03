@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The payload for the getAdditionalSellerInputs operation.
  */
 @ApiModel(description = "The payload for the getAdditionalSellerInputs operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class GetAdditionalSellerInputsResult {
   @SerializedName("ShipmentLevelFields")
   private AdditionalInputsList shipmentLevelFields = null;

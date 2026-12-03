@@ -27,7 +27,7 @@ import java.util.List;
  * Details of the subtopic for an item review topic.
  */
 @Schema(description = "Details of the subtopic for an item review topic.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
 
 public class ItemReviewSubtopic {
   @SerializedName("subtopic")

@@ -24,7 +24,7 @@ import java.util.List;
  * A list of information about taxes withheld.
  */
 @ApiModel(description = "A list of information about taxes withheld.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class TaxWithheldComponentList extends ArrayList<TaxWithheldComponent> {
 
   @Override

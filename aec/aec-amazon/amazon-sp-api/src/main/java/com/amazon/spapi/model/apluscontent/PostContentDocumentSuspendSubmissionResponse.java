@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModelProperty;
 /**
  * PostContentDocumentSuspendSubmissionResponse
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class PostContentDocumentSuspendSubmissionResponse {
   @SerializedName("warnings")
   private MessageSet warnings = null;

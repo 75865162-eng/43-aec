@@ -30,7 +30,7 @@ import java.io.IOException;
  * A SAFE-T claim reimbursement on the seller&#39;s account.
  */
 @ApiModel(description = "A SAFE-T claim reimbursement on the seller's account.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class SAFETReimbursementEvent {
   @SerializedName("PostedDate")
   private String postedDate = null;

@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.aec.amazon.adv.common.pojo.CampaignType;
 import com.aec.amazon.adv.controller.pojo.dto.QueryForList;

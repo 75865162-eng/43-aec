@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A list that contains product variation information, if applicable.
  */
 @ApiModel(description = "A list that contains product variation information, if applicable.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class RelationshipList extends ArrayList<Object> {
 
   @Override

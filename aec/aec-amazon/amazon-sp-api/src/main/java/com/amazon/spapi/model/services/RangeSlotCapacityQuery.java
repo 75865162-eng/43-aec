@@ -28,7 +28,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Request schema for the &#x60;getRangeSlotCapacity&#x60; operation. This schema is used to define the time range and capacity types that are being queried.
  */
 @ApiModel(description = "Request schema for the `getRangeSlotCapacity` operation. This schema is used to define the time range and capacity types that are being queried.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class RangeSlotCapacityQuery {
   @SerializedName("capacityTypes")
   private List<CapacityType> capacityTypes = null;

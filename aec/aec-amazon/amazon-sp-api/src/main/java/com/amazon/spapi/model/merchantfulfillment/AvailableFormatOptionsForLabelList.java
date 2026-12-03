@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * The available label formats.
  */
 @ApiModel(description = "The available label formats.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:43.032+08:00")
 public class AvailableFormatOptionsForLabelList extends ArrayList<LabelFormatOption> {
 
   @Override

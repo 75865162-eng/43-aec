@@ -26,7 +26,7 @@ import com.aec.finance.voucher.domain.FinVouchers;
 import com.aec.finance.voucher.service.IFinVouchersService;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;

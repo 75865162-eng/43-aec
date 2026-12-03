@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Address information for tracking the package.
  */
 @ApiModel(description = "Address information for tracking the package.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class TrackingAddress {
   @SerializedName("city")
   private String city = null;

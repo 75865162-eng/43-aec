@@ -24,7 +24,7 @@ import java.util.List;
  * A list of payment events for deal-related fees.
  */
 @ApiModel(description = "A list of payment events for deal-related fees.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class SellerDealPaymentEventList extends ArrayList<SellerDealPaymentEvent> {
 
   @Override

@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * GetMessagingActionsForOrderResponseLinks
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
 public class GetMessagingActionsForOrderResponseLinks {
   @SerializedName("self")
   private LinkObject self = null;

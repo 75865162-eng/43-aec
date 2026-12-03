@@ -28,7 +28,7 @@ import java.io.IOException;
  * Container specification for checking the service rate.
  */
 @ApiModel(description = "Container specification for checking the service rate.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class ContainerSpecification {
   @SerializedName("dimensions")
   private Dimensions dimensions = null;

@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * &#x60;listItemComplianceDetails&#x60; response.
  */
 @ApiModel(description = "`listItemComplianceDetails` response.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class ListItemComplianceDetailsResponse {
   @SerializedName("complianceDetails")
   private List<ComplianceDetail> complianceDetails = null;

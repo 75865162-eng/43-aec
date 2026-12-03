@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The request schema for the createRestrictedDataToken operation.
  */
 @ApiModel(description = "The request schema for the createRestrictedDataToken operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:07.591+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:07.591+08:00")
 public class CreateRestrictedDataTokenRequest {
   @SerializedName("targetApplication")
   private String targetApplication = null;

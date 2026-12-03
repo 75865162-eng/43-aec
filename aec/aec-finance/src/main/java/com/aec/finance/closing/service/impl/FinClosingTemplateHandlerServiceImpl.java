@@ -6,7 +6,7 @@ import com.aec.finance.closing.service.strategy.FinClosingTemplateStrategyFactor
 import com.aec.finance.closing.service.strategy.IFinClosingTemplateStrategy;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 @Service
 public class FinClosingTemplateHandlerServiceImpl implements IFinClosingTemplateHandlerService {

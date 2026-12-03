@@ -29,7 +29,7 @@ import java.io.IOException;
  * A filter used to select the aggregation time period at which to send notifications (for example: limit to one notification every five minutes for high frequency notifications).
  */
 @ApiModel(description = "A filter used to select the aggregation time period at which to send notifications (for example: limit to one notification every five minutes for high frequency notifications).")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class AggregationFilter {
   @SerializedName("aggregationSettings")
   private AggregationSettings aggregationSettings = null;

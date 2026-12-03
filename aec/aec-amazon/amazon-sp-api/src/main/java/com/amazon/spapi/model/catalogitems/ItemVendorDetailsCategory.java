@@ -28,7 +28,7 @@ import java.io.IOException;
  * Product category or subcategory associated with an Amazon catalog item.
  */
 @ApiModel(description = "Product category or subcategory associated with an Amazon catalog item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemVendorDetailsCategory {
   @SerializedName("displayName")
   private String displayName = null;

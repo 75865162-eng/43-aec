@@ -24,7 +24,7 @@ import java.util.Objects;
  * Contains information pertaining to a delivery window option.
  */
 @ApiModel(description = "Contains information pertaining to a delivery window option.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class DeliveryWindowOption {
   @SerializedName("availabilityType")
   private String availabilityType = null;

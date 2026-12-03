@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The time range within which a Scheduled Delivery fulfillment order should be delivered. This is only available in the JP marketplace.
  */
 @ApiModel(description = "The time range within which a Scheduled Delivery fulfillment order should be delivered. This is only available in the JP marketplace.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class DeliveryWindow {
   @SerializedName("startDate")
   private String startDate = null;

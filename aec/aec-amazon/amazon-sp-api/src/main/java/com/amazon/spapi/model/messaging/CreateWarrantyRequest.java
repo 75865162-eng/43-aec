@@ -32,7 +32,7 @@ import org.threeten.bp.OffsetDateTime;
  * The request schema for the createWarranty operation.
  */
 @ApiModel(description = "The request schema for the createWarranty operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
 public class CreateWarrantyRequest {
   @SerializedName("attachments")
   private List<Attachment> attachments = null;

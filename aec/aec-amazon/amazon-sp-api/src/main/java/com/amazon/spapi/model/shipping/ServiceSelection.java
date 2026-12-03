@@ -29,7 +29,7 @@ import java.io.IOException;
  * Service Selection Criteria.
  */
 @ApiModel(description = "Service Selection Criteria.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class ServiceSelection {
   @SerializedName("serviceId")
   private ServiceIds serviceId = null;

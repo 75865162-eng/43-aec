@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A Login with Amazon (LWA) authorization code.
  */
 @ApiModel(description = "A Login with Amazon (LWA) authorization code.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:22.747+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:22.747+08:00")
 public class AuthorizationCode {
   @SerializedName("authorizationCode")
   private String authorizationCode = null;

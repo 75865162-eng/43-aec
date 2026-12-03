@@ -23,7 +23,7 @@ import java.util.Objects;
  * Summary information about a shipment.
  */
 @ApiModel(description = "Summary information about a shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class ShipmentSummary {
   @SerializedName("shipmentId")
   private String shipmentId = null;

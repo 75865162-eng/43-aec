@@ -29,7 +29,7 @@ import java.io.IOException;
  * An event filter to customize your subscription to send notifications for only the specified &#x60;orderChangeType&#x60;.
  */
 @ApiModel(description = "An event filter to customize your subscription to send notifications for only the specified `orderChangeType`.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class OrderChangeTypeFilter {
   @SerializedName("orderChangeTypes")
   private OrderChangeTypes orderChangeTypes = null;

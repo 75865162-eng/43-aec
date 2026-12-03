@@ -30,7 +30,7 @@ import java.math.BigDecimal;
  * The dimension values and unit of measurement.
  */
 @ApiModel(description = "The dimension values and unit of measurement.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class Dimensions {
   @SerializedName("Length")
   private BigDecimal length = null;

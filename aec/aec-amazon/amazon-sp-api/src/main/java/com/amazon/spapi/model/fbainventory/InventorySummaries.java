@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A list of inventory summaries.
  */
 @ApiModel(description = "A list of inventory summaries.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
 public class InventorySummaries extends ArrayList<InventorySummary> {
 
   @Override

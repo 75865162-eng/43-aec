@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The standard product comparison table.
  */
 @ApiModel(description = "The standard product comparison table.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardComparisonTableModule {
   @SerializedName("productColumns")
   private List<StandardComparisonProductBlock> productColumns = null;

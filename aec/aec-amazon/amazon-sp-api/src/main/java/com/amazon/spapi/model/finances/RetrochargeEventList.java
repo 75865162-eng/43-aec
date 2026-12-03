@@ -24,7 +24,7 @@ import java.util.List;
  * A list of information about Retrocharge or RetrochargeReversal events.
  */
 @ApiModel(description = "A list of information about Retrocharge or RetrochargeReversal events.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class RetrochargeEventList extends ArrayList<RetrochargeEvent> {
 
   @Override

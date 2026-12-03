@@ -28,7 +28,7 @@ import java.io.IOException;
  * Amazon shipment information.
  */
 @ApiModel(description = "Amazon shipment information.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class AmazonShipmentDetails {
   @SerializedName("shipmentId")
   private String shipmentId = null;

@@ -31,7 +31,7 @@ import java.io.IOException;
  * Rate Item for shipping (base cost, transaction fee, confirmation, insurance, etc.) Data source definition: 
  */
 @ApiModel(description = "Rate Item for shipping (base cost, transaction fee, confirmation, insurance, etc.) Data source definition: ")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class RateItem {
   @SerializedName("rateItemID")
   private RateItemID rateItemID = null;

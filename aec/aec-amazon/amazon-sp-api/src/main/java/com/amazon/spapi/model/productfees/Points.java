@@ -28,7 +28,7 @@ import java.io.IOException;
 /**
  * Points
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class Points {
   @SerializedName("PointsNumber")
   private Integer pointsNumber = null;

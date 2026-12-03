@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Response schema for the &#x60;cancelServiceJobByServiceJobId&#x60; operation.
  */
 @ApiModel(description = "Response schema for the `cancelServiceJobByServiceJobId` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class CancelServiceJobByServiceJobIdResponse {
   @SerializedName("errors")
   private ErrorList errors = null;

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Delivery information for a scheduled delivery. This is only available in the JP marketplace.
  */
 @ApiModel(description = "Delivery information for a scheduled delivery. This is only available in the JP marketplace.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class ScheduledDeliveryInfo {
   @SerializedName("deliveryTimeZone")
   private String deliveryTimeZone = null;

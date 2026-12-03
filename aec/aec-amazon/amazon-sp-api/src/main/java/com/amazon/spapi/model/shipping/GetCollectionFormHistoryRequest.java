@@ -31,7 +31,7 @@ import java.io.IOException;
  * The request schema to get query collections form history API .
  */
 @ApiModel(description = "The request schema to get query collections form history API .")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class GetCollectionFormHistoryRequest {
   @SerializedName("clientReferenceDetails")
   private ClientReferenceDetails clientReferenceDetails = null;

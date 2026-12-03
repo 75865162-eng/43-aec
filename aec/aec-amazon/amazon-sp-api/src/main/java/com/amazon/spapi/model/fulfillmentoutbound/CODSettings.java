@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The COD (Cash On Delivery) charges that you associate with a COD fulfillment order.
  */
 @ApiModel(description = "The COD (Cash On Delivery) charges that you associate with a COD fulfillment order.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class CODSettings {
   @SerializedName("isCodRequired")
   private Boolean isCodRequired = null;

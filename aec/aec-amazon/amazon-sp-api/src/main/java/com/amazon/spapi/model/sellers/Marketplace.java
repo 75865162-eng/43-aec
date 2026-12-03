@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Detailed information about an Amazon market where a seller can list items for sale and customers can view and purchase items.
  */
 @ApiModel(description = "Detailed information about an Amazon market where a seller can list items for sale and customers can view and purchase items.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:08:01.972+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:08:01.972+08:00")
 public class Marketplace {
   @SerializedName("id")
   private String id = null;

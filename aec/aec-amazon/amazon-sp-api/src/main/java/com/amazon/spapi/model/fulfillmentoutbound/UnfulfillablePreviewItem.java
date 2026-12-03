@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Information about unfulfillable items in a fulfillment order preview.
  */
 @ApiModel(description = "Information about unfulfillable items in a fulfillment order preview.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class UnfulfillablePreviewItem {
   @SerializedName("sellerSku")
   private String sellerSku = null;

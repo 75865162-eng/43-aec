@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Input information for a given box.
  */
 @ApiModel(description = "Input information for a given box.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class BoxInput {
   @SerializedName("boxId")
   private String boxId = null;

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The A+ Content standard image and caption block.
  */
 @ApiModel(description = "The A+ Content standard image and caption block.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardImageCaptionBlock {
   @SerializedName("image")
   private ImageComponent image = null;

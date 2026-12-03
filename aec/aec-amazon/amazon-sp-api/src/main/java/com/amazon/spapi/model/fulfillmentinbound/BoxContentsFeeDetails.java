@@ -28,7 +28,7 @@ import java.io.IOException;
  * The manual processing fee per unit and total fee for a shipment.
  */
 @ApiModel(description = "The manual processing fee per unit and total fee for a shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class BoxContentsFeeDetails {
   @SerializedName("TotalUnits")
   private Integer totalUnits = null;

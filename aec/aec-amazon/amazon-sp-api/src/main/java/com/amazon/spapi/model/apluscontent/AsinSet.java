@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * The set of ASINs.
  */
 @ApiModel(description = "The set of ASINs.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class AsinSet extends ArrayList<String> {
 
   @Override

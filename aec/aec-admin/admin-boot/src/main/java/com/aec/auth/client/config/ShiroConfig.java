@@ -31,7 +31,7 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.web.filter.DelegatingFilterProxy;
 
-import javax.servlet.Filter;
+import jakarta.servlet.Filter;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -233,7 +233,7 @@ public class ShiroConfig {
         filterRegistration.setEnabled(true);
         filterRegistration.addUrlPatterns("/*");
         // 添加ASYNC dispatcher类型支持，确保异步请求（如SSE）也能正确绑定Shiro上下文
-        filterRegistration.setDispatcherTypes(javax.servlet.DispatcherType.REQUEST, javax.servlet.DispatcherType.FORWARD, javax.servlet.DispatcherType.INCLUDE, javax.servlet.DispatcherType.ERROR, javax.servlet.DispatcherType.ASYNC);
+        filterRegistration.setDispatcherTypes(jakarta.servlet.DispatcherType.REQUEST, jakarta.servlet.DispatcherType.FORWARD, jakarta.servlet.DispatcherType.INCLUDE, jakarta.servlet.DispatcherType.ERROR, jakarta.servlet.DispatcherType.ASYNC);
         return filterRegistration;
     }
 	 

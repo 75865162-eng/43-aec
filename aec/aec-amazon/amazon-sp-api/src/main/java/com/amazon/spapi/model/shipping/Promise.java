@@ -29,7 +29,7 @@ import java.io.IOException;
  * The time windows promised for pickup and delivery events.
  */
 @ApiModel(description = "The time windows promised for pickup and delivery events.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class Promise {
   @SerializedName("deliveryWindow")
   private TimeWindow deliveryWindow = null;

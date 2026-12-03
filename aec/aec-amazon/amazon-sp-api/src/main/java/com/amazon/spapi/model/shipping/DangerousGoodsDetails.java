@@ -28,7 +28,7 @@ import java.io.IOException;
  * Details related to any dangerous goods/items that are being shipped.
  */
 @ApiModel(description = "Details related to any dangerous goods/items that are being shipped.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class DangerousGoodsDetails {
   @SerializedName("unitedNationsRegulatoryId")
   private String unitedNationsRegulatoryId = null;

@@ -24,7 +24,7 @@ import java.util.List;
  * A list of LinkableAccountType
  */
 @ApiModel(description = "A list of LinkableAccountType")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class LinkableAccountTypeList extends ArrayList<LinkableAccountType> {
 
   @Override

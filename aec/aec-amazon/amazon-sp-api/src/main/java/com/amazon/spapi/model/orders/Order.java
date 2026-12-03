@@ -39,7 +39,7 @@ import java.io.IOException;
  * Order information.
  */
 @ApiModel(description = "Order information.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class Order {
   @SerializedName("AmazonOrderId")
   private String amazonOrderId = null;

@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A list of A+ Content modules.
  */
 @ApiModel(description = "A list of A+ Content modules.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class ContentModuleList extends ArrayList<ContentModule> {
 
   @Override

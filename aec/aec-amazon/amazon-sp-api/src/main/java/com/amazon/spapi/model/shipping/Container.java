@@ -30,7 +30,7 @@ import java.util.List;
  * Container in the shipment.
  */
 @ApiModel(description = "Container in the shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class Container {
   /**
    * The type of physical container being used. (always &#39;PACKAGE&#39;)

@@ -23,7 +23,7 @@ import java.util.Objects;
  * Specific details to identify a place.
  */
 @ApiModel(description = "Specific details to identify a place.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class AddressInput {
   @SerializedName("addressLine1")
   private String addressLine1 = null;

@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.aec.common.user.UserInfo;
 import com.aec.sys.tool.pojo.entity.SysTemplateFile;
 
-import javax.servlet.ServletOutputStream;
+import jakarta.servlet.ServletOutputStream;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;

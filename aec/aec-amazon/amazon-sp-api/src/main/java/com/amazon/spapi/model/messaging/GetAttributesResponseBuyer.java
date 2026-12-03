@@ -28,7 +28,7 @@ import java.io.IOException;
  * The list of attributes related to the buyer.
  */
 @ApiModel(description = "The list of attributes related to the buyer.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
 public class GetAttributesResponseBuyer {
   @SerializedName("locale")
   private String locale = null;

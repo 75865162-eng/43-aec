@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Plain positional text, used in collections of brief labels and descriptors.
  */
 @ApiModel(description = "Plain positional text, used in collections of brief labels and descriptors.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class PlainTextItem {
   @SerializedName("position")
   private Integer position = null;

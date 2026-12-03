@@ -25,7 +25,7 @@ import java.io.IOException;
  * The response for the &#x60;getReports&#x60; operation.
  */
 @Schema(description = "The response for the `getReports` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-17T17:44:03.075337400+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-17T17:44:03.075337400+08:00[Asia/Shanghai]")
 
 public class GetReportsResponse {
   @SerializedName("reports")

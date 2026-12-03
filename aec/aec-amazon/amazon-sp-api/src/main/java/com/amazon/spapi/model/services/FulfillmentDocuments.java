@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * List of documents captured during service appointment fulfillment.
  */
 @ApiModel(description = "List of documents captured during service appointment fulfillment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class FulfillmentDocuments extends ArrayList<FulfillmentDocument> {
 
   @Override

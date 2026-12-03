@@ -29,7 +29,7 @@ import java.io.IOException;
  * Indicates the tax specifications associated with the shipment for customs compliance purposes in certain regions.
  */
 @ApiModel(description = "Indicates the tax specifications associated with the shipment for customs compliance purposes in certain regions.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class TaxDetail {
   @SerializedName("taxType")
   private TaxType taxType = null;

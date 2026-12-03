@@ -24,7 +24,7 @@ import java.util.List;
  * A list of fee events related to Amazon Imaging services.
  */
 @ApiModel(description = "A list of fee events related to Amazon Imaging services.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class ImagingServicesFeeEventList extends ArrayList<ImagingServicesFeeEvent> {
 
   @Override

@@ -29,7 +29,7 @@ import java.io.IOException;
 /**
  * GetMyFeesEstimateResponse
  */
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class GetMyFeesEstimateResponse {
   @SerializedName("payload")
   private GetMyFeesEstimateResult payload = null;

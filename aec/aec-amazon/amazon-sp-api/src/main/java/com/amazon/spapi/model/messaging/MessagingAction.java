@@ -28,7 +28,7 @@ import java.io.IOException;
  * A simple object containing the name of the template.
  */
 @ApiModel(description = "A simple object containing the name of the template.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
 public class MessagingAction {
   @SerializedName("name")
   private String name = null;

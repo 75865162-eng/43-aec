@@ -25,7 +25,7 @@ import java.util.Objects;
  * Information associated with a single SKU in the seller&#39;s catalog.
  */
 @ApiModel(description = "Information associated with a single SKU in the seller's catalog.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class Item {
   @SerializedName("asin")
   private String asin = null;

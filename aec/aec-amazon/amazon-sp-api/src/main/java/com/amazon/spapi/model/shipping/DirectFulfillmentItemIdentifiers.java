@@ -28,7 +28,7 @@ import java.io.IOException;
  * Item identifiers for an item in a direct fulfillment shipment.
  */
 @ApiModel(description = "Item identifiers for an item in a direct fulfillment shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class DirectFulfillmentItemIdentifiers {
   @SerializedName("lineItemID")
   private String lineItemID = null;

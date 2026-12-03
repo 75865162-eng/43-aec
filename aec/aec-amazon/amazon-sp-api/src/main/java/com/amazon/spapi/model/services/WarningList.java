@@ -22,7 +22,7 @@ import io.swagger.annotations.ApiModel;
  * A list of warnings returned in the sucessful execution response of an API request.
  */
 @ApiModel(description = "A list of warnings returned in the sucessful execution response of an API request.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class WarningList extends ArrayList<Warning> {
 
   @Override

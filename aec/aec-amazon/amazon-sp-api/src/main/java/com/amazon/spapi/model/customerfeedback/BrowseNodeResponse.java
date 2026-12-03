@@ -25,7 +25,7 @@ import java.io.IOException;
  * The response for the &#x60;getItemBrowseNode&#x60; operation.
  */
 @Schema(description = "The response for the `getItemBrowseNode` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2025-07-08T10:30:47.588079500+08:00[Asia/Shanghai]")
 
 public class BrowseNodeResponse {
   @SerializedName("browseNodeId")

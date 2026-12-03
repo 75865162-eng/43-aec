@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The payload schema for the getInventorySummaries operation.
  */
 @ApiModel(description = "The payload schema for the getInventorySummaries operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:30.401+08:00")
 public class GetInventorySummariesResult {
   @SerializedName("granularity")
   private Granularity granularity = null;

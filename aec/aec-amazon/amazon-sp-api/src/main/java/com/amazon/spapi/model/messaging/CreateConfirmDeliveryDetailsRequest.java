@@ -28,7 +28,7 @@ import java.io.IOException;
  * The request schema for the createConfirmDeliveryDetails operation.
  */
 @ApiModel(description = "The request schema for the createConfirmDeliveryDetails operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
 public class CreateConfirmDeliveryDetailsRequest {
   @SerializedName("text")
   private String text = null;

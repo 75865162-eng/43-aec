@@ -32,7 +32,7 @@ import java.io.IOException;
  * Inbound shipment information, including carrier details and shipment status.
  */
 @ApiModel(description = "Inbound shipment information, including carrier details and shipment status.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class TransportDetailOutput {
   @SerializedName("PartneredSmallParcelData")
   private PartneredSmallParcelDataOutput partneredSmallParcelData = null;

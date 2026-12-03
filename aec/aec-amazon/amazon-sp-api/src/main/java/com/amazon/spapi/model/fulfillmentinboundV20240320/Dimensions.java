@@ -24,7 +24,7 @@ import java.util.Objects;
  * Measurement of a package&#39;s dimensions.
  */
 @ApiModel(description = "Measurement of a package's dimensions.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class Dimensions {
   @SerializedName("height")
   private BigDecimal height = null;

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The metadata for an A+ Content document, with additional information for content management.
  */
 @ApiModel(description = "The metadata for an A+ Content document, with additional information for content management.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class ContentMetadataRecord {
   @SerializedName("contentReferenceKey")
   private String contentReferenceKey = null;

@@ -24,7 +24,7 @@ import java.util.List;
  * A list of invalid SKU values and the reason they are invalid.
  */
 @ApiModel(description = "A list of invalid SKU values and the reason they are invalid.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class InvalidSKUList extends ArrayList<InvalidSKU> {
 
   @Override

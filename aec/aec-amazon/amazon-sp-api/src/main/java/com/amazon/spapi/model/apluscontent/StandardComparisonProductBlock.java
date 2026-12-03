@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The A+ Content standard comparison product block.
  */
 @ApiModel(description = "The A+ Content standard comparison product block.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardComparisonProductBlock {
   @SerializedName("position")
   private Integer position = null;

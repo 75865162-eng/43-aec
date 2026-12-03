@@ -3,7 +3,7 @@ package com.aec.amazon.adv.common.service.impl;
 import java.math.BigInteger;
 import java.util.Date;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import org.springframework.stereotype.Service;
 

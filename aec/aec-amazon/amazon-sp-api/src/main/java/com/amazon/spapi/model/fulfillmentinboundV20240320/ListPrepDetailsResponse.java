@@ -25,7 +25,7 @@ import java.util.Objects;
  * The response to the &#x60;listPrepDetails&#x60; operation.
  */
 @ApiModel(description = "The response to the `listPrepDetails` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class ListPrepDetailsResponse {
   @SerializedName("mskuPrepDetails")
   private List<MskuPrepDetail> mskuPrepDetails = new ArrayList<MskuPrepDetail>();

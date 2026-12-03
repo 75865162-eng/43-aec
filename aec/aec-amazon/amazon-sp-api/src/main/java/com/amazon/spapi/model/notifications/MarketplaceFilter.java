@@ -29,7 +29,7 @@ import java.io.IOException;
  * An event filter to customize your subscription to send notifications for only the specified &#x60;marketplaceId&#x60;s.
  */
 @ApiModel(description = "An event filter to customize your subscription to send notifications for only the specified `marketplaceId`s.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:45.878+08:00")
 public class MarketplaceFilter {
   @SerializedName("marketplaceIds")
   private MarketplaceIds marketplaceIds = null;

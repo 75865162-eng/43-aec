@@ -20,7 +20,7 @@ import java.util.Objects;
  * The response for the &#x60;createQuery&#x60; operation.
  */
 @Schema(description = "The response for the `createQuery` operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2026-02-02T15:42:34.641057900+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2026-02-02T15:42:34.641057900+08:00[Asia/Shanghai]")
 
 public class CreateQueryResponse {
   @SerializedName("queryId")

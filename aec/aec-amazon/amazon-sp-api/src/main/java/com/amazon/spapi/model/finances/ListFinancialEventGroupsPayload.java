@@ -29,7 +29,7 @@ import java.io.IOException;
  * The payload for the listFinancialEventGroups operation.
  */
 @ApiModel(description = "The payload for the listFinancialEventGroups operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class ListFinancialEventGroupsPayload {
   @SerializedName("NextToken")
   private String nextToken = null;

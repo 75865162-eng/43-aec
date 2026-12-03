@@ -32,7 +32,7 @@ import java.util.List;
  * Contains all of the delivery instructions provided by the customer for the shipping address.
  */
 @ApiModel(description = "Contains all of the delivery instructions provided by the customer for the shipping address.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class DeliveryPreferences {
   @SerializedName("DropOffLocation")
   private String dropOffLocation = null;

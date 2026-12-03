@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A technician who is assigned to perform the service job in part or in full.
  */
 @ApiModel(description = "A technician who is assigned to perform the service job in part or in full.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class Technician {
   @SerializedName("technicianId")
   private String technicianId = null;

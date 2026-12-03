@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The response schema for the &#x60;getListingOffers&#x60; and &#x60;getItemOffers&#x60; operations.
  */
 @ApiModel(description = "The response schema for the `getListingOffers` and `getItemOffers` operations.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class GetOffersResponse {
   @SerializedName("payload")
   private GetOffersResult payload = null;

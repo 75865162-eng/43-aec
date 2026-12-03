@@ -25,7 +25,7 @@ import java.util.Objects;
  * An MSKU and its related prep details.
  */
 @ApiModel(description = "An MSKU and its related prep details.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class MskuPrepDetailInput {
   @SerializedName("msku")
   private String msku = null;

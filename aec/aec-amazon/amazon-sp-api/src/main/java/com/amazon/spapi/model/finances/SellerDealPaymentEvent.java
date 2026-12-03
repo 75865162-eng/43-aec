@@ -29,7 +29,7 @@ import java.io.IOException;
  * An event linked to the payment of a fee related to the specified deal.
  */
 @ApiModel(description = "An event linked to the payment of a fee related to the specified deal.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class SellerDealPaymentEvent {
   @SerializedName("postedDate")
   private String postedDate = null;

@@ -29,7 +29,7 @@ import java.io.IOException;
  * The response schema for the GetAccessPoints operation.
  */
 @ApiModel(description = "The response schema for the GetAccessPoints operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:10:03.349+08:00")
 public class GetAccessPointsResponse {
   @SerializedName("payload")
   private GetAccessPointsResult payload = null;

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Contains order metrics.
  */
 @ApiModel(description = "Contains order metrics.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:15:42.325+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:15:42.325+08:00")
 public class OrderMetricsInterval {
   @SerializedName("interval")
   private String interval = null;

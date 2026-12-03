@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * An item.
  */
 @ApiModel(description = "An item.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:49.847+08:00")
 public class Product {
   @SerializedName("Identifiers")
   private IdentifierType identifiers = null;

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A whole number dimension and its unit of measurement. For example, this can represent 100 pixels.
  */
 @ApiModel(description = "A whole number dimension and its unit of measurement. For example, this can represent 100 pixels.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class IntegerWithUnits {
   @SerializedName("value")
   private Integer value = null;

@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Four standard images with text, presented on a grid of four quadrants.
  */
 @ApiModel(description = "Four standard images with text, presented on a grid of four quadrants.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardFourImageTextQuadrantModule {
   @SerializedName("block1")
   private StandardImageTextBlock block1 = null;

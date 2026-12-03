@@ -5,7 +5,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.aec.erp.purchase.pojo.entity.PurchaseFormEntryChangeReceive;
 import com.aec.erp.purchase.service.IPurchaseFormEntryChangeReceiveService;

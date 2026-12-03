@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A standard background image with a floating text box.
  */
 @ApiModel(description = "A standard background image with a floating text box.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardImageTextOverlayModule {
   @SerializedName("overlayColorType")
   private ColorType overlayColorType = null;

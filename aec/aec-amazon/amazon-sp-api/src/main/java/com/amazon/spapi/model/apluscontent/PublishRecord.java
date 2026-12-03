@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The full context for an A+ Content publishing event.
  */
 @ApiModel(description = "The full context for an A+ Content publishing event.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class PublishRecord {
   @SerializedName("marketplaceId")
   private String marketplaceId = null;

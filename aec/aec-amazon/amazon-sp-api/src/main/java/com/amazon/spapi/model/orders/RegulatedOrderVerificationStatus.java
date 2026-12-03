@@ -32,7 +32,7 @@ import java.util.List;
  * The verification status of the order along with associated approval or rejection metadata.
  */
 @ApiModel(description = "The verification status of the order along with associated approval or rejection metadata.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class RegulatedOrderVerificationStatus {
   @SerializedName("Status")
   private VerificationStatus status = null;

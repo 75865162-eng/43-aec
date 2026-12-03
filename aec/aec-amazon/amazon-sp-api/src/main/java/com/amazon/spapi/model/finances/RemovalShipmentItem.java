@@ -29,7 +29,7 @@ import java.io.IOException;
  * Item-level information for a removal shipment.
  */
 @ApiModel(description = "Item-level information for a removal shipment.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class RemovalShipmentItem {
   @SerializedName("RemovalShipmentItemId")
   private String removalShipmentItemId = null;

@@ -30,7 +30,7 @@ import java.math.BigDecimal;
  * The weight of the package.
  */
 @ApiModel(description = "The weight of the package.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T14:56:00.161+08:00")
 public class Weight {
   @SerializedName("Value")
   private BigDecimal value = null;

@@ -26,7 +26,7 @@ import java.util.Objects;
  * Detailed information about the query.
  */
 @Schema(description = "Detailed information about the query.")
-@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2026-02-02T15:42:34.641057900+08:00[Asia/Shanghai]")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaClientCodegen", date = "2026-02-02T15:42:34.641057900+08:00[Asia/Shanghai]")
 
 public class Query {
   @SerializedName("queryId")

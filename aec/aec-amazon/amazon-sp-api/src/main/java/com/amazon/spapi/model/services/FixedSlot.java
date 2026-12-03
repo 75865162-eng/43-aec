@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * In this slot format each slot only has the requested capacity types. This slot size is as specified by slot duration.
  */
 @ApiModel(description = "In this slot format each slot only has the requested capacity types. This slot size is as specified by slot duration.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:25:55.891+08:00")
 public class FixedSlot {
   @SerializedName("startDateTime")
   private OffsetDateTime startDateTime = null;

@@ -28,7 +28,7 @@ import java.io.IOException;
  * The specific rate purchased for the shipment, or null if unpurchased.
  */
 @ApiModel(description = "The specific rate purchased for the shipment, or null if unpurchased.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class AcceptedRate {
   @SerializedName("totalCharge")
   private Currency totalCharge = null;

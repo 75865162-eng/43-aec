@@ -7,8 +7,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import javax.annotation.Resource;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
 
 import com.aec.amazon.adv.sd.pojo.AmzAdvReportSDPurchaseProduct;
 import com.aec.amazon.adv.sp.pojo.AmzAdvReportPurchaseProduct;

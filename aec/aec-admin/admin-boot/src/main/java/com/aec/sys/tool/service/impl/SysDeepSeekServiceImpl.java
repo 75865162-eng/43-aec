@@ -72,7 +72,7 @@ public class SysDeepSeekServiceImpl implements ISysDeepSeekService {
     /**
      * 应用启动时清除工具缓存，确保加载最新的配置文件
      */
-    @javax.annotation.PostConstruct
+    @jakarta.annotation.PostConstruct
     public void init() {
         AgentTools.clearCache();
         log.info("[Agent] 工具缓存已清除，将在首次使用时重新加载");

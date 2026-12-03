@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Information required to upload a feed document&#39;s contents.
  */
 @ApiModel(description = "Information required to upload a feed document's contents.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T15:11:39.566+08:00")
 public class CreateFeedDocumentResponse {
   @SerializedName("feedDocumentId")
   private String feedDocumentId = null;

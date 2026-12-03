@@ -27,7 +27,7 @@ import io.swagger.annotations.ApiModelProperty;
  * A packing option contains a set of pack groups plus additional information about the packing option, such as any discounts or fees if it&#39;s selected.
  */
 @ApiModel(description = "A packing option contains a set of pack groups plus additional information about the packing option, such as any discounts or fees if it's selected.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class PackingOption {
   @SerializedName("discounts")
   private List<Incentive> discounts = new ArrayList<Incentive>();

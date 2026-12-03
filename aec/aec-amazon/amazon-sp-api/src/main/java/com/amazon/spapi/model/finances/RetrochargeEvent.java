@@ -30,7 +30,7 @@ import java.io.IOException;
  * A retrocharge or retrocharge reversal.
  */
 @ApiModel(description = "A retrocharge or retrocharge reversal.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class RetrochargeEvent {
   @SerializedName("RetrochargeEventType")
   private String retrochargeEventType = null;

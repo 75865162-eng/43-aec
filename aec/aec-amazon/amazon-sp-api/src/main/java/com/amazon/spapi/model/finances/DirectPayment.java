@@ -29,7 +29,7 @@ import java.io.IOException;
  * A payment made directly to a seller.
  */
 @ApiModel(description = "A payment made directly to a seller.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:34.728+08:00")
 public class DirectPayment {
   @SerializedName("DirectPaymentType")
   private String directPaymentType = null;

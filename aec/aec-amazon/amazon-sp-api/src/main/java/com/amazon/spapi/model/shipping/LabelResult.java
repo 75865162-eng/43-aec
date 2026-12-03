@@ -28,7 +28,7 @@ import java.io.IOException;
  * Label details including label stream, format, size.
  */
 @ApiModel(description = "Label details including label stream, format, size.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2020-12-15T20:59:38.614+08:00")
 public class LabelResult {
   @SerializedName("containerReferenceId")
   private String containerReferenceId = null;

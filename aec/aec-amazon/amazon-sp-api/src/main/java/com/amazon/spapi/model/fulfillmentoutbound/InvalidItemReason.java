@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The reason that the item is invalid for return.
  */
 @ApiModel(description = "The reason that the item is invalid for return.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:38.272+08:00")
 public class InvalidItemReason {
   @SerializedName("invalidItemReasonCode")
   private InvalidItemReasonCode invalidItemReasonCode = null;

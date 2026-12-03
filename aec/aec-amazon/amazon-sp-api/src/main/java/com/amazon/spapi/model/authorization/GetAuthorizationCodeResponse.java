@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The response schema for the GetAuthorizationCode operation.
  */
 @ApiModel(description = "The response schema for the GetAuthorizationCode operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:22.747+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:22.747+08:00")
 public class GetAuthorizationCodeResponse {
   @SerializedName("payload")
   private AuthorizationCode payload = null;

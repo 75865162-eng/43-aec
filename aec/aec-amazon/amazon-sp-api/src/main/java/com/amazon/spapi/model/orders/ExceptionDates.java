@@ -31,7 +31,7 @@ import java.util.List;
  * Dates when the business is closed or open with a different time window.
  */
 @ApiModel(description = "Dates when the business is closed or open with a different time window.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:47.159+08:00")
 public class ExceptionDates {
   @SerializedName("ExceptionDate")
   private String exceptionDate = null;

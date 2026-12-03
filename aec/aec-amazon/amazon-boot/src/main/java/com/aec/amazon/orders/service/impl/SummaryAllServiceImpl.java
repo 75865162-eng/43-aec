@@ -12,7 +12,7 @@ import com.aec.amazon.util.ChartPoint;
 import com.aec.common.GeneralUtil;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.util.*;

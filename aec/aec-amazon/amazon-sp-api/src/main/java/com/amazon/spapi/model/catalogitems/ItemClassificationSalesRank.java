@@ -28,7 +28,7 @@ import java.io.IOException;
  * Sales rank of an Amazon catalog item by classification.
  */
 @ApiModel(description = "Sales rank of an Amazon catalog item by classification.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:25.977+08:00")
 public class ItemClassificationSalesRank {
   @SerializedName("classificationId")
   private String classificationId = null;

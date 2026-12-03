@@ -15,7 +15,7 @@ import com.aec.common.GeneralUtil;
 import com.aec.common.mvc.FileUpload;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.Map.Entry;

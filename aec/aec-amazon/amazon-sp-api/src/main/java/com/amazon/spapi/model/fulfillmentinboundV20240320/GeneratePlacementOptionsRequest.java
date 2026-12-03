@@ -25,7 +25,7 @@ import java.util.Objects;
  * The &#x60;generatePlacementOptions&#x60; request.
  */
 @ApiModel(description = "The `generatePlacementOptions` request.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class GeneratePlacementOptionsRequest {
   @SerializedName("customPlacement")
   private List<CustomPlacementInput> customPlacement = null;

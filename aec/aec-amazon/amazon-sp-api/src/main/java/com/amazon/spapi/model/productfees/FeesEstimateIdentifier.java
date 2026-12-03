@@ -31,7 +31,7 @@ import java.io.IOException;
  * An item identifier, marketplace, time of request, and other details that identify an estimate.
  */
 @ApiModel(description = "An item identifier, marketplace, time of request, and other details that identify an estimate.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:48.708+08:00")
 public class FeesEstimateIdentifier {
   @SerializedName("MarketplaceId")
   private String marketplaceId = null;

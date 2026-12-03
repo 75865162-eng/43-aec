@@ -23,7 +23,7 @@ import java.util.Objects;
  * Contains information about a pallet that is used in the inbound plan. The pallet is a container that holds multiple items or boxes.
  */
 @ApiModel(description = "Contains information about a pallet that is used in the inbound plan. The pallet is a container that holds multiple items or boxes.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class Pallet {
   @SerializedName("dimensions")
   private Dimensions dimensions = null;

@@ -26,7 +26,7 @@ import io.swagger.annotations.ApiModelProperty;
  * The &#x60;generateTransportationOptions&#x60; request.
  */
 @ApiModel(description = "The `generateTransportationOptions` request.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-04-03T09:34:42.612+08:00")
 public class GenerateTransportationOptionsRequest {
   @SerializedName("placementOptionId")
   private String placementOptionId = null;

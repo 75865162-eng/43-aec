@@ -25,7 +25,7 @@ import java.util.Objects;
  * Contains information about a box that is used in the inbound plan. The box is a container that holds multiple items.
  */
 @ApiModel(description = "Contains information about a box that is used in the inbound plan. The box is a container that holds multiple items.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class Box {
   @SerializedName("boxId")
   private String boxId = null;

@@ -23,7 +23,7 @@ import java.util.Objects;
  * Summary information about a placement option.
  */
 @ApiModel(description = "Summary information about a placement option.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-11-13T14:17:39.430+08:00")
 public class PlacementOptionSummary {
   @SerializedName("placementOptionId")
   private String placementOptionId = null;

@@ -29,7 +29,7 @@ import java.io.IOException;
  * The response schema for the createUnexpectedProblem operation.
  */
 @ApiModel(description = "The response schema for the createUnexpectedProblem operation.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:44.640+08:00")
 public class CreateUnexpectedProblemResponse {
   @SerializedName("errors")
   private ErrorList errors = null;

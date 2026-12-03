@@ -24,7 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
  * Three standard images with text, presented across a single row.
  */
 @ApiModel(description = "Three standard images with text, presented across a single row.")
-@javax.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
+@jakarta.annotation.Generated(value = "io.swagger.codegen.languages.JavaClientCodegen", date = "2024-01-30T16:09:20.221+08:00")
 public class StandardThreeImageTextModule {
   @SerializedName("headline")
   private TextComponent headline = null;
