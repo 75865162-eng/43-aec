@@ -23,7 +23,9 @@ if [ -n "$NACOS_USER" ] && [ -n "$NACOS_PASS" ]; then
 fi
 # 前端：nginx 的 bind-mount 源是一个固定软链，指向当前版本的 html 目录。
 # 切换 current 后重启 nginx 使其重新解析新 inode（历史 html swap 旧 inode 500 的根因）。
-HTML_LINK="${HTML_LINK:-/home/ubuntu/tt/deploy/aec-p0/html}"
+# 默认值跟随 ROOT（生产 ROOT=/opt/aec → /opt/aec/html），不再硬编码旧项目路径 /home/ubuntu/tt。
+# CI 走版本目录挂载、不依赖此软链；手动执行时用该默认值可避免误建旧路径目录。
+HTML_LINK="${HTML_LINK:-$ROOT/html}"
 NGINX_CONTAINER="${NGINX_CONTAINER:-wm-p0-nginx}"
 KEEP_RELEASES="${KEEP_RELEASES:-3}"
 # nginx 容器 bind-mount 的是「版本目录内」的 deploy/aec-p0/{html,certs}，
@@ -315,8 +317,8 @@ fi
 # 前端：把 nginx 挂载源软链指向新版本的 html 目录。
 # 幂等：首次迁移时 HTML_LINK 可能是物理目录，需先移除（其内容已在版本目录/备份中）。
 if [ -d "$NEW/html" ]; then
-  # 【2026-12-04 加固】HTML_LINK 父目录可能不存在（实测 /home/ubuntu/tt/deploy/aec-p0 缺失），
-  # 不先建目录则下方 ln 报 "No such file or directory" 静默失败，前端挂载源不更新。
+  # 【2026-12-04 加固】HTML_LINK 父目录可能不存在，不先建目录则下方 ln 报
+  # "No such file or directory" 静默失败，前端挂载源不更新。
   mkdir -p "$(dirname "$HTML_LINK")" 2>/dev/null || true
   if [ -e "$HTML_LINK" ] && [ ! -L "$HTML_LINK" ]; then
     log "[switch] $HTML_LINK 是物理目录，迁移为软链（旧目录重命名为 .html.pre-ci 保留）"
