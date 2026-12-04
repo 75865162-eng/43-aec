@@ -62,10 +62,11 @@
 
 ## 7. 性能优化审计（前后数据对比）
 
-| 优化项 | 现状实测 | 是否实施 | 原因 / 风险 |
+| 优化项 | 优化前 | 优化后（实测） | 状态 |
 |---|---|---|---|
-| 前端 vendor 拆包 | `vendor-CDQ6uO2g.js` 5,142 kB (gzip 1,211 kB)，超警告线 2,000 kB；echarts 908k / element-plus 946k / excel-vendor 985k 已单独分包 | **未实施（建议 P2）** | 需调整 manualChunks 并重新构建+全量回归；当前生产不可用无法端到端验证；拆包有循环依赖风险，代码注释已记录 exceljs/lodash 同包的加载顺序约束 |
-| gzip/brotli 压缩 | `vite-plugin-compression` 依赖存在但 `vite.config.js` 未启用；nginx 配置未见 gzip | **未实施（建议 P2）** | 启用后改变产物结构（.gz/.br），需 nginx 配合 `gzip_static on`，须与部署配置联动验证；生产当前不可用 |
+| 前端 vendor 拆包 | `vendor-CDQ6uO2g.js` 5,142 kB (gzip 1,211 kB)，超警告线 2,000 kB | `vendor-CrI1iEDA.js` **3,865 kB (gzip 810 kB)**；新增 `editor-vendor` 1,154 kB（gzip 365 kB，仅编辑器/AI页按需加载）。主 vendor **-1,157 kB / -23%**，gzip **-401 kB / -33%** | **已实施（云电脑）**，构建 EXIT=0；拆分 highlight.js/marked/quill 为叶子依赖，无反向依赖。需生产部署后端到端验证 |
+| gzip 静态压缩 | `vite-plugin-compression` 依赖存在但无 `.env`，`VITE_BUILD_COMPRESS` 从未设置，插件形同虚设；nginx 无 gzip_static | 新增 `.env.production` (`VITE_BUILD_COMPRESS=gzip`) → 生成 **919 个 .gz**；nginx.conf 两个 server 块静态 location 均加 `gzip_static on`（有 .gz 返回、无则回退，安全） | **已实施（云电脑）**；nginx 模块与 Content-Encoding 需生产部署后验证（本地无 nginx 无法 nginx -t，docker 无 nginx 镜像，如实标注） |
+| 前端 dist 体积 | 26M / 1422 文件 | 33M / 2343 文件（含 919 个 .gz；磁盘增大但**传输体积下降**） | 预期内 |
 | 后端编译基线 | JDK17 clean compile 46s / clean package 129s，全绿 | 已验证通过 | — |
 | 前端 OOM 修复 | 默认堆构建 OOM(EXIT=134)；6G 堆构建 EXIT=0(95s) | **已记录为构建环境要求** | 构建机内存需 ≥6G 或设 `NODE_OPTIONS=--max-old-space-size=6144`，已写入发布准备说明 |
 

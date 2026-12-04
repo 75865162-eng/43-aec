@@ -50,6 +50,11 @@ export default defineConfig(({ mode, command }) => {
 							if (id.includes('exceljs') || id.includes('lodash')) {
 								return 'excel-vendor';
 							}
+							// 富文本/Markdown 编辑器依赖：仅 AI 对话、记事本、编辑器组件使用，
+							// 单独分包避免打入全局 vendor 让所有页面都下载（这些是叶子依赖，无反向依赖）。
+							if (id.includes('highlight.js') || id.includes('marked') || id.includes('/quill') || id.includes('quill-delta')) {
+								return 'editor-vendor';
+							}
 							return 'vendor';
 						}
 					}
