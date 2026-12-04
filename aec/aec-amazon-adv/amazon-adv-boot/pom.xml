@@ -183,12 +183,7 @@
 		    <artifactId>ehcache</artifactId>
 		</dependency>
          <!--lombok用来简化实体类：需要安装lombok插件-->
- 
-        <dependency>
-            <groupId>org.crazycake</groupId>
-            <artifactId>shiro-redis</artifactId>
-            <version>2.4.2.1-RELEASE</version>
-        </dependency>
+
          <dependency>
 	        <groupId>net.sourceforge.htmlunit</groupId>
 	        <artifactId>htmlunit</artifactId>
