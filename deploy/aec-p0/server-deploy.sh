@@ -40,6 +40,64 @@ cp_cert() {
   cp -a "$@" 2>/dev/null || sudo -n cp -a "$@" 2>/dev/null
 }
 
+# 【2026-12-04 根治】nginx 容器 bind-mount 源自愈（三个源全覆盖）。
+# 背景：nginx 容器在首次创建时把 3 个宿主机路径写死为 bind-mount 源
+#   (ab7eb9aa8d6c/deploy/aec-p0/{nginx.conf,html,certs})，不随 current 切换。
+# 版本被 KEEP_RELEASES 清理后，旧加固逻辑只修复 html 软链，却用 mkdir -p 重建了
+# 空壳目录，使 nginx.conf 源变成「空目录」；docker restart 时把目录挂到文件
+# (default.conf) 报 "not a directory" → 容器 Exited(127) → web=0 → 误触发回滚。
+# 本函数在每次 docker restart nginx 前调用，探测容器实际挂载的 3 个源并逐一修复：
+#   - html:        软链/缺失 → 指向 $1(html目录)
+#   - nginx.conf:  必须是文件；空目录/缺失则从 $2 复制真实配置覆盖
+#   - certs:       目录，确保 fullchain.pem/privkey.pem 存在（从 certs-live 补）
+# 用法: ensure_nginx_mounts <html目录> <nginx.conf源文件>
+ensure_nginx_mounts() {
+  local html_dir="$1" conf_src="${2:-}"
+  command -v docker >/dev/null 2>&1 || return 0
+  docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$NGINX_CONTAINER" || return 0
+
+  local src_html src_conf src_certs
+  src_html=$(docker inspect "$NGINX_CONTAINER" \
+    --format '{{range .Mounts}}{{if eq .Destination "/usr/share/nginx/html"}}{{.Source}}{{end}}{{end}}' 2>/dev/null)
+  src_conf=$(docker inspect "$NGINX_CONTAINER" \
+    --format '{{range .Mounts}}{{if eq .Destination "/etc/nginx/conf.d/default.conf"}}{{.Source}}{{end}}{{end}}' 2>/dev/null)
+  src_certs=$(docker inspect "$NGINX_CONTAINER" \
+    --format '{{range .Mounts}}{{if eq .Destination "/etc/letsencrypt/certs"}}{{.Source}}{{end}}{{end}}' 2>/dev/null)
+
+  # 1) html 源：软链或不存在 → 重定向到目标 html 目录
+  if [ -n "$src_html" ] && [ -d "$html_dir" ] && { [ -L "$src_html" ] || [ ! -e "$src_html" ]; }; then
+    if [ "$(readlink -f "$src_html" 2>/dev/null || true)" != "$html_dir" ]; then
+      mkdir -p "$(dirname "$src_html")" 2>/dev/null || true
+      sudo -n ln -sfn "$html_dir" "$src_html" 2>/dev/null || ln -sfn "$html_dir" "$src_html" 2>/dev/null || true
+      log "[nginx自愈] html 挂载源已重定向：$src_html -> $html_dir" >&2
+    fi
+  fi
+
+  # 2) nginx.conf 源：必须是「文件」。空目录/缺失 → 移除后用真实配置覆盖。
+  if [ -n "$src_conf" ] && [ ! -f "$src_conf" ]; then
+    mkdir -p "$(dirname "$src_conf")" 2>/dev/null || true
+    sudo -n rm -rf "$src_conf" 2>/dev/null || rm -rf "$src_conf" 2>/dev/null || true
+    [ -z "$conf_src" ] && conf_src="/opt/aec/current/deploy/aec-p0/nginx.conf"
+    if [ -f "$conf_src" ]; then
+      sudo -n cp -a "$conf_src" "$src_conf" 2>/dev/null || cp -a "$conf_src" "$src_conf" 2>/dev/null || true
+      log "[nginx自愈] nginx.conf 挂载源已重建：$src_conf <- $conf_src" >&2
+    else
+      log "[nginx自愈] 警告：找不到 nginx.conf 源 $conf_src" >&2
+    fi
+  fi
+
+  # 3) certs 源：确保证书文件存在（bind-mount 源是目录，缺文件则 nginx 443 起不来）
+  if [ -n "$src_certs" ] && [ -d "$CERTS_LIVE" ]; then
+    mkdir -p "$src_certs" 2>/dev/null || sudo -n mkdir -p "$src_certs" 2>/dev/null || true
+    for f in fullchain.pem privkey.pem; do
+      if [ ! -f "$src_certs/$f" ] && [ -f "$CERTS_LIVE/$f" ]; then
+        sudo -n cp -a "$CERTS_LIVE/$f" "$src_certs/$f" 2>/dev/null || cp -a "$CERTS_LIVE/$f" "$src_certs/$f" 2>/dev/null || true
+        log "[nginx自愈] 证书已补齐：$src_certs/$f" >&2
+      fi
+    done
+  fi
+}
+
 # ---- 耗时采集与报告 ----
 T0=$(date +%s)
 declare -A STAGE_T
@@ -287,6 +345,9 @@ if [ -d "$NEW/html" ]; then
         fi
       fi
     fi
+    # 【2026-12-04 根治】restart 前先自愈容器实际挂载的 3 个源（html/nginx.conf/certs），
+    # 防止版本清理后 nginx.conf 源变空目录导致 "not a directory" → 容器 Exited(127)。
+    ensure_nginx_mounts "$NEW/html" "$NEW/deploy/aec-p0/nginx.conf"
     # docker bind-mount 缓存旧 inode，必须 restart 才能看到新版本文件。
     docker restart "$NGINX_CONTAINER" >/dev/null 2>&1 || log "[switch] 警告：nginx 容器重启失败，前端可能仍为旧版本" >&2
   fi
@@ -413,6 +474,8 @@ if [ "$ok" -ne 1 ] || [ "$AC_OK" -ne 1 ]; then
         ( sudo -n ln -sfn "$OLD_TARGET/html" "$ROLLBACK_MOUNT_SRC" 2>/dev/null \
           || ln -sfn "$OLD_TARGET/html" "$ROLLBACK_MOUNT_SRC" 2>/dev/null ) || true
       fi
+      # 【2026-12-04 根治】回滚同样自愈容器挂载的 3 个源，避免回滚后 nginx.conf 空目录。
+      ensure_nginx_mounts "$OLD_TARGET/html" "$OLD_TARGET/deploy/aec-p0/nginx.conf"
       docker restart "$NGINX_CONTAINER" >/dev/null 2>&1 || true
     fi
     if [ "$USE_SYSTEMD" -eq 1 ]; then
