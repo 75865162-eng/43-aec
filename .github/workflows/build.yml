@@ -46,18 +46,19 @@ jobs:
         with:
           version: 10
 
-      - name: 安装 Node.js 20
+      - name: 安装 Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: pnpm
           cache-dependency-path: aec/aec-ui/pnpm-lock.yaml
 
       - name: 安装依赖并构建
         working-directory: aec/aec-ui
         env:
-          # Vite 构建大型前端默认 2GB 堆会 OOM (exit 134 / heap out of memory)
-          NODE_OPTIONS: --max-old-space-size=4096
+          # Vite 构建本前端 4GB 堆实测仍 OOM (exit 134)，需 6GB。
+          # 与本地实测一致：--max-old-space-size=6144 通过，6895 modules。
+          NODE_OPTIONS: --max-old-space-size=6144
         run: |
           pnpm install --frozen-lockfile
           pnpm run build
