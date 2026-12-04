@@ -552,6 +552,17 @@ find "$RELEASES" -mindepth 1 -maxdepth 1 -type d | sort -r | awk -v keep="$KEEP_
   fi
   # 前端软链若仍指向该版本也不删
   [ "$(readlink -f "$HTML_LINK" 2>/dev/null)" = "$(readlink -f "$old/html" 2>/dev/null)" ] && in_use=true
+  # 【2026-12-04 根治】nginx 容器的 bind-mount 源固定在创建时的版本目录
+  # （如 ab7eb9aa8d6c/deploy/aec-p0/*），不随 current 切换。若该目录被清理，
+  # 下次 docker restart nginx 会因挂载源缺失而 Exited(127) → web=0。
+  # 探测容器实际 mount 源，若属于该版本目录则永不删除；其内容由
+  # ensure_nginx_mounts 在每次部署 restart 前刷新到当前版本。
+  if command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$NGINX_CONTAINER"; then
+    for msrc in $(docker inspect "$NGINX_CONTAINER" \
+      --format '{{range .Mounts}}{{if eq .Destination "/usr/share/nginx/html"}}{{.Source}}{{" "}}{{end}}{{if eq .Destination "/etc/nginx/conf.d/default.conf"}}{{.Source}}{{" "}}{{end}}{{if eq .Destination "/etc/letsencrypt/certs"}}{{.Source}}{{" "}}{{end}}{{end}}' 2>/dev/null); do
+      case "$msrc" in "$old"|"$old"/*) in_use=true ;; esac
+    done
+  fi
   [ "$in_use" = "true" ] && continue
   rm -rf "$old" && log "[cleanup] 已删除旧版本 $(basename "$old")"
 done
