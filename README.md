@@ -62,16 +62,22 @@ cd ../..
 `gateway` `admin` `erp` `amazon` `amazon-adv` `finance` `data` `gen` `quote` `ai`
 
 **服务器手动部署**（CI 不可用时，前端 dist 需先放到 `/opt/aec/.ui-dist.tar.gz`）：
+
+> ⚠️ **必须用 sudo 提权运行部署脚本**：`/opt/aec` 属主是 `aec`（安全整改后），`ubuntu` 无法在其中创建单实例锁 `.build.lock`，直接用 ubuntu 跑会误报「另一个部署正在运行」而失败。CI 已内置此提权，手动执行照抄下方命令即可。`HOME=/home/ubuntu` 用于复用已缓存的 Maven 依赖。
+
 ```bash
 cd /home/ubuntu/aec-src
-git fetch origin main && git reset --hard origin/main
-SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/aec \
+sudo -n git config --global --add safe.directory /home/ubuntu/aec-src 2>/dev/null || true
+sudo -n env HOME=/home/ubuntu JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
+  SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/aec \
   UI_DIST_TAR=/opt/aec/.ui-dist.tar.gz \
   bash scripts/build-on-server.sh          # 全量；第二参数可传 ai / ai,erp / ui 做增量
 
-# 重启后一键恢复（容器+服务）
-bash deploy/aec-p0/restore.sh
+# 重启后一键恢复（容器+服务，同样需 sudo）
+sudo -n bash deploy/aec-p0/restore.sh
 ```
+
+> **内存提醒**：服务器仅 7.5Gi 内存且跑 10 个 JVM，全量编译 10 个 jar 耗时较长（实测 >20 分钟）。优先用增量档位（如只改公共库才用 `full`），避免长时间满载。CI 部署超时设 1800s。
 
 ## 验收
 

@@ -4,7 +4,7 @@
 > 目标仓库：`AEC`（https://github.com/75865162-eng/AEC.git），分支 `main`。
 > ⚠️ 仓库地址已由旧 `aec.git` 迁移为大写 `AEC.git`，旧地址会返回 502，务必用新地址。
 > 任何人同步该仓库最新代码后，均可按本文用同一套逻辑部署，无需各自维护脚本。
-> 技术基线：**JDK 17 + Spring Boot 3.3.9 + Spring Cloud 2023.0.5**，10 个服务，部署根 `/opt/aec`，服务器用户 `ubuntu`。
+> 技术基线：**JDK 17 + Spring Boot 3.3.9 + Spring Cloud 2023.0.5**，10 个服务，部署根 `/opt/aec`（属主 `aec`），SSH 登录用户 `ubuntu`（有免密 sudo），systemd 服务用户 `aec`。部署脚本以 `ubuntu` 登录、**sudo 提权运行**（因 `/opt/aec` 属主是 aec）。
 
 ## 一、为什么改成方式A
 
@@ -80,21 +80,28 @@
 
 在服务器执行（源码目录按实际调整）：
 
+> ⚠️ **必须 sudo 提权**：`/opt/aec` 属主是 `aec`（安全整改后从 ubuntu 改来），`ubuntu` 无法在其中创建单实例锁 `/opt/aec/.build.lock`。旧文档用 ubuntu 直接跑脚本会因 `mkdir` 失败被误判为「另一个部署正在运行」（2026-12-04 部署事故根因）。CI 方式一已内置提权，无需手动处理；方式二手动执行照抄下方。
+
 ```bash
 cd /home/ubuntu/aec-src
 git fetch origin main && git reset --hard origin/main
 # 前端 dist 需由 CI/外部编译后放到 /opt/aec/.ui-dist.tar.gz
-SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/aec \
+sudo -n git config --global --add safe.directory /home/ubuntu/aec-src 2>/dev/null || true
+# HOME=/home/ubuntu 复用已缓存 Maven 依赖；sudo 提权才能在 /opt/aec 建锁
+sudo -n env HOME=/home/ubuntu JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
+  SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/aec \
   UI_DIST_TAR=/opt/aec/.ui-dist.tar.gz \
   bash scripts/build-on-server.sh          # 不传 commit 则用当前 HEAD
 # 或指定版本：bash scripts/build-on-server.sh <commit>
 # 增量：第二参数传服务名（留空/full=全量，ui=只前端）
-bash scripts/build-on-server.sh '' ai          # 只重编译重启 ai
-bash scripts/build-on-server.sh '' ai,erp      # 只重编译重启 ai + erp
-bash scripts/build-on-server.sh '' ui          # 只切前端，不碰后端
+sudo -n env HOME=/home/ubuntu bash scripts/build-on-server.sh '' ai       # 只重编译重启 ai
+sudo -n env HOME=/home/ubuntu bash scripts/build-on-server.sh '' ai,erp   # 只重编译重启 ai + erp
+sudo -n env HOME=/home/ubuntu bash scripts/build-on-server.sh '' ui       # 只切前端，不碰后端
 ```
 
-脚本内部有单实例锁（`/opt/aec/.build.lock`），并发触发会直接失败退出，不会互相踩踏。
+脚本内部有单实例锁（`/opt/aec/.build.lock`），并发触发会直接失败退出，不会互相踩踏。若上次部署异常中断残留锁（空目录、无进程持有），用 `sudo -n rmdir /opt/aec/.build.lock` 清理后重试。
+
+> **内存约束**：服务器仅 7.5Gi 内存 + 10 个 JVM，全量编译 10 个 jar 实测 >20 分钟，长时间满载曾导致服务器无响应。非首次部署优先用增量档位（仅改公共库/首次部署才用 `full`）。CI 部署超时 1800s；手动执行请确保有足够观察窗口。
 
 ## 三、部署链路与关键文件
 
