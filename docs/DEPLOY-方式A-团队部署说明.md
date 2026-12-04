@@ -1,8 +1,10 @@
 # 生产部署说明：方式A（服务器本地编译）
 
 > 本文是团队统一部署规范。**生产默认走方式A**，从 2026-12-02 起 CI 已切换。
-> 目标仓库：`43-aec`（https://github.com/75865162-eng/43-aec.git），分支 `main`。
+> 目标仓库：`AEC`（https://github.com/75865162-eng/AEC.git），分支 `main`。
+> ⚠️ 仓库地址已由旧 `aec.git` 迁移为大写 `AEC.git`，旧地址会返回 502，务必用新地址。
 > 任何人同步该仓库最新代码后，均可按本文用同一套逻辑部署，无需各自维护脚本。
+> 技术基线：**JDK 17 + Spring Boot 3.3.9 + Spring Cloud 2023.0.5**，10 个服务，部署根 `/opt/aec`，服务器用户 `ubuntu`。
 
 ## 一、为什么改成方式A
 
@@ -24,30 +26,30 @@
 
 ### 前置条件（只需配置一次）
 
-1. 有 `43-aec` 仓库的读写权限，本地已同步 `main` 最新：
+1. 有 `AEC` 仓库的读写权限，本地已同步 `main` 最新：
    ```bash
-   git clone https://github.com/75865162-eng/43-aec.git
-   cd 43-aec && git pull origin main
+   git clone https://github.com/75865162-eng/AEC.git
+   cd AEC && git pull origin main
    ```
 2. 仓库 `production` 环境已配置以下 Secrets（团队共用，已在 GitHub 上配好；如缺失联系管理员）：
-   - `PRODUCTION_SERVER_HOST`：生产服务器 IP
-   - `PRODUCTION_SSH_PRIVATE_KEY`：SSH 私钥
+   - `PRODUCTION_SERVER_HOST`：生产服务器 IP（当前 `43.143.28.153`）
+   - `PRODUCTION_SSH_PRIVATE_KEY`：`ubuntu` 用户 SSH 私钥
    - `PRODUCTION_SERVER_DIR`：部署根目录，缺省 `/opt/aec`
    - `PRODUCTION_SOURCE_DIR`：服务器源码目录，缺省 `/home/ubuntu/aec-src`
-3. 服务器上已具备：JDK 11、Maven、私有 jar 已 `install` 到本地仓库、`server-deploy.sh` 及 nginx/证书链路完好。这些是一次性环境准备，不在每次部署范围。
-4. **服务器源码目录的 `origin` 必须指向 `43-aec`**（脚本第一步 `git fetch origin main` 后 checkout 到 CI 传入的 commit，origin 指错仓库会 checkout 失败）。首次准备：
+3. 服务器上已具备：**JDK 17**（`/usr/lib/jvm/java-17-openjdk-amd64`）、Maven、私有 jar 已 `install` 到本地仓库（`bash scripts/init-private-jars.sh`）、`server-deploy.sh` 及 nginx/证书链路完好。这些是一次性环境准备，不在每次部署范围。
+4. **服务器源码目录的 `origin` 必须指向 `AEC`**（脚本第一步 `git fetch origin main` 后 checkout 到 CI 传入的 commit，origin 指错仓库会 checkout 失败）。首次准备：
    ```bash
    # 在服务器上（路径与 PRODUCTION_SOURCE_DIR 一致）
-   git clone https://github.com/75865162-eng/43-aec.git /home/ubuntu/aec-src
-   cd /home/ubuntu/aec-src && git remote -v   # 确认 origin = 43-aec
+   git clone https://github.com/75865162-eng/AEC.git /home/ubuntu/aec-src
+   cd /home/ubuntu/aec-src && git remote -v   # 确认 origin = AEC
    ```
-   已有源码目录若指向旧仓库（`aec`/`tt`），用 `git remote set-url origin https://github.com/75865162-eng/43-aec.git` 修正。
+   已有源码目录若指向旧仓库（`aec`/`tt`），用 `git remote set-url origin https://github.com/75865162-eng/AEC.git` 修正。
 
 > 关键前提：CI 传给脚本的是触发本次 workflow 的 `github.sha`。手动触发部署时，请确保该 commit 已在 `origin/main` 上（即 main 无更新提交抢先），否则浅克隆 `fetch --depth 1` 拉不到该 SHA 会导致 checkout 失败；遇此情况重跑一次 workflow 即可对齐到最新 main。
 
 ### 方式一：GitHub Actions（推荐，团队统一入口）
 
-1. 打开仓库 `43-aec` → **Actions** → 左侧 **Build Aec Java+MySQL Stack**。
+1. 打开仓库 `AEC` → **Actions** → 左侧 **Build Aec Java+MySQL Stack**。
 2. 点 **Run workflow**，分支选 `main`，**勾选 `deploy_production`**；按需填 `services`（见下方增量档位表），确认运行。
 3. CI 只跑 `build-frontend` → `deploy-production`：
    - 云端编译前端 dist 并推送（约 26M，不传 1.5GB bundle）；
@@ -135,9 +137,10 @@ bash scripts/build-on-server.sh '' ui          # 只切前端，不碰后端
 | Secret | 值 | 说明 |
 |---|---|---|
 | `PRODUCTION_SERVER_HOST` | `43.143.28.153` | 部署服务器公网 IP |
-| `PRODUCTION_SSH_PRIVATE_KEY` | root 用户 SSH 私钥全文 | workflow 用 `root@$HOST` 登录（非密码、非 ubuntu 用户） |
-| `PRODUCTION_SERVER_DIR` | `/opt/wimoor` | 服务器部署根；留空则用 workflow 默认值 |
+| `PRODUCTION_SSH_PRIVATE_KEY` | `ubuntu` 用户 SSH 私钥全文 | workflow 用 `ubuntu@$HOST` 登录（见 `.github/workflows/build.yml`，非 root） |
+| `PRODUCTION_SERVER_DIR` | `/opt/aec` | 服务器部署根；留空则用 workflow 默认值 `/opt/aec` |
+| `PRODUCTION_SOURCE_DIR` | `/home/ubuntu/aec-src` | 服务器源码目录；留空则用默认值 |
 
-服务器前置条件：Docker + Compose v2 + JDK 11、`/logs` 已授权、mysql/redis/nacos/nginx 镜像就位、数据库已初始化；私钥对应公钥追加到服务器 root 的 `~/.ssh/authorized_keys`。
+服务器前置条件：Docker + Compose v2 + **JDK 17**（`/usr/lib/jvm/java-17-openjdk-amd64`）、私有 jar 已 install、`/logs` 已授权、mysql/redis/nacos/nginx 镜像就位、数据库已初始化；私钥对应公钥追加到服务器 `ubuntu` 用户的 `~/.ssh/authorized_keys`。
 
-> 注：部署根实际路径为 `/opt/wimoor`（历史沿用），systemd 服务名为 `aec-*.service`、jar 为 `aec-*.jar`。
+> 注：部署根为 `/opt/aec`，systemd 服务名为 `aec-<svc>.service`（10 个），jar 在 `/opt/aec/current/jars/`。源码目录为 `/home/ubuntu/aec-src`。仓库地址 `AEC.git`（大写）。
