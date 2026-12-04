@@ -99,7 +99,8 @@ async function main() {
       try {
         const page = await ctx.newPage();
         const resp = await page.goto(BASE + '/home', { waitUntil: 'domcontentloaded', timeout: 25000 });
-        await sleep(1000);
+        // 稳定断言：等待首页真实渲染（body 有实质内容），替代固定 sleep，避免慢渲染假阳性
+        await page.waitForFunction(() => (document.body?.innerText || '').replace(/\s/g, '').length > 15, { timeout: 12000 }).catch(() => {});
         const body = await page.evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' '));
         const hasLogin = /\/login|ssologin/i.test(page.url());
         rec(`分辨率-${vpName}登录态`, resp.status() === 200 && !hasLogin && body.length > 20, `status=${resp.status()} 文本长度=${body.length} 跳登录页=${hasLogin}`);
@@ -107,7 +108,7 @@ async function main() {
         // 刷新保持（每个分辨率抽一次）
         if (vpName === '桌面1920x1080') {
           await page.reload({ waitUntil: 'domcontentloaded' });
-          await sleep(1000);
+          await page.waitForFunction(() => (document.body?.innerText || '').replace(/\s/g, '').length > 15, { timeout: 12000 }).catch(() => {});
           const body2 = await page.evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' '));
           rec('刷新后登录态保持', !/\/login|ssologin/i.test(page.url()) && body2.length > 20, `跳登录页=${/\/login|ssologin/i.test(page.url())} 文本长度=${body2.length}`);
         }

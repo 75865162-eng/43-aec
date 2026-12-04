@@ -79,7 +79,8 @@ async function main() {
     try {
       const resp = await page.goto(BASE + url, { waitUntil: 'domcontentloaded', timeout: 25000 });
       status = resp ? resp.status() : 0;
-      await sleep(1200);
+      // 稳定断言：等待页面实质渲染或 12s 超时，替代固定 sleep，消除大数据量/慢查询页假阳性
+      await page.waitForFunction(() => (document.body?.innerText || '').replace(/\s/g, '').length > 15, { timeout: 12000 }).catch(() => {});
       finalUrl = page.url().replace(BASE, '');
       const body = await page.evaluate(() => (document.body?.innerText||'').replace(/\s+/g,' '));
       textLen = body.replace(/\s/g,'').length;
