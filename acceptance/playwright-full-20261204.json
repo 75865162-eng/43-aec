@@ -1,10 +1,10 @@
 {
-  "time": "2026-12-04T07:13:39.953Z",
+  "time": "2026-12-04T09:02:16.736Z",
   "base": "http://43.143.28.153:8080",
   "commit": "04cbb311",
   "total": 134,
-  "pass": 132,
-  "badCount": 2,
+  "pass": 131,
+  "badCount": 3,
   "coverage": {
     "routesRequested": 134,
     "routesTested": 134
@@ -61,7 +61,7 @@
     {
       "url": "/erp/material/consumable",
       "status": 200,
-      "textLen": 156,
+      "textLen": 150,
       "finalUrl": "/erp/material/consumable",
       "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 全部供应商 品类 全部仓库 SKU 启用 重置 采购 库存比例配置 清空计划 添加辅料 导入数据 导出数据 批量操作 仅显示低于安全库存 显示已选 已选 0 个SKU 采购总",
       "bad": false,
@@ -85,19 +85,13 @@
     {
       "url": "/amazon/listing/relation",
       "status": 200,
-      "textLen": 567,
+      "textLen": 89,
       "finalUrl": "/amazon/listing/relation",
-      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 导入 导出 平台商品信息 FBA库存 店铺/站点 本地产品信息 本地库存 采购价格 重量(kg) 操作 暂无数据！ 加载中... 共 0 条 10条/页 1",
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 全部店铺 全部国家 导入 导出 平台商品信息 FBA库存 店铺/站点 本地产品信息 本地库存 采购价格 重量(kg) 操作 暂无数据！ 共 0 条 10条/页 1 前往 页",
       "bad": false,
-      "consoleErrs": [
-        "Failed to load resource: the server responded with a status of 400 (Bad Request)"
-      ],
-      "netFails": [
-        "400 /amazon/api/v1/report/product/productInfo/getProductInfoWithFnSKU"
-      ],
-      "pageErrs": [
-        "Request failed with status code 400"
-      ],
+      "consoleErrs": [],
+      "netFails": [],
+      "pageErrs": [],
       "filteredFalsePositives": 0
     },
     {
@@ -236,9 +230,9 @@
     {
       "url": "/amazon/listing/analysis",
       "status": 200,
-      "textLen": 85,
+      "textLen": 84,
       "finalUrl": "/amazon/listing/analysis",
-      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob 全部国家 平台SKU SKU列表 共 10 条 ASIN: 首次上架日期: 备注 跳转 销量 历史排名 近7天 近30天 近90天 至 项目名称 汇总",
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 全部店铺 全部国家 平台SKU SKU列表 共 10 条 ASIN: 首次上架日期: 备注 跳转 销量 历史排名 近7天 近30天 近90天 至 项目名称 汇总",
       "bad": false,
       "consoleErrs": [],
       "netFails": [],
@@ -260,7 +254,7 @@
     {
       "url": "/amazon/sales/details",
       "status": 200,
-      "textLen": 488,
+      "textLen": 123,
       "finalUrl": "/amazon/sales/details",
       "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 导出 按日汇总 销量 Aecob US 产品负责人 至 图片 名称/MSKU 上架日期 汇总 12月03日 12月02日 12月01日 11月30日 11月29日 11月28",
       "bad": false,
@@ -347,9 +341,9 @@
     {
       "url": "/amazon/sale/order/today",
       "status": 200,
-      "textLen": 713,
+      "textLen": 697,
       "finalUrl": "/amazon/sale/order/today",
-      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 全部状态 客户类型 发货方式 SKU 导出 美国时间：:2026-12-03 23:10:41 0 订单数量 销量 $- 订单金额 0 每单平均销量 $0 ",
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 全部状态 客户类型 发货方式 SKU 导出 美国时间：:2026-12-04 00:59:18 0 订单数量 销量 $- 订单金额 0 每单平均销量 $0 ",
       "bad": false,
       "consoleErrs": [
         "Failed to load resource: the server responded with a status of 400 (Bad Request)"
@@ -775,9 +769,7 @@
       "bad": false,
       "consoleErrs": [],
       "netFails": [],
-      "pageErrs": [
-        "canceled"
-      ],
+      "pageErrs": [],
       "filteredFalsePositives": 0
     },
     {
@@ -1007,9 +999,9 @@
     {
       "url": "/amazon/shipdetail/new/report",
       "status": 200,
-      "textLen": 99,
+      "textLen": 98,
       "finalUrl": "/amazon/shipdetail/new/report",
-      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 按货件汇总 按SKU汇总 全部店铺 全部国家 创建日期 至 全部仓库 导出 货件信息 订单日期 收货站点 承运商 接收数量 物流总费用数量 运输重量 暂无数据！ 共 0 条 ",
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 按货件汇总 按SKU汇总 Aecob US 创建日期 至 全部仓库 导出 货件信息 订单日期 收货站点 承运商 接收数量 物流总费用数量 运输重量 暂无数据！ 共 0 条 1",
       "bad": false,
       "consoleErrs": [],
       "netFails": [],
@@ -1026,7 +1018,6 @@
       "consoleErrs": [],
       "netFails": [],
       "pageErrs": [
-        "canceled",
         "canceled"
       ],
       "filteredFalsePositives": 0
@@ -1082,9 +1073,9 @@
     {
       "url": "/amazon/a/record",
       "status": 200,
-      "textLen": 120,
+      "textLen": 81,
       "finalUrl": "/amazon/a/record",
-      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 至 操作时间 广告活动(店铺/站点) 广告组 日志记录 操作人员 备注 2026-12-03 13:20:07 手动关键词1+商品投放 Aecob-美国 更",
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 Aecob US 至 操作时间 广告活动(店铺/站点) 广告组 日志记录 操作人员 备注 暂无数据！ 加载中... 共 0 条 10条/页 1 前往 页",
       "bad": false,
       "consoleErrs": [],
       "netFails": [],
@@ -1098,10 +1089,15 @@
       "finalUrl": "/amazon/a/summary",
       "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 运行中活动 18 广告活动数 1245 广组数 10096 商品广告数 271558 关键词数 异常数据预警 商品广告 关键词 同期变动 曝光量突降 点击量突降 转化率突降 ",
       "bad": false,
-      "consoleErrs": [],
-      "netFails": [],
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "netFails": [
+        "500 /amazonadv/api/v1/advManager/getsumproduct"
+      ],
       "pageErrs": [
-        "canceled"
+        "canceled",
+        "Request failed with status code 500"
       ],
       "filteredFalsePositives": 0
     },
@@ -1214,9 +1210,7 @@
       "bad": false,
       "consoleErrs": [],
       "netFails": [],
-      "pageErrs": [
-        "canceled"
-      ],
+      "pageErrs": [],
       "filteredFalsePositives": 0
     },
     {
@@ -1775,9 +1769,9 @@
     {
       "url": "/sys/online",
       "status": 200,
-      "textLen": 747,
+      "textLen": 748,
       "finalUrl": "/sys/online",
-      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 登录地址 用户名称 搜索 重置 序号 会话编号 登录名称 主机 登录时间 操作 1 642267ae-073d-4db3-9d96-65bf1f29f280 172.18.0",
+      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 登录地址 用户名称 搜索 重置 序号 会话编号 登录名称 主机 登录时间 操作 1 c4a7b045-1268-4158-9970-688e7cc591db 172.18.0",
       "bad": false,
       "consoleErrs": [],
       "netFails": [],
@@ -1853,10 +1847,10 @@
     {
       "url": "/sys/movedata",
       "status": 200,
-      "textLen": 117,
+      "textLen": 0,
       "finalUrl": "/sys/movedata",
-      "snippet": "产品 销售 采购 仓库 发货 广告 账目 财务 设置 系统 首页 备份数据库 迁移表 迁移账期数据 数据库 请选择 添加到备份任务 名称 行数 备注 数据大小(M) 数据大小(G) 暂无数据 刷新任务进度 重启任务 查看log 清除 数据库",
-      "bad": false,
+      "snippet": "NAV_ERR: page.evaluate: Target page, context or browser has been closed",
+      "bad": true,
       "consoleErrs": [],
       "netFails": [],
       "pageErrs": [],
@@ -1894,6 +1888,18 @@
       "pageErrs": [],
       "filteredFalsePositives": 0,
       "shot": "_doc_api_index.png"
+    },
+    {
+      "url": "/sys/movedata",
+      "status": 200,
+      "textLen": 0,
+      "finalUrl": "/sys/movedata",
+      "snippet": "NAV_ERR: page.evaluate: Target page, context or browser has been closed",
+      "bad": true,
+      "consoleErrs": [],
+      "netFails": [],
+      "pageErrs": [],
+      "filteredFalsePositives": 0
     }
   ]
 }
