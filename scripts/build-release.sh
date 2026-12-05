@@ -80,12 +80,14 @@ else
   log "[mvn] 编译成功"
 fi
 
-# ---- 3) 组装 backend/（10 个 jar），并兼容 server-deploy 的 jars/ ----
-mkdir -p "$STAGE/backend" "$STAGE/jars"
+# ---- 3) 组装 jars/（10 个 jar，生产唯一实体；systemd ExecStart 均指向 jars/）----
+# 瘦身：不再额外生成 backend/ 副本（历史 build-release 曾把 jar 同时放 backend/ 与 jars/，
+# 导致发布包体积翻倍；生产链路只读 jars/，backend/ 无任何消费方）。
+mkdir -p "$STAGE/jars"
 copy_jar() {
   local src="$REPO/aec/$1" name="$2"
   [ -f "$src" ] || fail "缺失 jar: $src"
-  cp "$src" "$STAGE/backend/$name"
+  cp "$src" "$STAGE/jars/$name"
 }
 copy_jar "aec-gateway/target/aec-gateway.jar" "aec-gateway.jar"
 copy_jar "aec-admin/admin-boot/target/admin-boot.jar" "admin-boot.jar"
@@ -101,30 +103,29 @@ copy_jar "aec-ai/target/aec-ai-2.0.0.jar" "aec-ai.jar"
 # 无需额外别名复制；这里显式校验 10 个名字齐全，避免部署后 "Unable to access jarfile"。
 for j in aec-gateway.jar admin-boot.jar erp-boot.jar amazon-boot.jar amazon-adv-boot.jar \
          aec-finance.jar aec-data.jar aec-gen.jar quote-boot.jar aec-ai.jar; do
-  [ -f "$STAGE/backend/$j" ] || fail "缺少 systemd 所需 jar: $j"
+  [ -f "$STAGE/jars/$j" ] || fail "缺少 systemd 所需 jar: $j"
 done
-cp -a "$STAGE/backend/." "$STAGE/jars/"
-[ "$(find "$STAGE/backend" -name '*.jar' | wc -l)" -eq 10 ] || fail "backend jar 数量不等于 10"
-log "[bundle] backend jar 就绪: 10 个，systemd 引用名全部命中"
+[ "$(find "$STAGE/jars" -name '*.jar' | wc -l)" -eq 10 ] || fail "jars 数量不等于 10"
+log "[bundle] jars 就绪: 10 个，systemd 引用名全部命中（单一实体，无 backend/ 副本）"
 
-# ---- 4) 组装 frontend/（前端 dist），并兼容 server-deploy 的 html/ ----
-mkdir -p "$STAGE/frontend" "$STAGE/html"
+# ---- 4) 组装 html/（前端 dist，生产唯一实体；nginx bind-mount 与 server-deploy 均指向 html/）----
+# 瘦身：不再额外生成 frontend/ 副本（生产链路只读 html/，frontend/ 无任何消费方）。
+mkdir -p "$STAGE/html"
 if [ -n "$UI_DIST_TAR" ]; then
   [ -f "$UI_DIST_TAR" ] || fail "UI_DIST_TAR 不存在: $UI_DIST_TAR"
-  tar -xzf "$UI_DIST_TAR" -C "$STAGE/frontend"
-  if [ -d "$STAGE/frontend/dist" ]; then
-    cp -a "$STAGE/frontend/dist/." "$STAGE/frontend/" && rm -rf "$STAGE/frontend/dist"
+  tar -xzf "$UI_DIST_TAR" -C "$STAGE/html"
+  if [ -d "$STAGE/html/dist" ]; then
+    cp -a "$STAGE/html/dist/." "$STAGE/html/" && rm -rf "$STAGE/html/dist"
   fi
 elif [ -d "$REPO/aec/aec-ui/dist" ]; then
   log "[ui] 复用仓库已构建 dist: $REPO/aec/aec-ui/dist"
-  cp -a "$REPO/aec/aec-ui/dist/." "$STAGE/frontend/"
+  cp -a "$REPO/aec/aec-ui/dist/." "$STAGE/html/"
 else
   fail "无前端产物：请先 pnpm build，或通过 UI_DIST_TAR 传入 CI 构建产物"
 fi
-[ -f "$STAGE/frontend/index.html" ] || fail "frontend 无 index.html"
-[ "$(find "$STAGE/frontend" -type f | wc -l)" -gt 100 ] || fail "frontend 文件数异常（<100）"
-cp -a "$STAGE/frontend/." "$STAGE/html/"
-log "[bundle] frontend 就绪: $(find "$STAGE/frontend" -type f | wc -l) 个文件"
+[ -f "$STAGE/html/index.html" ] || fail "html 无 index.html"
+[ "$(find "$STAGE/html" -type f | wc -l)" -gt 100 ] || fail "html 文件数异常（<100）"
+log "[bundle] html 就绪: $(find "$STAGE/html" -type f | wc -l) 个文件（单一实体，无 frontend/ 副本）"
 
 # ---- 5) config/（配置模板，严禁写入真实凭证） ----
 mkdir -p "$STAGE/config"
@@ -168,16 +169,16 @@ def h(p):
         for b in iter(lambda:f.read(1<<20),b''): hh.update(b)
     return hh.hexdigest()
 jars={}
-for root,_,fs in os.walk(os.path.join(stage,'backend')):
+for root,_,fs in os.walk(os.path.join(stage,'jars')):
     for f in fs:
         if f.endswith('.jar'):
             p=os.path.join(root,f); jars[os.path.relpath(p,stage)]=h(p)
 front={}
-for root,_,fs in os.walk(os.path.join(stage,'frontend')):
+for root,_,fs in os.walk(os.path.join(stage,'html')):
     for f in fs:
         p=os.path.join(root,f); front[os.path.relpath(p,stage)]=h(p)
 ver='unknown'
-vp=os.path.join(stage,'frontend','version.json')
+vp=os.path.join(stage,'html','version.json')
 if os.path.exists(vp):
     try: ver=json.load(open(vp)).get('version','unknown')
     except Exception: pass
@@ -209,7 +210,8 @@ cat > "$STAGE/README.md" <<EOF
 - Commit: \`$FULL_SHA\`
 - 构建模式: cloud-prebuilt（生产端禁止编译）
 - JDK: $JAVA_VER / Maven: $MVN_VER / Node: $NODE_VER
-- 结构: backend/(jar) frontend/(dist) config/(仅模板) scripts/ deploy/ docs/
+- 结构: jars/(10 jar，生产唯一实体) html/(前端 dist，生产唯一实体) config/(仅模板) scripts/ deploy/ docs/
+- 说明: 不再包含 backend/、frontend/ 历史副本（无消费方，曾导致包体积翻倍）
 - 校验: \`cd <release> && sha256sum -c checksums.sha256\`
 - 部署: 生产端执行 \`deploy-release.sh <release.tar.gz>\`（内部复用 server-deploy.sh 的切换/验收/回滚）
 EOF
