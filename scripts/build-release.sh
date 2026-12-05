@@ -97,19 +97,15 @@ copy_jar "aec-data/target/aec-data.jar" "aec-data.jar"
 copy_jar "aec-gen/target/aec-gen.jar" "aec-gen.jar"
 copy_jar "aec-quote/quote-boot/target/quote-boot.jar" "quote-boot.jar"
 copy_jar "aec-ai/target/aec-ai-2.0.0.jar" "aec-ai.jar"
-# systemd 别名（ExecStart 指向 aec-*.jar）
-while IFS='|' read -r real alias; do
-  cp "$STAGE/backend/$real" "$STAGE/backend/$alias"
-done <<'EOF'
-aec-ai.jar|aec-ai.jar
-aec-gateway.jar|aec-gateway.jar
-aec-finance.jar|aec-finance.jar
-aec-data.jar|aec-data.jar
-aec-gen.jar|aec-gen.jar
-EOF
+# jar 名已与 systemd unit 的 ExecStart 一一对应（aec-gateway/admin-boot/.../aec-ai），
+# 无需额外别名复制；这里显式校验 10 个名字齐全，避免部署后 "Unable to access jarfile"。
+for j in aec-gateway.jar admin-boot.jar erp-boot.jar amazon-boot.jar amazon-adv-boot.jar \
+         aec-finance.jar aec-data.jar aec-gen.jar quote-boot.jar aec-ai.jar; do
+  [ -f "$STAGE/backend/$j" ] || fail "缺少 systemd 所需 jar: $j"
+done
 cp -a "$STAGE/backend/." "$STAGE/jars/"
-[ "$(find "$STAGE/backend" -name '*.jar' | wc -l)" -ge 10 ] || fail "backend jar 数量不足 10"
-log "[bundle] backend jar 就绪: $(find "$STAGE/backend" -name '*.jar' | wc -l) 个（含别名）"
+[ "$(find "$STAGE/backend" -name '*.jar' | wc -l)" -eq 10 ] || fail "backend jar 数量不等于 10"
+log "[bundle] backend jar 就绪: 10 个，systemd 引用名全部命中"
 
 # ---- 4) 组装 frontend/（前端 dist），并兼容 server-deploy 的 html/ ----
 mkdir -p "$STAGE/frontend" "$STAGE/html"
@@ -194,7 +190,7 @@ man={
   "toolchain":{"jdk":jver,"maven":mver,"node":nver},
   "frontend_version":ver,
   "jars":jars,"frontend_files":front,
-  "jar_count":len([k for k in jars if not k.endswith(('aec-ai.jar','aec-gateway.jar','aec-finance.jar','aec-data.jar','aec-gen.jar'))]),
+  "jar_count":len(jars),
   "db_script_version":"see deploy/aec-p0/mysql-init",
   "contains_secrets":False,
 }
