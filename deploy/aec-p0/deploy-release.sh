@@ -87,9 +87,15 @@ log "[verify] manifest OK: commit=${M_COMMIT:0:12} mode=$M_MODE jars=$M_JARS"
 log "[preflight] 环境与磁盘预检"
 df -P "$ROOT" | awk 'NR==2{print "[preflight] 磁盘可用: "$4" ("$5" 使用率)"; if ($4+0 < 5242880) exit 9}' \
   || fail "磁盘可用空间不足 5GiB"
-command -v docker >/dev/null 2>&1 || fail "docker 不可用"
-systemctl is-active docker >/dev/null 2>&1 || fail "docker.service 未运行"
 command -v python3.11 >/dev/null 2>&1 || fail "python3.11 不可用"
+# docker 检查：APPLY 模式硬失败；dry-run 模式降级为警告（便于在无 docker 的云电脑做校验演练）
+if command -v docker >/dev/null 2>&1 && systemctl is-active docker >/dev/null 2>&1; then
+  log "[preflight] docker.service: active"
+elif [ $APPLY -eq 1 ]; then
+  fail "docker 不可用或未运行（APPLY 模式必须）"
+else
+  log "[preflight] 警告：docker 不可用/未运行（dry-run 忽略，生产 APPLY 将校验）"
+fi
 CUR_TARGET="$(readlink -f "$CURRENT" 2>/dev/null || echo none)"
 log "[preflight] 当前版本: $CUR_TARGET"
 

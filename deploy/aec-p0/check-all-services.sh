@@ -18,19 +18,21 @@ JSON=0
 NACOS_NS="${NACOS_NAMESPACE:-prod}"
 NACOS_ADDR="${NACOS_SERVER_ADDR:-127.0.0.1:8848}"
 # 服务清单: 名称|systemd unit|端口|是否应注册Nacos|健康路径
+# 端口经生产 PID->ss 实测校准（2026-12-05）：data=8104 quote=8105 gen=8107（此前错位已修正）
 SERVICES="
 gateway|aec-gateway|8099|1|/actuator/health
 admin|aec-admin|8100|1|/actuator/health
 erp|aec-erp|8101|1|/actuator/health
 amazon|aec-amazon|8102|1|/actuator/health
 amazon-adv|aec-amazon-adv|8103|1|/actuator/health
-finance|aec-finance|8104|1|/actuator/health
-data|aec-data|8105|1|/actuator/health
-gen|aec-gen|8106|1|/actuator/health
-quote|aec-quote|8107|1|/actuator/health
+finance|aec-finance|8106|1|/actuator/health
+data|aec-data|8104|1|/actuator/health
+gen|aec-gen|8107|1|/actuator/health
+quote|aec-quote|8105|1|/actuator/health
 ai|aec-ai|8110|0|/
 "
-# 注: gen 端口按实际调整；ai 设计不注册（application.yml 排除 DataSource、persistence=memory）
+# 注: ai 设计不注册（application.yml 排除 DataSource、persistence=memory）
+#     finance 端口 8106 为配置值，崩溃循环时无常驻监听
 
 # Nacos 认证（prod namespace 实测无需认证即可查实例；如启用则注入）
 NACOS_TOKEN=""
@@ -55,19 +57,21 @@ port_listening() {
 results=()
 while IFS='|' read -r name unit port need_reg health_path; do
   [ -z "$name" ] && continue
-  active=$(systemctl is-active "$unit" 2>/dev/null || echo unknown)
-  sub=$(systemctl show -p SubState --value "$unit" 2>/dev/null || echo unknown)
-  pid=$(systemctl show -p MainPID --value "$unit" 2>/dev/null || echo 0)
+  active=$(systemctl is-active "$unit" 2>/dev/null || true); [ -z "$active" ] && active=unknown
+  sub=$(systemctl show -p SubState --value "$unit" 2>/dev/null || true); [ -z "$sub" ] && sub=unknown
+  pid=$(systemctl show -p MainPID --value "$unit" 2>/dev/null || true); [ -z "$pid" ] && pid=0
+  restarts=$(systemctl show -p NRestarts --value "$unit" 2>/dev/null || true); [ -z "$restarts" ] && restarts=0
   listen=$(port_listening "$port")
   status="UNKNOWN"
+  # 崩溃循环优先判定：NRestarts 累计过高（>10）即视为反复重启，即便抓取瞬间为 active。
+  # 生产 finance 实测 NRestarts=4598（每 8s 重启一次），单次 is-active 会误报 active。
+  crash_loop=0
+  [ "${restarts:-0}" -gt 10 ] 2>/dev/null && crash_loop=1
   case "$active" in
     inactive|failed) status="STOPPED" ;;
-    activating|unknown)
-      [ "$sub" = "auto-restart" ] && status="UNHEALTHY" || status="UNHEALTHY" ;;
+    activating|unknown) status="UNHEALTHY" ;;
     active)
-      if [ "${pid:-0}" = "0" ] || [ "$sub" != "running" ]; then
-        status="UNHEALTHY"
-      elif [ "$listen" != "1" ]; then
+      if [ $crash_loop -eq 1 ] || [ "${pid:-0}" = "0" ] || [ "$sub" != "running" ] || [ "$listen" != "1" ]; then
         status="UNHEALTHY"
       elif [ "$need_reg" = "0" ]; then
         status="NOT_APPLICABLE"
@@ -76,7 +80,7 @@ while IFS='|' read -r name unit port need_reg health_path; do
         [ "${hc:-0}" -gt 0 ] 2>/dev/null && status="RUNNING" || status="NOT_REGISTERED"
       fi ;;
   esac
-  results+=("$name|$status|$active|$sub|$pid|$port|$listen")
+  results+=("$name|$status|$active|$sub|$pid|$port|$listen|$restarts")
 done <<< "$SERVICES"
 
 if [ $JSON -eq 1 ]; then
@@ -84,16 +88,16 @@ if [ $JSON -eq 1 ]; then
 import sys,json
 out=[]
 for r in sys.argv[1:]:
-    name,status,active,sub,pid,port,listen=r.split('|')
-    out.append({"service":name,"status":status,"systemd":active,"substate":sub,"pid":pid,"port":port,"listening":listen})
+    name,status,active,sub,pid,port,listen,restarts=r.split('|')
+    out.append({"service":name,"status":status,"systemd":active,"substate":sub,"pid":pid,"port":port,"listening":listen,"restarts":restarts})
 print(json.dumps({"generated_at":__import__('datetime').datetime.now().astimezone().isoformat(timespec='seconds'),"services":out},ensure_ascii=False,indent=2))
 PY
 else
-  printf "%-14s %-16s %-10s %-14s %-6s %-6s\n" SERVICE STATUS SYSTEMD SUBSTATE PID PORT
-  printf "%-14s %-16s %-10s %-14s %-6s %-6s\n" ------- ------ ------- -------- --- ----
+  printf "%-12s %-16s %-10s %-14s %-9s %-6s %s\n" SERVICE STATUS SYSTEMD SUBSTATE PID PORT RESTARTS
+  printf "%-12s %-16s %-10s %-14s %-9s %-6s %s\n" ------- ------ ------- -------- --- ---- --------
   for r in "${results[@]}"; do
-    IFS='|' read -r name status active sub pid port listen <<< "$r"
-    printf "%-14s %-16s %-10s %-14s %-6s %-6s\n" "$name" "$status" "$active" "$sub" "$pid" "$port"
+    IFS='|' read -r name status active sub pid port listen restarts <<< "$r"
+    printf "%-12s %-16s %-10s %-14s %-9s %-6s %s\n" "$name" "$status" "$active" "$sub" "$pid" "$port" "$restarts"
   done
   echo
   echo "统计: $(for r in "${results[@]}"; do echo "${r%%|*}"; done >/dev/null; \
