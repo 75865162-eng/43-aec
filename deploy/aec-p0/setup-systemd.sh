@@ -141,5 +141,8 @@ done
 
 systemctl daemon-reload
 echo "[systemd] daemon-reload 完成"
-echo "[systemd] 启用开机自启（按需）:"
-echo "  systemctl enable aec-gateway aec-admin aec-erp aec-amazon aec-amazon-adv aec-finance aec-data aec-gen aec-quote aec-ai"
+# 【2026-12-05 修复】此前仅 echo 出 enable 命令文本并未真正执行，导致 10 服务
+# 长期 enabled=disabled（开机不自启）。改为实际执行（幂等，仅建 wants/ 软链，不改运行态）。
+echo "[systemd] 启用开机自启:"
+systemctl enable aec-gateway aec-admin aec-erp aec-amazon aec-amazon-adv aec-finance aec-data aec-gen aec-quote aec-ai 2>&1 \
+  || echo "[systemd] 警告：systemctl enable 未全部成功（需人工核查）"

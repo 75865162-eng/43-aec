@@ -66,10 +66,19 @@ ensure_nginx_mounts() {
   src_certs=$(docker inspect "$NGINX_CONTAINER" \
     --format '{{range .Mounts}}{{if eq .Destination "/etc/letsencrypt/certs"}}{{.Source}}{{end}}{{end}}' 2>/dev/null)
 
-  # 1) html 源：软链或不存在 → 重定向到目标 html 目录
-  if [ -n "$src_html" ] && [ -d "$html_dir" ] && { [ -L "$src_html" ] || [ ! -e "$src_html" ]; }; then
+  # 1) html 源：只要未指向目标 html_dir 就重定向（软链/实体陈旧目录/缺失全覆盖）。
+  # 【2026-12-05 根治】此前条件仅 [ -L ] || [ ! -e ]，遗漏"实体目录且内容陈旧"的情况：
+  # nginx 容器 bind-mount 源固定在首次创建时的版本实体目录（如 ab7eb9aa8d6c/.../html），
+  # 部署切换 current 后该源仍指向旧版本，前端 hash 与新 jar/版本不匹配 → 页面加载到旧资源。
+  # 实测本次部署后端已切 c10605ec 但前端仍停在 ab7eb9aa8d6c（index hash 不一致）。
+  # 修复：实体目录先备份重命名为 .pre-switch-<ts>（保留可回滚），再建软链指向新版本 html。
+  if [ -n "$src_html" ] && [ -d "$html_dir" ]; then
     if [ "$(readlink -f "$src_html" 2>/dev/null || true)" != "$html_dir" ]; then
       mkdir -p "$(dirname "$src_html")" 2>/dev/null || true
+      if [ -d "$src_html" ] && [ ! -L "$src_html" ]; then
+        sudo -n mv -T "$src_html" "${src_html}.pre-switch-$(date +%Y%m%d-%H%M%S)" 2>/dev/null \
+          || mv -T "$src_html" "${src_html}.pre-switch-$(date +%Y%m%d-%H%M%S)" 2>/dev/null || true
+      fi
       sudo -n ln -sfn "$html_dir" "$src_html" 2>/dev/null || ln -sfn "$html_dir" "$src_html" 2>/dev/null || true
       log "[nginx自愈] html 挂载源已重定向：$src_html -> $html_dir" >&2
     fi

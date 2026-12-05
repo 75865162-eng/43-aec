@@ -26,7 +26,11 @@ RELEASES="$ROOT/releases"
 CURRENT="$ROOT/current"
 LOG_DIR="$ROOT/logs"
 BACKUP_DIR="$ROOT/backups"
-LOCK="$ROOT/.deploy.lock"
+# 独立锁：server-deploy.sh 内部对 $ROOT/.deploy.lock 加 flock。
+# flock 锁绑定 inode+进程组，父子进程对同一 inode 即使各自 open 也会冲突
+# （实测：父持 .deploy.lock 时子 server-deploy 再 flock 必失败，9>&- 无法规避）。
+# 故本层用独立锁文件做"校验+备份"互斥，切换互斥交给 server-deploy 的 .deploy.lock。
+LOCK="${DEPLOY_RELEASE_LOCK:-$ROOT/.deploy-release.lock}"
 INCOMING="$ROOT/incoming"
 
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
@@ -39,9 +43,9 @@ echo "==================== 预构建发布包部署 ===================="
 log "发布包: $TAR ($(du -sh "$TAR" | cut -f1))"
 log "模式: $([ $APPLY -eq 1 ] && echo 'APPLY（实际部署）' || echo 'DRY-RUN（只校验预检）')"
 
-# ---- 1) 互斥（与 server-deploy.sh 共用同一把锁，避免并发部署） ----
+# ---- 1) 互斥（独立锁 .deploy-release.lock；切换层由 server-deploy 的 .deploy.lock 负责） ----
 exec 9>"$LOCK" || fail "无法打开部署锁"
-if ! flock -n 9; then fail "已有部署进行中（锁被占用），放弃"; fi
+if ! flock -n 9; then fail "已有发布包部署进行中（锁被占用），放弃"; fi
 
 # ---- 2) 压缩包 SHA256 校验（若提供 .sha256 旁路文件） ----
 if [ -f "$TAR.sha256" ]; then
@@ -134,7 +138,10 @@ fi
 
 # ---- 8) 实际部署：复用 server-deploy.sh（不编译，只切换+重启+验收+回滚） ----
 log "[deploy] 调用 server-deploy.sh（复用原子切换/自愈/验收/回滚，生产端零编译）"
-bash "$BUNDLE/deploy/aec-p0/server-deploy.sh" "$BUNDLE" "$ROOT"
+# 关键：本脚本已用 fd 9 持有 $LOCK；server-deploy.sh 内部对同一锁文件再次 flock -n 9。
+# 若子进程继承 fd 9，其 exec 9>LOCK 覆盖后仍是同一 open-file-description，flock 必失败
+# （实测 "已有部署进行中" 假互斥）。必须在调用时关闭继承的 fd 9，让其独立加锁。
+bash "$BUNDLE/deploy/aec-p0/server-deploy.sh" "$BUNDLE" "$ROOT" 9>&-
 RC=$?
 if [ $RC -eq 0 ]; then
   log "==================== 部署完成 ===================="
