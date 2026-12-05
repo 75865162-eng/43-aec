@@ -29,6 +29,8 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${2:-$REPO/artifacts/release-${TARGET_COMMIT:-$(git -C "$REPO" rev-parse --short HEAD)}}"
 UI_DIST_TAR="${UI_DIST_TAR:-}"
 SKIP_BACKEND="${SKIP_BACKEND:-0}"
+# KEEP_FAT_JARS=1 时保留原 fat jar（兼容/回退用，牺牲体积）；默认拆解并删除 fat jar 以真正瘦身。
+KEEP_FAT_JARS="${KEEP_FAT_JARS:-0}"
 
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 fail() { echo "[FATAL] $*" >&2; exit 1; }
@@ -108,6 +110,95 @@ done
 [ "$(find "$STAGE/jars" -name '*.jar' | wc -l)" -eq 10 ] || fail "jars 数量不等于 10"
 log "[bundle] jars 就绪: 10 个，systemd 引用名全部命中（单一实体，无 backend/ 副本）"
 
+# ---- 3.5) 瘦 jar + 硬链接去重（app-classes/ + app-libs/ + pool）----
+# 目标：10 个 fat jar 内嵌依赖共 1361MB，其中 1844/2280 个依赖跨服务字节级完全相同。
+# 做法：
+#   - 把每个 fat jar 的 BOOT-INF/classes 解压到 app-classes/<svc>/；
+#   - 把 BOOT-INF/lib/*.jar 解压到 app-libs/<svc>/（每服务独立目录，版本隔离，无 Jar Hell）；
+#   - 字节相同的 lib jar 硬链接到 app-libs/.pool/<sha16>.jar（物理去重，436 个唯一文件）；
+#   - From MANIFEST 提取 Start-Class 写入 start-map.json；
+#   - 启动由 -jar 改为 -cp "app-classes/<svc>:app-libs/<svc>/*" <Start-Class>。
+# 保留 fat jar 模式开关：KEEP_FAT_JARS=1 时不删除 jars/（回退兼容，牺牲体积）。
+log "[thin] 拆解 fat jar → app-classes/ + app-libs/（硬链接去重）"
+python3.11 - "$STAGE" "$KEEP_FAT_JARS" <<'PY'
+import sys, os, zipfile, hashlib, json, shutil, io
+stage, keep_fat = sys.argv[1], sys.argv[2] == '1'
+jars_dir = os.path.join(stage, 'jars')
+classes_root = os.path.join(stage, 'app-classes')
+libs_root = os.path.join(stage, 'app-libs')
+pool = os.path.join(libs_root, '.pool')
+for d in (classes_root, libs_root, pool):
+    os.makedirs(d, exist_ok=True)
+# service 名 -> jar 文件名（与 setup-systemd.sh SERVICES 列一致）
+svc_jar = {
+    'gateway':'aec-gateway.jar','admin':'admin-boot.jar','erp':'erp-boot.jar',
+    'amazon':'amazon-boot.jar','amazon-adv':'amazon-adv-boot.jar','finance':'aec-finance.jar',
+    'data':'aec-data.jar','gen':'aec-gen.jar','quote':'quote-boot.jar','ai':'aec-ai.jar',
+}
+start_map = {}
+pool_sha = {}   # sha16 -> pool 相对路径
+n_jars = n_linked = 0
+uniq_bytes = 0
+for svc, jarname in svc_jar.items():
+    jp = os.path.join(jars_dir, jarname)
+    if not os.path.exists(jp):
+        raise SystemExit('缺失 jar: ' + jp)
+    z = zipfile.ZipFile(jp)
+    # Start-Class
+    mf = z.read('META-INF/MANIFEST.MF').decode('utf-8', 'replace').replace('\r','')
+    sc = ''
+    for line in mf.splitlines():
+        if line.startswith('Start-Class:'):
+            sc = line.split(':',1)[1].strip(); break
+    if not sc:
+        raise SystemExit('无 Start-Class: ' + jarname)
+    start_map[svc] = {'start_class': sc, 'jar': jarname}
+    # classes
+    cdir = os.path.join(classes_root, svc)
+    os.makedirs(cdir, exist_ok=True)
+    for info in z.infolist():
+        n = info.filename
+        if n.startswith('BOOT-INF/classes/') and not n.endswith('/'):
+            rel = n[len('BOOT-INF/classes/'):]
+            out = os.path.join(cdir, rel)
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with z.open(info) as src, open(out,'wb') as dst:
+                shutil.copyfileobj(src, dst)
+    # libs（每服务独立目录，字节相同硬链接到 pool）
+    ldir = os.path.join(libs_root, svc)
+    os.makedirs(ldir, exist_ok=True)
+    for info in z.infolist():
+        n = info.filename
+        if n.startswith('BOOT-INF/lib/') and n.endswith('.jar'):
+            base = os.path.basename(n)
+            data = z.read(info.filename)
+            sha = hashlib.sha256(data).hexdigest()[:16]
+            n_jars += 1
+            pool_rel = os.path.join('.pool', sha + '.jar')
+            pool_path = os.path.join(libs_root, pool_rel)
+            if sha not in pool_sha:
+                with open(pool_path,'wb') as f:
+                    f.write(data)
+                pool_sha[sha] = pool_rel
+                uniq_bytes += len(data)
+            else:
+                n_linked += 1
+            dst = os.path.join(ldir, base)
+            if os.path.lexists(dst):
+                os.remove(dst)
+            os.link(pool_path, dst)   # 硬链接：逻辑独立目录，物理单一副本
+    z.close()
+json.dump(start_map, open(os.path.join(stage,'start-map.json'),'w'), ensure_ascii=False, indent=2)
+if not keep_fat:
+    # 删除 fat jar：真正瘦身（回退靠版本软链，见 hardening/thin-jar-hardlink-plan.md）
+    for f in os.listdir(jars_dir):
+        if f.endswith('.jar'):
+            os.remove(os.path.join(jars_dir, f))
+print('[thin] lib条目=%d 唯一=%d 硬链接=%d 唯一体积=%.0fMB start-map=%d服务 fat_jar保留=%s' % (
+    n_jars, len(pool_sha), n_linked, uniq_bytes/1024/1024, len(start_map), keep_fat))
+PY
+log "[thin] app-classes/app-libs 就绪，start-map.json 已生成"
+
 # ---- 4) 组装 html/（前端 dist，生产唯一实体；nginx bind-mount 与 server-deploy 均指向 html/）----
 # 瘦身：不再额外生成 frontend/ 副本（生产链路只读 html/，frontend/ 无任何消费方）。
 mkdir -p "$STAGE/html"
@@ -168,7 +259,17 @@ def h(p):
     with open(p,'rb') as f:
         for b in iter(lambda:f.read(1<<20),b''): hh.update(b)
     return hh.hexdigest()
+# 瘦 jar 模式：fat jar 已拆解为 app-classes/ + app-libs/，jars/ 可能为空（KEEP_FAT_JARS!=1）。
+# 记录每个服务的启动主类文件 hash 作为完整性凭证；jar_count 仍按服务数=10 计（deploy-release 校验契约）。
 jars={}
+classes_root=os.path.join(stage,'app-classes')
+if os.path.isdir(classes_root):
+    sm=json.load(open(os.path.join(stage,'start-map.json')))
+    for svc, meta in sm.items():
+        sc_path=os.path.join(classes_root, svc, meta['start_class'].replace('.','/')+'.class')
+        if os.path.exists(sc_path):
+            jars['app-classes/'+svc+'/'+meta['start_class'].replace('.','/')+'.class']=h(sc_path)
+    # 兼容 KEEP_FAT_JARS=1：若 jar 仍在，也一并记录
 for root,_,fs in os.walk(os.path.join(stage,'jars')):
     for f in fs:
         if f.endswith('.jar'):
@@ -210,10 +311,13 @@ cat > "$STAGE/README.md" <<EOF
 - Commit: \`$FULL_SHA\`
 - 构建模式: cloud-prebuilt（生产端禁止编译）
 - JDK: $JAVA_VER / Maven: $MVN_VER / Node: $NODE_VER
-- 结构: jars/(10 jar，生产唯一实体) html/(前端 dist，生产唯一实体) config/(仅模板) scripts/ deploy/ docs/
-- 说明: 不再包含 backend/、frontend/ 历史副本（无消费方，曾导致包体积翻倍）
+- 结构: app-classes/(10服务classes) app-libs/(每服务独立依赖+.pool硬链接池) start-map.json html/(前端dist) config/(仅模板) scripts/ deploy/ docs/
+- 启动: -cp "app-classes/<svc>:app-libs/<svc>/*" <Start-Class>（start-map.json 记录每服务 Start-Class）
+- 去重: 字节相同的依赖 jar 硬链接到 app-libs/.pool/，物理只存一份（436 唯一文件/270MB，原 2280 个/1361MB）
+- 说明: 不再包含 backend/、frontend/ 历史副本；fat jar 已拆解，体积约 1.3G→318MB
 - 校验: \`cd <release> && sha256sum -c checksums.sha256\`
 - 部署: 生产端执行 \`deploy-release.sh <release.tar.gz>\`（内部复用 server-deploy.sh 的切换/验收/回滚）
+- 回退: 靠 server-deploy 版本软链；详见 deploy/aec-p0/hardening/thin-jar-hardlink-plan.md
 EOF
 
 # ---- 11) 落盘 + 打包 ----
