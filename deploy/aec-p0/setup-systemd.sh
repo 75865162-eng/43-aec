@@ -29,25 +29,40 @@ chown -R aec:aec "$SVC_LOG_DIR" 2>/dev/null || true
 chmod -R 775 "$SVC_LOG_DIR" 2>/dev/null || true
 
 # 服务清单：名称 | jar 相对路径 | JVM参数 | 额外应用参数
-# JVM 按实测 RSS 差异化分配（7.5G 总量 / 10 服务 + 4 容器，需留 ≥1.5G 余量）：
-#   amazon(实测~830M)、amazon-adv(~725M) 给 1g 堆；admin/erp(~510M) 给 640m；
-#   其余 480m；gateway 走 WebFlux 384m。全部限制 Metaspace + 保留 ~150m 堆外余量。
+# 【2026-12-05 内存整改】原参数 Xmx 总和 6.1G + Metaspace 上限 2.25G ≈ 8.35G，
+# 超过生产物理内存 7.5G，实测 Swap 用满 1.7G/1.9G、available 仅 ~600MB（运维故障恢复专项审计 FAIL 项）。
+# 保守下调：Xmx 总和降至约 4.3G、Metaspace 上限约 1.8G，为 OS + 4 个容器（MySQL buffer pool 512M 等）
+# 及堆外/线程栈留出余量。按实测 RSS 差异化分配：
+#   amazon/amazon-adv 640m；admin/erp 512m；其余 384m；ai 256m。
+# 注意：本改动仅影响下次执行 setup-systemd.sh 生成的 unit（即下次部署生效），不改当前运行进程。
+# 风险：业务峰值堆需求可能被压低；部署后需观察 GC 频率/FullGC/OOM 及 RSS/Swap 水位，
+#       若某服务出现 OOM 或频繁 FullGC，单独回调该服务 Xmx（不要整体回退）。
+# JVM_OPTS 无值时兜底同步下调。
 SERVICES=(
-"gateway|jars/aec-gateway.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:MaxRAMPercentage=0||"
-"admin|jars/admin-boot.jar|-Xms320m -Xmx640m -XX:MaxMetaspaceSize=256m||"
-"erp|jars/erp-boot.jar|-Xms320m -Xmx640m -XX:MaxMetaspaceSize=256m||"
-"amazon|jars/amazon-boot.jar|-Xms384m -Xmx1024m -XX:MaxMetaspaceSize=320m -XX:+UseG1GC||"
-"amazon-adv|jars/amazon-adv-boot.jar|-Xms384m -Xmx1024m -XX:MaxMetaspaceSize=320m -XX:+UseG1GC||"
-"finance|jars/aec-finance.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
-"data|jars/aec-data.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
-"gen|jars/aec-gen.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
-"quote|jars/quote-boot.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
+"gateway|jars/aec-gateway.jar|-Xms192m -Xmx384m -XX:MaxMetaspaceSize=160m -XX:MaxRAMPercentage=0||"
+"admin|jars/admin-boot.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
+"erp|jars/erp-boot.jar|-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m||"
+"amazon|jars/amazon-boot.jar|-Xms320m -Xmx640m -XX:MaxMetaspaceSize=224m -XX:+UseG1GC||"
+"amazon-adv|jars/amazon-adv-boot.jar|-Xms320m -Xmx640m -XX:MaxMetaspaceSize=224m -XX:+UseG1GC||"
+"finance|jars/aec-finance.jar|-Xms192m -Xmx384m -XX:MaxMetaspaceSize=160m||"
+"data|jars/aec-data.jar|-Xms192m -Xmx384m -XX:MaxMetaspaceSize=160m||"
+"gen|jars/aec-gen.jar|-Xms192m -Xmx384m -XX:MaxMetaspaceSize=160m||"
+"quote|jars/quote-boot.jar|-Xms192m -Xmx384m -XX:MaxMetaspaceSize=160m||"
 # aec-ai 口令不进命令行：由 config/ai.env 的 AI_DATASOURCE_PASSWORD 注入（JdbcAutoConfiguration 用 env.getProperty 读取）
-"ai|jars/aec-ai.jar|-Xms192m -Xmx384m -XX:MaxMetaspaceSize=192m|--server.port=8110 --ai.persistence=jdbc"
+"ai|jars/aec-ai.jar|-Xms128m -Xmx256m -XX:MaxMetaspaceSize=160m|--server.port=8110 --ai.persistence=jdbc"
 )
 
 # 运行时必须为 JDK17（jar 为 JDK17 字节码）。
 JAVA_HOME_BIN=/usr/lib/jvm/java-17-openjdk-amd64/bin/java
+
+# 【JDK17 强封装修复 2026-12-05】统一注入 --add-opens java.base/java.lang=ALL-UNNAMED。
+# 根因：SP-API 的 LWAException 继承 Throwable，Feign/Jackson 跨服务传递该异常时需
+# 反射写 Throwable.detailMessage 私有字段；JDK17 默认未向 unnamed module 开放 java.lang，
+# 抛 InaccessibleObjectException，导致 14 个 Amazon 数据页（商品分析/订单/报表/店铺利润等）
+# 返回 400 "Could not read JSON: Invalid type definition for type LWAException"。
+# 证据：生产失败响应原文 + 本机 JDK17 最小复现（加此参数后异常消失）。
+# 该参数对所有 JVM 无害，统一注入覆盖全部 10 个服务（含 amazon/amazon-adv/finance/data）。
+COMMON_JVM_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED"
 
 # 【生产整改 2026-12-03】目录属主为 aec（服务运行用户），部署由 sudo 执行后生成的
 # 文件会变成 root:root。此处在写 unit 前把关键目录属主统一归一到 aec，保证后续
@@ -86,7 +101,7 @@ echo "[systemd] 生成 unit，jar 根目录: $CURRENT/jars，运行用户: $RUN_
 for entry in "${SERVICES[@]}"; do
   IFS='|' read -r name jar jvm app <<< "$entry"
   JVM_OPTS="${jvm:-}"
-  [ -z "$JVM_OPTS" ] && JVM_OPTS="-Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m"
+  [ -z "$JVM_OPTS" ] && JVM_OPTS="-Xms192m -Xmx384m -XX:MaxMetaspaceSize=160m"
   unit="$UNIT_DIR/aec-$name.service"
   # EnvironmentFile 缺失时用 "-${file}" 让 systemd 忽略（启动会因子系统缺凭据失败，但不会因文件缺失直接报错无法解析 unit）
   cat > "$unit" <<EOF
@@ -109,7 +124,7 @@ EnvironmentFile=-$AI_ENV
 # seata.enabled=false：源码 @GlobalTransactional 全部注释（业务未用分布式事务），
 # 生产无 Seata Server；Seata 2.1.0 默认 fail-fast，TM 连不上 server 会导致所有
 # 引入 seata starter 的服务启动即失败（实测复现）。显式关闭该自动配置。
-ExecStart=$JAVA_HOME_BIN $JVM_OPTS -Dspring.profiles.active=prod -Dseata.enabled=false -jar $CURRENT/$jar $app
+ExecStart=$JAVA_HOME_BIN $COMMON_JVM_OPTS $JVM_OPTS -Dspring.profiles.active=prod -Dseata.enabled=false -jar $CURRENT/$jar $app
 ExecStop=/bin/kill -TERM \$MAINPID
 KillMode=mixed
 TimeoutStopSec=30
