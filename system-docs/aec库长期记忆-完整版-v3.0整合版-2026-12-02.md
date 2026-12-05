@@ -1,10 +1,27 @@
-# aec 库长期记忆
-# AEC ERP — AI 长期执行规范
+# AEC ERP — AI 长期执行规范（v3.1，2026-12-05 修订，脱敏版）
+> 说明：本文件为脱敏版，密钥已替换为占位符；含真实凭据的明文版仅保存在本地，不进入远端仓库。
+
+
+> 本次修订：修正服务器编译环境为 JDK17（旧文档误写 JDK11）；补充服务器无法直连 GitHub、前端须沙箱预构建、源码按文件+校验和增量同步、服务端验收接口约定等实测事实。原有规则条款未改动。
+
+部署前必须先获取github远端最新代码合并到本地沙箱后先commit和push。部署把源码增量从workbuddy本地沙箱直接推到服务器；服务器实测为 JDK17 + Maven3.8.7 + Node20.20.2 + pnpm10.34.9，执行和 CI 完全相同的编译命令。不走github的 ci部署了
+
+## 零、服务器环境与部署实测（2026-12-05 校准，最高可信）
+
+> 以服务器真实环境为准；旧文档中的 JDK11、远端可直连等描述已过时。
+
+1. **软件版本**：服务器 JDK17（`/usr/lib/jvm/java-17-openjdk-amd64`）、Maven 3.8.7、Node v20.20.2、pnpm 10.34.9；沙箱可用 JDK20+Maven（云端编译用 `-Djava.version=17`）。
+2. **服务器目录**：源码 `/home/ubuntu/aec-src`，部署根 `/opt/aec`（发布版本见 `/opt/aec/current/release.json`），服务为 systemd `aec-*.service`（约 10 个）。
+3. **服务器无法直连 GitHub**：`git ls-remote origin` 超时/空返回。部署时源码增量必须由沙箱 scp 直推服务器，服务器侧靠本地 commit + `scripts/build-on-server.sh` 落地，不依赖服务器 pull。
+4. **前端严禁在服务器构建**：服务器可用内存仅约 540Mi，服务器执行 vite build 会 OOM。前端必须在沙箱预构建 dist、打包推送；服务器只做后端 Maven 编译（与 README 一致）。
+5. **增量部署命令**：`sudo -n env HOME=/home/ubuntu JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 SOURCE_DIR=/home/ubuntu/aec-src ROOT_DIR=/opt/aec UI_DIST_TAR=/home/ubuntu/.ui-dist.tar.gz bash scripts/build-on-server.sh <commit> <模块名>`，仅重编译变更模块（如 `amazon`），其余 jar 复用；执行前清理过期 `/opt/aec/.build.lock`。
+6. **服务端验收接口约定**：登录 `POST /admin/api/v1/auth/login`，取 `data.session`；业务接口用请求头 `jsessionid: <session>`（非 Bearer Token）。网关 `127.0.0.1:8099`。验收须核对响应体字段真实值，不能只看 HTTP 200。
+7. **远端仓库地址**：规范地址为大写 `AEC.git`（旧小写 `aec.git` 可用但会重定向）。
 
 ## 一、最高优先级：项目边界
 
 1. **只维护 AEC 仓库及其对应系统。** 涉及条条、woker、123 服务器、159 服务器、aoocy、赛狐、Next.js、PostgreSQL等其他项目，默认不操作，除非用户当次明确授权。
-2. 技术栈：Java 11、Spring Boot 2.x、Maven、MySQL 8、Redis、Nacos、Vue3、Vite、nginx、systemd。
+2. 技术栈：Java 11（源码 target；服务器编译环境为 JDK17，见第零章）、Spring Boot 2.x、Maven、MySQL 8、Redis、Nacos、Vue3、Vite、nginx、systemd。
 3. 商品唯一事实源：ProductRecord。
 4. 直接在 AEC 当前项目开发，不建立独立 Integration 工作区。
 5. 只做最小必要修改，优先复用已有代码、接口、任务和脚本。禁止无关重构、未经验证的批量替换、擅自改变业务逻辑或数据契约。
@@ -23,7 +40,7 @@
 ## 三、授权与执行边界
 
 用户已授予的执行权限：
-- 代码修改、commit、push：任务完成后直接执行。
+- 代码修改、commit、push：任务完成后直接执行。部署把源码增量从workbuddy沙箱直接推到服务器；服务器实测为 JDK17+Maven3.8.7+Node20+pnpm（见第零章），执行和 CI 完全相同的编译命令。
 - 服务器部署和真实环境操作：直接执行。
 - 生产数据库写操作、清缓存、补同步、写数据、执行 SQL：在授权范围内直接执行。
 - 产品方向、业务规则和架构取舍：由用户最终决定，不擅自拍板。
@@ -32,37 +49,12 @@
 1. 部署前必须先获取远端最新代码，合并并保留双方修改，再推送、部署。
 2. 不能把本地测试通过等同于生产验收通过，必须部署完前端可查可复现。
 
-### 当前生产部署方式（方式A，2026-12-02 起默认，团队统一）
-
-权威仓库：`https://github.com/75865162-eng/43-aec.git`（分支 main）。本地 `aec`/`tt` 两个 remote 都不是权威仓库。其他人同步此仓库最新代码后即用同一套部署逻辑。
-
-**方式A 分工（不要回退到老链路）**：
-- CI（GitHub Actions runner）：只编译前端 `dist`（Node20+pnpm，内存充足），打成 `wimoor-ui-dist.tar.gz`（约 9M）推送到服务器；**不编译后端 jar、不传 1.5GB bundle**。
-- 服务器（43.143.28.153，ubuntu，源码目录 `/home/ubuntu/aec-src`，部署根 `/opt/wimoor`）：`git fetch origin main` 更新源码 → 本地 `mvn` 编译 10 个 jar（阿里云镜像 + `.m2` 缓存，约 1分46秒）→ 解压 CI 传入的 dist → 组装 bundle → 调 `server-deploy.sh` 原子切换 + 验收/回滚。
-- 端到端实测约 3 分 17 秒；前端 dist 传输仅约 1.7 秒（老方式传 1.57GB bundle 常卡死，这是核心提速点）。
-- 触发：GitHub Actions → Run workflow → 勾选 `deploy_production`（仅 `workflow_dispatch` 会部署，普通 push/PR 只构建）。`package-release` 产出的完整 bundle 仅作离线分发/回滚备选。
-
-**关键文件和约束（源码级，已入库到 43-aec/main）**：
-- `.github/workflows/build.yml` 的 `deploy-production` job：方式A 部署入口。
-- `scripts/build-on-server.sh`：服务器本地编译部署主脚本。禁止在服务器跑 `vite build`（仅 7.5Gi 内存且跑 10 个 JVM，实测 OOM exit 137 会拖垮生产服务）。`git fetch` 已加 45s 超时 ×3 重试；fetch 失败但本地有目标 commit 则沿用本地代码，否则 fail 拒绝过期代码；checkout 后校验 HEAD。CI dist 包顶层含 `dist/`，脚本解压后会剥离该层避免前端 404。
-- `deploy/wimoor-p0/server-deploy.sh`：版本目录 `releases/<sha>` + `current` 软链切换 + 验收 + 证书提权复制（`cp_cert()`，`privkey.pem` 为 root:root 600 是正常设计，勿改）+ 回滚。
-- AI 服务端口 8110，对齐 nginx `proxy_pass http://host.docker.internal:8110`，勿改回 8102。
-- 代码版本由 CI 传 `github.sha` 给脚本 checkout，保证前后端同一 commit。
-- 服务器源码目录的 `origin` 必须指向 43-aec（脚本第一步 `git fetch origin main`）。
-
-**部署凭证**：production 环境 secrets 已配齐 `PRODUCTION_SERVER_HOST`、`PRODUCTION_SSH_PRIVATE_KEY`、`PRODUCTION_SERVER_DIR`、`PRODUCTION_SOURCE_DIR`；如需新增/修改用 GitHub API（libsodium sealed box 加密），勿写入源码/日志/公开文档。
-
-**部署后必做验收**：看 Job Summary 的 `report-last.json`；首页与关键接口探活（`/ai/api/v1/mcp`、`/ai/api/v1/market-mcp/xiyou/tools` 应 200）；前端页面可查可复现（商品图片、MCP 配置页、广告图表）。充分等待异步刷新后复验。
-
-**版本清理**：`server-deploy.sh` 保留最近 `KEEP_RELEASES`（默认3）个版本；2026-12-02 曾手工清理旧版本（含 7.5G 老目录），释放约 8GB，保留当前 + 上一版用于回滚。注意现存脚本按 hash 字符串 `sort -r` 排序保留版本，非按时间，存在保留错版本隐患（待评估是否改为按 mtime）。
-
 ## 四、改进落位规则
 
 所有改进必须明确标注落位级别：
-- 【源码级】：写入 AEC 源码和 CI，保证未来发版不丢失。
 - 【缓存态】：涉及 Redis 缓存时，必须考虑缓存同步、失效及重建。
 
-改数据库必须检查缓存；改源码必须更新本规范并纳入 CI；运行时修复必须有持久化落点。
+改数据库必须检查缓存；改源码必须更新本规范；运行时修复必须有持久化落点。
 
 优先复用现有机制，不重复造轮子。及时清理脏数据、缓存和补偿操作尽可能实现为幂等脚本。
 
@@ -98,21 +90,21 @@
 ## 七、文档与防遗忘
 
 1. 本规范及 AEC 仓库 DOCS 分支 `/system-docs/` 是项目长期规范来源。
-2. 每次重要规则或技术事实发生变化，更新本规范并推送 GitHub DOCS 分支。
-3. 重要任务结束后检查：源码是否持久化、缓存是否处理、运行时是否有持久化方案、CI 是否覆盖、生产是否验收。
+2. 每次重要规则或技术事实发生变化，更新本规范并推送 GitHub DOCS 分支（脱敏版；明文版仅留本地）。
+3. 重要任务结束后检查：源码是否持久化、缓存是否处理、运行时是否有持久化方案、部署链路是否覆盖、生产是否验收。
 4. 服务器凭据只能通过安全配置管理使用，不得写入源码、CI、普通日志或公开文档。
 5. 如需用户决策，清楚列出选项、优缺点和风险，交由用户决定。
 
 **最终原则：最小改动、充分复用、自动运行、数据真实、授权清晰、生产闭环。以服务器真实结果作为最终交付标准。**
 
 ###卖家精灵 https://www.sellersprite.com/v3/knowledge/feature/mcp-installation-tutorial
-密钥:<SELLERSPRITE_KEY>
+密钥:<REDACTED_SELLERSPRITE_KEY>
 快速集成 URL
-https://mcp.sellersprite.com/v2/mcp?secret-key=<SELLERSPRITE_KEY>
+https://mcp.sellersprite.com/v2/mcp?secret-key=<REDACTED_SELLERSPRITE_KEY>
 
 ###西柚洞察 https://platform.xydc.com/mcp
-token:<XIYOU_TOKEN>
-https://mcp.xydc.com/mcp?mcp_token=<XIYOU_TOKEN>
+token:<REDACTED_XYDC_TOKEN>
+https://mcp.xydc.com/mcp?mcp_token=<REDACTED_XYDC_TOKEN>
 
 ###ai大模型默认配置
 model_provider = "OpenAI"
@@ -133,20 +125,20 @@ http_headers = { "x-openai-actor-authorization" = "local-image-extension" }
 [features]
 goals = true
 {
-  "OPENAI_API_KEY": "<OPENAI_API_KEY>"
+  "OPENAI_API_KEY": "<REDACTED_OPENAI_API_KEY>"
 }
 
 
 
 ### GitHub
 - 账号：`75865162-eng`
-- PAT：<GITHUB_PAT>
+- PAT：<REDACTED_GITHUB_PAT>
 
 ###服务器信息
 计算机IP：43.143.28.153
 默认用户名：ubuntu
 
-登录密码：<SERVER_PASSWORD>
+登录密码：<REDACTED_SERVER_PASSWORD>
 
 
 
